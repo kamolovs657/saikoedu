@@ -1,0 +1,813 @@
+import {Value} from "./Practice";
+import { Footer } from "./Layout.jsx";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api } from "./api.js";
+import { FiBookOpen, FiLock, FiUnlock, FiRefreshCw, FiPlus, FiMinus, FiUsers, FiClipboard, FiCheckCircle, FiClock, FiPaperclip } from "react-icons/fi";
+import { COURSES } from "./courses";
+
+/* ======================= yordamchilar ======================= */
+
+const ICONS = {
+  home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+  users: "M16 20v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 10a4 4 0 100-8 4 4 0 000 8M22 20v-2a4 4 0 00-3-3.9M16 2.1a4 4 0 010 7.8",
+  check: "M20 6L9 17l-5-5",
+  star: "M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z",
+  key: "M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4",
+  bug: "M8 2l1.9 1.9M16 2l-1.9 1.9M9 7.1V6a3 3 0 016 0v1.1M12 20a6 6 0 01-6-6v-3a4 4 0 014-4h4a4 4 0 014 4v3a6 6 0 01-6 6zm0 0v-9M6 13H2m20 0h-4M3 6.5l3 2M21 6.5l-3 2M4 20l2.5-2.5M20 20l-2.5-2.5",
+  out: "M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9",
+  plus: "M12 5v14M5 12h14",
+  zap: "M13 2L3 14h9l-1 8 10-12h-9z",
+  search: "M11 19a8 8 0 100-16 8 8 0 000 16zm10 2l-4.3-4.3",
+  x: "M18 6L6 18M6 6l12 12",
+  copy: "M9 9h11v11H9zM5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1",
+  eye: "M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12zm10 3a3 3 0 100-6 3 3 0 000 6z",
+};
+const I = ({ n, s = 20 }) => (
+  <svg className="ax-i" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[n]} /></svg>
+);
+
+const TOPICS = COURSES.flatMap((c) => c.sections.flatMap((s) => s.topics.map((t) => ({ ...t, course: c.title, section: s.title }))));
+const TOPIC_TITLE = Object.fromEntries(TOPICS.map((t) => [t.id, t.title]));
+
+const ago = (t) => {
+  if (!t) return "hali kirmagan";
+  const s = Math.max(0, Date.now() / 1000 - t);
+  if (s < 60) return "hozirgina";
+  if (s < 3600) return `${Math.floor(s / 60)} daqiqa oldin`;
+  if (s < 86400) return `${Math.floor(s / 3600)} soat oldin`;
+  return `${Math.floor(s / 86400)} kun oldin`;
+};
+const nameOf = (s) => s.name || s.phone;
+const initials = (s) => (s.name || "?").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+const hue = (str) => [...str].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+const STATUS = {
+  locked: ["Qulf", "lock"], open: ["Ochiq", "open"], passed: ["Test ✓", "pass"],
+  submitted: ["Tekshiruvda", "wait"], done: ["Bajarildi", "done"],
+};
+const KIND = { login: "🔑", test: "📝", submit: "📤", review: "✅", points: "⭐", admin: "👤" };
+
+function useCount(n) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf, t0;
+    const step = (t) => {
+      t0 ??= t;
+      const p = Math.min(1, (t - t0) / 900);
+      setV(Math.round(n * (1 - (1 - p) ** 3)));
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [n]);
+  return v;
+}
+
+const Avatar = ({ s, size = 44 }) => {
+  if(s.photo)return <img className="portrait" src={"/api/avatar/"+s.photo} alt="" width={size} height={size} loading="lazy"/>;
+  const h = hue(s.phone || s.name || "x");
+  return (
+    <span className="ax-av" style={{ width: size, height: size, fontSize: size * 0.38,
+      background: `linear-gradient(135deg, hsl(${h} 55% 55%), hsl(${(h + 40) % 360} 60% 32%))` }}>
+      {initials(s)}
+    </span>
+  );
+};
+
+const Empty = ({ icon = "✨", text }) => <div className="ax-empty"><span>{icon}</span>{text}</div>;
+const Skeleton = () => <div className="ax-skel"><i /><i /><i /></div>;
+const Title = ({ children, sub, right }) => (
+  <div className="ax-title"><div><h2>{children}</h2>{sub && <p>{sub}</p>}</div>{right}</div>
+);
+
+/* ======================= asosiy ======================= */
+
+const PAGES = [
+  ["home", "Bosh"], ["users", "O'quvchilar"], ["check", "Ishlar"],
+  ["star", "Coin"], ["key", "Kirish"], ["bug", "Xatolar"], ["plus", "Darslar"],
+];
+
+export default function Admin({ user, onLogout, onEnterAs }) {
+  const [idx, setIdx] = useState(0);
+  const [tick, setTick] = useState(0);
+  const [students, setStudents] = useState([]);
+  const [ov, setOv] = useState(null);
+  const [toast, setToast] = useState(null);
+  const [sheet, setSheet] = useState(null);
+  const [creds, setCreds] = useState(null);
+  const rail = useRef(null);
+
+  const bump = useCallback(() => setTick((t) => t + 1), []);
+  const say = useCallback((text, bad) => setToast({ text, bad, k: Date.now() }), []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2800);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  useEffect(() => {
+    api("admin/students").then((d) => setStudents(d.students)).catch((e) => say(e.message, true));
+    api("admin/overview").then(setOv).catch(() => {});
+  }, [tick, say]);
+
+  // Har 30 soniyada jonli yangilanish
+  useEffect(() => {
+    const t = setInterval(()=>{if(!document.hidden)bump()}, 30000);
+    return () => clearInterval(t);
+  }, [bump]);
+
+  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: "smooth" });
+  const onScroll = (e) => {
+    const i = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
+    if (i !== idx) setIdx(i);
+  };
+
+  useEffect(() => {
+    const key = (e) => {
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || sheet) return;
+      if (e.key === "ArrowRight") goTo(Math.min(PAGES.length - 1, idx + 1));
+      if (e.key === "ArrowLeft") goTo(Math.max(0, idx - 1));
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [idx, sheet]);
+
+  // Kartalar ustida yoritish effekti
+  const glow = (e) => {
+    const el = e.target.closest?.(".ax-gl");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  const badge = [0, 0, ov?.pending || 0, 0, 0, ov?.errors_24h || 0];
+  const [selected,setSelected]=useState(null)
+  function navigate(student,course=null){
+    history.pushState({student,course},"")
+    setSheet(student);setSelected(course)
+  }
+  useEffect(()=>{
+    function pop(e){setSheet(e.state?.student||null);setSelected(e.state?.course||null)}
+    addEventListener("popstate",pop)
+    return ()=>removeEventListener("popstate",pop)
+  },[])
+  const shared={say,bump,tick,students,ov,go:goTo,openStudent:navigate};
+
+
+  return (
+    <div className="ax" onPointerMove={glow}>
+      <header className="ax-head">
+        <div className="ax-brand">
+          <span className="ax-mark"><img src="/saiko.png" alt="SAIKO EDU"/></span>
+          <div>
+            <b className="ax-shimmer">ADMIN PANEL</b>
+            <small>SAIKO EDU</small>
+          </div>
+        </div>
+        <div className="ax-me">
+          <span className="ax-live" title="Jonli ulanish" />
+          <div className="ax-me-name"><b>{user.name || user.phone}</b><small>{user.phone}</small></div>
+          <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
+        </div>
+      </header>
+
+      <div className="ax-rail" ref={rail} onScroll={onScroll}>
+        <Slide><Home {...shared} user={user} /></Slide>
+        <Slide><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
+        <Slide><Works {...shared} active={idx === 2} /></Slide>
+        <Slide><Points active={idx===3} {...shared} /></Slide>
+        <Slide><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
+        <Slide><Errors {...shared} active={idx === 5} /></Slide>
+        <Slide>{idx===6&&<LessonManager say={say} />}</Slide>
+      </div>
+
+      <nav className="ax-dock" aria-label="Bo'limlar">
+        <div className="ax-ind" style={{ transform: `translateX(${idx * 100}%)` }} />
+        {PAGES.map(([icon, name], i) => (
+          <button key={icon} className={i === idx ? "on" : ""} onClick={() => goTo(i)}>
+            <I n={icon} s={21} />
+            <span>{name}</span>
+            {badge[i] > 0 && <em>{badge[i] > 99 ? "99+" : badge[i]}</em>}
+          </button>
+        ))}
+      </nav>
+
+      {sheet && (
+        <StudentSheet key={sheet} selected={selected} choose={id=>navigate(sheet,id)} phone={sheet} onClose={()=>history.back()} say={say} bump={bump}
+          showCreds={setCreds} onEnterAs={onEnterAs} />
+      )}
+      {creds && <Creds c={creds} onClose={() => setCreds(null)} say={say} />}
+      {toast && <div key={toast.k} className={"ax-toast" + (toast.bad ? " bad" : "")}>{toast.text}</div>}
+    </div>
+  );
+}
+
+const Slide = ({ children }) => <section className="ax-slide"><div className="ax-in">{children}<Footer/></div></section>;
+
+/* ======================= Bosh ======================= */
+
+function Chart({ series }) {
+  const W = 320, H = 140, pad = 14;
+  const max = Math.max(3, ...series.map((s) => Math.max(s.active, s.works)));
+  const bw = (W - pad * 2) / series.length;
+  const y = (v) => H - 26 - (v / max) * (H - 50);
+  const pts = series.map((s, i) => `${pad + i * bw + bw / 2},${y(s.works)}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="ax-chart" role="img" aria-label="Haftalik faollik">
+      <defs>
+        <linearGradient id="axg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f3dc8b" /><stop offset="1" stopColor="#d4af37" stopOpacity=".15" />
+        </linearGradient>
+      </defs>
+      {series.map((s, i) => (
+        <g key={s.day}>
+          <rect className="ax-bar" style={{ animationDelay: `${i * 70}ms` }} x={pad + i * bw + bw * 0.2} y={y(s.active)}
+            width={bw * 0.6} height={H - 26 - y(s.active)} rx="6" fill="url(#axg)" />
+          <text x={pad + i * bw + bw / 2} y={H - 8} textAnchor="middle" fontSize="9.5" fill="#928f86">{s.day}</text>
+          {s.active > 0 && <text x={pad + i * bw + bw / 2} y={y(s.active) - 5} textAnchor="middle" fontSize="10" fill="#f3dc8b">{s.active}</text>}
+        </g>
+      ))}
+      <polyline points={pts} fill="none" stroke="#8be0a8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ax-line" pathLength="1" />
+      {series.map((s, i) => <circle key={i} cx={pad + i * bw + bw / 2} cy={y(s.works)} r="3" fill="#8be0a8" />)}
+    </svg>
+  );
+}
+
+function Stat({ icon, label, value, hot, onClick, i }) {
+  const v = useCount(value);
+  return (
+    <button className={"ax-stat ax-gl ax-rise" + (hot ? " hot" : "")} style={{ "--i": i }} onClick={onClick}>
+      <span className="ax-stat-ic"><I n={icon} /></span>
+      <b>{v}</b>
+      <small>{label}</small>
+    </button>
+  );
+}
+
+function Home({ ov, go, user }) {
+  const h = new Date().getHours();
+  const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
+  if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
+  return (
+    <>
+      <div className="ax-hello ax-rise">
+        <small>{hello},</small>
+        <h1>{user.name || "Admin"} <span>👋</span></h1>
+        <p>{ov.pending > 0
+          ? `Sizni ${ov.pending} ta tekshirilmagan amaliy ish kutyapti.`
+          : "Hammasi joyida. Tekshiriladigan ish yo'q."}</p>
+      </div>
+
+      <div className="ax-stats">
+        <Stat i={1} icon="users" label="O'quvchilar" value={ov.students} onClick={() => go(1)} />
+        <Stat i={2} icon="zap" label="Bugun faol" value={ov.active_today} onClick={() => go(1)} />
+        <Stat i={3} icon="check" label="Tekshirilmagan" value={ov.pending} hot={ov.pending > 0} onClick={() => go(2)} />
+        <Stat i={4} icon="bug" label="Xato · 24 soat" value={ov.errors_24h} hot={ov.errors_24h > 0} onClick={() => go(5)} />
+      </div>
+
+      <div className="ax-card ax-gl ax-rise" style={{ "--i": 5 }}>
+        <div className="ax-card-h"><b>Haftalik faollik</b>
+          <span className="ax-legend"><i className="g" />faol o'quvchi <i className="b" />yuborilgan ish</span></div>
+        <Chart series={ov.series} />
+      </div>
+
+      <div className="ax-two">
+        <div className="ax-card ax-gl ax-rise" style={{ "--i": 6 }}>
+          <div className="ax-card-h"><b>Yetakchilar 🏆</b></div>
+          {ov.board.map((b, i) => (
+            <div className="ax-lb" key={b.phone}>
+              <span>{["🥇", "🥈", "🥉"][i] || i + 1}</span><em>{b.name}</em><b>{b.xp} Coin</b>
+            </div>
+          ))}
+          {!ov.board.length && <Empty icon="🏆" text="Hali o'quvchi yo'q" />}
+        </div>
+        <div className="ax-card ax-gl ax-rise" style={{ "--i": 7 }}>
+          <div className="ax-card-h"><b>Jonli lenta</b><span className="ax-live" /></div>
+          <div className="ax-feed">
+            {ov.feed.map((f, i) => (
+              <div key={i}><span>{KIND[f.kind] || "•"}</span>
+                <p><b>{f.who}</b> {f.text}<small>{ago(f.created)}</small></p></div>
+            ))}
+            {!ov.feed.length && <Empty icon="🌙" text="Hozircha harakat yo'q" />}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ======================= O'quvchilar ======================= */
+
+function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }) {
+  const [adding, setAdding] = useState(false);
+  const [form, setForm] = useState({ name: "", code: "998", number: "", password: "", role: "user" });
+  const [q, setQ] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [reviewPhone, setReviewPhone] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const total = TOPICS.length;
+  const list = students.filter(s => (filter === "all" || (filter === "pending" ? s.pending > 0 : s.reviewed > 0)) && (s.name + s.phone).toLowerCase().replace(/\s/g, "").includes(q.toLowerCase().replace(/\s/g, "")));
+
+  async function add(e) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const r = await api("admin/students", form);
+      showCreds({ title: form.role==="admin"?"Admin qo‘shildi":"O‘quvchi qo‘shildi", ...r });
+      setForm({ ...form, name: "", number: "", password: "",days:"",role:"user" });
+      setAdding(false);
+      bump();
+    } catch (err) { say(err.message, true); }
+    setBusy(false);
+  }
+
+  return (
+    <>
+      <Title sub={`Jami ${students.length} ta`} right={
+        <button className="ax-btn" onClick={() => setAdding(!adding)}>
+          <I n={adding ? "x" : "plus"} s={18} />{adding ? "Yopish" : "Yangi"}
+        </button>}>O'quvchilar</Title>
+
+      {owner&&<Team tick={tick} say={say} bump={bump}/>}
+      {adding && (
+        <form className="ax-card ax-gl ax-pop" onSubmit={add}>
+          <label className="ax-l">Ism familiya</label>
+          <input className="ax-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+            placeholder="Masalan: Ali Valiyev" required autoFocus />
+          <label className="ax-l">Telefon raqam (bu uning logini bo'ladi)</label>
+          <div className="ax-phone">
+            <select className="ax-input" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })}>
+              {["998", "7", "992", "996", "993", "90", "971", "82", "49", "44", "1"].map((c) => <option key={c}>{c}</option>)}
+            </select>
+            <input className="ax-input" inputMode="numeric" placeholder="90 123 45 67" value={form.number}
+              onChange={(e) => setForm({ ...form, number: e.target.value })} required />
+          </div>
+          <label className="ax-l">Parol</label><input className="ax-input" type="password" minLength={8} maxLength={128} required value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><select className="ax-input" value={form.role} onChange={e=>setForm({...form,role:e.target.value})}><option value="user">O‘quvchi</option>{owner&&<option value="admin">Admin</option>}</select>{form.role==="user"&&<label className="ax-l">Kirish muddati (kun)<input type="number" min="1" max="3650" className="ax-input" placeholder="Bo‘sh bo‘lsa muddatsiz" value={form.days||""} onChange={e=>setForm({...form,days:e.target.value})}/></label>}<button className="ax-btn big" disabled={busy}>{busy ? "Yaratilmoqda..." : "Login va parol yaratish"}</button>
+        </form>
+      )}
+
+      <div className="ax-search"><I n="search" s={18} />
+        <input placeholder="Ism yoki raqam bo'yicha qidirish" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+
+      <div className="ax-review-tabs" role="group" aria-label="O‘quvchilar filtri">
+        {[["all", "Barchasi", FiUsers, students.length], ["pending", "Uyga vazifalar", FiClipboard, students.filter(s=>s.pending>0).length], ["reviewed", "Tekshirilgan", FiCheckCircle, students.filter(s=>s.reviewed>0).length]].map(([id,label,Icon,count])=><button key={id} aria-pressed={filter===id} className={filter===id?"on":""} onClick={()=>setFilter(id)}><Icon/> {label} <span>{count}</span></button>)}
+      </div>
+      <div className="ax-list">
+        {list.map((s, i) => (
+          <button key={s.phone} className="ax-st ax-gl ax-rise" style={{ "--i": Math.min(i, 10) }} onClick={() => filter === "all" ? openStudent(s.phone) : setReviewPhone(s.phone)}>
+            <Avatar s={s} />
+            <div className="ax-st-body">
+              <b>{nameOf(s)}{s.blocked ? <em className="ax-chip bad">bloklangan</em> : null}</b>
+              <small>{s.phone} · {ago(s.last_seen)}</small>
+              <small>{duration(s)}</small>
+              {s.latest_work&&<small>Amaliy ish · {ago(s.latest_work)}</small>}
+              <div className="ax-prog"><i style={{ width: `${(s.done / total) * 100}%` }} /></div>
+            </div>
+            <div className="ax-st-side">
+              <span className="ax-xp">{s.xp} Coin</span>
+              {s.pending > 0 && <span className="ax-chip warn">{s.pending} ish</span>}
+            </div>
+          </button>
+        ))}
+        {!list.length && <Empty icon="🔍" text={students.length ? "Hech narsa topilmadi" : "Birinchi o'quvchini qo'shing"} />}
+      </div>
+      {reviewPhone && <div className="ax-back" onClick={()=>setReviewPhone(null)}><div className="ax-sheet" onClick={e=>e.stopPropagation()}><button className="ax-icon ax-close" onClick={()=>setReviewPhone(null)} aria-label="Yopish"><I n="x"/></button><h3>{students.find(s=>s.phone===reviewPhone)?.name || reviewPhone}</h3><Works active={true} tick={0} say={say} bump={bump} phone={reviewPhone} initialAll={filter==="reviewed"}/></div></div>}
+    </>
+  );
+}
+
+/* ----- o'quvchi oynasi ----- */
+
+function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, onEnterAs }) {
+  const [d, setD] = useState(null);
+  const [edit, setEdit] = useState(null);
+  const [del, setDel] = useState(false);
+  const [courseTab, setCourseTab] = useState(false);
+  const url = `admin/student/${encodeURIComponent(phone)}`;
+
+  const load = useCallback(() => api(url).then((r) => {
+    setD(r);
+    setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
+  }).catch((e) => say(e.message, true)), [url, say]);
+  useEffect(() => { load(); }, [load]);
+
+  const act = async (path, body = {}, ok) => {
+    try {
+      const r = await api(`${url}/${path}`, body);
+      if (ok) say(ok);
+      bump();
+      return r;
+    } catch (e) { say(e.message, true); }
+  };
+  const topic = async (t, action, ok) => { await act("topic", { topic: t, action }, ok); load(); };
+
+  async function save(e) {
+    e.preventDefault();
+    const digits = edit.number.replace(/\D/g, "");
+    const code = digits.startsWith("998") ? "998" : "";
+    const r = await act("update", { name: edit.name, code, number: digits }, "Saqlandi ✓");
+    if (r && r.phone !== phone) onClose();
+    else load();
+  }
+
+  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet"><Skeleton /></div></div>;
+  const s = d.student;
+  const course=COURSES.find(c=>c.id===selected&&d.courses.includes(c.id))
+  const next=course?.sections.flatMap(x=>x.topics).find(t=>d.topics[t.id]?.status==="locked")
+
+
+  return (
+    <div className="studentPage" key={selected||phone}>
+      <div className="studentInner">
+        <button className="ax-btn ghost" onClick={onClose}>‹ {selected?"O‘quvchiga qaytish":"O‘quvchilar"}</button>
+        {!selected&&<>
+        <div className="ax-sh-head">
+          <Avatar s={s} size={64} />
+          <div>
+            <h3>{nameOf(s)}</h3>
+            <small>{s.phone}</small>
+            <div className="ax-chips">
+              <span className="ax-chip">{d.xp} Coin</span>
+              <span className="ax-chip">🔥 {d.streak} kun</span>
+              <span className="ax-chip">{ago(s.last_seen)}</span>
+              {s.blocked ? <span className="ax-chip bad">bloklangan</span> : null}
+            </div>
+          </div>
+        </div>
+
+        <form key={s.photo+s.mentor} className="profileForm" onSubmit={async e=>{
+          e.preventDefault();const f=new FormData(e.currentTarget)
+          if(e.nativeEvent.submitter.value==="remove"){f.delete("photo");f.set("remove","1")}
+          await act("profile",f,"Profil saqlandi");load()
+        }}>
+          <label>Mas’ul ustoz<input className="ax-input" name="mentor" defaultValue={s.mentor||"Saidbek · Saiko"} required/></label>
+          <label>Profil rasmi · 5 MB gacha<input name="photo" type="file" accept="image/png,image/jpeg,image/webp"/></label>
+          <button className="ax-btn">Profilni saqlash</button>
+          {s.photo&&<button className="ax-btn ghost" value="remove">Rasmni olib tashlash</button>}
+        </form>
+        <div className="assigned">{COURSES.filter(c=>d.courses.includes(c.id)).map(c=><button key={c.id} onClick={()=>choose(c.id)}><b>{c.title}</b><small>{c.sections.length} bo‘lim · Sozlash →</small></button>)}</div>
+        <button className="ax-btn" onClick={()=>setCourseTab(v=>!v)}><FiBookOpen/> Kurslar ({d.courses?.length || 0})</button>
+        {courseTab && <div className="ax-sec"><div className="ax-sec-h">Kurs biriktirish va olib tashlash</div>{COURSES.map(c=>{const enabled=d.courses?.includes(c.id);return <div className="ax-tp" key={c.id}><div className="ax-tp-top"><strong>{c.title}</strong><span>{enabled?'Biriktirilgan':'Biriktirilmagan'}</span></div><button className="ax-btn ghost" onClick={async()=>{if(enabled&&!confirm('Kurs olib tashlansinmi? Natijalar saqlanadi.'))return;await act('course',{course:c.id,enabled:!enabled},enabled?'Kurs olib tashlandi':'Kurs biriktirildi');load();}}>{enabled?<FiMinus/>:<FiPlus/>}{enabled?'Olib tashlash':'Kurs qo‘shish'}</button></div>})}</div>}
+        <div className="ax-acts">
+          <button className="ax-btn" onClick={async () => { const r = await api("admin/impersonate", { phone }); onEnterAs(r); }}>
+            <I n="eye" s={17} />Uning ko'zi bilan kirish</button>
+          <button className="ax-btn ghost" onClick={async () => {
+            const password = prompt("Yangi parol (kamida 8 belgi)"); if (!password) return; const r = await act("password", {password}); if (r) showCreds({ title: "Yangi parol 🔑", name: nameOf(s), phone, password: r.password });
+          }}>Parolni yangilash</button>
+          <button className="ax-btn ghost" onClick={async () => { await act("block", { blocked: !s.blocked }, s.blocked ? "Blokdan chiqarildi" : "Bloklandi"); load(); }}>
+            {s.blocked ? "Blokdan chiqarish" : "Bloklash"}</button>
+        </div>
+
+        <h4 className="ax-h4">Foydalanish muddati · Toshkent</h4>
+        <form key={`${s.access_start}-${s.access_end}`} className="ax-edit" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);await act("access",{start:f.get("start"),end:f.get("end")},"Muddat saqlandi");load();}}>
+          <label>Boshlanish <input className="ax-input" type="datetime-local" name="start" defaultValue={s.access_start||""}/></label>
+          <label>Tugash <input className="ax-input" type="datetime-local" name="end" defaultValue={s.access_end||""}/></label>
+          <button className="ax-btn">Muddatni saqlash</button>
+        </form>
+        <h4 className="ax-h4">Ma'lumotlarni o'zgartirish</h4>
+        <form onSubmit={save} className="ax-edit">
+          <input className="ax-input" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} placeholder="Ism" required />
+          <input className="ax-input" value={edit.number} inputMode="numeric" onChange={(e) => setEdit({ ...edit, number: e.target.value })} placeholder="Telefon" required />
+          <button className="ax-btn">Saqlash</button>
+        </form>
+
+        </>}
+        {course&&<><h2>{course.title}</h2><p>{nameOf(s)} · {s.phone}</p>
+          {next&&<button className="ax-btn big" onClick={()=>topic(next.id,"unlock","Dars ochildi")}>Keyingi darsni ochish · {next.id}</button>}</>}
+        {course && course.sections.map((sec) => (
+          <details key={sec.id} className="ax-sec">
+            <summary className="ax-sec-h">{sec.title} · {sec.topics.length} dars</summary>
+            {sec.topics.some(t=>d.topics[t.id].status==="locked")&&<button className="ax-btn ghost" onClick={()=>topic(sec.topics.find(t=>d.topics[t.id].status==="locked").id,"unlock","Dars ochildi")}>Bo‘limdagi keyingi darsni ochish</button>}
+            {sec.topics.map((t) => {
+              const info = d.topics[t.id];
+              const [label, cls] = STATUS[info.status];
+              return (
+                <div className="ax-tp" key={t.id}>
+                  <div className="ax-tp-top">
+                    <span>{t.title}</span>
+                    <em className={"ax-chip " + cls}>{label}</em>
+                  </div>
+                  <div className="ax-tp-act">
+                    {info.has_test && <small>{"❤️".repeat(info.tries_left)||"Jon qolmadi"}{info.best ? ` · eng yaxshi ${info.best}` : ""}</small>}
+                    {info.status === "locked" && <button onClick={() => topic(t.id, "unlock", "Dars ochildi")}><FiUnlock/> Ochish</button>}
+                    {info.status !== "locked" && <button onClick={() => topic(t.id, "lock", "Dars qulflandi")}><FiLock/> Qulflash</button>}
+                    {info.status !== "done" && <button onClick={() => topic(t.id, "done", "Bajarildi deb belgilandi")}>Bajarildi</button>}
+                    {info.attempts>0&&<button onClick={()=>topic(t.id,"life","Jon qo‘shildi")}>+1 ❤️</button>}
+                    {info.attempts > 0 && <button onClick={() => topic(t.id, "reset", "Urinishlar yangilandi")}>Test urinishlarini tiklash</button>}
+                    <button className="danger" onClick={() => {if(confirm("Bu mavzuning test natijalari, amaliy ishlari va ballari o‘chadi. Qaytadan boshlansinmi?")) topic(t.id, "wipe", "Mavzu qayta boshlandi");}}><FiRefreshCw/> Qaytadan boshlash</button>
+                  </div>
+                </div>
+              );
+            })}
+          </details>
+        ))}
+        {!selected&&<>
+        {d.subs.length > 0 && <>
+          <h4 className="ax-h4">Amaliy ishlari</h4>
+          {d.subs.map((x) => (
+            <div className="ax-row" key={x.id}>
+              <span>{TOPIC_TITLE[x.topic] || x.topic}<small>{ago(x.created)}</small></span>
+              <em className={"ax-chip " + (x.status === "approved" ? "done" : x.status === "rejected" ? "bad" : "wait")}>
+                {x.status === "approved" ? `${x.score} ball` : x.status === "rejected" ? "qaytarilgan" : "kutmoqda"}</em>
+            </div>
+          ))}
+        </>}
+
+        {d.points.length > 0 && <>
+          <h4 className="ax-h4">Coin tarixi</h4>
+          {d.points.map((p, i) => (
+            <div className="ax-row" key={i}>
+              <span>{p.reason}<small>{ago(p.created)}</small></span>
+              <b className={p.delta > 0 ? "plus" : "minus"}>{p.delta > 0 ? "+" : ""}{p.delta}</b>
+            </div>
+          ))}
+        </>}
+
+        <div className="ax-danger">
+          {!del ? <button className="ax-btn ghost red" onClick={() => setDel(true)}>O'quvchini o'chirish</button> : (
+            <>
+              <p>Hamma ma'lumoti va yuborgan ishlari o'chadi. Qaytarib bo'lmaydi.</p>
+              <button className="ax-btn ghost" onClick={() => setDel(false)}>Bekor qilish</button>
+              <button className="ax-btn red" onClick={async () => { await act("delete", {}, "O'chirildi"); onClose(); }}>Ha, o'chirish</button>
+            </>
+          )}
+        </div>
+      </>}
+      </div>
+    </div>
+  );
+}
+
+function Creds({ c, onClose, say }) {
+  const text = `SAIKO EDU\nLogin: ${c.phone}\nParol: ${c.password}`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); say("Nusxa olindi ✓"); } catch { say("Nusxa olib bo'lmadi, qo'lda yozib oling", true); }
+  };
+  return (
+    <div className="ax-back" style={{ zIndex: 70 }} onClick={onClose}>
+      <div className="ax-modal ax-pop" onClick={(e) => e.stopPropagation()}>
+        <h3>{c.title}</h3>
+        <p className="ax-muted">{c.name}</p>
+        <div className="ax-cred"><small>Login</small><b>{c.phone}</b></div>
+        <div className="ax-cred gold"><small>Parol</small><b>{c.password}</b></div>
+        <p className="ax-muted">Parol faqat hozir ko'rinadi. O'quvchiga yuboring.</p>
+        <div className="ax-acts">
+          <button className="ax-btn" onClick={copy}><I n="copy" s={17} />Nusxa olish</button>
+          <button className="ax-btn ghost" onClick={onClose}>Yopish</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ======================= Amaliy ishlar ======================= */
+
+function Work({ w, say, bump, done }) {
+  const [score, setScore] = useState(80);
+  const [comment, setComment] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [gone, setGone] = useState(false);
+  const pending = w.status === "pending";
+
+  async function review(approve) {
+    setBusy(true);
+    try {
+      await api(`admin/submissions/${w.id}/review`, { approve, score, comment });
+      say(approve ? `Qabul qilindi: +${Math.floor(score/10)} Coin 🎉` : "Qaytarildi");
+      setGone(true);
+      setTimeout(() => { done(); bump(); }, 350);
+    } catch (e) { say(e.message, true); setBusy(false); }
+  }
+
+  const file = `/api/file/${w.id}`;
+  return (
+    <div className={"ax-work ax-gl" + (gone ? " gone" : "")}>
+      <div className="ax-work-h">
+        <Avatar s={w} size={38} />
+        <div><b>{nameOf(w)}</b><small>{TOPIC_TITLE[w.topic] || w.topic} · {ago(w.created)}</small></div>
+        {!pending && <em className={"ax-chip " + (w.status === "approved" ? "done" : "bad")}>{w.status === "approved" ? `${w.score} ball` : "qaytarilgan"}</em>}
+      </div>
+      <Solutions topic={w.topic}/>
+      {w.kind === "image" && <a href={file} target="_blank" rel="noreferrer"><img className="ax-prev" src={file} alt={w.filename} loading="lazy" /></a>}
+      {w.kind === "video" && <video className="ax-prev" src={file} controls playsInline preload="metadata" />}
+      {w.kind === "file" && <a className="ax-file" href={file} download><FiPaperclip/> {w.filename}<small>yuklab olish</small></a>}
+      {w.note && <p className="ax-muted">O‘quvchi izohi: {w.note}</p>}
+      {w.comment && !pending && <p className="ax-muted">“{w.comment}”</p>}
+
+      {pending && (
+        <>
+          <div className="ax-score">
+            <b>{score}</b><small>ball · +{Math.floor(score/10)} Coin</small>
+            <input type="range" min="0" max="100" step="5" value={score} onChange={(e) => setScore(+e.target.value)} />
+          </div>
+          <div className="ax-quick">{[100, 90, 80, 60, 40].map((n) => (
+            <button key={n} className={n === score ? "on" : ""} onClick={() => setScore(n)}>{n}</button>))}</div>
+          <input className="ax-input" placeholder="Izoh (ixtiyoriy)" value={comment} maxLength={300} onChange={(e) => setComment(e.target.value)} />
+          <div className="ax-acts">
+            <button className="ax-btn big" disabled={busy} onClick={() => review(true)}>✓ Qabul qilish</button>
+            <button className="ax-btn ghost red" disabled={busy} onClick={() => review(false)}>Qaytarish</button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Works({ active, tick, say, bump, phone, initialAll=false }) {
+  const [list, setList] = useState(null);
+  const [all, setAll] = useState(initialAll);
+  const [revision,setRevision]=useState(0);
+  useEffect(() => {
+    if (!active) return;
+    api(`admin/submissions?${new URLSearchParams({...(!all?{status:"pending"}:{}),...(phone?{phone}: {})})}`).then((d) => setList(d.submissions)).catch((e) => say(e.message, true));
+  }, [active, all, tick, phone, revision]); // eslint-disable-line
+  return (
+    <>
+      <Title sub="Rasm, video yoki faylni ko'rib, ball qo'ying" right={
+        <div className="ax-seg">
+          <button className={!all ? "on" : ""} onClick={() => setAll(false)}>Kutayotgan</button>
+          <button className={all ? "on" : ""} onClick={() => setAll(true)}>Hammasi</button>
+        </div>}>Amaliy ishlar</Title>
+      {!list ? <Skeleton /> : list.map((w) => (
+        <Work key={w.id + w.status} w={w} say={say} bump={bump} done={() => {setList(l=>l.filter(x=>x.id!==w.id));setRevision(v=>v+1);}} />
+      ))}
+      {list && !list.length && <Empty icon="🎬" text="Tekshiriladigan ish yo'q. Dam oling!" />}
+    </>
+  );
+}
+
+/* ======================= Coin ======================= */
+
+const DELTAS = [5, 10, 20, 50, -5, -10];
+const REASONS = ["Faollik uchun", "Amaliy ishga bonus", "Testda yordam", "Intizom jarimasi", "Xato uchun"];
+
+function Points({ active,tick,students, say, bump }) {
+  const [phone, setPhone] = useState("");
+  const [delta, setDelta] = useState(10);
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const sel = students.find((s) => s.phone === phone);
+  const [top,setTop]=useState([])
+  useEffect(()=>{
+    if(!active)return
+    const update=()=>{if(!document.hidden)api("standings").then(r=>setTop(r.board)).catch(e=>say(e.message,true))}
+    update();const id=setInterval(update,5000);return ()=>clearInterval(id)
+  },[active,tick]);
+  const max = Math.max(1, top[0]?.xp || 1);
+
+  async function send(e) {
+    e.preventDefault();
+    if (!sel) return say("Avval o'quvchini tanlang", true);
+    setBusy(true);
+    try {
+      const r = await api("admin/points", { phone, delta, reason });
+      say(`${nameOf(sel)}: ${delta > 0 ? "+" : ""}${delta} → jami ${r.xp} Coin ⭐`);
+      setReason("");
+      bump();
+    } catch (err) { say(err.message, true); }
+    setBusy(false);
+  }
+
+  return (
+    <>
+      <Title sub="Test yoki amaliy ishdan keyin Coin qo'shing yoki ayiring">Coin</Title>
+      <form className="ax-card ax-gl" onSubmit={send}>
+        <label className="ax-l">O'quvchi</label>
+        <select className="ax-input" value={phone} onChange={(e) => setPhone(e.target.value)} required>
+          <option value="">Tanlang...</option>
+          {students.map((s) => <option key={s.phone} value={s.phone}>{nameOf(s)} — {s.xp} Coin</option>)}
+        </select>
+
+        <div className="ax-delta">
+          <button type="button" onClick={() => setDelta((d) => d - 1 || -1)}>−</button>
+          <b className={delta > 0 ? "plus" : "minus"}>{delta > 0 ? "+" : ""}{delta}</b>
+          <button type="button" onClick={() => setDelta((d) => d + 1 || 1)}>+</button>
+        </div>
+        <div className="ax-quick">{DELTAS.map((n) => (
+          <button type="button" key={n} className={n === delta ? "on" : ""} onClick={() => setDelta(n)}>{n > 0 ? "+" : ""}{n}</button>))}</div>
+
+        <label className="ax-l">Sabab</label>
+        <input className="ax-input" value={reason} maxLength={80} onChange={(e) => setReason(e.target.value)} placeholder="Masalan: testda xato qildi" />
+        <div className="ax-quick wrap">{REASONS.map((r) => <button type="button" key={r} onClick={() => setReason(r)}>{r}</button>)}</div>
+
+        {sel && <p className="ax-muted">Coin: {sel.xp} → <b>{sel.xp + delta}</b></p>}
+        <button className="ax-btn big" disabled={busy}>{busy ? "..." : "Coinni qo'llash"}</button>
+      </form>
+
+      <div className="ax-card ax-gl">
+        <div className="ax-card-h"><b>Reyting 🏆</b></div>
+        {top.map((s, i) => (
+          <div className="ax-rank" key={i}>
+            <span>{["🥇", "🥈", "🥉"][i] || i + 1}</span>
+            <div><em>{nameOf(s)} · {s.tests} test · {s.works} ish · {s.mentor}</em><div className="ax-prog"><i style={{ width: `${(s.xp / max) * 100}%` }} /></div></div>
+            <b>{s.xp} Coin</b>
+          </div>
+        ))}
+        {!top.length && <Empty icon="🏆" text="Hali o'quvchi yo'q" />}
+      </div>
+    </>
+  );
+}
+
+/* ======================= Kirish ======================= */
+
+function LoginAs({ students, onEnterAs, say }) {
+  const [q, setQ] = useState("");
+  const list = students.filter((s) => (s.name + s.phone).toLowerCase().includes(q.toLowerCase().replace(/\s/g, "")));
+  async function enter(s) {
+    try { onEnterAs(await api("admin/impersonate", { phone: s.phone })); } catch (e) { say(e.message, true); }
+  }
+  return (
+    <>
+      <Title sub="O'quvchi nimani ko'rsa, o'shani ko'ring. Parol kerak emas">O'quvchi sifatida kirish</Title>
+      <div className="ax-search"><I n="search" s={18} />
+        <input placeholder="Qidirish" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+      <div className="ax-list">
+        {list.map((s, i) => (
+          <div key={s.phone} className="ax-st ax-gl ax-rise" style={{ "--i": Math.min(i, 10) }}>
+            <Avatar s={s} />
+            <div className="ax-st-body"><b>{nameOf(s)}</b><small>{s.phone}</small></div>
+            <button className="ax-btn" onClick={() => enter(s)}><I n="eye" s={17} />Kirish</button>
+          </div>
+        ))}
+        {!list.length && <Empty icon="👀" text="O'quvchi topilmadi" />}
+      </div>
+    </>
+  );
+}
+
+/* ======================= Xatolar ======================= */
+
+const fmtUp = (s) => (s < 3600 ? `${Math.floor(s / 60)} daq` : s < 86400 ? `${Math.floor(s / 3600)} soat` : `${Math.floor(s / 86400)} kun`);
+
+function Errors({ active, tick, say, bump }) {
+  const [list, setList] = useState(null);
+  const [h, setH] = useState(null);
+  const [open, setOpen] = useState(null);
+  useEffect(() => {
+    if (!active) return;
+    api("admin/errors").then((d) => setList(d.errors)).catch((e) => say(e.message, true));
+    api("admin/health").then(setH).catch(() => {});
+  }, [active, tick]); // eslint-disable-line
+  return (
+    <>
+      <Title sub="Sayt va serverdagi barcha xatolar shu yerga tushadi" right={
+        list?.length > 0 && <button className="ax-btn ghost" onClick={async () => { await api("admin/errors/clear", {}); setList([]); bump(); say("Tozalandi"); }}>Tozalash</button>}>
+        Xatolar</Title>
+      {h && (
+        <div className="ax-health">
+          <div><b>{fmtUp(h.uptime)}</b><small>server ishlayapti</small></div>
+          <div><b>{h.db_kb} KB</b><small>baza</small></div>
+          <div><b>{h.uploads_mb} MB</b><small>fayllar</small></div>
+          <div><b>{h.python}</b><small>Python</small></div>
+        </div>
+      )}
+      {!list ? <Skeleton /> : list.map((e) => (
+        <button key={e.id} className="ax-err ax-gl" onClick={() => setOpen(open === e.id ? null : e.id)}>
+          <div className="ax-err-top">
+            <em className={"ax-chip " + (e.source === "backend" ? "bad" : "wait")}>{e.source === "backend" ? "server" : "sayt"}</em>
+            <small>{ago(e.created)}</small>
+          </div>
+          <b>{e.message}</b>
+          <small>{[e.url, e.name || e.phone].filter(Boolean).join(" · ")}</small>
+          {open === e.id && <pre>{e.detail || "Batafsil ma'lumot yo'q"}{e.agent ? `\n\n${e.agent}` : ""}</pre>}
+        </button>
+      ))}
+      {list && !list.length && <Empty icon="🎉" text="Hech qanday xato yo'q. Platforma sog'lom!" />}
+    </>
+  );
+}
+
+function LessonManager({say}) {
+ const [section,setSection]=useState(TOPICS[0].section); const [all,setAll]=useState({}), [id,setId]=useState(TOPICS[0].id), [busy,setBusy]=useState(false);
+ useEffect(()=>{api("admin/lessons").then(r=>setAll(r.lessons)).catch(e=>say(e.message,true));},[]);
+ const d=all[id];
+ async function save(kind,file,remove=false){const topic=id;const form=new FormData();form.append("kind",kind);if(remove)form.append("remove","1");else if(file)form.append("file",file);else return;setBusy(true);try{const r=await api("admin/lesson/"+topic,form);setAll(a=>({...a,[topic]:r.lesson}));say("Saqlandi");}catch(e){say(e.message,true);}finally{setBusy(false);}}
+ return <><Title sub="Faqat audio va video">Darslar</Title><div className="ax-card"><select aria-label="Bo‘lim" disabled={busy} className="ax-input" value={section} onChange={e=>{setSection(e.target.value);setId(TOPICS.find(t=>t.section===e.target.value).id)}}>{[...new Set(TOPICS.map(t=>t.section))].map(s=><option key={s}>{s}</option>)}</select><select aria-label="Dars" disabled={busy} className="ax-input" value={id} onChange={e=>setId(e.target.value)}>{TOPICS.filter(t=>t.section===section).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select>{d&&<div key={id}><h3>{d.title}</h3>{d.draft&&<p>Matn va test hali tayyorlanmoqda.</p>}{["audio","video"].map(k=><div key={k} className="ax-card"><h3>{k==="audio"?"Ovoz":"Video"}</h3><input disabled={busy} type="file" accept={k==="audio"?".mp3,.wav,.ogg,.m4a":".mp4,.webm"} onChange={e=>save(k,e.target.files[0])}/>{d[k]&&(k==="audio"?<audio controls src={d[k]}/>:<video controls style={{width:"100%"}} src={d[k]}/>)}{d[k]&&<button disabled={busy} className="ax-btn" onClick={()=>save(k,null,true)}>O‘chirish</button>}</div>)}</div>}{busy&&<p>Yuklanmoqda...</p>}</div></>;
+}
+
+function duration(s){
+ const now=Date.now()/1000
+ const days=t=>Math.ceil(t/86400)
+ if(s.access_start>now)return days(s.access_start-now)+" kundan so‘ng ochiladi"
+ if(!s.access_end)return "Muddatsiz"
+ if(s.access_end<=now)return "Muddati tugagan"
+ return days(s.access_end-now)+" kun qoldi · jami "+days(s.access_end-(s.access_start||s.created))+" kun"
+}
+function Team({tick,say,bump}){
+ const [items,set]=useState([])
+ useEffect(()=>{api("admin/team").then(r=>set(r.items)).catch(e=>say(e.message,true))},[tick])
+ return <details className="ax-card"><summary>Adminlar ({items.length})</summary>
+ {items.map(a=><div key={a.phone} className="ax-row"><span>{a.name}<small>{a.phone}</small></span>
+ {a.phone==="+998942236823"?"Bosh admin":<button className="ax-btn red" onClick={async()=>{
+ if(!confirm(a.name+" hisobini o‘chirasizmi?"))return
+ try{await api("admin/team/remove",{phone:a.phone});bump();say("Admin o‘chirildi")}catch(e){say(e.message,true)}
+ }}>O‘chirish</button>}</div>)}</details>
+}
+function Solutions({topic}){
+ const [items,set]=useState(null)
+ return <details className="tasks" onToggle={e=>{if(e.currentTarget.open&&!items)api("admin/answers/"+topic).then(r=>set(r.items)).catch(e=>set([e.message]))}}>
+ <summary>Admin uchun yechim va tekshiruv</summary><Value v={items||"Yuklanmoqda…"}/></details>
+}

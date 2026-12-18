@@ -1,0 +1,148 @@
+import { Footer } from "./Layout.jsx";
+import { useState, useRef, useEffect } from "react";
+import Test from "./Test.jsx";
+import { api } from "./api.js";
+import Practice from "./Practice.jsx";
+import { LESSON_DATA, DEFAULT_LESSON } from "./lessonData";
+
+export default function Lesson({ guard,topic, info, review, section, course, onBack, refresh, onNext }) {
+  const [data,setData] = useState(null);
+  const [loadError,setLoadError]=useState("");
+  useEffect(()=>{api("lesson/"+topic.id).then(r=>setData(r.lesson||LESSON_DATA[topic.id]||DEFAULT_LESSON)).catch(e=>setLoadError(e.message));},[topic.id]);
+  const status = info?.status || topic.status;
+  const noTest = !data?.questions?.length;
+  const theoryOnly = !data?.requires_practice;
+  const passed = noTest || status!=="open";
+  const [step,setStep]=useState(1);
+  const [attempt,setAttempt]=useState(null);
+  const [live,setLive]=useState(false);
+  const [loadingTest,setLoadingTest]=useState(false);
+  async function start(){
+    if(loadingTest)return
+    setLoadingTest(true)
+    setError("")
+    try{
+      const r=await api("test/start",{topic:topic.id})
+      setAttempt(r);setLive(true);setStep(2);window.scrollTo(0,0)
+    }catch(e){setError(e.message);refresh()}
+    finally{setLoadingTest(false)}
+  }
+  async function leave(){
+    if(live){
+      if(!confirm("Hozir chiqsangiz, bitta jon olib tashlanadi. Chiqasizmi?"))return
+      await api("test/leave",{topic:topic.id,token:attempt.token}).catch(()=>{})
+      setLive(false);refresh()
+    }
+    setStep(1);window.scrollTo(0,0)
+  }
+  useEffect(()=>{
+    if(!live)return
+    const pop=e=>{e.stopImmediatePropagation();history.pushState(saved,"");leave()}
+    const saved=history.state
+    const warn=e=>{e.preventDefault();e.returnValue=""}
+    guard.current=pop;addEventListener("beforeunload",warn)
+    return ()=>{guard.current=null;removeEventListener("beforeunload",warn)}
+  },[live,attempt])
+  useEffect(()=>{
+    if(status==="passed")api("lesson/"+topic.id).then(r=>setData(r.lesson)).catch(e=>setError(e.message))
+  },[status])
+  const [file, setFile] = useState(null);
+  const [sentNow, setSentNow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const sent = (sentNow && review?.status!=="rejected") || status === "submitted" || status === "done";
+  const submit = async () => {
+    if (!file) return;
+    setBusy(true);
+    setError("");
+    try {
+      const form = new FormData();
+      form.append("topic", topic.id);
+      form.append("file", file);
+      await api("submit", form);
+      setSentNow(true);setFile(null);
+      refresh?.();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if(!data)return <div className="panel">{loadError||"Yuklanmoqda..."}<button onClick={onBack}>Orqaga</button></div>;
+  return (
+    <div className="site">
+      <header className="nav">
+        <button className="back" onClick={step===1?onBack:leave}>‹ Orqaga</button>
+        <div className="nav-logo">SAIKO <span>EDU</span></div>
+        <div style={{ width: 70 }} />
+      </header>
+
+      <main className="site-main">
+        <div className="crumbs">{course.title} › {section.title}</div>
+        <h1 className="lesson-title">{data.title||topic.title}</h1>
+
+        {step===3 && <button className="back" onClick={()=>setStep(1)}>Darsga qaytish</button>}
+        {/* 1. DARS */}
+        {step === 1 && (
+          <div className="panel fade-in">
+            {data.audio && <audio controls preload="none" src={data.audio} onError={e=>{e.currentTarget.hidden=true;}} />}
+            {data.video && <video preload="none" controls style={{width:"100%"}} src={data.video} onError={e=>{e.currentTarget.hidden=true;}} />}
+            {data.content.map((b, i) =>
+              b.type === "code" ? (
+                <pre key={i} className="code"><code>{b.text}</code></pre>
+              ) : b.type === "heading" ? (
+                <h3 key={i} style={{marginTop:24}}>{b.text}</h3>
+              ) : (
+                <p key={i} className="lesson-p">{b.text}</p>
+              )
+            )}
+            {!noTest&&!passed&&<button className="btn" disabled={loadingTest||!info?.tries_left} onClick={start}>{info?.tries_left?"Testga o‘tish "+"❤️".repeat(info.tries_left):"Jon tugadi. Adminga yozing"}</button>}
+            {passed&&!theoryOnly&&<button className="btn" disabled={!data.practice} onClick={()=>{setStep(3);window.scrollTo(0,0)}}>Amaliy ishga o‘tish</button>}
+            {passed&&theoryOnly&&<button className="btn" onClick={onNext||onBack}>{onNext?"Keyingi mavzu":"Mavzularga qaytish"}</button>}
+            {error&&<p role="alert">{error}</p>}
+          </div>
+        )}
+        {step===2&&<><Test key={attempt.token} attempt={attempt} leave={leave} retry={start} topicId={topic.id} questions={data.questions} onDone={()=>{setLive(false);refresh()}}/>
+        {error&&<p role="alert">{error}</p>}
+        {!live&&passed&&<button className="btn" disabled={!theoryOnly&&!data.practice} onClick={theoryOnly?onNext||onBack:()=>{setStep(3);window.scrollTo(0,0)}}>{theoryOnly?"Davom etish":"Amaliy ishga o‘tish"}</button>}</>}
+        {step===3&&data.practice&&<div className="panel">
+            <Practice items={data.practice}/>
+            {review?.status === "rejected" && !sent && (
+              <div className="sent" style={{ borderColor: "#e0645c", background: "#24100e" }}>
+                ↩ Oldingi ish qaytarildi{review.comment ? `: ${review.comment}` : "."} Qayta yuboring.
+              </div>
+            )}
+            {status === "done" ? (
+              <div className="sent">
+                🏆 Qabul qilindi{review?.score != null ? ` — ${review.score} ball` : ""}.
+                {review?.comment && <><br />Admin: {review.comment}</>}{onNext&&<button className="btn" onClick={onNext}>Keyingi mavzu</button>}
+              </div>
+            ) : sent ? (
+              <div className="sent">
+                ✅ Yuborildi{file ? <>: <b>{file.name}</b></> : ""}
+                <br />
+                Admin tekshirib, ball qo'yadi va keyingi mavzuni ochadi.
+              </div>
+            ) : (
+              <>
+                <label className="upload">
+                  <input
+                    type="file"
+                    accept="image/*,video/mp4,video/webm,.html,.zip,.txt,.pdf,.docx,.xlsx,.pptx,.csv,.py,.js,.css,.sql,.svg,.psd,.ai,.fig,.json,.md,.mov"
+                    onChange={(e) => setFile(e.target.files?.[0] || null)}
+                  />
+                  {file ? `📎 ${file.name}` : "📎 Rasm, video yoki fayl tanlang"}
+                </label>
+                {error && <p className="error" role="alert">{error}</p>}
+                <button className="btn" disabled={!file || busy} onClick={submit}>
+                  {busy ? "Yuborilmoqda..." : "Yuborish"}
+                </button>
+              </>
+            )}
+          </div>
+        }
+      </main><Footer/>
+    </div>
+  );
+}
