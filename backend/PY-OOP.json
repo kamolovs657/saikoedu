@@ -1,0 +1,970 @@
+[
+  {
+    "lesson_id": "PY-OOP-001",
+    "title": "Klass va obyekt",
+    "objective": "Klass va obyekt mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Klass obyekt yaratish uchun qolipdir.",
+      "Obyekt klassning alohida nusxasi bo‘lib, o‘z holatini saqlashi mumkin.",
+      "Amaliy qo‘llanish: avtomobil modeli va zavoddan chiqqan mashina kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: klass bilan obyektni bir xil deb hisoblash. Klassni chaqirib alohida nusxa yarating."
+    ],
+    "key_concepts": [
+      {
+        "term": "class",
+        "meaning": "Klass e’lon qilish"
+      },
+      {
+        "term": "object",
+        "meaning": "Klass nusxasi"
+      },
+      {
+        "term": "instance",
+        "meaning": "Yaratilgan obyekt"
+      }
+    ],
+    "examples": [
+      "Avtomobil modeli va zavoddan chiqqan mashina.",
+      "Talaba anketasi va alohida talaba."
+    ],
+    "code_examples": [
+      {
+        "code": "class Car: pass\na = Car()\nprint(isinstance(a, Car))",
+        "explanation": "Klass obyekt yaratish uchun qolipdir. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "True"
+      },
+      {
+        "code": "class Book: pass\nprint(Book() is Book())",
+        "explanation": "Obyekt klassning alohida nusxasi bo‘lib, o‘z holatini saqlashi mumkin. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "False"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Klass bilan obyektni bir xil deb hisoblash",
+        "solution": "Klassni chaqirib alohida nusxa yarating."
+      }
+    ],
+    "summary": "Klass obyekt yaratish uchun qolipdir. Obyekt klassning alohida nusxasi bo‘lib, o‘z holatini saqlashi mumkin."
+  },
+  {
+    "lesson_id": "PY-OOP-002",
+    "title": "Konstruktor va __init__",
+    "objective": "Konstruktor va __init__ mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "__init__ yangi obyektning boshlang‘ich holatini sozlaydi.",
+      "self orqali har bir nusxaga tegishli atributlar yoziladi; __init__ qiymat qaytarmaydi.",
+      "Amaliy qo‘llanish: hisob ochishda boshlang‘ich balans kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: __init__ dan son qaytarish. Qiymatni atributga yozing, return ishlatmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "__init__",
+        "meaning": "Boshlang‘ich sozlash metodi"
+      },
+      {
+        "term": "self",
+        "meaning": "Joriy nusxa"
+      },
+      {
+        "term": "attribute",
+        "meaning": "Obyekt xususiyati"
+      }
+    ],
+    "examples": [
+      "Hisob ochishda boshlang‘ich balans.",
+      "Kitob yaratishda nomini belgilash."
+    ],
+    "code_examples": [
+      {
+        "code": "class Book:\n    def __init__(self, name): self.name = name\nprint(Book(\"Python\").name)",
+        "explanation": "__init__ yangi obyektning boshlang‘ich holatini sozlaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Python"
+      },
+      {
+        "code": "class Account:\n    def __init__(self, balance=0): self.balance = balance\nprint(Account().balance)",
+        "explanation": "self orqali har bir nusxaga tegishli atributlar yoziladi; __init__ qiymat qaytarmaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "__init__ dan son qaytarish",
+        "solution": "Qiymatni atributga yozing, return ishlatmang."
+      }
+    ],
+    "summary": "__init__ yangi obyektning boshlang‘ich holatini sozlaydi. self orqali har bir nusxaga tegishli atributlar yoziladi; __init__ qiymat qaytarmaydi."
+  },
+  {
+    "lesson_id": "PY-OOP-003",
+    "title": "Nusxa atributlari",
+    "objective": "Nusxa atributlari mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Nusxa atributlari har bir obyektning mustaqil holatini ifodalaydi.",
+      "Atributga nuqta orqali murojaat qilinadi; o‘zgarish boshqa nusxaga avtomatik o‘tmaydi.",
+      "Amaliy qo‘llanish: ikki mijozning alohida balansi kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: mavjud bo‘lmagan atributni o‘qish. Atributni avval __init__ ichida yarating."
+    ],
+    "key_concepts": [
+      {
+        "term": "attribute",
+        "meaning": "Xususiyat"
+      },
+      {
+        "term": "instance",
+        "meaning": "Nusxa"
+      },
+      {
+        "term": "dot",
+        "meaning": "Nuqta orqali murojaat"
+      }
+    ],
+    "examples": [
+      "Ikki mijozning alohida balansi.",
+      "Ikki telefonning alohida quvvati."
+    ],
+    "code_examples": [
+      {
+        "code": "class Phone: pass\na=Phone(); b=Phone()\na.power=80; b.power=20\nprint(a.power,b.power)",
+        "explanation": "Nusxa atributlari har bir obyektning mustaqil holatini ifodalaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "80 20"
+      },
+      {
+        "code": "class User: pass\nu=User(); u.name=\"Ali\"\nu.name=\"Vali\"\nprint(u.name)",
+        "explanation": "Atributga nuqta orqali murojaat qilinadi; o‘zgarish boshqa nusxaga avtomatik o‘tmaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Vali"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mavjud bo‘lmagan atributni o‘qish",
+        "solution": "Atributni avval __init__ ichida yarating."
+      }
+    ],
+    "summary": "Nusxa atributlari har bir obyektning mustaqil holatini ifodalaydi. Atributga nuqta orqali murojaat qilinadi; o‘zgarish boshqa nusxaga avtomatik o‘tmaydi."
+  },
+  {
+    "lesson_id": "PY-OOP-004",
+    "title": "Nusxa metodlari",
+    "objective": "Nusxa metodlari mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Metod klass ichida aniqlangan funksiyadir.",
+      "Nusxa metodi chaqirilganda Python obyektni birinchi argument sifatida uzatadi.",
+      "Amaliy qo‘llanish: hisobga pul qo‘shish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: self parametrini unutish. Nusxa metodining birinchi parametrini self deb yozing."
+    ],
+    "key_concepts": [
+      {
+        "term": "method",
+        "meaning": "Klass funksiyasi"
+      },
+      {
+        "term": "self",
+        "meaning": "Joriy obyekt"
+      },
+      {
+        "term": "call",
+        "meaning": "Metodni chaqirish"
+      }
+    ],
+    "examples": [
+      "Hisobga pul qo‘shish.",
+      "Chiroqni yoqish."
+    ],
+    "code_examples": [
+      {
+        "code": "class Lamp:\n    def on(self): return \"Yondi\"\nprint(Lamp().on())",
+        "explanation": "Metod klass ichida aniqlangan funksiyadir. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Yondi"
+      },
+      {
+        "code": "class Counter:\n    def __init__(self): self.n=0\n    def add(self): self.n+=1\nc=Counter(); c.add(); print(c.n)",
+        "explanation": "Nusxa metodi chaqirilganda Python obyektni birinchi argument sifatida uzatadi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "self parametrini unutish",
+        "solution": "Nusxa metodining birinchi parametrini self deb yozing."
+      }
+    ],
+    "summary": "Metod klass ichida aniqlangan funksiyadir. Nusxa metodi chaqirilganda Python obyektni birinchi argument sifatida uzatadi."
+  },
+  {
+    "lesson_id": "PY-OOP-005",
+    "title": "Klass atributlari",
+    "objective": "Klass atributlari mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Klass atributi odatda barcha nusxalar uchun umumiy qiymatdir.",
+      "Nusxaga shu nom bilan qiymat yozish klass atributini emas, nusxa atributini yaratadi.",
+      "Amaliy qo‘llanish: maktabning umumiy nomi kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: umumiy listni nusxa atributi deb o‘ylash. Mustaqil listni __init__ ichida yarating."
+    ],
+    "key_concepts": [
+      {
+        "term": "class attribute",
+        "meaning": "Umumiy atribut"
+      },
+      {
+        "term": "shadowing",
+        "meaning": "Nomni soyada qoldirish"
+      },
+      {
+        "term": "instance attribute",
+        "meaning": "Nusxa atributi"
+      }
+    ],
+    "examples": [
+      "Maktabning umumiy nomi.",
+      "Mahsulotlarning umumiy soliq stavkasi."
+    ],
+    "code_examples": [
+      {
+        "code": "class School: name=\"SAIKO\"\nprint(School().name)",
+        "explanation": "Klass atributi odatda barcha nusxalar uchun umumiy qiymatdir. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "SAIKO"
+      },
+      {
+        "code": "class Item: tax=10\na=Item(); a.tax=5\nprint(a.tax,Item.tax)",
+        "explanation": "Nusxaga shu nom bilan qiymat yozish klass atributini emas, nusxa atributini yaratadi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "5 10"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Umumiy listni nusxa atributi deb o‘ylash",
+        "solution": "Mustaqil listni __init__ ichida yarating."
+      }
+    ],
+    "summary": "Klass atributi odatda barcha nusxalar uchun umumiy qiymatdir. Nusxaga shu nom bilan qiymat yozish klass atributini emas, nusxa atributini yaratadi."
+  },
+  {
+    "lesson_id": "PY-OOP-006",
+    "title": "Classmethod",
+    "objective": "Classmethod mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "classmethod klassni cls parametri orqali qabul qiladi.",
+      "U muqobil konstruktor yaratish yoki klass holatini boshqarish uchun qulay.",
+      "Amaliy qo‘llanish: matndan sana yaratish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: cls o‘rniga doim aniq klass nomini ishlatish. Voris klasslar bilan moslik uchun cls dan foydalaning."
+    ],
+    "key_concepts": [
+      {
+        "term": "classmethod",
+        "meaning": "Klass metodi"
+      },
+      {
+        "term": "cls",
+        "meaning": "Joriy klass"
+      },
+      {
+        "term": "factory",
+        "meaning": "Obyekt yaratish usuli"
+      }
+    ],
+    "examples": [
+      "Matndan sana yaratish.",
+      "Narx matnidan mahsulot yaratish."
+    ],
+    "code_examples": [
+      {
+        "code": "class Price:\n    def __init__(self,n): self.n=n\n    @classmethod\n    def from_text(cls,s): return cls(int(s))\nprint(Price.from_text(\"42\").n)",
+        "explanation": "classmethod klassni cls parametri orqali qabul qiladi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "42"
+      },
+      {
+        "code": "class Counter:\n    n=0\n    @classmethod\n    def add(cls): cls.n+=1\nCounter.add(); print(Counter.n)",
+        "explanation": "U muqobil konstruktor yaratish yoki klass holatini boshqarish uchun qulay. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "cls o‘rniga doim aniq klass nomini ishlatish",
+        "solution": "Voris klasslar bilan moslik uchun cls dan foydalaning."
+      }
+    ],
+    "summary": "classmethod klassni cls parametri orqali qabul qiladi. U muqobil konstruktor yaratish yoki klass holatini boshqarish uchun qulay."
+  },
+  {
+    "lesson_id": "PY-OOP-007",
+    "title": "Staticmethod",
+    "objective": "Staticmethod mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "staticmethod avtomatik self yoki cls argumentini olmaydi.",
+      "U klass mavzusiga bog‘liq, lekin obyekt holatiga muhtoj bo‘lmagan yordamchi hisoblash uchun ishlatiladi.",
+      "Amaliy qo‘llanish: haroratni aylantirish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: statik metodda self mavjud deb o‘ylash. Holat kerak bo‘lsa nusxa metodidan foydalaning."
+    ],
+    "key_concepts": [
+      {
+        "term": "staticmethod",
+        "meaning": "Statik metod"
+      },
+      {
+        "term": "decorator",
+        "meaning": "Metodni o‘zgartiruvchi belgi"
+      },
+      {
+        "term": "utility",
+        "meaning": "Yordamchi amal"
+      }
+    ],
+    "examples": [
+      "Haroratni aylantirish.",
+      "Narxning musbatligini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "class Temp:\n    @staticmethod\n    def c_to_f(c): return c*9/5+32\nprint(Temp.c_to_f(0))",
+        "explanation": "staticmethod avtomatik self yoki cls argumentini olmaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "32.0"
+      },
+      {
+        "code": "class Price:\n    @staticmethod\n    def valid(n): return n>=0\nprint(Price.valid(-5))",
+        "explanation": "U klass mavzusiga bog‘liq, lekin obyekt holatiga muhtoj bo‘lmagan yordamchi hisoblash uchun ishlatiladi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "False"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Statik metodda self mavjud deb o‘ylash",
+        "solution": "Holat kerak bo‘lsa nusxa metodidan foydalaning."
+      }
+    ],
+    "summary": "staticmethod avtomatik self yoki cls argumentini olmaydi. U klass mavzusiga bog‘liq, lekin obyekt holatiga muhtoj bo‘lmagan yordamchi hisoblash uchun ishlatiladi."
+  },
+  {
+    "lesson_id": "PY-OOP-008",
+    "title": "Inkapsulyatsiya",
+    "objective": "Inkapsulyatsiya mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Inkapsulyatsiya holat va uni boshqaruvchi amallarni bir joyga jamlaydi.",
+      "Bitta pastki chiziq ichki foydalanish kelishuvini bildiradi; ikki chiziq nomni o‘zgartiradi, lekin mutlaq maxfiylik bermaydi.",
+      "Amaliy qo‘llanish: bank hisobidan nazoratli yechish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: ikki chiziqni xavfsizlik chegarasi deb bilish. Maxfiylik uchun alohida ruxsat va xavfsizlik mexanizmlarini qo‘llang."
+    ],
+    "key_concepts": [
+      {
+        "term": "encapsulation",
+        "meaning": "Holatni boshqarish"
+      },
+      {
+        "term": "_name",
+        "meaning": "Ichki atribut kelishuvi"
+      },
+      {
+        "term": "name mangling",
+        "meaning": "Nomni o‘zgartirish"
+      }
+    ],
+    "examples": [
+      "Bank hisobidan nazoratli yechish.",
+      "Ombor qoldig‘ini nazorat qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "class Account:\n    def __init__(self): self._balance=0\n    def deposit(self,n):\n        if n>0: self._balance+=n\na=Account(); a.deposit(20); print(a._balance)",
+        "explanation": "Inkapsulyatsiya holat va uni boshqaruvchi amallarni bir joyga jamlaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "20"
+      },
+      {
+        "code": "class Box:\n    def __init__(self): self.__n=7\n    def read(self): return self.__n\nprint(Box().read())",
+        "explanation": "Bitta pastki chiziq ichki foydalanish kelishuvini bildiradi; ikki chiziq nomni o‘zgartiradi, lekin mutlaq maxfiylik bermaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "7"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ikki chiziqni xavfsizlik chegarasi deb bilish",
+        "solution": "Maxfiylik uchun alohida ruxsat va xavfsizlik mexanizmlarini qo‘llang."
+      }
+    ],
+    "summary": "Inkapsulyatsiya holat va uni boshqaruvchi amallarni bir joyga jamlaydi. Bitta pastki chiziq ichki foydalanish kelishuvini bildiradi; ikki chiziq nomni o‘zgartiradi, lekin mutlaq maxfiylik bermaydi."
+  },
+  {
+    "lesson_id": "PY-OOP-009",
+    "title": "Property va setter",
+    "objective": "Property va setter mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "property metodni atribut kabi o‘qish imkonini beradi.",
+      "Setter qiymat yozilishida tekshiruv o‘tkazadi; ichki atribut boshqa nomda saqlanishi kerak.",
+      "Amaliy qo‘llanish: yoshni manfiy bo‘lishdan himoyalash kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: setter ichida aynan property nomiga yozish. Rekursiyani oldini olish uchun _age kabi ichki nom ishlating."
+    ],
+    "key_concepts": [
+      {
+        "term": "property",
+        "meaning": "Boshqariladigan atribut"
+      },
+      {
+        "term": "setter",
+        "meaning": "Qiymat yozuvchi metod"
+      },
+      {
+        "term": "validation",
+        "meaning": "Qiymat tekshiruvi"
+      }
+    ],
+    "examples": [
+      "Yoshni manfiy bo‘lishdan himoyalash.",
+      "To‘rtburchak yuzasini hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "class Square:\n    def __init__(self,a): self.a=a\n    @property\n    def area(self): return self.a**2\nprint(Square(4).area)",
+        "explanation": "property metodni atribut kabi o‘qish imkonini beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "16"
+      },
+      {
+        "code": "class User:\n    @property\n    def age(self): return self._age\n    @age.setter\n    def age(self,n):\n        if n<0: raise ValueError(\"Yosh\")\n        self._age=n\nu=User(); u.age=20; print(u.age)",
+        "explanation": "Setter qiymat yozilishida tekshiruv o‘tkazadi; ichki atribut boshqa nomda saqlanishi kerak. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "20"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Setter ichida aynan property nomiga yozish",
+        "solution": "Rekursiyani oldini olish uchun _age kabi ichki nom ishlating."
+      }
+    ],
+    "summary": "property metodni atribut kabi o‘qish imkonini beradi. Setter qiymat yozilishida tekshiruv o‘tkazadi; ichki atribut boshqa nomda saqlanishi kerak."
+  },
+  {
+    "lesson_id": "PY-OOP-010",
+    "title": "Vorislik",
+    "objective": "Vorislik mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Voris klass asosiy klassning metod va atributlaridan foydalanadi.",
+      "Vorislik obyektlar o‘rtasida haqiqiy tur munosabati mavjud bo‘lganda foydalidir.",
+      "Amaliy qo‘llanish: avtobus transport vositasidir kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: faqat kodni qayta ishlatish uchun vorislik tanlash. Tur munosabati bo‘lmasa kompozitsiyani tanlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "inheritance",
+        "meaning": "Vorislik"
+      },
+      {
+        "term": "base class",
+        "meaning": "Asosiy klass"
+      },
+      {
+        "term": "subclass",
+        "meaning": "Voris klass"
+      }
+    ],
+    "examples": [
+      "Avtobus transport vositasidir.",
+      "Mushuk hayvondir."
+    ],
+    "code_examples": [
+      {
+        "code": "class Animal:\n    def eat(self): return \"Ovqat\"\nclass Cat(Animal): pass\nprint(Cat().eat())",
+        "explanation": "Voris klass asosiy klassning metod va atributlaridan foydalanadi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Ovqat"
+      },
+      {
+        "code": "class Vehicle: pass\nclass Bus(Vehicle): pass\nprint(isinstance(Bus(),Vehicle))",
+        "explanation": "Vorislik obyektlar o‘rtasida haqiqiy tur munosabati mavjud bo‘lganda foydalidir. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat kodni qayta ishlatish uchun vorislik tanlash",
+        "solution": "Tur munosabati bo‘lmasa kompozitsiyani tanlang."
+      }
+    ],
+    "summary": "Voris klass asosiy klassning metod va atributlaridan foydalanadi. Vorislik obyektlar o‘rtasida haqiqiy tur munosabati mavjud bo‘lganda foydalidir."
+  },
+  {
+    "lesson_id": "PY-OOP-011",
+    "title": "Metodni qayta aniqlash",
+    "objective": "Metodni qayta aniqlash mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Voris klass asosiy klass metodini o‘ziga moslab qayta aniqlashi mumkin.",
+      "Chaqiruvda obyektning haqiqiy klassiga mos metod tanlanadi.",
+      "Amaliy qo‘llanish: turli yetkazish narxlari kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: voris metodida mos kelmaydigan parametrlar yaratish. Asosiy metodning chaqiruv shartnomasini saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "override",
+        "meaning": "Qayta aniqlash"
+      },
+      {
+        "term": "dispatch",
+        "meaning": "Metodni tanlash"
+      },
+      {
+        "term": "signature",
+        "meaning": "Parametrlar shakli"
+      }
+    ],
+    "examples": [
+      "Turli yetkazish narxlari.",
+      "Turli hayvon tovushlari."
+    ],
+    "code_examples": [
+      {
+        "code": "class Animal:\n    def sound(self): return \"...\"\nclass Dog(Animal):\n    def sound(self): return \"Vov\"\nprint(Dog().sound())",
+        "explanation": "Voris klass asosiy klass metodini o‘ziga moslab qayta aniqlashi mumkin. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Vov"
+      },
+      {
+        "code": "class Delivery:\n    def fee(self): return 10\nclass Express(Delivery):\n    def fee(self): return 25\nprint(Express().fee())",
+        "explanation": "Chaqiruvda obyektning haqiqiy klassiga mos metod tanlanadi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "25"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Voris metodida mos kelmaydigan parametrlar yaratish",
+        "solution": "Asosiy metodning chaqiruv shartnomasini saqlang."
+      }
+    ],
+    "summary": "Voris klass asosiy klass metodini o‘ziga moslab qayta aniqlashi mumkin. Chaqiruvda obyektning haqiqiy klassiga mos metod tanlanadi."
+  },
+  {
+    "lesson_id": "PY-OOP-012",
+    "title": "super va konstruktorlar",
+    "objective": "super va konstruktorlar mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "super metod qidirish tartibidagi keyingi klassga murojaat qiladi.",
+      "Voris konstruktorida asosiy holatni sozlash uchun super().__init__ ishlatiladi.",
+      "Amaliy qo‘llanish: xodimning umumiy va maxsus ma’lumotlari kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: asosiy konstruktorni unutish. Kerakli boshlang‘ich atributlar uchun super().__init__ chaqiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "super",
+        "meaning": "Keyingi klassga murojaat"
+      },
+      {
+        "term": "MRO",
+        "meaning": "Metod qidirish tartibi"
+      },
+      {
+        "term": "constructor",
+        "meaning": "Boshlang‘ich sozlash"
+      }
+    ],
+    "examples": [
+      "Xodimning umumiy va maxsus ma’lumotlari.",
+      "Premium hisobning boshlang‘ich balansi."
+    ],
+    "code_examples": [
+      {
+        "code": "class Person:\n    def __init__(self,name): self.name=name\nclass Worker(Person):\n    def __init__(self,name): super().__init__(name)\nprint(Worker(\"Ali\").name)",
+        "explanation": "super metod qidirish tartibidagi keyingi klassga murojaat qiladi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Ali"
+      },
+      {
+        "code": "class A:\n    def text(self): return \"A\"\nclass B(A):\n    def text(self): return super().text()+\"B\"\nprint(B().text())",
+        "explanation": "Voris konstruktorida asosiy holatni sozlash uchun super().__init__ ishlatiladi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "AB"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Asosiy konstruktorni unutish",
+        "solution": "Kerakli boshlang‘ich atributlar uchun super().__init__ chaqiring."
+      }
+    ],
+    "summary": "super metod qidirish tartibidagi keyingi klassga murojaat qiladi. Voris konstruktorida asosiy holatni sozlash uchun super().__init__ ishlatiladi."
+  },
+  {
+    "lesson_id": "PY-OOP-013",
+    "title": "Ko‘p tomonlama vorislik va MRO",
+    "objective": "Ko‘p tomonlama vorislik va MRO mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Python klassga bir nechta asosiy klass berishga ruxsat beradi.",
+      "MRO metodlar qaysi tartibda qidirilishini belgilaydi; murakkab iyerarxiyalarni sodda saqlash muhim.",
+      "Amaliy qo‘llanish: hisobotga eksport imkoniyati qo‘shish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: metod tanlash tartibini taxmin qilish. Klassning mro() natijasini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "multiple inheritance",
+        "meaning": "Ko‘p vorislik"
+      },
+      {
+        "term": "MRO",
+        "meaning": "Qidirish tartibi"
+      },
+      {
+        "term": "mixin",
+        "meaning": "Kichik qo‘shimcha xulq klassi"
+      }
+    ],
+    "examples": [
+      "Hisobotga eksport imkoniyati qo‘shish.",
+      "Xabarga jurnal yuritish imkoniyati qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "class A:\n    def f(self): return \"A\"\nclass B:\n    def f(self): return \"B\"\nclass C(A,B): pass\nprint(C().f())",
+        "explanation": "Python klassga bir nechta asosiy klass berishga ruxsat beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "A"
+      },
+      {
+        "code": "class A: pass\nclass B: pass\nclass C(A,B): pass\nprint([x.__name__ for x in C.mro()])",
+        "explanation": "MRO metodlar qaysi tartibda qidirilishini belgilaydi; murakkab iyerarxiyalarni sodda saqlash muhim. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "['C', 'A', 'B', 'object']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Metod tanlash tartibini taxmin qilish",
+        "solution": "Klassning mro() natijasini tekshiring."
+      }
+    ],
+    "summary": "Python klassga bir nechta asosiy klass berishga ruxsat beradi. MRO metodlar qaysi tartibda qidirilishini belgilaydi; murakkab iyerarxiyalarni sodda saqlash muhim."
+  },
+  {
+    "lesson_id": "PY-OOP-014",
+    "title": "Polimorfizm va duck typing",
+    "objective": "Polimorfizm va duck typing mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Polimorfizm bir xil interfeys orqali turli obyektlardan foydalanish imkonini beradi.",
+      "Duck typing obyektning aniq turidan ko‘ra kerakli amalni bajara olishiga e’tibor beradi.",
+      "Amaliy qo‘llanish: turli to‘lov usullari kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: har bir tur uchun uzun if zanjiri yozish. Umumiy metod shartnomasidan foydalaning."
+    ],
+    "key_concepts": [
+      {
+        "term": "polymorphism",
+        "meaning": "Turli xulq uchun umumiy interfeys"
+      },
+      {
+        "term": "duck typing",
+        "meaning": "Xulqqa asoslangan moslik"
+      },
+      {
+        "term": "interface",
+        "meaning": "Amallar shartnomasi"
+      }
+    ],
+    "examples": [
+      "Turli to‘lov usullari.",
+      "Turli fayl eksportchilari."
+    ],
+    "code_examples": [
+      {
+        "code": "class Card:\n    def pay(self): return \"Karta\"\nclass Cash:\n    def pay(self): return \"Naqd\"\nfor p in [Card(),Cash()]: print(p.pay())",
+        "explanation": "Polimorfizm bir xil interfeys orqali turli obyektlardan foydalanish imkonini beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Karta\nNaqd"
+      },
+      {
+        "code": "def size(x): return len(x)\nprint(size([1,2]),size(\"salom\"))",
+        "explanation": "Duck typing obyektning aniq turidan ko‘ra kerakli amalni bajara olishiga e’tibor beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "2 5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir tur uchun uzun if zanjiri yozish",
+        "solution": "Umumiy metod shartnomasidan foydalaning."
+      }
+    ],
+    "summary": "Polimorfizm bir xil interfeys orqali turli obyektlardan foydalanish imkonini beradi. Duck typing obyektning aniq turidan ko‘ra kerakli amalni bajara olishiga e’tibor beradi."
+  },
+  {
+    "lesson_id": "PY-OOP-015",
+    "title": "Abstrakt klasslar",
+    "objective": "Abstrakt klasslar mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "abc moduli abstrakt klass va majburiy metodlarni ifodalash imkonini beradi.",
+      "Abstrakt metodlari bajarilmagan klassdan obyekt yaratib bo‘lmaydi.",
+      "Amaliy qo‘llanish: to‘lov provayderlari uchun umumiy talab kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: abstrakt klassni bevosita yaratish. Avval barcha majburiy metodlarni voris klassda bajaring."
+    ],
+    "key_concepts": [
+      {
+        "term": "ABC",
+        "meaning": "Abstrakt asosiy klass"
+      },
+      {
+        "term": "abstractmethod",
+        "meaning": "Majburiy metod"
+      },
+      {
+        "term": "contract",
+        "meaning": "Interfeys shartnomasi"
+      }
+    ],
+    "examples": [
+      "To‘lov provayderlari uchun umumiy talab.",
+      "Geometrik shakllar yuzasi."
+    ],
+    "code_examples": [
+      {
+        "code": "from abc import ABC, abstractmethod\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): pass\nclass Square(Shape):\n    def area(self): return 9\nprint(Square().area())",
+        "explanation": "abc moduli abstrakt klass va majburiy metodlarni ifodalash imkonini beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "9"
+      },
+      {
+        "code": "from abc import ABC, abstractmethod\nclass A(ABC):\n    @abstractmethod\n    def run(self): pass\ntry: A()\nexcept TypeError: print(\"Abstrakt klass\")",
+        "explanation": "Abstrakt metodlari bajarilmagan klassdan obyekt yaratib bo‘lmaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Abstrakt klass"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Abstrakt klassni bevosita yaratish",
+        "solution": "Avval barcha majburiy metodlarni voris klassda bajaring."
+      }
+    ],
+    "summary": "abc moduli abstrakt klass va majburiy metodlarni ifodalash imkonini beradi. Abstrakt metodlari bajarilmagan klassdan obyekt yaratib bo‘lmaydi."
+  },
+  {
+    "lesson_id": "PY-OOP-016",
+    "title": "Kompozitsiya",
+    "objective": "Kompozitsiya mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Kompozitsiyada obyekt boshqa obyektni o‘z atributi sifatida saqlaydi.",
+      "Bu qismlarni mustaqil almashtirish va klasslar bog‘liqligini kamaytirish imkonini beradi.",
+      "Amaliy qo‘llanish: mashina va dvigatel kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: har bir bog‘liqlikni vorislik bilan ifodalash. Tarkibiy qismlar uchun kompozitsiyadan foydalaning."
+    ],
+    "key_concepts": [
+      {
+        "term": "composition",
+        "meaning": "Obyektlardan tarkib tuzish"
+      },
+      {
+        "term": "dependency",
+        "meaning": "Bog‘liqlik"
+      },
+      {
+        "term": "delegation",
+        "meaning": "Amalni boshqa obyektga topshirish"
+      }
+    ],
+    "examples": [
+      "Mashina va dvigatel.",
+      "Buyurtma va to‘lov xizmati."
+    ],
+    "code_examples": [
+      {
+        "code": "class Engine:\n    def start(self): return \"Ishladi\"\nclass Car:\n    def __init__(self): self.engine=Engine()\nprint(Car().engine.start())",
+        "explanation": "Kompozitsiyada obyekt boshqa obyektni o‘z atributi sifatida saqlaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Ishladi"
+      },
+      {
+        "code": "class Service:\n    def send(self): return \"Yuborildi\"\nclass App:\n    def __init__(self,s): self.s=s\n    def notify(self): return self.s.send()\nprint(App(Service()).notify())",
+        "explanation": "Bu qismlarni mustaqil almashtirish va klasslar bog‘liqligini kamaytirish imkonini beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Yuborildi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir bog‘liqlikni vorislik bilan ifodalash",
+        "solution": "Tarkibiy qismlar uchun kompozitsiyadan foydalaning."
+      }
+    ],
+    "summary": "Kompozitsiyada obyekt boshqa obyektni o‘z atributi sifatida saqlaydi. Bu qismlarni mustaqil almashtirish va klasslar bog‘liqligini kamaytirish imkonini beradi."
+  },
+  {
+    "lesson_id": "PY-OOP-017",
+    "title": "Maxsus metodlar: __str__ va __repr__",
+    "objective": "Maxsus metodlar: __str__ va __repr__ mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "__str__ foydalanuvchi uchun o‘qilishi qulay matn beradi.",
+      "__repr__ dasturchi uchun obyektni aniqlash va diagnostika qilishga yordam beradi.",
+      "Amaliy qo‘llanish: mahsulot nomini chiqarish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: maxsus metoddan matn o‘rniga son qaytarish. __str__ va __repr__ str qaytarishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "__str__",
+        "meaning": "O‘qiladigan matn"
+      },
+      {
+        "term": "__repr__",
+        "meaning": "Diagnostik ifoda"
+      },
+      {
+        "term": "dunder",
+        "meaning": "Ikki chiziqli maxsus metod"
+      }
+    ],
+    "examples": [
+      "Mahsulot nomini chiqarish.",
+      "Jurnalda obyektni aniqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "class Book:\n    def __str__(self): return \"Python kitobi\"\nprint(Book())",
+        "explanation": "__str__ foydalanuvchi uchun o‘qilishi qulay matn beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Python kitobi"
+      },
+      {
+        "code": "class Point:\n    def __repr__(self): return \"Point(2, 3)\"\nprint(repr(Point()))",
+        "explanation": "__repr__ dasturchi uchun obyektni aniqlash va diagnostika qilishga yordam beradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Point(2, 3)"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Maxsus metoddan matn o‘rniga son qaytarish",
+        "solution": "__str__ va __repr__ str qaytarishi kerak."
+      }
+    ],
+    "summary": "__str__ foydalanuvchi uchun o‘qilishi qulay matn beradi. __repr__ dasturchi uchun obyektni aniqlash va diagnostika qilishga yordam beradi."
+  },
+  {
+    "lesson_id": "PY-OOP-018",
+    "title": "Operatorlarni moslashtirish",
+    "objective": "Operatorlarni moslashtirish mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Maxsus metodlar obyektlarning operatorlar bilan ishlashini belgilaydi.",
+      "__eq__ tenglikni, __add__ qo‘shishni ifodalaydi; mos bo‘lmagan tur uchun NotImplemented qaytarish mumkin.",
+      "Amaliy qo‘llanish: ikki pul qiymatini qo‘shish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: mos kelmaydigan obyekt atributini tekshirmasdan o‘qish. Tur mosligini tekshiring va NotImplemented qaytaring."
+    ],
+    "key_concepts": [
+      {
+        "term": "__eq__",
+        "meaning": "Tenglik"
+      },
+      {
+        "term": "__add__",
+        "meaning": "Qo‘shish"
+      },
+      {
+        "term": "NotImplemented",
+        "meaning": "Amal qo‘llanmasligi belgisi"
+      }
+    ],
+    "examples": [
+      "Ikki pul qiymatini qo‘shish.",
+      "Koordinatalarni taqqoslash."
+    ],
+    "code_examples": [
+      {
+        "code": "class Point:\n    def __init__(self,x): self.x=x\n    def __eq__(self,o):\n        if not isinstance(o,Point): return NotImplemented\n        return self.x==o.x\nprint(Point(2)==Point(2))",
+        "explanation": "Maxsus metodlar obyektlarning operatorlar bilan ishlashini belgilaydi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "True"
+      },
+      {
+        "code": "class Money:\n    def __init__(self,n): self.n=n\n    def __add__(self,o):\n        if not isinstance(o,Money): return NotImplemented\n        return Money(self.n+o.n)\nprint((Money(3)+Money(4)).n)",
+        "explanation": "__eq__ tenglikni, __add__ qo‘shishni ifodalaydi; mos bo‘lmagan tur uchun NotImplemented qaytarish mumkin. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "7"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mos kelmaydigan obyekt atributini tekshirmasdan o‘qish",
+        "solution": "Tur mosligini tekshiring va NotImplemented qaytaring."
+      }
+    ],
+    "summary": "Maxsus metodlar obyektlarning operatorlar bilan ishlashini belgilaydi. __eq__ tenglikni, __add__ qo‘shishni ifodalaydi; mos bo‘lmagan tur uchun NotImplemented qaytarish mumkin."
+  },
+  {
+    "lesson_id": "PY-OOP-019",
+    "title": "Dataclass",
+    "objective": "Dataclass mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "dataclass dekoratori ma’lumot saqlovchi klasslar uchun takroriy kodni kamaytiradi.",
+      "U annotatsiyalangan maydonlardan __init__, __repr__ va tenglik metodlarini avtomatik yaratishi mumkin.",
+      "Amaliy qo‘llanish: mahsulot kartochkasi kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: o‘zgaruvchan listni umumiy standart qiymat qilish. field(default_factory=list) ishlating."
+    ],
+    "key_concepts": [
+      {
+        "term": "dataclass",
+        "meaning": "Ma’lumot klassi"
+      },
+      {
+        "term": "field",
+        "meaning": "Maydon sozlamasi"
+      },
+      {
+        "term": "default_factory",
+        "meaning": "Mustaqil boshlang‘ich qiymat yaratuvchi"
+      }
+    ],
+    "examples": [
+      "Mahsulot kartochkasi.",
+      "Buyurtma elementlari ro‘yxati."
+    ],
+    "code_examples": [
+      {
+        "code": "from dataclasses import dataclass\n@dataclass\nclass Product:\n    name: str\n    price: int\nprint(Product(\"Kitob\",20))",
+        "explanation": "dataclass dekoratori ma’lumot saqlovchi klasslar uchun takroriy kodni kamaytiradi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Product(name='Kitob', price=20)"
+      },
+      {
+        "code": "from dataclasses import dataclass, field\n@dataclass\nclass Cart:\n    items: list=field(default_factory=list)\na=Cart(); b=Cart(); a.items.append(1)\nprint(a.items,b.items)",
+        "explanation": "U annotatsiyalangan maydonlardan __init__, __repr__ va tenglik metodlarini avtomatik yaratishi mumkin. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "[1] []"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "O‘zgaruvchan listni umumiy standart qiymat qilish",
+        "solution": "field(default_factory=list) ishlating."
+      }
+    ],
+    "summary": "dataclass dekoratori ma’lumot saqlovchi klasslar uchun takroriy kodni kamaytiradi. U annotatsiyalangan maydonlardan __init__, __repr__ va tenglik metodlarini avtomatik yaratishi mumkin."
+  },
+  {
+    "lesson_id": "PY-OOP-020",
+    "title": "SOLID va OOP arxitekturasi",
+    "objective": "SOLID va OOP arxitekturasi mavzusini tushunish va Python kodida to‘g‘ri qo‘llash.",
+    "theory": [
+      "SOLID klasslarni tushunarli, kengaytiriladigan va sinashga qulay qilishga yordam beruvchi besh tamoyildir.",
+      "SRP mas’uliyatni ajratadi, OCP kengaytirishni, LSP vorislarning mosligini, ISP kichik interfeyslarni, DIP abstraksiyaga bog‘lanishni targ‘ib qiladi.",
+      "Amaliy qo‘llanish: hisoblash va hisobot chiqarishni ajratish kabi vaziyatda ushbu yondashuv ma’lumot va amallarni tartibli ifodalashga yordam beradi.",
+      "Muhim cheklov: har bir kichik dasturga murakkab arxitektura majburlash. Tamoyillarni loyiha ehtiyojiga mos va sodda qo‘llang."
+    ],
+    "key_concepts": [
+      {
+        "term": "SRP",
+        "meaning": "Yagona mas’uliyat"
+      },
+      {
+        "term": "OCP",
+        "meaning": "Kengaytirishga ochiqlik"
+      },
+      {
+        "term": "LSP",
+        "meaning": "Voris bilan almashtirish"
+      },
+      {
+        "term": "ISP",
+        "meaning": "Interfeyslarni ajratish"
+      },
+      {
+        "term": "DIP",
+        "meaning": "Abstraksiyaga bog‘lanish"
+      }
+    ],
+    "examples": [
+      "Hisoblash va hisobot chiqarishni ajratish.",
+      "Xabar xizmatini almashtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "class Total:\n    def calculate(self,items): return sum(items)\nclass Report:\n    def format(self,n): return f\"Jami: {n}\"\nprint(Report().format(Total().calculate([2,3])))",
+        "explanation": "SOLID klasslarni tushunarli, kengaytiriladigan va sinashga qulay qilishga yordam beruvchi besh tamoyildir. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "Jami: 5"
+      },
+      {
+        "code": "class Email:\n    def send(self): return \"Email\"\nclass SMS:\n    def send(self): return \"SMS\"\nclass Notice:\n    def __init__(self,s): self.s=s\n    def run(self): return self.s.send()\nprint(Notice(SMS()).run())",
+        "explanation": "SRP mas’uliyatni ajratadi, OCP kengaytirishni, LSP vorislarning mosligini, ISP kichik interfeyslarni, DIP abstraksiyaga bog‘lanishni targ‘ib qiladi. Namuna print orqali kuzatiladigan natijani chiqaradi.",
+        "result": "SMS"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir kichik dasturga murakkab arxitektura majburlash",
+        "solution": "Tamoyillarni loyiha ehtiyojiga mos va sodda qo‘llang."
+      }
+    ],
+    "summary": "SOLID klasslarni tushunarli, kengaytiriladigan va sinashga qulay qilishga yordam beruvchi besh tamoyildir. SRP mas’uliyatni ajratadi, OCP kengaytirishni, LSP vorislarning mosligini, ISP kichik interfeyslarni, DIP abstraksiyaga bog‘lanishni targ‘ib qiladi."
+  }
+]

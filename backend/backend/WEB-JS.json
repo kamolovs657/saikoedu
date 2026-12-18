@@ -1,0 +1,2469 @@
+[
+  {
+    "lesson_id": "WEB-JS-001",
+    "title": "JavaScript nima va qanday ishlaydi?",
+    "objective": "JavaScript tushunchasini anglash va quyidagi vaziyatda qo‘llash: Tugma bosilganda savatdagi mahsulotlar sonini yangilash.",
+    "theory": [
+      "Brauzer va server muhitida ishlaydigan dinamik dasturlash tili.",
+      "HTML tuzilmani, CSS ko‘rinishni, JavaScript esa xatti-harakatni boshqaradi.",
+      "Dvigatel kodni tahlil qiladi va bajaradi; DOM kabi imkoniyatlarni bajarish muhiti beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "JavaScript",
+        "meaning": "Brauzer va server muhitida ishlaydigan dinamik dasturlash tili."
+      }
+    ],
+    "examples": [
+      "Tugma bosilganda savatdagi mahsulotlar sonini yangilash."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(2 + 3);",
+        "explanation": "Tugma bosilganda savatdagi mahsulotlar sonini yangilash.",
+        "result": "5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JavaScriptni Java bilan bir til deb hisoblash",
+        "solution": "Ularni mustaqil tillar sifatida o‘rganing."
+      }
+    ],
+    "summary": "Dvigatel kodni tahlil qiladi va bajaradi; DOM kabi imkoniyatlarni bajarish muhiti beradi."
+  },
+  {
+    "lesson_id": "WEB-JS-002",
+    "title": "JavaScript kodini HTML sahifaga ulash.",
+    "objective": "script tushunchasini anglash va quyidagi vaziyatda qo‘llash: index.html fayliga app.js ni ulash.",
+    "theory": [
+      "HTML ichidagi script elementi kodni bevosita yoki src orqali tashqi fayldan yuklaydi.",
+      "Klassik tashqi skriptda defer HTML tahlili tugagach bajarilishni ta’minlaydi.",
+      "Modullar odatda kechiktirib bajariladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "script",
+        "meaning": "HTML ichidagi script elementi kodni bevosita yoki src orqali tashqi fayldan yuklaydi."
+      }
+    ],
+    "examples": [
+      "index.html fayliga app.js ni ulash."
+    ],
+    "code_examples": [
+      {
+        "code": "<script src=\"app.js\" defer></script>",
+        "explanation": "index.html fayliga app.js ni ulash.",
+        "result": "app.js sahifa tahlilidan keyin bajariladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri fayl yo‘li",
+        "solution": "Network panelida fayl yuklanganini tekshiring."
+      }
+    ],
+    "summary": "Modullar odatda kechiktirib bajariladi."
+  },
+  {
+    "lesson_id": "WEB-JS-003",
+    "title": "Console va Developer Tools.",
+    "objective": "Console tushunchasini anglash va quyidagi vaziyatda qo‘llash: Hisoblangan narxni tekshirish.",
+    "theory": [
+      "Brauzer konsoli ifodalarni bajarish, qiymatlarni ko‘rish va xatolarni aniqlash imkonini beradi.",
+      "Sources panelida breakpoint qo‘yib bajarilishni to‘xtatish, Network panelida so‘rovlarni kuzatish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Console",
+        "meaning": "Brauzer konsoli ifodalarni bajarish, qiymatlarni ko‘rish va xatolarni aniqlash imkonini beradi."
+      }
+    ],
+    "examples": [
+      "Hisoblangan narxni tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log({ price: 12000, count: 2 });",
+        "explanation": "Hisoblangan narxni tekshirish.",
+        "result": "Narx va miqdor obyekt ko‘rinishida chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Konsolga maxfiy token chiqarish",
+        "solution": "Maxfiy qiymatlarni log qilmang."
+      }
+    ],
+    "summary": "Sources panelida breakpoint qo‘yib bajarilishni to‘xtatish, Network panelida so‘rovlarni kuzatish mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-004",
+    "title": "JavaScript sintaksisi va izohlar.",
+    "objective": "Sintaksis tushunchasini anglash va quyidagi vaziyatda qo‘llash: Hisoblash kodining maqsadini izohlash.",
+    "theory": [
+      "Identifikatorlar katta-kichik harfga sezgir.",
+      "Figurali qavslar bloklarni ajratadi; // bir qatorli, /* */ ko‘p qatorli izohdir.",
+      "Nuqtali vergul ayrim holatlarda avtomatik qo‘yiladi, ammo izchil uslub xatolarni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sintaksis",
+        "meaning": "Identifikatorlar katta-kichik harfga sezgir."
+      }
+    ],
+    "examples": [
+      "Hisoblash kodining maqsadini izohlash."
+    ],
+    "code_examples": [
+      {
+        "code": "// Jami narx\nconst total = 10 * 2;\nconsole.log(total);",
+        "explanation": "Hisoblash kodining maqsadini izohlash.",
+        "result": "20"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Izoh ichida bajariladigan kod kutish",
+        "solution": "Izoh bajarilmasligini hisobga oling."
+      }
+    ],
+    "summary": "Nuqtali vergul ayrim holatlarda avtomatik qo‘yiladi, ammo izchil uslub xatolarni kamaytiradi."
+  },
+  {
+    "lesson_id": "WEB-JS-005",
+    "title": "Let, const va var o‘zgaruvchilari.",
+    "objective": "const tushunchasini anglash va quyidagi vaziyatda qo‘llash: Savat miqdori o‘zgaradi, soliq stavkasi o‘zgarmaydi.",
+    "theory": [
+      "let qayta qiymat beriladigan blok doirasidagi bog‘lanish yaratadi.",
+      "const qayta biriktirishni taqiqlaydi, lekin obyekt ichini muzlatmaydi.",
+      "var funksiya doirasiga ega va eski kodlarda uchraydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "const",
+        "meaning": "let qayta qiymat beriladigan blok doirasidagi bog‘lanish yaratadi."
+      }
+    ],
+    "examples": [
+      "Savat miqdori o‘zgaradi, soliq stavkasi o‘zgarmaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "let count = 1;\nconst rate = 0.12;\ncount += 2;\nconsole.log(count, rate);",
+        "explanation": "Savat miqdori o‘zgaradi, soliq stavkasi o‘zgarmaydi.",
+        "result": "3 0.12"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "const qiymatiga qayta biriktirish",
+        "solution": "O‘zgaradigan bog‘lanish uchun let ishlating."
+      }
+    ],
+    "summary": "var funksiya doirasiga ega va eski kodlarda uchraydi."
+  },
+  {
+    "lesson_id": "WEB-JS-006",
+    "title": "Number ma’lumot turi.",
+    "objective": "Number tushunchasini anglash va quyidagi vaziyatda qo‘llash: Pulni eng kichik birlikda butun son sifatida hisoblash.",
+    "theory": [
+      "Butun va kasr sonlar odatda IEEE 754 ikki aniqlikdagi formatda saqlanadi.",
+      "NaN yaroqsiz sonli natijani, Infinity cheksizlikni ifodalaydi.",
+      "Kasr hisoblarida yaxlitlash xatosi bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Number",
+        "meaning": "Butun va kasr sonlar odatda IEEE 754 ikki aniqlikdagi formatda saqlanadi."
+      }
+    ],
+    "examples": [
+      "Pulni eng kichik birlikda butun son sifatida hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(Number.isNaN(Number('abc')), 1200 * 3);",
+        "explanation": "Pulni eng kichik birlikda butun son sifatida hisoblash.",
+        "result": "true 3600"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "0.1 + 0.2 aynan 0.3 deb kutish",
+        "solution": "Mos aniqlik yoki butun birliklardan foydalaning."
+      }
+    ],
+    "summary": "Kasr hisoblarida yaxlitlash xatosi bo‘lishi mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-007",
+    "title": "String ma’lumot turi.",
+    "objective": "String tushunchasini anglash va quyidagi vaziyatda qo‘llash: Foydalanuvchi ismini ko‘rsatish.",
+    "theory": [
+      "String o‘zgarmas matn qiymatidir.",
+      "Qo‘shtirnoq, bittalik tirnoq yoki backtick bilan yoziladi.",
+      "Indekslar noldan boshlanadi; length UTF-16 kod birliklarini sanaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "String",
+        "meaning": "String o‘zgarmas matn qiymatidir."
+      }
+    ],
+    "examples": [
+      "Foydalanuvchi ismini ko‘rsatish."
+    ],
+    "code_examples": [
+      {
+        "code": "const name = 'Ali';\nconsole.log(name[0], name.length);",
+        "explanation": "Foydalanuvchi ismini ko‘rsatish.",
+        "result": "A 3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Matn indeksiga yangi harf biriktirish",
+        "solution": "Yangi string yarating."
+      }
+    ],
+    "summary": "Indekslar noldan boshlanadi; length UTF-16 kod birliklarini sanaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-008",
+    "title": "Boolean ma’lumot turi.",
+    "objective": "Boolean tushunchasini anglash va quyidagi vaziyatda qo‘llash: Kurs tugallanganini belgilash.",
+    "theory": [
+      "Boolean faqat true va false qiymatlaridan iborat.",
+      "Taqqoslash natijalari va holat bayroqlari orqali qaror qabul qilishda ishlatiladi.",
+      "'false' matni esa boolean false emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Boolean",
+        "meaning": "Boolean faqat true va false qiymatlaridan iborat."
+      }
+    ],
+    "examples": [
+      "Kurs tugallanganini belgilash."
+    ],
+    "code_examples": [
+      {
+        "code": "const completed = 10 === 10;\nconsole.log(completed);",
+        "explanation": "Kurs tugallanganini belgilash.",
+        "result": "true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "false va 'false' ni aralashtirish",
+        "solution": "Qiymat turini tekshiring."
+      }
+    ],
+    "summary": "'false' matni esa boolean false emas."
+  },
+  {
+    "lesson_id": "WEB-JS-009",
+    "title": "Null va undefined.",
+    "objective": "undefined tushunchasini anglash va quyidagi vaziyatda qo‘llash: Profil rasmi hali tanlanmagan holat.",
+    "theory": [
+      "undefined odatda qiymat berilmaganini bildiradi; null ataylab bo‘sh qiymatni ifodalaydi.",
+      "Ikkalasi ham nullish qiymat bo‘lib, ?? operatori bilan zaxira qiymat tanlash mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "undefined",
+        "meaning": "undefined odatda qiymat berilmaganini bildiradi; null ataylab bo‘sh qiymatni ifodalaydi."
+      }
+    ],
+    "examples": [
+      "Profil rasmi hali tanlanmagan holat."
+    ],
+    "code_examples": [
+      {
+        "code": "let image;\nconst avatar = null;\nconsole.log(image, avatar ?? 'default.png');",
+        "explanation": "Profil rasmi hali tanlanmagan holat.",
+        "result": "undefined default.png"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "typeof null natijasini null deb kutish",
+        "solution": "Tarixiy sabab bilan object chiqishini biling; null ni === bilan tekshiring."
+      }
+    ],
+    "summary": "Ikkalasi ham nullish qiymat bo‘lib, ?? operatori bilan zaxira qiymat tanlash mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-010",
+    "title": "BigInt, Symbol va ma’lumot turlarini aniqlash.",
+    "objective": "BigInt tushunchasini anglash va quyidagi vaziyatda qo‘llash: Katta hisoblagich va noyob obyekt kaliti.",
+    "theory": [
+      "BigInt xavfsiz Number chegarasidan katta butun sonlarni aniq ifodalaydi.",
+      "Symbol noyob identifikator yaratadi.",
+      "typeof asosiy turlarni ajratadi, massiv uchun Array.isArray ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "BigInt",
+        "meaning": "BigInt xavfsiz Number chegarasidan katta butun sonlarni aniq ifodalaydi."
+      }
+    ],
+    "examples": [
+      "Katta hisoblagich va noyob obyekt kaliti."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(9007199254740993n + 1n, Symbol('id') === Symbol('id'), typeof 1n);",
+        "explanation": "Katta hisoblagich va noyob obyekt kaliti.",
+        "result": "9007199254740994n false bigint"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "BigInt va Number ni bevosita qo‘shish",
+        "solution": "Turlarni ongli ravishda moslashtiring."
+      }
+    ],
+    "summary": "typeof asosiy turlarni ajratadi, massiv uchun Array.isArray ishlatiladi."
+  },
+  {
+    "lesson_id": "WEB-JS-011",
+    "title": "Arifmetik operatorlar.",
+    "objective": "Qoldiq tushunchasini anglash va quyidagi vaziyatda qo‘llash: Mahsulotlarni qutilarga taqsimlash.",
+    "theory": [
+      "+, -, *, /, %, ** sonli amallarni bajaradi.",
+      "% bo‘lish qoldig‘ini beradi; ** darajaga oshiradi.",
+      "Qavslar amallar ustuvorligini aniq belgilaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qoldiq",
+        "meaning": "+, -, *, /, %, ** sonli amallarni bajaradi."
+      }
+    ],
+    "examples": [
+      "Mahsulotlarni qutilarga taqsimlash."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(17 % 5, 2 ** 3, (2 + 3) * 4);",
+        "explanation": "Mahsulotlarni qutilarga taqsimlash.",
+        "result": "2 8 20"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "% ni foiz hisoblash deb o‘ylash",
+        "solution": "Foiz uchun qiymatni stavkaga ko‘paytiring."
+      }
+    ],
+    "summary": "Qavslar amallar ustuvorligini aniq belgilaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-012",
+    "title": "Qiymat biriktirish operatorlari.",
+    "objective": "Biriktirish tushunchasini anglash va quyidagi vaziyatda qo‘llash: Savat miqdorini oshirish.",
+    "theory": [
+      "= o‘ng tomondagi qiymatni chapdagi bog‘lanishga beradi.",
+      "+=, -=, *= kabi operatorlar mavjud qiymatni hisoblab yangilaydi.",
+      "++ va -- bir birlikka o‘zgartiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Biriktirish",
+        "meaning": "= o‘ng tomondagi qiymatni chapdagi bog‘lanishga beradi."
+      }
+    ],
+    "examples": [
+      "Savat miqdorini oshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "let count = 2;\ncount += 3;\nconsole.log(count);",
+        "explanation": "Savat miqdorini oshirish.",
+        "result": "5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "= ni taqqoslash uchun ishlatish",
+        "solution": "Taqqoslashda === ishlating."
+      }
+    ],
+    "summary": "++ va -- bir birlikka o‘zgartiradi."
+  },
+  {
+    "lesson_id": "WEB-JS-013",
+    "title": "Taqqoslash operatorlari.",
+    "objective": "Qat’iy tenglik tushunchasini anglash va quyidagi vaziyatda qo‘llash: Minimal ballga yetganini tekshirish.",
+    "theory": [
+      "=== tur va qiymatni majburiy konversiyasiz solishtiradi; !== uning inkori.",
+      "<, >, <=, >= tartibni tekshiradi.",
+      "Obyektlar tengligi havola bo‘yicha aniqlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qat’iy tenglik",
+        "meaning": "=== tur va qiymatni majburiy konversiyasiz solishtiradi; !== uning inkori."
+      }
+    ],
+    "examples": [
+      "Minimal ballga yetganini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(80 >= 60, '5' === 5, '5' == 5);",
+        "explanation": "Minimal ballga yetganini tekshirish.",
+        "result": "true false true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "== konversiyasiga tasodifan tayanish",
+        "solution": "Odatda === tanlang."
+      }
+    ],
+    "summary": "Obyektlar tengligi havola bo‘yicha aniqlanadi."
+  },
+  {
+    "lesson_id": "WEB-JS-014",
+    "title": "Mantiqiy operatorlar.",
+    "objective": "Short-circuit tushunchasini anglash va quyidagi vaziyatda qo‘llash: Kirish uchun ikki shartni tekshirish.",
+    "theory": [
+      "&& birinchi falsy yoki oxirgi operandni, || birinchi truthy yoki oxirgi operandni qaytaradi.",
+      "! qiymatni boolean qilib inkor etadi.",
+      "Qisqa tutashuv keyingi operand bajarilmasligini anglatadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Short-circuit",
+        "meaning": "&& birinchi falsy yoki oxirgi operandni, || birinchi truthy yoki oxirgi operandni qaytaradi."
+      }
+    ],
+    "examples": [
+      "Kirish uchun ikki shartni tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const active = true;\nconst paid = false;\nconsole.log(active && paid, !paid);",
+        "explanation": "Kirish uchun ikki shartni tekshirish.",
+        "result": "false true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "&& doim boolean qaytaradi deb o‘ylash",
+        "solution": "Operand qiymati qaytishini hisobga oling."
+      }
+    ],
+    "summary": "Qisqa tutashuv keyingi operand bajarilmasligini anglatadi."
+  },
+  {
+    "lesson_id": "WEB-JS-015",
+    "title": "Type Conversion va Type Coercion.",
+    "objective": "Konversiya tushunchasini anglash va quyidagi vaziyatda qo‘llash: Inputdan olingan sonni hisoblash.",
+    "theory": [
+      "Number, String va Boolean yordamida tur ochiq o‘zgartiriladi.",
+      "Coercion operator tomonidan yashirin o‘zgartirishdir: + matn bilan birlashtirishi mumkin.",
+      "Forma qiymatlari odatda matn bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Konversiya",
+        "meaning": "Number, String va Boolean yordamida tur ochiq o‘zgartiriladi."
+      }
+    ],
+    "examples": [
+      "Inputdan olingan sonni hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(Number('12') + 3, '12' + 3);",
+        "explanation": "Inputdan olingan sonni hisoblash.",
+        "result": "15 123"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh matn Number orqali 0 bo‘lishini unutish",
+        "solution": "Konversiyadan oldin bo‘shlikni tekshiring."
+      }
+    ],
+    "summary": "Forma qiymatlari odatda matn bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-JS-016",
+    "title": "If operatori.",
+    "objective": "Shart tushunchasini anglash va quyidagi vaziyatda qo‘llash: Yetarli ball olgan talabani belgilash.",
+    "theory": [
+      "if qavs ichidagi ifodani boolean sifatida baholaydi va truthy bo‘lsa blokni bajaradi.",
+      "Mustaqil if lar bir-biridan alohida tekshiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shart",
+        "meaning": "if qavs ichidagi ifodani boolean sifatida baholaydi va truthy bo‘lsa blokni bajaradi."
+      }
+    ],
+    "examples": [
+      "Yetarli ball olgan talabani belgilash."
+    ],
+    "code_examples": [
+      {
+        "code": "const score = 75;\nif (score >= 60) { console.log('O‘tdi'); }",
+        "explanation": "Yetarli ball olgan talabani belgilash.",
+        "result": "O‘tdi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Shartda tasodifan = ishlatish",
+        "solution": "=== yoki kerakli taqqoslashni yozing."
+      }
+    ],
+    "summary": "Mustaqil if lar bir-biridan alohida tekshiriladi."
+  },
+  {
+    "lesson_id": "WEB-JS-017",
+    "title": "Else va else if operatorlari.",
+    "objective": "Tarmoqlanish tushunchasini anglash va quyidagi vaziyatda qo‘llash: Ball bo‘yicha baho berish.",
+    "theory": [
+      "if va else if zanjirida birinchi rost shartning bloki bajariladi.",
+      "else qolgan holatlarni qamrab oladi.",
+      "Oraliqlarni yuqori chegaradan boshlab tekshirish qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tarmoqlanish",
+        "meaning": "if va else if zanjirida birinchi rost shartning bloki bajariladi."
+      }
+    ],
+    "examples": [
+      "Ball bo‘yicha baho berish."
+    ],
+    "code_examples": [
+      {
+        "code": "const score = 85;\nif (score >= 90) console.log('A');\nelse if (score >= 70) console.log('B');\nelse console.log('C');",
+        "explanation": "Ball bo‘yicha baho berish.",
+        "result": "B"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Keng shartni oldin qo‘yish",
+        "solution": "Shartlar tartibini tekshiring."
+      }
+    ],
+    "summary": "Oraliqlarni yuqori chegaradan boshlab tekshirish qulay."
+  },
+  {
+    "lesson_id": "WEB-JS-018",
+    "title": "Ternary operator.",
+    "objective": "Shartli ifoda tushunchasini anglash va quyidagi vaziyatda qo‘llash: Holat yorlig‘ini tanlash.",
+    "theory": [
+      "condition ? a : b shartga qarab ikki ifodadan birining qiymatini qaytaradi.",
+      "Qiymat tanlash uchun qulay, murakkab amallar uchun if tushunarliroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shartli ifoda",
+        "meaning": "condition ? a : b shartga qarab ikki ifodadan birining qiymatini qaytaradi."
+      }
+    ],
+    "examples": [
+      "Holat yorlig‘ini tanlash."
+    ],
+    "code_examples": [
+      {
+        "code": "const online = true;\nconsole.log(online ? 'Onlayn' : 'Oflayn');",
+        "explanation": "Holat yorlig‘ini tanlash.",
+        "result": "Onlayn"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ko‘p ternarylarni ichma-ich yozish",
+        "solution": "Murakkab qarorni if bloklariga ajrating."
+      }
+    ],
+    "summary": "Qiymat tanlash uchun qulay, murakkab amallar uchun if tushunarliroq."
+  },
+  {
+    "lesson_id": "WEB-JS-019",
+    "title": "Switch-case operatori.",
+    "objective": "case tushunchasini anglash va quyidagi vaziyatda qo‘llash: Buyurtma holatini tarjima qilish.",
+    "theory": [
+      "switch ifodani case qiymatlari bilan qat’iy tenglik asosida solishtiradi.",
+      "break bajarilishni to‘xtatadi, default mos kelmagan holatni qamraydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "case",
+        "meaning": "switch ifodani case qiymatlari bilan qat’iy tenglik asosida solishtiradi."
+      }
+    ],
+    "examples": [
+      "Buyurtma holatini tarjima qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "const status = 'paid';\nswitch (status) { case 'paid': console.log('To‘langan'); break; default: console.log('Kutilmoqda'); }",
+        "explanation": "Buyurtma holatini tarjima qilish.",
+        "result": "To‘langan"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "break ni unutish",
+        "solution": "Ataylab fall-through kerak bo‘lmasa break yozing."
+      }
+    ],
+    "summary": "break bajarilishni to‘xtatadi, default mos kelmagan holatni qamraydi."
+  },
+  {
+    "lesson_id": "WEB-JS-020",
+    "title": "Truthy va Falsy qiymatlar.",
+    "objective": "Falsy tushunchasini anglash va quyidagi vaziyatda qo‘llash: Nol miqdorni saqlab qolish.",
+    "theory": [
+      "false, 0, -0, 0n, bo‘sh string, null, undefined va NaN odatiy falsy qiymatlardir.",
+      "Bo‘sh massiv va obyekt truthy.",
+      "?? faqat null va undefined uchun zaxira tanlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Falsy",
+        "meaning": "false, 0, -0, 0n, bo‘sh string, null, undefined va NaN odatiy falsy qiymatlardir."
+      }
+    ],
+    "examples": [
+      "Nol miqdorni saqlab qolish."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(Boolean([]), Boolean(''), 0 ?? 10);",
+        "explanation": "Nol miqdorni saqlab qolish.",
+        "result": "true false 0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "0 ni yo‘q qiymat deb almashtirish",
+        "solution": "Kerak bo‘lsa ?? ishlating."
+      }
+    ],
+    "summary": "?? faqat null va undefined uchun zaxira tanlaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-021",
+    "title": "For sikli.",
+    "objective": "Iteratsiya tushunchasini anglash va quyidagi vaziyatda qo‘llash: Uchta dars raqamini chiqarish.",
+    "theory": [
+      "for boshlang‘ich ifoda, davom etish sharti va yangilash ifodasidan tashkil topadi.",
+      "Har aylanishdan oldin shart tekshiriladi.",
+      "Takrorlar soni ma’lum bo‘lsa qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "Iteratsiya",
+        "meaning": "for boshlang‘ich ifoda, davom etish sharti va yangilash ifodasidan tashkil topadi."
+      }
+    ],
+    "examples": [
+      "Uchta dars raqamini chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "for (let i = 1; i <= 3; i++) console.log(i);",
+        "explanation": "Uchta dars raqamini chiqarish.",
+        "result": "1, 2, 3 alohida qatorlarda"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Chegarada ortiqcha iteratsiya",
+        "solution": "Massivda i < length ishlating."
+      }
+    ],
+    "summary": "Takrorlar soni ma’lum bo‘lsa qulay."
+  },
+  {
+    "lesson_id": "WEB-JS-022",
+    "title": "While sikli.",
+    "objective": "while tushunchasini anglash va quyidagi vaziyatda qo‘llash: Qoldiq kamayguncha hisoblash.",
+    "theory": [
+      "while shart rost ekan blokni takrorlaydi.",
+      "Shart avval tekshiriladi, shuning uchun blok umuman bajarilmasligi mumkin.",
+      "Holatni yangilash cheksiz siklning oldini oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "while",
+        "meaning": "while shart rost ekan blokni takrorlaydi."
+      }
+    ],
+    "examples": [
+      "Qoldiq kamayguncha hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "let remaining = 3;\nwhile (remaining > 0) { console.log(remaining); remaining--; }",
+        "explanation": "Qoldiq kamayguncha hisoblash.",
+        "result": "3, 2, 1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hisoblagichni yangilamaslik",
+        "solution": "Shartni false qiladigan o‘zgarishni kiriting."
+      }
+    ],
+    "summary": "Holatni yangilash cheksiz siklning oldini oladi."
+  },
+  {
+    "lesson_id": "WEB-JS-023",
+    "title": "Do while sikli.",
+    "objective": "do while tushunchasini anglash va quyidagi vaziyatda qo‘llash: Boshlang‘ich qiymatni bir marta ko‘rsatish.",
+    "theory": [
+      "do bloki kamida bir marta bajariladi, keyin while sharti tekshiriladi.",
+      "Dastlabki urinish majburiy bo‘lgan jarayonlarda ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "do while",
+        "meaning": "do bloki kamida bir marta bajariladi, keyin while sharti tekshiriladi."
+      }
+    ],
+    "examples": [
+      "Boshlang‘ich qiymatni bir marta ko‘rsatish."
+    ],
+    "code_examples": [
+      {
+        "code": "let n = 0;\ndo { console.log(n); n++; } while (n < 0);",
+        "explanation": "Boshlang‘ich qiymatni bir marta ko‘rsatish.",
+        "result": "0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Shart avval tekshiriladi deb o‘ylash",
+        "solution": "Birinchi bajarilish majburiyligini hisobga oling."
+      }
+    ],
+    "summary": "Dastlabki urinish majburiy bo‘lgan jarayonlarda ishlatiladi."
+  },
+  {
+    "lesson_id": "WEB-JS-024",
+    "title": "Break va continue.",
+    "objective": "continue tushunchasini anglash va quyidagi vaziyatda qo‘llash: Keraksiz raqamni o‘tkazish va chegarada to‘xtash.",
+    "theory": [
+      "break eng yaqin siklni tugatadi.",
+      "continue joriy iteratsiyaning qolgan qismini o‘tkazib, keyingisiga o‘tadi.",
+      "for da yangilash ifodasi baribir bajariladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "continue",
+        "meaning": "break eng yaqin siklni tugatadi."
+      }
+    ],
+    "examples": [
+      "Keraksiz raqamni o‘tkazish va chegarada to‘xtash."
+    ],
+    "code_examples": [
+      {
+        "code": "for (let i = 1; i <= 5; i++) { if (i === 2) continue; if (i === 4) break; console.log(i); }",
+        "explanation": "Keraksiz raqamni o‘tkazish va chegarada to‘xtash.",
+        "result": "1, 3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "continue ni siklni tugatish deb tushunish",
+        "solution": "To‘liq chiqish uchun break ishlating."
+      }
+    ],
+    "summary": "for da yangilash ifodasi baribir bajariladi."
+  },
+  {
+    "lesson_id": "WEB-JS-025",
+    "title": "Ichma-ich sikllar.",
+    "objective": "Nested loop tushunchasini anglash va quyidagi vaziyatda qo‘llash: Ikki qator va uch ustunni ko‘rsatish.",
+    "theory": [
+      "Tashqi siklning har bir iteratsiyasida ichki sikl qayta ishlaydi.",
+      "Ikki mustaqil chegarada ish soni ularning ko‘paytmasiga teng.",
+      "Jadval va koordinatalarda foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nested loop",
+        "meaning": "Tashqi siklning har bir iteratsiyasida ichki sikl qayta ishlaydi."
+      }
+    ],
+    "examples": [
+      "Ikki qator va uch ustunni ko‘rsatish."
+    ],
+    "code_examples": [
+      {
+        "code": "for (let r = 1; r <= 2; r++) { for (let c = 1; c <= 3; c++) console.log(r, c); }",
+        "explanation": "Ikki qator va uch ustunni ko‘rsatish.",
+        "result": "6 ta koordinata juftligi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bir xil hisoblagichni tasodifan o‘zgartirish",
+        "solution": "Har siklga alohida let nomi bering."
+      }
+    ],
+    "summary": "Jadval va koordinatalarda foydali."
+  },
+  {
+    "lesson_id": "WEB-JS-026",
+    "title": "Function Declaration.",
+    "objective": "Funksiya tushunchasini anglash va quyidagi vaziyatda qo‘llash: Salomlashishni bir joyda yozish.",
+    "theory": [
+      "function kalit so‘zi nomlangan qayta ishlatiladigan kod blokini e’lon qiladi.",
+      "Funksiya chaqirilmaguncha tanasi bajarilmaydi.",
+      "Declaration o‘z doirasida e’londan oldin ham chaqirilishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Funksiya",
+        "meaning": "function kalit so‘zi nomlangan qayta ishlatiladigan kod blokini e’lon qiladi."
+      }
+    ],
+    "examples": [
+      "Salomlashishni bir joyda yozish."
+    ],
+    "code_examples": [
+      {
+        "code": "function greet() { console.log('Salom'); }\ngreet();",
+        "explanation": "Salomlashishni bir joyda yozish.",
+        "result": "Salom"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Funksiyani chaqirmaslik",
+        "solution": "Nomdan keyin qavs yozing."
+      }
+    ],
+    "summary": "Declaration o‘z doirasida e’londan oldin ham chaqirilishi mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-027",
+    "title": "Parametrlar va argumentlar.",
+    "objective": "Parametr tushunchasini anglash va quyidagi vaziyatda qo‘llash: Turli mahsulotlarga narx hisoblash.",
+    "theory": [
+      "Parametr funksiya e’lonidagi mahalliy bog‘lanish, argument chaqiruvdagi haqiqiy qiymatdir.",
+      "Yetishmagan argument undefined bo‘ladi; standart parametr bu holatda ishlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Parametr",
+        "meaning": "Parametr funksiya e’lonidagi mahalliy bog‘lanish, argument chaqiruvdagi haqiqiy qiymatdir."
+      }
+    ],
+    "examples": [
+      "Turli mahsulotlarga narx hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "function total(price, count = 1) { return price * count; }\nconsole.log(total(5000, 3));",
+        "explanation": "Turli mahsulotlarga narx hisoblash.",
+        "result": "15000"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Argumentlar tartibini almashtirish",
+        "solution": "Parametr nomi va tartibini tekshiring."
+      }
+    ],
+    "summary": "Yetishmagan argument undefined bo‘ladi; standart parametr bu holatda ishlaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-028",
+    "title": "Return operatori.",
+    "objective": "return tushunchasini anglash va quyidagi vaziyatda qo‘llash: Chegirmali narxni keyingi hisobga uzatish.",
+    "theory": [
+      "return funksiyani tugatib chaqiruvchiga qiymat uzatadi.",
+      "return bo‘lmasa undefined qaytadi.",
+      "Natijani boshqa hisoblashda ishlatish console.log dan farq qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "return",
+        "meaning": "return funksiyani tugatib chaqiruvchiga qiymat uzatadi."
+      }
+    ],
+    "examples": [
+      "Chegirmali narxni keyingi hisobga uzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "function discount(price) { return price * 0.9; }\nconsole.log(discount(10000) + 500);",
+        "explanation": "Chegirmali narxni keyingi hisobga uzatish.",
+        "result": "9500"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "return dan keyin yangi qatorda qiymat yozish",
+        "solution": "Qiymatni return bilan bir qatorda boshlang."
+      }
+    ],
+    "summary": "Natijani boshqa hisoblashda ishlatish console.log dan farq qiladi."
+  },
+  {
+    "lesson_id": "WEB-JS-029",
+    "title": "Function Expression.",
+    "objective": "Ifoda tushunchasini anglash va quyidagi vaziyatda qo‘llash: Hisoblash amalini o‘zgaruvchida saqlash.",
+    "theory": [
+      "Funksiya ifodasi qiymat sifatida o‘zgaruvchiga biriktirilishi yoki argument sifatida uzatilishi mumkin.",
+      "const bilan bog‘langan ifoda boshlang‘ich qiymat berilguncha ishlatilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ifoda",
+        "meaning": "Funksiya ifodasi qiymat sifatida o‘zgaruvchiga biriktirilishi yoki argument sifatida uzatilishi mumkin."
+      }
+    ],
+    "examples": [
+      "Hisoblash amalini o‘zgaruvchida saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "const square = function (n) { return n * n; };\nconsole.log(square(4));",
+        "explanation": "Hisoblash amalini o‘zgaruvchida saqlash.",
+        "result": "16"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "E’londan oldin const funksiyani chaqirish",
+        "solution": "Avval qiymatni yarating."
+      }
+    ],
+    "summary": "const bilan bog‘langan ifoda boshlang‘ich qiymat berilguncha ishlatilmaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-030",
+    "title": "Arrow Function.",
+    "objective": "Arrow tushunchasini anglash va quyidagi vaziyatda qo‘llash: Sonlarni ikki baravar qilish.",
+    "theory": [
+      "=> ixcham funksiya ifodasini yaratadi.",
+      "Bitta ifodali tanada return yashirin; blokda ochiq return kerak.",
+      "Arrow o‘z this va arguments bog‘lanishiga ega emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Arrow",
+        "meaning": "=> ixcham funksiya ifodasini yaratadi."
+      }
+    ],
+    "examples": [
+      "Sonlarni ikki baravar qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "const double = n => n * 2;\nconsole.log(double(7));",
+        "explanation": "Sonlarni ikki baravar qilish.",
+        "result": "14"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Obyekt qaytarishda figurali qavsni blok deb yozish",
+        "solution": "Obyekt ifodasini qavsga oling: () => ({ id: 1 })."
+      }
+    ],
+    "summary": "Arrow o‘z this va arguments bog‘lanishiga ega emas."
+  },
+  {
+    "lesson_id": "WEB-JS-031",
+    "title": "Global, Function va Block Scope.",
+    "objective": "Scope tushunchasini anglash va quyidagi vaziyatda qo‘llash: Vaqtinchalik chegirmani blok ichida saqlash.",
+    "theory": [
+      "Scope nom qayerda ko‘rinishini belgilaydi.",
+      "Funksiya mahalliy doira yaratadi; let va const blok doirasiga ega.",
+      "Ichki doira tashqi nomni ko‘ra oladi, aksincha emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Scope",
+        "meaning": "Scope nom qayerda ko‘rinishini belgilaydi."
+      }
+    ],
+    "examples": [
+      "Vaqtinchalik chegirmani blok ichida saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "const rate = 10;\nif (true) { const rate = 20; console.log(rate); }\nconsole.log(rate);",
+        "explanation": "Vaqtinchalik chegirmani blok ichida saqlash.",
+        "result": "20, keyin 10"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mahalliy nomni tashqarida ishlatish",
+        "solution": "Qiymatni return orqali uzating."
+      }
+    ],
+    "summary": "Ichki doira tashqi nomni ko‘ra oladi, aksincha emas."
+  },
+  {
+    "lesson_id": "WEB-JS-032",
+    "title": "Hoisting va Temporal Dead Zone.",
+    "objective": "TDZ tushunchasini anglash va quyidagi vaziyatda qo‘llash: O‘zgaruvchini ishlatishdan oldin e’lon qilish.",
+    "theory": [
+      "E’lonlar doira yaratilishida qayta ishlanadi.",
+      "var dastlab undefined bilan boshlanadi, let va const esa e’lon bajarilguncha TDZ holatida bo‘ladi.",
+      "Bu davrda murojaat ReferenceError beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "TDZ",
+        "meaning": "E’lonlar doira yaratilishida qayta ishlanadi."
+      }
+    ],
+    "examples": [
+      "O‘zgaruvchini ishlatishdan oldin e’lon qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(old);\nvar old = 3;\nconst modern = 4;\nconsole.log(modern);",
+        "explanation": "O‘zgaruvchini ishlatishdan oldin e’lon qilish.",
+        "result": "undefined, keyin 4"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "let ham var kabi undefined beradi deb o‘ylash",
+        "solution": "let va const ni avval e’lon qiling."
+      }
+    ],
+    "summary": "Bu davrda murojaat ReferenceError beradi."
+  },
+  {
+    "lesson_id": "WEB-JS-033",
+    "title": "Callback funksiyalar.",
+    "objective": "Callback tushunchasini anglash va quyidagi vaziyatda qo‘llash: Hisoblash usulini argument sifatida uzatish.",
+    "theory": [
+      "Callback boshqa funksiyaga uzatiladigan va u tomonidan chaqiriladigan funksiyadir.",
+      "U sinxron ham, asinxron ham bo‘lishi mumkin.",
+      "Array metodlari va hodisa tinglovchilari bunga misol."
+    ],
+    "key_concepts": [
+      {
+        "term": "Callback",
+        "meaning": "Callback boshqa funksiyaga uzatiladigan va u tomonidan chaqiriladigan funksiyadir."
+      }
+    ],
+    "examples": [
+      "Hisoblash usulini argument sifatida uzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "function apply(n, fn) { return fn(n); }\nconsole.log(apply(5, x => x * 3));",
+        "explanation": "Hisoblash usulini argument sifatida uzatish.",
+        "result": "15"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Callback o‘rniga chaqiruv natijasini uzatish",
+        "solution": "fn va fn() farqini ajrating."
+      }
+    ],
+    "summary": "Array metodlari va hodisa tinglovchilari bunga misol."
+  },
+  {
+    "lesson_id": "WEB-JS-034",
+    "title": "Closure tushunchasi.",
+    "objective": "Closure tushunchasini anglash va quyidagi vaziyatda qo‘llash: Har bir savat uchun alohida hisoblagich.",
+    "theory": [
+      "Funksiya yaratilgan leksik doirasidagi bog‘lanishlarni saqlab qoladi.",
+      "Tashqi funksiya tugaganidan keyin ham ichki funksiya ularga murojaat qiladi.",
+      "Mustaqil hisoblagichlar va xususiy holat yaratishda foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "Closure",
+        "meaning": "Funksiya yaratilgan leksik doirasidagi bog‘lanishlarni saqlab qoladi."
+      }
+    ],
+    "examples": [
+      "Har bir savat uchun alohida hisoblagich."
+    ],
+    "code_examples": [
+      {
+        "code": "function counter() { let n = 0; return () => ++n; }\nconst next = counter();\nconsole.log(next(), next());",
+        "explanation": "Har bir savat uchun alohida hisoblagich.",
+        "result": "1 2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har chaqiruvda counter ni qayta yaratish",
+        "solution": "Qaytgan funksiyani saqlang."
+      }
+    ],
+    "summary": "Mustaqil hisoblagichlar va xususiy holat yaratishda foydali."
+  },
+  {
+    "lesson_id": "WEB-JS-035",
+    "title": "String metodlari.",
+    "objective": "trim tushunchasini anglash va quyidagi vaziyatda qo‘llash: Qidiruv so‘rovini normallashtirish.",
+    "theory": [
+      "trim chetdagi bo‘shliklarni olib tashlaydi, includes qism matnni qidiradi, slice bo‘lak oladi, replace moslikni almashtiradi.",
+      "Metodlar asl stringni o‘zgartirmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "trim",
+        "meaning": "trim chetdagi bo‘shliklarni olib tashlaydi, includes qism matnni qidiradi, slice bo‘lak oladi, replace moslikni almashtiradi."
+      }
+    ],
+    "examples": [
+      "Qidiruv so‘rovini normallashtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const query = '  JavaScript  ';\nconsole.log(query.trim().toLowerCase().includes('script'));",
+        "explanation": "Qidiruv so‘rovini normallashtirish.",
+        "result": "true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "trim natijasini saqlamaslik",
+        "solution": "Qaytgan stringdan foydalaning."
+      }
+    ],
+    "summary": "Metodlar asl stringni o‘zgartirmaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-036",
+    "title": "Template Literals.",
+    "objective": "Interpolatsiya tushunchasini anglash va quyidagi vaziyatda qo‘llash: Narx yorlig‘ini shakllantirish.",
+    "theory": [
+      "Backtick bilan yozilgan matn ko‘p qatorli bo‘lishi va ${} orqali ifodalarni joylashtirishi mumkin.",
+      "Bu HTML yoki SQL uchun avtomatik xavfsizlashtirish emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Interpolatsiya",
+        "meaning": "Backtick bilan yozilgan matn ko‘p qatorli bo‘lishi va ${} orqali ifodalarni joylashtirishi mumkin."
+      }
+    ],
+    "examples": [
+      "Narx yorlig‘ini shakllantirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const price = 12000;\nconsole.log(`Narx: ${price} so‘m`);",
+        "explanation": "Narx yorlig‘ini shakllantirish.",
+        "result": "Narx: 12000 so‘m"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oddiy tirnoqda interpolatsiya kutish",
+        "solution": "Backtick ishlating."
+      }
+    ],
+    "summary": "Bu HTML yoki SQL uchun avtomatik xavfsizlashtirish emas."
+  },
+  {
+    "lesson_id": "WEB-JS-037",
+    "title": "Math obyekti va tasodifiy sonlar.",
+    "objective": "Math.random tushunchasini anglash va quyidagi vaziyatda qo‘llash: 1 dan 6 gacha zar natijasi.",
+    "theory": [
+      "Math statik matematik metodlarni beradi: floor pastga, ceil yuqoriga, round yaqin butunga yaxlitlaydi.",
+      "random 0 dan 1 gacha, 1 ni kiritmagan holda son beradi.",
+      "Kriptografik maqsadga mos emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Math.random",
+        "meaning": "Math statik matematik metodlarni beradi: floor pastga, ceil yuqoriga, round yaqin butunga yaxlitlaydi."
+      }
+    ],
+    "examples": [
+      "1 dan 6 gacha zar natijasi."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(Math.floor(Math.random() * 6) + 1);",
+        "explanation": "1 dan 6 gacha zar natijasi.",
+        "result": "1–6 oralig‘idagi butun son"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "random bilan maxfiy token yaratish",
+        "solution": "Xavfsizlik uchun Web Crypto ishlating."
+      }
+    ],
+    "summary": "Kriptografik maqsadga mos emas."
+  },
+  {
+    "lesson_id": "WEB-JS-038",
+    "title": "Date obyekti va vaqt bilan ishlash.",
+    "objective": "Date tushunchasini anglash va quyidagi vaziyatda qo‘llash: Dars tugagan vaqtni saqlash.",
+    "theory": [
+      "Date vaqt nuqtasini Unix epoch dan millisekundlarda saqlaydi.",
+      "Mahalliy va UTC metodlari farq qiladi.",
+      "ISO format almashish uchun, Intl.DateTimeFormat ko‘rsatish uchun qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "Date",
+        "meaning": "Date vaqt nuqtasini Unix epoch dan millisekundlarda saqlaydi."
+      }
+    ],
+    "examples": [
+      "Dars tugagan vaqtni saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "const date = new Date('2026-01-01T00:00:00Z');\nconsole.log(date.toISOString());",
+        "explanation": "Dars tugagan vaqtni saqlash.",
+        "result": "2026-01-01T00:00:00.000Z"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oy indeksini 1 dan boshlash",
+        "solution": "Sonli konstruktor oy indeksini 0 dan oladi."
+      }
+    ],
+    "summary": "ISO format almashish uchun, Intl.DateTimeFormat ko‘rsatish uchun qulay."
+  },
+  {
+    "lesson_id": "WEB-JS-039",
+    "title": "Array — massivlar.",
+    "objective": "Array tushunchasini anglash va quyidagi vaziyatda qo‘llash: Kurs nomlari ro‘yxati.",
+    "theory": [
+      "Massiv tartiblangan qiymatlar to‘plami, indekslar noldan boshlanadi.",
+      "length uzunlikni bildiradi.",
+      "Turli turlarni saqlashi mumkin, lekin bir xil shakldagi ma’lumotlar bilan ishlash osonroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "Array",
+        "meaning": "Massiv tartiblangan qiymatlar to‘plami, indekslar noldan boshlanadi."
+      }
+    ],
+    "examples": [
+      "Kurs nomlari ro‘yxati."
+    ],
+    "code_examples": [
+      {
+        "code": "const courses = ['HTML', 'CSS', 'JS'];\nconsole.log(courses[1], courses.length);",
+        "explanation": "Kurs nomlari ro‘yxati.",
+        "result": "CSS 3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oxirgi indeksni length deb olish",
+        "solution": "length - 1 ishlating."
+      }
+    ],
+    "summary": "Turli turlarni saqlashi mumkin, lekin bir xil shakldagi ma’lumotlar bilan ishlash osonroq."
+  },
+  {
+    "lesson_id": "WEB-JS-040",
+    "title": "Push, pop, shift va unshift.",
+    "objective": "Mutatsiya tushunchasini anglash va quyidagi vaziyatda qo‘llash: Navbatga yangi talabani qo‘shish.",
+    "theory": [
+      "push oxiriga, unshift boshiga element qo‘shadi; pop oxiridan, shift boshidan olib tashlaydi.",
+      "Barchasi asl massivni o‘zgartiradi.",
+      "push va unshift yangi uzunlikni qaytaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mutatsiya",
+        "meaning": "push oxiriga, unshift boshiga element qo‘shadi; pop oxiridan, shift boshidan olib tashlaydi."
+      }
+    ],
+    "examples": [
+      "Navbatga yangi talabani qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "const queue = ['Ali'];\nqueue.push('Vali');\nconsole.log(queue.shift(), queue);",
+        "explanation": "Navbatga yangi talabani qo‘shish.",
+        "result": "Ali va ['Vali']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "push natijasini massiv deb olish",
+        "solution": "push son qaytarishini unutmang."
+      }
+    ],
+    "summary": "push va unshift yangi uzunlikni qaytaradi."
+  },
+  {
+    "lesson_id": "WEB-JS-041",
+    "title": "Slice, splice va concat.",
+    "objective": "slice tushunchasini anglash va quyidagi vaziyatda qo‘llash: Ro‘yxatning birinchi sahifasini olish.",
+    "theory": [
+      "slice chegaraning oxirini kiritmasdan yangi massiv oladi.",
+      "splice asl massivdan elementlarni olib tashlaydi yoki qo‘shadi.",
+      "concat yangi birlashtirilgan massiv qaytaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "slice",
+        "meaning": "slice chegaraning oxirini kiritmasdan yangi massiv oladi."
+      }
+    ],
+    "examples": [
+      "Ro‘yxatning birinchi sahifasini olish."
+    ],
+    "code_examples": [
+      {
+        "code": "const a = [1, 2, 3];\nconsole.log(a.slice(0, 2));\na.splice(1, 1, 9);\nconsole.log(a.concat(4));",
+        "explanation": "Ro‘yxatning birinchi sahifasini olish.",
+        "result": "[1,2] va [1,9,3,4]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "slice va splice ni adashtirish",
+        "solution": "Asl massivni saqlash uchun slice tanlang."
+      }
+    ],
+    "summary": "concat yangi birlashtirilgan massiv qaytaradi."
+  },
+  {
+    "lesson_id": "WEB-JS-042",
+    "title": "ForEach metodi.",
+    "objective": "forEach tushunchasini anglash va quyidagi vaziyatda qo‘llash: Har bir kurs nomini chiqarish.",
+    "theory": [
+      "forEach mavjud elementlar uchun callback chaqiradi.",
+      "Callback qiymat, indeks va massivni olishi mumkin.",
+      "Metod undefined qaytaradi va oddiy break bilan to‘xtatilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "forEach",
+        "meaning": "forEach mavjud elementlar uchun callback chaqiradi."
+      }
+    ],
+    "examples": [
+      "Har bir kurs nomini chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "['HTML', 'CSS'].forEach((name, i) => console.log(i, name));",
+        "explanation": "Har bir kurs nomini chiqarish.",
+        "result": "0 HTML; 1 CSS"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "forEach dan yangi massiv kutish",
+        "solution": "Transformatsiya uchun map ishlating."
+      }
+    ],
+    "summary": "Metod undefined qaytaradi va oddiy break bilan to‘xtatilmaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-043",
+    "title": "Map metodi.",
+    "objective": "map tushunchasini anglash va quyidagi vaziyatda qo‘llash: Narxlarni chegirmali qiymatga aylantirish.",
+    "theory": [
+      "map har elementni callback orqali yangi qiymatga aylantiradi va yangi massiv qaytaradi.",
+      "Asl massivni o‘zi o‘zgartirmaydi, ammo callback mutatsiya qilishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "map",
+        "meaning": "map har elementni callback orqali yangi qiymatga aylantiradi va yangi massiv qaytaradi."
+      }
+    ],
+    "examples": [
+      "Narxlarni chegirmali qiymatga aylantirish."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log([100, 200].map(price => price * 0.9));",
+        "explanation": "Narxlarni chegirmali qiymatga aylantirish.",
+        "result": "[90,180]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Blokli callbackda return unutish",
+        "solution": "Natijani ochiq return qiling."
+      }
+    ],
+    "summary": "Asl massivni o‘zi o‘zgartirmaydi, ammo callback mutatsiya qilishi mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-044",
+    "title": "Filter metodi.",
+    "objective": "filter tushunchasini anglash va quyidagi vaziyatda qo‘llash: Tugallangan vazifalarni tanlash.",
+    "theory": [
+      "filter callback truthy qaytargan elementlarni yangi massivga yig‘adi.",
+      "Elementlarning o‘zi o‘zgarmaydi va moslik bo‘lmasa bo‘sh massiv qaytadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "filter",
+        "meaning": "filter callback truthy qaytargan elementlarni yangi massivga yig‘adi."
+      }
+    ],
+    "examples": [
+      "Tugallangan vazifalarni tanlash."
+    ],
+    "code_examples": [
+      {
+        "code": "const tasks = [{done:true}, {done:false}];\nconsole.log(tasks.filter(t => t.done).length);",
+        "explanation": "Tugallangan vazifalarni tanlash.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "filter natijasini bitta obyekt deb olish",
+        "solution": "Birinchi moslik uchun find ishlating."
+      }
+    ],
+    "summary": "Elementlarning o‘zi o‘zgarmaydi va moslik bo‘lmasa bo‘sh massiv qaytadi."
+  },
+  {
+    "lesson_id": "WEB-JS-045",
+    "title": "Find, some va every metodlari.",
+    "objective": "Predikat tushunchasini anglash va quyidagi vaziyatda qo‘llash: Kurs mavjudligi va ballarni tekshirish.",
+    "theory": [
+      "find birinchi mos elementni yoki undefined qaytaradi.",
+      "some kamida bitta, every barcha elementlar mosligini tekshiradi.",
+      "Bo‘sh massivda some false, every true."
+    ],
+    "key_concepts": [
+      {
+        "term": "Predikat",
+        "meaning": "find birinchi mos elementni yoki undefined qaytaradi."
+      }
+    ],
+    "examples": [
+      "Kurs mavjudligi va ballarni tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const a = [60, 80, 90];\nconsole.log(a.find(n => n > 70), a.some(n => n < 70), a.every(n => n >= 60));",
+        "explanation": "Kurs mavjudligi va ballarni tekshirish.",
+        "result": "80 true true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "find indeks qaytaradi deb o‘ylash",
+        "solution": "Indeks uchun findIndex ishlating."
+      }
+    ],
+    "summary": "Bo‘sh massivda some false, every true."
+  },
+  {
+    "lesson_id": "WEB-JS-046",
+    "title": "Reduce metodi.",
+    "objective": "Accumulator tushunchasini anglash va quyidagi vaziyatda qo‘llash: Savat jami narxini hisoblash.",
+    "theory": [
+      "reduce callback orqali yig‘ilgan natijani keyingi element bilan birlashtiradi.",
+      "Boshlang‘ich qiymat natija turini belgilashga va bo‘sh massivni xavfsiz ishlashga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Accumulator",
+        "meaning": "reduce callback orqali yig‘ilgan natijani keyingi element bilan birlashtiradi."
+      }
+    ],
+    "examples": [
+      "Savat jami narxini hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log([100, 200, 300].reduce((sum, n) => sum + n, 0));",
+        "explanation": "Savat jami narxini hisoblash.",
+        "result": "600"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Boshlang‘ich qiymatni bermaslik",
+        "solution": "Yig‘indi uchun 0 kabi mos qiymat bering."
+      }
+    ],
+    "summary": "Boshlang‘ich qiymat natija turini belgilashga va bo‘sh massivni xavfsiz ishlashga yordam beradi."
+  },
+  {
+    "lesson_id": "WEB-JS-047",
+    "title": "Sort va massivlarni tartiblash.",
+    "objective": "Comparator tushunchasini anglash va quyidagi vaziyatda qo‘llash: Ballarni kamayish tartibida chiqarish.",
+    "theory": [
+      "sort asl massivni tartiblaydi.",
+      "Standart tartib stringga aylantirilgan qiymatlar asosida; sonlar uchun comparator manfiy, nol yoki musbat natija beradi.",
+      "Nusxa orqali mutatsiyadan qochish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Comparator",
+        "meaning": "sort asl massivni tartiblaydi."
+      }
+    ],
+    "examples": [
+      "Ballarni kamayish tartibida chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "const scores = [2, 100, 10];\nconsole.log([...scores].sort((a, b) => b - a));",
+        "explanation": "Ballarni kamayish tartibida chiqarish.",
+        "result": "[100,10,2]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sonlarni comparator siz tartiblash",
+        "solution": "a - b yoki b - a ishlating."
+      }
+    ],
+    "summary": "Nusxa orqali mutatsiyadan qochish mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-048",
+    "title": "Object — obyektlar.",
+    "objective": "Property tushunchasini anglash va quyidagi vaziyatda qo‘llash: Talaba profilini ifodalash.",
+    "theory": [
+      "Obyekt kalit va qiymat juftliklarini saqlaydi.",
+      "Nuqta yoki kvadrat qavs orqali xususiyatga murojaat qilinadi.",
+      "Dinamik kalit uchun kvadrat qavs kerak.",
+      "Obyektlar havola orqali uzatiladigan qiymatlardir."
+    ],
+    "key_concepts": [
+      {
+        "term": "Property",
+        "meaning": "Obyekt kalit va qiymat juftliklarini saqlaydi."
+      }
+    ],
+    "examples": [
+      "Talaba profilini ifodalash."
+    ],
+    "code_examples": [
+      {
+        "code": "const student = { name: 'Ali', score: 80 };\nconst key = 'score';\nconsole.log(student.name, student[key]);",
+        "explanation": "Talaba profilini ifodalash.",
+        "result": "Ali 80"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Dinamik kalitni student.key deb yozish",
+        "solution": "student[key] ishlating."
+      }
+    ],
+    "summary": "Obyektlar havola orqali uzatiladigan qiymatlardir."
+  },
+  {
+    "lesson_id": "WEB-JS-049",
+    "title": "Obyekt metodlari va this kalit so‘zi.",
+    "objective": "this tushunchasini anglash va quyidagi vaziyatda qo‘llash: Profil nomini metod orqali chiqarish.",
+    "theory": [
+      "Metod obyekt xususiyati sifatidagi funksiyadir.",
+      "Oddiy funksiyada this chaqiruv usuliga bog‘liq; obj.method() da obj bo‘ladi.",
+      "Arrow this ni tashqi doiradan oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "this",
+        "meaning": "Metod obyekt xususiyati sifatidagi funksiyadir."
+      }
+    ],
+    "examples": [
+      "Profil nomini metod orqali chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "const user = { name: 'Ali', greet() { return this.name; } };\nconsole.log(user.greet());",
+        "explanation": "Profil nomini metod orqali chiqarish.",
+        "result": "Ali"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Metodni ajratib chaqirganda this saqlanadi deb o‘ylash",
+        "solution": "bind yoki wrapper ishlating."
+      }
+    ],
+    "summary": "Arrow this ni tashqi doiradan oladi."
+  },
+  {
+    "lesson_id": "WEB-JS-050",
+    "title": "Destructuring.",
+    "objective": "Destructuring tushunchasini anglash va quyidagi vaziyatda qo‘llash: API javobidan ism va ballni olish.",
+    "theory": [
+      "Massivdan pozitsiya, obyektdan kalit bo‘yicha qiymat ajratish sintaksisi.",
+      "Standart qiymat faqat undefined bo‘lganda ishlaydi.",
+      "Obyekt kalitini boshqa nomga bog‘lash mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Destructuring",
+        "meaning": "Massivdan pozitsiya, obyektdan kalit bo‘yicha qiymat ajratish sintaksisi."
+      }
+    ],
+    "examples": [
+      "API javobidan ism va ballni olish."
+    ],
+    "code_examples": [
+      {
+        "code": "const { name, score = 0 } = { name: 'Ali' };\nconsole.log(name, score);",
+        "explanation": "API javobidan ism va ballni olish.",
+        "result": "Ali 0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "null uchun standart qiymat ishlaydi deb kutish",
+        "solution": "Nullish qiymat uchun ?? ishlating."
+      }
+    ],
+    "summary": "Obyekt kalitini boshqa nomga bog‘lash mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-051",
+    "title": "Spread va Rest operatorlari.",
+    "objective": "Spread tushunchasini anglash va quyidagi vaziyatda qo‘llash: Massivni mutatsiyasiz kengaytirish.",
+    "theory": [
+      "..",
+      "spread sifatida iterable qiymatlarni yoyadi yoki obyekt xususiyatlarini nusxalaydi.",
+      "Rest qolgan argument yoki elementlarni yig‘adi.",
+      "Spread nusxasi sayoz bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Spread",
+        "meaning": ".."
+      }
+    ],
+    "examples": [
+      "Massivni mutatsiyasiz kengaytirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const a = [1, 2];\nconst sum = (...nums) => nums.reduce((s, n) => s + n, 0);\nconsole.log(sum(...a, 3));",
+        "explanation": "Massivni mutatsiyasiz kengaytirish.",
+        "result": "6"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Spread chuqur nusxa yaratadi deb o‘ylash",
+        "solution": "Ichki obyektlar uchun mos nusxalash usulini tanlang."
+      }
+    ],
+    "summary": "Spread nusxasi sayoz bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-JS-052",
+    "title": "Set va Map ma’lumotlar to‘plamlari.",
+    "objective": "Set tushunchasini anglash va quyidagi vaziyatda qo‘llash: Takroriy kurs IDlarini olib tashlash.",
+    "theory": [
+      "Set noyob qiymatlarni saqlaydi, Map esa istalgan turdagi kalit bilan qiymat bog‘laydi.",
+      "size elementlar sonini beradi.",
+      "Obyekt kalitlari havola bo‘yicha solishtiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Set",
+        "meaning": "Set noyob qiymatlarni saqlaydi, Map esa istalgan turdagi kalit bilan qiymat bog‘laydi."
+      }
+    ],
+    "examples": [
+      "Takroriy kurs IDlarini olib tashlash."
+    ],
+    "code_examples": [
+      {
+        "code": "const ids = new Set([1, 1, 2]);\nconst names = new Map([[1, 'HTML']]);\nconsole.log(ids.size, names.get(1));",
+        "explanation": "Takroriy kurs IDlarini olib tashlash.",
+        "result": "2 HTML"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Map qiymatini map[key] orqali yozish",
+        "solution": "set va get metodlaridan foydalaning."
+      }
+    ],
+    "summary": "Obyekt kalitlari havola bo‘yicha solishtiriladi."
+  },
+  {
+    "lesson_id": "WEB-JS-053",
+    "title": "DOM nima va qanday ishlaydi?",
+    "objective": "DOM tushunchasini anglash va quyidagi vaziyatda qo‘llash: Sahifa sarlavhasini dinamik yangilash.",
+    "theory": [
+      "Brauzer HTML hujjatini tugunlardan tashkil topgan daraxtga aylantiradi.",
+      "document orqali daraxtga murojaat qilinadi.",
+      "DOM o‘zgarsa brauzer kerakli ko‘rinishni yangilaydi; DOM JavaScript tilining o‘zi emas, brauzer API hisoblanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "DOM",
+        "meaning": "Brauzer HTML hujjatini tugunlardan tashkil topgan daraxtga aylantiradi."
+      }
+    ],
+    "examples": [
+      "Sahifa sarlavhasini dinamik yangilash."
+    ],
+    "code_examples": [
+      {
+        "code": "document.title = 'SAIKO EDU';",
+        "explanation": "Sahifa sarlavhasini dinamik yangilash.",
+        "result": "Brauzer varag‘i sarlavhasi o‘zgaradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "DOM va HTML manba faylini bir xil deb bilish",
+        "solution": "DOM o‘zgarishi diskdagi HTML faylni o‘zgartirmaydi."
+      }
+    ],
+    "summary": "DOM o‘zgarsa brauzer kerakli ko‘rinishni yangilaydi; DOM JavaScript tilining o‘zi emas, brauzer API hisoblanadi."
+  },
+  {
+    "lesson_id": "WEB-JS-054",
+    "title": "HTML elementlarini tanlash.",
+    "objective": "Selector tushunchasini anglash va quyidagi vaziyatda qo‘llash: Sahifadagi birinchi sarlavhani topish.",
+    "theory": [
+      "querySelector birinchi mos elementni yoki null qaytaradi.",
+      "querySelectorAll statik NodeList beradi.",
+      "getElementById ID orqali tanlaydi.",
+      "CSS selektorlar murakkab tanlashga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Selector",
+        "meaning": "querySelector birinchi mos elementni yoki null qaytaradi."
+      }
+    ],
+    "examples": [
+      "Sahifadagi birinchi sarlavhani topish."
+    ],
+    "code_examples": [
+      {
+        "code": "const heading = document.querySelector('h1');\nconsole.log(heading?.textContent);",
+        "explanation": "Sahifadagi birinchi sarlavhani topish.",
+        "result": "Sarlavha matni yoki undefined"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Topilmagan elementga murojaat qilish",
+        "solution": "null holatini tekshiring."
+      }
+    ],
+    "summary": "CSS selektorlar murakkab tanlashga yordam beradi."
+  },
+  {
+    "lesson_id": "WEB-JS-055",
+    "title": "TextContent, innerHTML va xavfsiz matn chiqarish.",
+    "objective": "textContent tushunchasini anglash va quyidagi vaziyatda qo‘llash: Foydalanuvchi yozgan izohni matn sifatida ko‘rsatish.",
+    "theory": [
+      "textContent qiymatni oddiy matn sifatida joylashtiradi.",
+      "innerHTML stringni HTML sifatida tahlil qiladi va ishonchsiz ma’lumot bilan XSS xavfini tug‘diradi.",
+      "Elementlar yaratish uchun DOM metodlari xavfsizroq tanlovdir."
+    ],
+    "key_concepts": [
+      {
+        "term": "textContent",
+        "meaning": "textContent qiymatni oddiy matn sifatida joylashtiradi."
+      }
+    ],
+    "examples": [
+      "Foydalanuvchi yozgan izohni matn sifatida ko‘rsatish."
+    ],
+    "code_examples": [
+      {
+        "code": "const p = document.createElement('p');\np.textContent = '<b>Salom</b>';\ndocument.body.append(p);",
+        "explanation": "Foydalanuvchi yozgan izohni matn sifatida ko‘rsatish.",
+        "result": "Teglar matn sifatida ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Input qiymatini innerHTML ga berish",
+        "solution": "textContent ishlating."
+      }
+    ],
+    "summary": "Elementlar yaratish uchun DOM metodlari xavfsizroq tanlovdir."
+  },
+  {
+    "lesson_id": "WEB-JS-056",
+    "title": "Element atributlari, classList va style.",
+    "objective": "classList tushunchasini anglash va quyidagi vaziyatda qo‘llash: Faol holat klassini qo‘shish.",
+    "theory": [
+      "getAttribute va setAttribute HTML atributlarini boshqaradi.",
+      "classList add, remove, toggle orqali CSS klasslarini o‘zgartiradi.",
+      "style inline CSS qiymatlarini boshqaradi; murakkab dizayn uchun klasslar qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "classList",
+        "meaning": "getAttribute va setAttribute HTML atributlarini boshqaradi."
+      }
+    ],
+    "examples": [
+      "Faol holat klassini qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "const el = document.createElement('div');\nel.classList.add('active');\nel.setAttribute('title', 'Faol');\nconsole.log(el.className);",
+        "explanation": "Faol holat klassini qo‘shish.",
+        "result": "active"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "className bilan barcha klasslarni o‘chirib yuborish",
+        "solution": "classList.add ishlating."
+      }
+    ],
+    "summary": "style inline CSS qiymatlarini boshqaradi; murakkab dizayn uchun klasslar qulay."
+  },
+  {
+    "lesson_id": "WEB-JS-057",
+    "title": "Element yaratish, qo‘shish va o‘chirish.",
+    "objective": "createElement tushunchasini anglash va quyidagi vaziyatda qo‘llash: Vazifa ro‘yxatiga yangi band qo‘shish.",
+    "theory": [
+      "createElement xotirada element yaratadi, append uni daraxtga qo‘shadi, remove daraxtdan ajratadi.",
+      "Mavjud tugunni boshqa joyga append qilish uni ko‘chiradi, nusxalamaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "createElement",
+        "meaning": "createElement xotirada element yaratadi, append uni daraxtga qo‘shadi, remove daraxtdan ajratadi."
+      }
+    ],
+    "examples": [
+      "Vazifa ro‘yxatiga yangi band qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "const li = document.createElement('li');\nli.textContent = 'JS o‘rganish';\nconst ul = document.createElement('ul');\nul.append(li);\ndocument.body.append(ul);",
+        "explanation": "Vazifa ro‘yxatiga yangi band qo‘shish.",
+        "result": "Sahifada bitta ro‘yxat bandi paydo bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Element yaratib append qilmaslik",
+        "solution": "Uni kerakli ota elementga qo‘shing."
+      }
+    ],
+    "summary": "Mavjud tugunni boshqa joyga append qilish uni ko‘chiradi, nusxalamaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-058",
+    "title": "Event Listener va hodisalar.",
+    "objective": "Event tushunchasini anglash va quyidagi vaziyatda qo‘llash: Tugma bosilganda hisoblagichni oshirish.",
+    "theory": [
+      "addEventListener hodisa yuz berganda callback chaqiradi.",
+      "Event obyekti hodisa tafsilotlarini beradi.",
+      "Bir elementda bir nechta tinglovchi bo‘lishi mumkin; removeEventListener uchun bir xil funksiya havolasi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Event",
+        "meaning": "addEventListener hodisa yuz berganda callback chaqiradi."
+      }
+    ],
+    "examples": [
+      "Tugma bosilganda hisoblagichni oshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const button = document.createElement('button');\nlet count = 0;\nbutton.textContent = '0';\nbutton.addEventListener('click', () => { button.textContent = String(++count); });\ndocument.body.append(button);",
+        "explanation": "Tugma bosilganda hisoblagichni oshirish.",
+        "result": "Har bosishda son oshadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Callbackni ro‘yxatga olishda chaqirib yuborish",
+        "solution": "Funksiya havolasini uzating."
+      }
+    ],
+    "summary": "Bir elementda bir nechta tinglovchi bo‘lishi mumkin; removeEventListener uchun bir xil funksiya havolasi kerak."
+  },
+  {
+    "lesson_id": "WEB-JS-059",
+    "title": "Event Bubbling va Event Delegation.",
+    "objective": "Delegation tushunchasini anglash va quyidagi vaziyatda qo‘llash: Ro‘yxat tugmalarini bitta tinglovchi orqali boshqarish.",
+    "theory": [
+      "Ko‘plab hodisalar nishondan ota elementlar tomon tarqaladi.",
+      "target boshlang‘ich nishon, currentTarget tinglovchi o‘rnatilgan elementdir.",
+      "Delegation ota elementda bitta tinglovchi bilan dinamik bolalarni boshqaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Delegation",
+        "meaning": "Ko‘plab hodisalar nishondan ota elementlar tomon tarqaladi."
+      }
+    ],
+    "examples": [
+      "Ro‘yxat tugmalarini bitta tinglovchi orqali boshqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "const list = document.createElement('div');\nconst b = document.createElement('button');\nb.textContent = 'Tanla';\nlist.append(b);\nlist.addEventListener('click', e => { if (e.target.closest('button')) console.log('Tanlandi'); });\ndocument.body.append(list);",
+        "explanation": "Ro‘yxat tugmalarini bitta tinglovchi orqali boshqarish.",
+        "result": "Tugma bosilganda Tanlandi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "target va currentTarget ni adashtirish",
+        "solution": "Nishon uchun target ishlating."
+      }
+    ],
+    "summary": "Delegation ota elementda bitta tinglovchi bilan dinamik bolalarni boshqaradi."
+  },
+  {
+    "lesson_id": "WEB-JS-060",
+    "title": "Input, submit va forma validatsiyasi.",
+    "objective": "Validatsiya tushunchasini anglash va quyidagi vaziyatda qo‘llash: Bo‘sh vazifa nomini qabul qilmaslik.",
+    "theory": [
+      "input hodisasi qiymat o‘zgarganda, submit forma yuborilganda ishlaydi.",
+      "preventDefault standart yuborishni to‘xtatadi.",
+      "HTML constraint validation foydalanuvchiga yordam beradi, ammo server tekshiruvi ham zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "Validatsiya",
+        "meaning": "input hodisasi qiymat o‘zgarganda, submit forma yuborilganda ishlaydi."
+      }
+    ],
+    "examples": [
+      "Bo‘sh vazifa nomini qabul qilmaslik."
+    ],
+    "code_examples": [
+      {
+        "code": "const form = document.createElement('form');\nconst input = document.createElement('input');\ninput.required = true;\nconst button = document.createElement('button');\nbutton.textContent = 'Saqlash';\nform.append(input, button);\nform.addEventListener('submit', e => { e.preventDefault(); if (input.value.trim()) console.log(input.value.trim()); });\ndocument.body.append(form);",
+        "explanation": "Bo‘sh vazifa nomini qabul qilmaslik.",
+        "result": "Bo‘sh bo‘lmagan matn konsolga chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat mijoz validatsiyasiga ishonish",
+        "solution": "Serverda ham tekshiring."
+      }
+    ],
+    "summary": "HTML constraint validation foydalanuvchiga yordam beradi, ammo server tekshiruvi ham zarur."
+  },
+  {
+    "lesson_id": "WEB-JS-061",
+    "title": "SetTimeout va setInterval.",
+    "objective": "Timer tushunchasini anglash va quyidagi vaziyatda qo‘llash: Xabarni bir soniyadan keyin chiqarish.",
+    "theory": [
+      "setTimeout callbackni kamida berilgan kechikishdan keyin rejalaydi.",
+      "setInterval takroriy chaqiruvlarni rejalaydi.",
+      "Vaqt aniq kafolatlanmaydi; clearTimeout va clearInterval bekor qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Timer",
+        "meaning": "setTimeout callbackni kamida berilgan kechikishdan keyin rejalaydi."
+      }
+    ],
+    "examples": [
+      "Xabarni bir soniyadan keyin chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "setTimeout(() => console.log('Tayyor'), 1000);",
+        "explanation": "Xabarni bir soniyadan keyin chiqarish.",
+        "result": "Taxminan bir soniyadan keyin Tayyor chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Timer aniq vaqtda ishlaydi deb kutish",
+        "solution": "O‘tgan vaqtni alohida o‘lchang."
+      }
+    ],
+    "summary": "Vaqt aniq kafolatlanmaydi; clearTimeout va clearInterval bekor qiladi."
+  },
+  {
+    "lesson_id": "WEB-JS-062",
+    "title": "LocalStorage va SessionStorage.",
+    "objective": "Storage tushunchasini anglash va quyidagi vaziyatda qo‘llash: Dizayn rejimini saqlash.",
+    "theory": [
+      "Web Storage string kalit va qiymatlarni origin bo‘yicha saqlaydi.",
+      "localStorage odatda sessiyalar orasida qoladi, sessionStorage varaq sessiyasiga bog‘liq.",
+      "Saqlash sinxron va kvota bilan cheklangan; maxfiy tokenlar uchun mos emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Storage",
+        "meaning": "Web Storage string kalit va qiymatlarni origin bo‘yicha saqlaydi."
+      }
+    ],
+    "examples": [
+      "Dizayn rejimini saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "localStorage.setItem('theme', 'dark');\nconsole.log(localStorage.getItem('theme'));",
+        "explanation": "Dizayn rejimini saqlash.",
+        "result": "dark"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Obyektni bevosita saqlash",
+        "solution": "JSON.stringify va JSON.parse ishlating."
+      }
+    ],
+    "summary": "Saqlash sinxron va kvota bilan cheklangan; maxfiy tokenlar uchun mos emas."
+  },
+  {
+    "lesson_id": "WEB-JS-063",
+    "title": "JSON ma’lumotlar formati.",
+    "objective": "JSON tushunchasini anglash va quyidagi vaziyatda qo‘llash: Vazifalar ro‘yxatini saqlash uchun matnga aylantirish.",
+    "theory": [
+      "JSON matnli almashish formati bo‘lib obyekt, massiv, string, son, boolean va null ni ifodalaydi.",
+      "Kalitlar ikki tirnoqda yoziladi.",
+      "stringify serializatsiya, parse tahlil qiladi; funksiya va undefined to‘liq saqlanmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "JSON",
+        "meaning": "JSON matnli almashish formati bo‘lib obyekt, massiv, string, son, boolean va null ni ifodalaydi."
+      }
+    ],
+    "examples": [
+      "Vazifalar ro‘yxatini saqlash uchun matnga aylantirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const text = JSON.stringify([{ id: 1, done: false }]);\nconsole.log(JSON.parse(text)[0].done);",
+        "explanation": "Vazifalar ro‘yxatini saqlash uchun matnga aylantirish.",
+        "result": "false"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri JSON ni parse qilish",
+        "solution": "try catch bilan xatoni boshqaring."
+      }
+    ],
+    "summary": "stringify serializatsiya, parse tahlil qiladi; funksiya va undefined to‘liq saqlanmaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-064",
+    "title": "Error Handling — try, catch va finally.",
+    "objective": "Exception tushunchasini anglash va quyidagi vaziyatda qo‘llash: Buzilgan JSON dan xavfsiz tiklanish.",
+    "theory": [
+      "try ichidagi istisno catch ga uzatiladi.",
+      "finally odatda muvaffaqiyat yoki xatodan qat’i nazar bajariladi.",
+      "throw orqali Error yaratish mumkin.",
+      "Asinxron rad etilishni ushlash uchun promise ni await qilish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Exception",
+        "meaning": "try ichidagi istisno catch ga uzatiladi."
+      }
+    ],
+    "examples": [
+      "Buzilgan JSON dan xavfsiz tiklanish."
+    ],
+    "code_examples": [
+      {
+        "code": "try { JSON.parse('x'); } catch (error) { console.log(error.name); } finally { console.log('Tugadi'); }",
+        "explanation": "Buzilgan JSON dan xavfsiz tiklanish.",
+        "result": "SyntaxError, keyin Tugadi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Xatoni jim yutib yuborish",
+        "solution": "Xatoni qayd eting va foydalanuvchiga mos xabar bering."
+      }
+    ],
+    "summary": "Asinxron rad etilishni ushlash uchun promise ni await qilish kerak."
+  },
+  {
+    "lesson_id": "WEB-JS-065",
+    "title": "Asinxron dasturlash va Event Loop.",
+    "objective": "Microtask tushunchasini anglash va quyidagi vaziyatda qo‘llash: Bajarilish tartibini kuzatish.",
+    "theory": [
+      "Sinxron kod call stack da bajariladi.",
+      "Muhit timer va I/O ishlarini rejalaydi; stack bo‘shagach navbatdagi ishlar bajariladi.",
+      "Promise reaksiyalari microtask bo‘lib, odatda keyingi timer taskidan oldin ishlaydi.",
+      "Og‘ir sinxron kod interfeysni bloklaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Microtask",
+        "meaning": "Sinxron kod call stack da bajariladi."
+      }
+    ],
+    "examples": [
+      "Bajarilish tartibini kuzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+        "explanation": "Bajarilish tartibini kuzatish.",
+        "result": "A D C B"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "0 ms timer darhol bajariladi deb kutish",
+        "solution": "Navbat va stack tartibini hisobga oling."
+      }
+    ],
+    "summary": "Og‘ir sinxron kod interfeysni bloklaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-066",
+    "title": "Promise.",
+    "objective": "Promise tushunchasini anglash va quyidagi vaziyatda qo‘llash: Asinxron natijani ketma-ket o‘zgartirish.",
+    "theory": [
+      "Promise kelajakdagi natijani ifodalaydi: pending, fulfilled yoki rejected.",
+      "then natijani, catch rad etilishni, finally yakuniy tozalashni boshqaradi.",
+      "then yangi promise qaytaradi, zanjirda qiymat qaytarish muhim."
+    ],
+    "key_concepts": [
+      {
+        "term": "Promise",
+        "meaning": "Promise kelajakdagi natijani ifodalaydi: pending, fulfilled yoki rejected."
+      }
+    ],
+    "examples": [
+      "Asinxron natijani ketma-ket o‘zgartirish."
+    ],
+    "code_examples": [
+      {
+        "code": "Promise.resolve(5).then(n => n * 2).then(console.log).catch(console.error);",
+        "explanation": "Asinxron natijani ketma-ket o‘zgartirish.",
+        "result": "10"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "then ichida promise ni qaytarmaslik",
+        "solution": "Zanjir kutishi uchun return yozing."
+      }
+    ],
+    "summary": "then yangi promise qaytaradi, zanjirda qiymat qaytarish muhim."
+  },
+  {
+    "lesson_id": "WEB-JS-067",
+    "title": "Async va Await.",
+    "objective": "await tushunchasini anglash va quyidagi vaziyatda qo‘llash: Asinxron hisob natijasini olish.",
+    "theory": [
+      "async funksiya doim promise qaytaradi.",
+      "await promise natijasini kutib faqat shu asinxron funksiya davomiyligini to‘xtatadi, butun oqimni emas.",
+      "Mustaqil ishlarni Promise.all bilan birga kutish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "await",
+        "meaning": "async funksiya doim promise qaytaradi."
+      }
+    ],
+    "examples": [
+      "Asinxron hisob natijasini olish."
+    ],
+    "code_examples": [
+      {
+        "code": "async function run() { const n = await Promise.resolve(7); return n * 2; }\nrun().then(console.log);",
+        "explanation": "Asinxron hisob natijasini olish.",
+        "result": "14"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "async natijasini oddiy son deb ishlatish",
+        "solution": "await yoki then orqali oling."
+      }
+    ],
+    "summary": "Mustaqil ishlarni Promise.all bilan birga kutish mumkin."
+  },
+  {
+    "lesson_id": "WEB-JS-068",
+    "title": "Fetch API va HTTP so‘rovlari.",
+    "objective": "fetch tushunchasini anglash va quyidagi vaziyatda qo‘llash: Ochiq API dan yozuv olish.",
+    "theory": [
+      "fetch HTTP so‘rovi yuborib Response promise qaytaradi.",
+      "HTTP 404 yoki 500 odatda promise ni rad etmaydi, response.ok tekshiriladi.",
+      "json tanani asinxron tahlil qiladi.",
+      "CORS brauzerda boshqa origin so‘rovlarini cheklaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "fetch",
+        "meaning": "fetch HTTP so‘rovi yuborib Response promise qaytaradi."
+      }
+    ],
+    "examples": [
+      "Ochiq API dan yozuv olish."
+    ],
+    "code_examples": [
+      {
+        "code": "async function load() { const r = await fetch('https://jsonplaceholder.typicode.com/posts/1'); if (!r.ok) throw new Error(`HTTP ${r.status}`); const data = await r.json(); console.log(data.id); }\nload().catch(console.error);",
+        "explanation": "Ochiq API dan yozuv olish.",
+        "result": "Tarmoq va API ishlasa 1 chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "HTTP xatosini catch avtomatik ushlaydi deb kutish",
+        "solution": "response.ok ni tekshiring."
+      }
+    ],
+    "summary": "CORS brauzerda boshqa origin so‘rovlarini cheklaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-069",
+    "title": "REST API bilan ishlash.",
+    "objective": "Resource tushunchasini anglash va quyidagi vaziyatda qo‘llash: Sinov API siga yangi yozuv yuborish.",
+    "theory": [
+      "REST uslubida resurslar URL orqali ifodalanadi.",
+      "GET o‘qish, POST yaratish, PUT almashtirish, PATCH qisman yangilash, DELETE o‘chirish uchun keng ishlatiladi.",
+      "Status kodlari va server shartnomasi natijani belgilaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Resource",
+        "meaning": "REST uslubida resurslar URL orqali ifodalanadi."
+      }
+    ],
+    "examples": [
+      "Sinov API siga yangi yozuv yuborish."
+    ],
+    "code_examples": [
+      {
+        "code": "fetch('https://jsonplaceholder.typicode.com/posts', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({title:'Dars', body:'Matn', userId:1}) }).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(console.log).catch(console.error);",
+        "explanation": "Sinov API siga yangi yozuv yuborish.",
+        "result": "Sinov API si yaratilgandek javob beradi, doimiy saqlamaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "POST ni doimiy saqlash kafolati deb bilish",
+        "solution": "API hujjati va javobini tekshiring."
+      }
+    ],
+    "summary": "Status kodlari va server shartnomasi natijani belgilaydi."
+  },
+  {
+    "lesson_id": "WEB-JS-070",
+    "title": "JavaScript Modules — import va export.",
+    "objective": "Module tushunchasini anglash va quyidagi vaziyatda qo‘llash: Hisoblash funksiyasini alohida faylga ajratish.",
+    "theory": [
+      "Modul o‘z doirasiga ega va strict mode da ishlaydi.",
+      "export qiymatni tashqariga ochadi, import uni boshqa modulga olib kiradi.",
+      "Brauzerda type=module va HTTP server orqali fayllarni yuklash qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "Module",
+        "meaning": "Modul o‘z doirasiga ega va strict mode da ishlaydi."
+      }
+    ],
+    "examples": [
+      "Hisoblash funksiyasini alohida faylga ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "// math.js\nexport const add = (a, b) => a + b;\n// app.js (alohida fayl)\nimport { add } from './math.js';\nconsole.log(add(2, 3));",
+        "explanation": "Hisoblash funksiyasini alohida faylga ajratish.",
+        "result": "app.js modul sifatida yuklansa 5 chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Import yo‘lida fayl kengaytmasini unutish",
+        "solution": "Brauzerda aniq nisbiy URL yozing."
+      }
+    ],
+    "summary": "Brauzerda type=module va HTTP server orqali fayllarni yuklash qulay."
+  },
+  {
+    "lesson_id": "WEB-JS-071",
+    "title": "Class va Constructor.",
+    "objective": "Class tushunchasini anglash va quyidagi vaziyatda qo‘llash: Vazifa modelini yaratish.",
+    "theory": [
+      "class obyekt yaratish uchun prototipga asoslangan sintaksis beradi.",
+      "constructor new bilan yaratilgan obyektni boshlang‘ich holatga keltiradi.",
+      "Metodlar odatda prototipda umumiy saqlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Class",
+        "meaning": "class obyekt yaratish uchun prototipga asoslangan sintaksis beradi."
+      }
+    ],
+    "examples": [
+      "Vazifa modelini yaratish."
+    ],
+    "code_examples": [
+      {
+        "code": "class Task { constructor(title) { this.title = title; this.done = false; } complete() { this.done = true; } }\nconst task = new Task('JS');\ntask.complete();\nconsole.log(task.done);",
+        "explanation": "Vazifa modelini yaratish.",
+        "result": "true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Class ni new siz chaqirish",
+        "solution": "new ClassName() ishlating."
+      }
+    ],
+    "summary": "Metodlar odatda prototipda umumiy saqlanadi."
+  },
+  {
+    "lesson_id": "WEB-JS-072",
+    "title": "OOP, Prototype va Inheritance.",
+    "objective": "Prototype tushunchasini anglash va quyidagi vaziyatda qo‘llash: Umumiy foydalanuvchi modelidan talaba yaratish.",
+    "theory": [
+      "Obyekt xususiyat topilmasa prototip zanjiridan qidiradi.",
+      "extends meros olishni, super ota konstruktor yoki metodga murojaatni ifodalaydi.",
+      "Inkapsulyatsiya va kompozitsiya murakkablikni kamaytiradi; meros har doim zarur emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Prototype",
+        "meaning": "Obyekt xususiyat topilmasa prototip zanjiridan qidiradi."
+      }
+    ],
+    "examples": [
+      "Umumiy foydalanuvchi modelidan talaba yaratish."
+    ],
+    "code_examples": [
+      {
+        "code": "class User { constructor(name) { this.name = name; } }\nclass Student extends User { greet() { return this.name; } }\nconsole.log(new Student('Ali').greet());",
+        "explanation": "Umumiy foydalanuvchi modelidan talaba yaratish.",
+        "result": "Ali"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hosila konstruktorda super dan oldin this ishlatish",
+        "solution": "Avval super(...) chaqiring."
+      }
+    ],
+    "summary": "Inkapsulyatsiya va kompozitsiya murakkablikni kamaytiradi; meros har doim zarur emas."
+  },
+  {
+    "lesson_id": "WEB-JS-073",
+    "title": "NPM, Vite va loyiha strukturasi.",
+    "objective": "Vite tushunchasini anglash va quyidagi vaziyatda qo‘llash: Vanilla JavaScript loyihasini ishga tushirish.",
+    "theory": [
+      "npm paketlar va skriptlarni boshqaradi.",
+      "package.json loyiha metama’lumotlari va bog‘liqliklarni, lock fayl aniq versiyalarni saqlaydi.",
+      "Vite ishlab chiqish serveri va build jarayonini beradi.",
+      "src manba kod, dist build natijasi uchun ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vite",
+        "meaning": "npm paketlar va skriptlarni boshqaradi."
+      }
+    ],
+    "examples": [
+      "Vanilla JavaScript loyihasini ishga tushirish."
+    ],
+    "code_examples": [
+      {
+        "code": "npm create vite@latest saiko-task -- --template vanilla\ncd saiko-task\nnpm install\nnpm run dev",
+        "explanation": "Vanilla JavaScript loyihasini ishga tushirish.",
+        "result": "Mos Node.js va tarmoq mavjud bo‘lsa mahalliy server ishga tushadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "node_modules ni Git ga qo‘shish",
+        "solution": ".gitignore orqali chiqarib tashlang, lock faylni saqlang."
+      }
+    ],
+    "summary": "src manba kod, dist build natijasi uchun ishlatiladi."
+  },
+  {
+    "lesson_id": "WEB-JS-074",
+    "title": "Debugging, testlash va web xavfsizligi asoslari.",
+    "objective": "Assertion tushunchasini anglash va quyidagi vaziyatda qo‘llash: Chegirma funksiyasining chegaraviy holatini tekshirish.",
+    "theory": [
+      "Debugging xatoni takrorlash, sababni ajratish va tuzatishni tekshirishdan iborat.",
+      "Test kutilgan natijani haqiqiy natija bilan solishtiradi.",
+      "Ishonchsiz matnni HTML sifatida kiritmaslik XSS xavfini kamaytiradi; maxfiy kalit frontendda saqlanmaydi.",
+      "Server ruxsatlarni mustaqil tekshiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Assertion",
+        "meaning": "Debugging xatoni takrorlash, sababni ajratish va tuzatishni tekshirishdan iborat."
+      }
+    ],
+    "examples": [
+      "Chegirma funksiyasining chegaraviy holatini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "const total = (price, count) => price * count;\nconsole.assert(total(100, 0) === 0, 'Nol miqdor xatosi');\nconsole.assert(total(100, 2) === 200, 'Jami xatosi');",
+        "explanation": "Chegirma funksiyasining chegaraviy holatini tekshirish.",
+        "result": "Shartlar rost bo‘lsa assertion xabari chiqmaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat muvaffaqiyatli holatni tekshirish",
+        "solution": "Bo‘sh, noto‘g‘ri va chegaraviy qiymatlarni ham tekshiring."
+      }
+    ],
+    "summary": "Server ruxsatlarni mustaqil tekshiradi."
+  },
+  {
+    "lesson_id": "WEB-JS-075",
+    "title": "Yakuniy interaktiv web ilova.",
+    "objective": "CRUD tushunchasini anglash va quyidagi vaziyatda qo‘llash: Yangi vazifa qo‘shish, tahrirlash, bajarilgan deb belgilash, o‘chirish, matn bo‘yicha qidirish, holat bo‘yicha filtrlash va sahifa yangilanganda tiklash.",
+    "theory": [
+      "Vazifalar ilovasida model id, title, done va createdAt maydonlariga ega bo‘ladi.",
+      "Holat massivda saqlanadi; CRUD amallari uni yangilaydi.",
+      "Qidiruv va filtr holatdan hosila ro‘yxat yaratadi, statistika esa umumiy va bajarilgan vazifalarni hisoblaydi.",
+      "Storage qatlami JSON orqali saqlaydi va buzilgan ma’lumotdan tiklanadi.",
+      "UI qatlami DOM elementlarini xavfsiz yaratadi, forma va delegatsiya orqali hodisalarni boshqaradi.",
+      "Har o‘zgarishdan keyin saqlash va render bajariladi.",
+      "Modullar model, storage va UI vazifalarini ajratadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "CRUD",
+        "meaning": "Vazifalar ilovasida model id, title, done va createdAt maydonlariga ega bo‘ladi."
+      }
+    ],
+    "examples": [
+      "Yangi vazifa qo‘shish, tahrirlash, bajarilgan deb belgilash, o‘chirish, matn bo‘yicha qidirish, holat bo‘yicha filtrlash va sahifa yangilanganda tiklash."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Filtrlangan ro‘yxatni asosiy holat o‘rniga saqlash",
+        "solution": "Asl massivni yagona ma’lumot manbai qilib, filtrni faqat ko‘rsatish uchun ishlating."
+      }
+    ],
+    "summary": "Modullar model, storage va UI vazifalarini ajratadi."
+  }
+]

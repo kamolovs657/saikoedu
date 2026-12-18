@@ -1,0 +1,722 @@
+[
+  {
+    "lesson_id": "PY-API-001",
+    "title": "Internet va client-server arxitekturasi",
+    "objective": "Internet va client-server arxitekturasi mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Internet qurilmalar o‘rtasida ma’lumot almashish imkonini beradigan tarmoqlar tizimidir. IP manzil qurilmani tarmoqda aniqlashga yordam beradi.",
+      "Mijoz serverga so‘rov yuboradi, server esa uni qayta ishlab javob beradi. Brauzer ham, Python dasturi ham mijoz bo‘lishi mumkin.",
+      "DNS domen nomini IP manzilga bog‘laydi. Port esa serverdagi muayyan xizmatni aniqlaydi.",
+      "URL resurs manzilini ifodalaydi; uning sxemasi, hosti va yo‘li alohida qismlardir."
+    ],
+    "key_concepts": [
+      {
+        "term": "Client",
+        "meaning": "So‘rov yuboruvchi dastur"
+      },
+      {
+        "term": "Server",
+        "meaning": "So‘rovga javob beruvchi xizmat"
+      },
+      {
+        "term": "DNS",
+        "meaning": "Domen nomlarini manzillarga bog‘lovchi tizim"
+      }
+    ],
+    "examples": [
+      "Brauzer yangiliklar saytini serverdan oladi.",
+      "Mobil ilova bank serveridan hisob ma’lumotini so‘raydi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.parse import urlparse\nu=urlparse(\"https://example.com/courses\")\nprint(u.hostname, u.path)",
+        "explanation": "URL hosti va yo‘lini ajratamiz.",
+        "result": "example.com /courses"
+      },
+      {
+        "code": "from ipaddress import ip_address\nprint(ip_address(\"127.0.0.1\").is_loopback)",
+        "explanation": "Mahalliy manzilni aniqlaymiz.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Domenni to‘liq URL deb hisoblash.",
+        "solution": "Sxema, host va yo‘lni alohida ajrating."
+      }
+    ],
+    "summary": "URL resurs manzilini ifodalaydi; uning sxemasi, hosti va yo‘li alohida qismlardir."
+  },
+  {
+    "lesson_id": "PY-API-002",
+    "title": "HTTP va HTTPS",
+    "objective": "HTTP va HTTPS mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "HTTP mijoz va server o‘rtasidagi so‘rov-javob protokolidir. So‘rov metod, manzil, sarlavha va ixtiyoriy tanadan iborat.",
+      "Javob holat kodi, sarlavhalar va tanani o‘z ichiga oladi. Tana JSON yoki boshqa formatda bo‘lishi mumkin.",
+      "HTTPS TLS orqali uzatilayotgan ma’lumotni himoyalaydi va server sertifikatini tekshiradi.",
+      "HTTPS ishlatilishi xizmatning o‘zi ishonchli ekanini kafolatlamaydi; manzil va sertifikat tekshiruvi muhim."
+    ],
+    "key_concepts": [
+      {
+        "term": "HTTP",
+        "meaning": "So‘rov-javob protokoli"
+      },
+      {
+        "term": "TLS",
+        "meaning": "Transportni himoyalash protokoli"
+      },
+      {
+        "term": "Header",
+        "meaning": "Xabar metama’lumoti"
+      }
+    ],
+    "examples": [
+      "Onlayn do‘kon HTTPS orqali buyurtma oladi.",
+      "Ob-havo ilovasi HTTP javobidan haroratni o‘qiydi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.request import Request\nr=Request(\"https://example.com\", headers={\"Accept\":\"application/json\"})\nprint(r.get_method(),r.get_header(\"Accept\"))",
+        "explanation": "So‘rov obyektini tarmoqqa chiqmasdan yaratamiz.",
+        "result": "GET application/json"
+      },
+      {
+        "code": "from urllib.parse import urlsplit\nprint(urlsplit(\"https://example.com\").scheme == \"https\")",
+        "explanation": "Manzil sxemasini tekshiramiz; bu sertifikat tekshiruvi emas.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "TLS tekshiruvini o‘chirish.",
+        "solution": "Standart sertifikat tekshiruvini saqlang."
+      }
+    ],
+    "summary": "HTTPS ishlatilishi xizmatning o‘zi ishonchli ekanini kafolatlamaydi; manzil va sertifikat tekshiruvi muhim."
+  },
+  {
+    "lesson_id": "PY-API-003",
+    "title": "REST API asoslari",
+    "objective": "REST API asoslari mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "API dasturlar o‘rtasidagi kelishilgan interfeysdir. REST resurslarga yo‘naltirilgan arxitektura uslubidir.",
+      "Resurs odatda URL orqali ifodalanadi, masalan /courses/5. HTTP metodlari resurs ustidagi amalni bildiradi.",
+      "Stateless tamoyiliga ko‘ra har bir so‘rovni tushunish uchun kerakli kontekst so‘rovning o‘zida bo‘lishi kerak.",
+      "REST javoblari ko‘pincha JSON shaklida bo‘ladi, ammo REST faqat JSON bilan cheklanmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "API",
+        "meaning": "Dasturiy interfeys"
+      },
+      {
+        "term": "REST",
+        "meaning": "Resursga yo‘naltirilgan arxitektura uslubi"
+      },
+      {
+        "term": "Endpoint",
+        "meaning": "API murojaat manzili"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasi kurslar ro‘yxatini API orqali beradi.",
+      "Yetkazib berish ilovasi buyurtma holatini resurs sifatida oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "course_id=5\nprint(f\"/courses/{course_id}\")",
+        "explanation": "Resurs manzilini tuzamiz.",
+        "result": "/courses/5"
+      },
+      {
+        "code": "import json\nprint(json.dumps({\"id\":5,\"title\":\"Python\"}))",
+        "explanation": "Resursning JSON ko‘rinishini yaratamiz.",
+        "result": "{\"id\": 5, \"title\": \"Python\"}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir amal uchun tasodifiy URL yaratish.",
+        "solution": "Resurs nomlari va HTTP metodlarini izchil ishlating."
+      }
+    ],
+    "summary": "REST javoblari ko‘pincha JSON shaklida bo‘ladi, ammo REST faqat JSON bilan cheklanmaydi."
+  },
+  {
+    "lesson_id": "PY-API-004",
+    "title": "JSON va API ma’lumotlari",
+    "objective": "JSON va API ma’lumotlari mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "JSON matnli ma’lumot almashish formatidir. Obyektlar kalit-qiymat juftliklaridan iborat.",
+      "Python dict JSON obyektiga, list massivga, None esa null qiymatiga mos keladi.",
+      "json.loads matnni Python obyektiga aylantiradi, json.dumps esa obyektni matnga aylantiradi.",
+      "Tashqi JSON tuzilishini tekshirish zarur, chunki maydonlar yo‘q yoki noto‘g‘ri turda bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "JSON",
+        "meaning": "Matnli almashuv formati"
+      },
+      {
+        "term": "Serialization",
+        "meaning": "Obyektni uzatiladigan formatga aylantirish"
+      },
+      {
+        "term": "Parsing",
+        "meaning": "Matnni tuzilmaga aylantirish"
+      }
+    ],
+    "examples": [
+      "Kurs nomi va narxi JSON orqali uzatiladi.",
+      "Valyuta xizmati kurslar lug‘atini qaytaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "import json\ndata=json.loads('{\"price\":12000}')\nprint(data[\"price\"])",
+        "explanation": "JSON qiymatini o‘qiymiz.",
+        "result": "12000"
+      },
+      {
+        "code": "import json\nprint(json.dumps({\"name\":\"O‘quvchi\",\"active\":True},ensure_ascii=False))",
+        "explanation": "Unicode matnni saqlab JSON yaratamiz.",
+        "result": "{\"name\": \"O‘quvchi\", \"active\": true}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JSON matnini dict kabi indekslash.",
+        "solution": "Avval json.loads ishlating."
+      }
+    ],
+    "summary": "Tashqi JSON tuzilishini tekshirish zarur, chunki maydonlar yo‘q yoki noto‘g‘ri turda bo‘lishi mumkin."
+  },
+  {
+    "lesson_id": "PY-API-005",
+    "title": "GET so‘rovlari",
+    "objective": "GET so‘rovlari mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "GET resursni olish uchun ishlatiladi va odatda server holatini o‘zgartirmasligi kerak.",
+      "Filtrlash va sahifalash parametrlari URL query qismida uzatilishi mumkin.",
+      "urllib.request.urlopen javobni o‘qishga imkon beradi; timeout belgilash kutish vaqtini cheklaydi.",
+      "Maxfiy qiymatlarni query qismiga yozmang, chunki URL jurnallarda saqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "GET",
+        "meaning": "Resursni olish metodi"
+      },
+      {
+        "term": "Query",
+        "meaning": "URL so‘rov parametrlari"
+      },
+      {
+        "term": "Timeout",
+        "meaning": "Kutish chegarasi"
+      }
+    ],
+    "examples": [
+      "Talaba kurslar ro‘yxatini oladi.",
+      "Do‘kon mahsulotlarni kategoriya bo‘yicha filtrlaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.parse import urlencode\nprint(\"/courses?\"+urlencode({\"page\":2,\"q\":\"python asoslari\"}))",
+        "explanation": "Parametrlarni xavfsiz kodlaymiz.",
+        "result": "/courses?page=2&q=python+asoslari"
+      },
+      {
+        "code": "from urllib.request import Request\nr=Request(\"https://example.com/courses\",method=\"GET\")\nprint(r.get_method())",
+        "explanation": "GET so‘rovini tayyorlaymiz.",
+        "result": "GET"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "GET orqali buyurtmani o‘chirish.",
+        "solution": "O‘zgartirish uchun tegishli HTTP metodidan foydalaning."
+      }
+    ],
+    "summary": "Maxfiy qiymatlarni query qismiga yozmang, chunki URL jurnallarda saqlanishi mumkin."
+  },
+  {
+    "lesson_id": "PY-API-006",
+    "title": "POST so‘rovlari",
+    "objective": "POST so‘rovlari mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "POST serverga ma’lumot yuborish va ko‘pincha yangi resurs yaratish uchun ishlatiladi.",
+      "JSON tana UTF-8 baytlariga aylantiriladi va Content-Type sarlavhasi bilan yuboriladi.",
+      "Muvaffaqiyatli yaratishda server ko‘pincha 201 kodini qaytaradi, ammo shartnoma boshqacha bo‘lishi mumkin.",
+      "POST takrorlanganda yangi resurs qayta yaratilishi mumkin; avtomatik qayta yuborishda ehtiyot bo‘ling."
+    ],
+    "key_concepts": [
+      {
+        "term": "POST",
+        "meaning": "Ma’lumot yuborish metodi"
+      },
+      {
+        "term": "Body",
+        "meaning": "So‘rov tanasi"
+      },
+      {
+        "term": "Content-Type",
+        "meaning": "Tana formatini bildiruvchi sarlavha"
+      }
+    ],
+    "examples": [
+      "Yangi foydalanuvchi ro‘yxatdan o‘tadi.",
+      "O‘quvchi yangi izoh yuboradi."
+    ],
+    "code_examples": [
+      {
+        "code": "import json\nfrom urllib.request import Request\nr=Request(\"https://example.com/users\",data=json.dumps({\"name\":\"Ali\"}).encode(),headers={\"Content-Type\":\"application/json\"},method=\"POST\")\nprint(r.get_method(),r.data.decode())",
+        "explanation": "JSON tanali POST obyektini yaratamiz.",
+        "result": "POST {\"name\": \"Ali\"}"
+      },
+      {
+        "code": "import json\nbody=json.dumps({\"course_id\":3}).encode(\"utf-8\")\nprint(type(body).__name__)",
+        "explanation": "Tarmoq uchun baytlar tayyorlaymiz.",
+        "result": "bytes"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JSON yuborib Content-Type bermaslik.",
+        "solution": "API talab qilgan sarlavhani belgilang."
+      }
+    ],
+    "summary": "POST takrorlanganda yangi resurs qayta yaratilishi mumkin; avtomatik qayta yuborishda ehtiyot bo‘ling."
+  },
+  {
+    "lesson_id": "PY-API-007",
+    "title": "PUT, PATCH va DELETE",
+    "objective": "PUT, PATCH va DELETE mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "PUT odatda resursning to‘liq ko‘rinishini almashtirish uchun ishlatiladi.",
+      "PATCH resursning ayrim qismlarini o‘zgartiradi; tana formati API shartnomasiga bog‘liq.",
+      "DELETE resursni olib tashlashni so‘raydi; javob tanasiz 204 bo‘lishi mumkin.",
+      "PUT va DELETE semantik jihatdan idempotent, PATCH esa har doim ham idempotent emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "PUT",
+        "meaning": "Resursni almashtirish"
+      },
+      {
+        "term": "PATCH",
+        "meaning": "Qisman yangilash"
+      },
+      {
+        "term": "DELETE",
+        "meaning": "Resursni o‘chirish"
+      }
+    ],
+    "examples": [
+      "Profil nomi PATCH bilan yangilanadi.",
+      "Bekor qilingan savat elementi DELETE bilan olib tashlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.request import Request\nfor method in [\"PUT\",\"PATCH\",\"DELETE\"]:\n print(Request(\"https://example.com/items/1\",method=method).get_method())",
+        "explanation": "Uch metodni tayyorlaymiz.",
+        "result": "PUT\nPATCH\nDELETE"
+      },
+      {
+        "code": "profile={\"name\":\"Ali\",\"age\":20}\nprofile.update({\"age\":21})\nprint(profile)",
+        "explanation": "Qisman yangilashni mahalliy lug‘atda modellashtiramiz.",
+        "result": "{'name': 'Ali', 'age': 21}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "PATCH va PUT ni bir xil deb hisoblash.",
+        "solution": "Server hujjatidagi yangilash semantikasini tekshiring."
+      }
+    ],
+    "summary": "PUT va DELETE semantik jihatdan idempotent, PATCH esa har doim ham idempotent emas."
+  },
+  {
+    "lesson_id": "PY-API-008",
+    "title": "HTTP status kodlari",
+    "objective": "HTTP status kodlari mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "100–199 axborot, 200–299 muvaffaqiyat, 300–399 yo‘naltirish kodlaridir.",
+      "400–499 mijoz so‘rovi bilan bog‘liq muammolarni bildiradi; 401 autentifikatsiya, 403 ruxsat muammosini anglatishi mumkin.",
+      "500–599 server tomonidagi xatolarni bildiradi. 503 vaqtincha xizmat mavjud emasligini anglatadi.",
+      "Javob tanasini o‘qishdan oldin status va kutilgan formatni tekshirish foydalidir."
+    ],
+    "key_concepts": [
+      {
+        "term": "200",
+        "meaning": "Muvaffaqiyatli javob"
+      },
+      {
+        "term": "404",
+        "meaning": "Resurs topilmadi"
+      },
+      {
+        "term": "500",
+        "meaning": "Server ichki xatosi"
+      }
+    ],
+    "examples": [
+      "O‘chirilgan kurs 404 qaytaradi.",
+      "Yangi hisob yaratish 201 qaytarishi mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "from http import HTTPStatus\nprint(HTTPStatus(404).phrase)",
+        "explanation": "Standart status nomini olamiz.",
+        "result": "Not Found"
+      },
+      {
+        "code": "for status in [200,404,503]:\n print(status,200<=status<300)",
+        "explanation": "Muvaffaqiyat kodlarini ajratamiz.",
+        "result": "200 True\n404 False\n503 False"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat 200 ni muvaffaqiyat deb bilish.",
+        "solution": "API shartnomasiga mos 2xx kodlarini hisobga oling."
+      }
+    ],
+    "summary": "Javob tanasini o‘qishdan oldin status va kutilgan formatni tekshirish foydalidir."
+  },
+  {
+    "lesson_id": "PY-API-009",
+    "title": "Requests kutubxonasi va HTTP mijozlari",
+    "objective": "Requests kutubxonasi va HTTP mijozlari mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Requests tashqi kutubxona bo‘lib, HTTP so‘rovlarini qulay interfeys orqali yuboradi. Uni virtual muhitda pip install requests bilan o‘rnatish mumkin.",
+      "requests.get va requests.post metodlari params, json, headers va timeout kabi argumentlarni qabul qiladi.",
+      "raise_for_status HTTP xatolarini istisnoga aylantiradi, response.json esa JSON tanani tahlil qiladi.",
+      "Standart urllib ham HTTP mijozidir; tashqi paket ishlatish shart bo‘lmagan muhitda foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "Requests",
+        "meaning": "Tashqi HTTP mijoz kutubxonasi"
+      },
+      {
+        "term": "Response",
+        "meaning": "HTTP javob obyekti"
+      },
+      {
+        "term": "Session",
+        "meaning": "Ulanish va sozlamalarni qayta ishlatuvchi obyekt"
+      }
+    ],
+    "examples": [
+      "Ob-havo xizmatidan ma’lumot olish.",
+      "Mahsulot katalogini boshqa xizmatga uzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.request import Request\nr=Request(\"https://example.com\",headers={\"Accept\":\"application/json\"})\nprint(r.full_url)",
+        "explanation": "Standart kutubxona orqali mijoz so‘rovini tayyorlaymiz.",
+        "result": "https://example.com"
+      },
+      {
+        "code": "from unittest.mock import Mock\nresponse=Mock()\nresponse.json.return_value={\"ok\":True}\nresponse.raise_for_status()\nprint(response.json())",
+        "explanation": "Requests javobiga o‘xshash test obyektini tarmoqsiz ishlatamiz.",
+        "result": "{'ok': True}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Timeout bermaslik.",
+        "solution": "Har bir tashqi so‘rovga mos timeout belgilang."
+      }
+    ],
+    "summary": "Standart urllib ham HTTP mijozidir; tashqi paket ishlatish shart bo‘lmagan muhitda foydali."
+  },
+  {
+    "lesson_id": "PY-API-010",
+    "title": "API autentifikatsiyasi",
+    "objective": "API autentifikatsiyasi mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Autentifikatsiya mijoz kimligini aniqlaydi, avtorizatsiya esa uning ruxsatlarini tekshiradi.",
+      "API kaliti yoki Bearer token sarlavha orqali yuborilishi mumkin. Aniq sxema xizmat hujjatiga bog‘liq.",
+      "Maxfiy tokenlarni kodga yozish yoki Git omboriga joylash xavfli. Muhit o‘zgaruvchilari yoki maxfiylik boshqaruvchisidan foydalaning.",
+      "Tokenlar muddati va ruxsat doirasini cheklash, ularni jurnallarda yashirish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Token",
+        "meaning": "Kirishni tasdiqlovchi qiymat"
+      },
+      {
+        "term": "Bearer",
+        "meaning": "Token asosidagi autentifikatsiya sxemasi"
+      },
+      {
+        "term": "Scope",
+        "meaning": "Ruxsat doirasi"
+      }
+    ],
+    "examples": [
+      "Talaba shaxsiy profilini token orqali oladi.",
+      "Integratsiya faqat katalogni o‘qish ruxsatiga ega bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.request import Request\nr=Request(\"https://example.com/me\",headers={\"Authorization\":\"Bearer demo-token\"})\nprint(r.has_header(\"Authorization\"))",
+        "explanation": "Soxta token bilan sarlavha tayyorlaymiz.",
+        "result": "True"
+      },
+      {
+        "code": "import os\nprint(bool(os.getenv(\"SAIKO_DEMO_UNUSED_TOKEN\")))",
+        "explanation": "Muhitda token mavjudligini qiymatini oshkor qilmasdan tekshiramiz.",
+        "result": "False"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tokenni ekranga yoki logga chiqarish.",
+        "solution": "Faqat mavjudligini tekshiring va qiymatni yashiring."
+      }
+    ],
+    "summary": "Tokenlar muddati va ruxsat doirasini cheklash, ularni jurnallarda yashirish kerak."
+  },
+  {
+    "lesson_id": "PY-API-011",
+    "title": "Query parametrlari va sahifalash",
+    "objective": "Query parametrlari va sahifalash mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Query parametrlari URL orqali filtrlash, qidirish va saralash sozlamalarini uzatadi.",
+      "Sahifalash katta ro‘yxatni kichik qismlarga bo‘ladi. Offset yoki cursor usullari keng tarqalgan.",
+      "Cursor server bergan davom ettirish belgisi bo‘lib, uni o‘zgartirmasdan keyingi so‘rovga uzatish kerak.",
+      "API ko‘rsatgan yakun sharti va maksimal sahifa chegarasiga amal qilish cheksiz siklning oldini oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pagination",
+        "meaning": "Natijalarni sahifalash"
+      },
+      {
+        "term": "Offset",
+        "meaning": "Boshlang‘ich siljish"
+      },
+      {
+        "term": "Cursor",
+        "meaning": "Davom ettirish belgisi"
+      }
+    ],
+    "examples": [
+      "Do‘kon har sahifada 20 mahsulot beradi.",
+      "Yangiliklar ilovasi keyingi maqolalarni cursor orqali oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.parse import urlencode\nprint(urlencode({\"limit\":20,\"offset\":40}))",
+        "explanation": "Uchinchi sahifa parametrlarini tuzamiz.",
+        "result": "limit=20&offset=40"
+      },
+      {
+        "code": "items=list(range(1,8))\nfor i in range(0,len(items),3):\n print(items[i:i+3])",
+        "explanation": "Sahifalashni mahalliy ro‘yxatda ko‘rsatamiz.",
+        "result": "[1, 2, 3]\n[4, 5, 6]\n[7]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha ma’lumot bir javobda keladi deb o‘ylash.",
+        "solution": "Keyingi sahifa belgisini tekshiring."
+      }
+    ],
+    "summary": "API ko‘rsatgan yakun sharti va maksimal sahifa chegarasiga amal qilish cheksiz siklning oldini oladi."
+  },
+  {
+    "lesson_id": "PY-API-012",
+    "title": "Tarmoq xatolari va qayta urinish",
+    "objective": "Tarmoq xatolari va qayta urinish mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Tarmoq uzilishi, DNS xatosi va timeout HTTP statusidan oldin yuz berishi mumkin.",
+      "HTTP xatolarini tarmoq istisnolaridan alohida boshqarish diagnostikani yaxshilaydi.",
+      "Vaqtinchalik xatolarda cheklangan qayta urinish va eksponensial kutish qo‘llanadi; 429 uchun Retry-After sarlavhasiga amal qiling.",
+      "POST kabi amallarni ko‘r-ko‘rona qayta yubormang; takroriy ta’sirni oldini olish uchun API imkoniyatlarini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Retry",
+        "meaning": "Qayta urinish"
+      },
+      {
+        "term": "Backoff",
+        "meaning": "Urinishlar orasidagi ortuvchi kutish"
+      },
+      {
+        "term": "URLError",
+        "meaning": "urllib tarmoq xatosi"
+      }
+    ],
+    "examples": [
+      "Internet uzilganda katalog yuklash qayta urinadi.",
+      "Server yuklanganda mijoz vaqtincha kutadi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.error import URLError\ntry:\n raise URLError(\"Tarmoq mavjud emas\")\nexcept URLError:\n print(\"Tarmoq xatosi\")",
+        "explanation": "Tarmoq xatosini sun’iy hosil qilib ushlaymiz.",
+        "result": "Tarmoq xatosi"
+      },
+      {
+        "code": "for attempt in range(4):\n print(min(2**attempt,8))",
+        "explanation": "Chegaralangan backoff vaqtlarini hisoblaymiz.",
+        "result": "1\n2\n4\n8"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Cheksiz qayta urinish.",
+        "solution": "Urinishlar soni va umumiy vaqtni cheklang."
+      }
+    ],
+    "summary": "POST kabi amallarni ko‘r-ko‘rona qayta yubormang; takroriy ta’sirni oldini olish uchun API imkoniyatlarini tekshiring."
+  },
+  {
+    "lesson_id": "PY-API-013",
+    "title": "API javoblarini tekshirish",
+    "objective": "API javoblarini tekshirish mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Tashqi API javobi ishonchsiz kirish ma’lumoti sifatida tekshirilishi kerak.",
+      "JSON muvaffaqiyatli tahlil qilinishi uning kerakli strukturaga ega ekanini anglatmaydi.",
+      "Majburiy maydonlar, qiymat turlari va biznes qoidalarini tekshiring. Ixtiyoriy maydonlar uchun aniq standart qiymat tanlang.",
+      "Xatoli javobni tushunarli xabarga aylantiring, lekin maxfiy ma’lumotni foydalanuvchiga oshkor qilmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Validation",
+        "meaning": "Ma’lumotni tekshirish"
+      },
+      {
+        "term": "Schema",
+        "meaning": "Kutilgan tuzilma"
+      },
+      {
+        "term": "JSONDecodeError",
+        "meaning": "JSON tahlili xatosi"
+      }
+    ],
+    "examples": [
+      "Narx maydoni son bo‘lishi tekshiriladi.",
+      "Profil javobida ism yo‘qligi aniqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "data={\"price\":12000}\nprint(isinstance(data.get(\"price\"),int) and data[\"price\"]>=0)",
+        "explanation": "Narx turini va chegarasini tekshiramiz.",
+        "result": "True"
+      },
+      {
+        "code": "import json\ntry:\n json.loads(\"not json\")\nexcept json.JSONDecodeError:\n print(\"JSON noto‘g‘ri\")",
+        "explanation": "Noto‘g‘ri formatni ushlaymiz.",
+        "result": "JSON noto‘g‘ri"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir maydon mavjud deb taxmin qilish.",
+        "solution": "Majburiy maydonlarni aniq tekshiring."
+      }
+    ],
+    "summary": "Xatoli javobni tushunarli xabarga aylantiring, lekin maxfiy ma’lumotni foydalanuvchiga oshkor qilmang."
+  },
+  {
+    "lesson_id": "PY-API-014",
+    "title": "API limitlari va keshlash",
+    "objective": "API limitlari va keshlash mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Rate limit xizmatga ma’lum vaqt ichida yuboriladigan so‘rovlar sonini cheklaydi.",
+      "429 javobi limit oshganini bildirishi mumkin; xizmat ko‘rsatgan kutish muddatiga amal qiling.",
+      "Kesh tez-tez so‘raladigan ma’lumotni vaqtincha saqlab, tarmoq yukini kamaytiradi.",
+      "TTL keshning amal qilish muddatini belgilaydi; shaxsiy ma’lumotni umumiy keshga joylamaslik kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rate limit",
+        "meaning": "So‘rovlar tezligi chegarasi"
+      },
+      {
+        "term": "Cache",
+        "meaning": "Vaqtinchalik saqlash"
+      },
+      {
+        "term": "TTL",
+        "meaning": "Amal qilish muddati"
+      }
+    ],
+    "examples": [
+      "Valyuta kursi qisqa muddat keshlanadi.",
+      "Katalog takroriy so‘rovlardan himoyalanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "from functools import lru_cache\n@lru_cache(maxsize=16)\ndef get_course(i):\n return f\"Kurs {i}\"\nget_course(1)\nget_course(1)\nprint(get_course.cache_info().hits)",
+        "explanation": "Mahalliy kesh takroriy hisoblashni kamaytiradi; TTL mavjud emas.",
+        "result": "1"
+      },
+      {
+        "code": "saved_at=100\nnow=125\nttl=60\nprint(now-saved_at<ttl)",
+        "explanation": "Kesh muddati tugaganini tekshirish qoidasini modellashtiramiz.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Keshni abadiy saqlash.",
+        "solution": "Yangilanish talabiga mos TTL belgilang."
+      }
+    ],
+    "summary": "TTL keshning amal qilish muddatini belgilaydi; shaxsiy ma’lumotni umumiy keshga joylamaslik kerak."
+  },
+  {
+    "lesson_id": "PY-API-015",
+    "title": "API integratsiyasi va mahalliy HTTP server",
+    "objective": "API integratsiyasi va mahalliy HTTP server mavzusini tushunish va Python orqali qo‘llash.",
+    "theory": [
+      "Integratsiyada HTTP mijoz, ma’lumot tekshiruvi va biznes mantiqini alohida funksiyalarga ajratish foydali.",
+      "Mahalliy HTTP server tashqi xizmatga bog‘lanmasdan haqiqiy so‘rov-javob jarayonini o‘rganishga imkon beradi.",
+      "Testlarda nazorat qilinadigan javoblar yordamida muvaffaqiyat va xato holatlarini takrorlash mumkin.",
+      "Ishlab chiqarish muhitida timeout, autentifikatsiya, kuzatuv va maxfiy ma’lumotlar himoyasi birgalikda rejalashtiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Integration",
+        "meaning": "Xizmatlarni bog‘lash"
+      },
+      {
+        "term": "Mock",
+        "meaning": "Nazorat qilinadigan o‘rinbosar"
+      },
+      {
+        "term": "Localhost",
+        "meaning": "Mahalliy qurilma manzili"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasi katalog xizmatini ulaydi.",
+      "To‘lov integratsiyasi sinov muhitida tekshiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "import json\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom threading import Thread\nfrom urllib.request import urlopen\nclass Handler(BaseHTTPRequestHandler):\n def log_message(self,*args): pass\n def do_GET(self):\n  body=json.dumps({\"course\":\"Python\"}).encode()\n  self.send_response(200)\n  self.send_header(\"Content-Type\",\"application/json\")\n  self.end_headers()\n  self.wfile.write(body)\nwith HTTPServer((\"127.0.0.1\",0),Handler) as server:\n t=Thread(target=server.serve_forever,daemon=True)\n t.start()\n try:\n  with urlopen(f\"http://127.0.0.1:{server.server_port}/courses\",timeout=3) as r:\n   print(json.load(r)[\"course\"])\n finally:\n  server.shutdown()\n  t.join()",
+        "explanation": "Mahalliy serverga haqiqiy GET yuboramiz.",
+        "result": "Python"
+      },
+      {
+        "code": "from unittest.mock import Mock\ndef course_name(fetch):\n data=fetch()\n return data[\"title\"]\nprint(course_name(Mock(return_value={\"title\":\"Python\"})))",
+        "explanation": "Integratsiya mantiqini tarmoqdan ajratib tekshiramiz.",
+        "result": "Python"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tashqi xizmatni har bir sinovda chaqirish.",
+        "solution": "Mahalliy server yoki mock bilan takrorlanadigan tekshiruv yarating."
+      }
+    ],
+    "summary": "Ishlab chiqarish muhitida timeout, autentifikatsiya, kuzatuv va maxfiy ma’lumotlar himoyasi birgalikda rejalashtiriladi."
+  }
+]

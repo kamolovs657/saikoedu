@@ -1,0 +1,730 @@
+[
+  {
+    "lesson_id": "PY-FUNC-001",
+    "title": "Funksiyalar va def kalit so‘zi",
+    "objective": "Qayta ishlatiladigan funksiyalar yaratish.",
+    "theory": [
+      "Funksiya muayyan vazifani bajaradigan nomlangan kod blokidir. Bir xil amalni takror yozish o‘rniga uni bir joyda saqlash mumkin.",
+      "def kalit so‘zi, funksiya nomi, qavslar va ikki nuqta yordamida ta’rif yoziladi. Tana chekinish bilan ajratiladi.",
+      "Funksiya ta’riflanganda uning tanasi darhol bajarilmaydi. Nomidan keyin qavs yozib chaqirish kerak.",
+      "Funksiya nomi vazifani ifodalashi va snake_case uslubida yozilishi tavsiya etiladi. Kichik funksiyalar kodni tekshirishni osonlashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "def",
+        "meaning": "Funksiya ta’rifi"
+      },
+      {
+        "term": "chaqiruv",
+        "meaning": "Funksiyani ishga tushirish"
+      },
+      {
+        "term": "tana",
+        "meaning": "Funksiya ichidagi kod"
+      }
+    ],
+    "examples": [
+      "Do‘konda har xaridorga bir xil salomlashuv yuboriladi.",
+      "Hisobot dasturi har kuni bir xil sarlavhani chiqaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "def salom():\n    print(\"Salom!\")\nsalom()",
+        "explanation": "Funksiya ta’riflanadi va chaqiriladi.",
+        "result": "Salom!"
+      },
+      {
+        "code": "def chiziq():\n    print(\"-\" * 10)\nchiziq()\nchiziq()",
+        "explanation": "Bitta funksiya ikki marta ishlatiladi.",
+        "result": "----------\n----------"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Qavslarni unutish",
+        "solution": "Funksiyani salom() shaklida chaqiring."
+      },
+      {
+        "mistake": "Chekinish yo‘q",
+        "solution": "Tanani to‘rt bo‘sh joy bilan yozing."
+      }
+    ],
+    "summary": "Funksiyalar takroriy kodni kamaytiradi."
+  },
+  {
+    "lesson_id": "PY-FUNC-002",
+    "title": "Parametrlar va argumentlar",
+    "objective": "Funksiyaga qiymat uzatish.",
+    "theory": [
+      "Parametr funksiya ta’rifida yoziladigan mahalliy nomdir. U kiruvchi ma’lumotni ifodalaydi.",
+      "Argument chaqiruv vaqtida uzatiladigan haqiqiy qiymatdir. Bir funksiya turli argumentlar bilan ishlashi mumkin.",
+      "Pozitsion argumentlar parametrlar tartibiga qarab bog‘lanadi. Tartib o‘zgarsa natija ham o‘zgarishi mumkin.",
+      "Nomlangan argumentlar parametr nomi orqali uzatiladi. Bu ko‘p parametrli chaqiruvlarni tushunarli qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "parametr",
+        "meaning": "Ta’rifdagi nom"
+      },
+      {
+        "term": "argument",
+        "meaning": "Uzatilgan qiymat"
+      },
+      {
+        "term": "keyword argument",
+        "meaning": "Nomi bilan uzatilgan argument"
+      }
+    ],
+    "examples": [
+      "Yetkazib berish narxi masofaga bog‘liq.",
+      "Tabrik xabari mijoz ismiga moslashtiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "def salom(ism):\n    print(f\"Salom, {ism}\")\nsalom(\"Ali\")",
+        "explanation": "Ism argument sifatida uzatiladi.",
+        "result": "Salom, Ali"
+      },
+      {
+        "code": "def narx(son, birlik):\n    print(son * birlik)\nnarx(birlik=5000, son=3)",
+        "explanation": "Nomlangan argumentlar tartibdan mustaqil bog‘lanadi.",
+        "result": "15000"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Argument yetishmasligi",
+        "solution": "Majburiy parametrlarning barchasiga qiymat bering."
+      }
+    ],
+    "summary": "Parametrlar funksiyani moslashuvchan qiladi."
+  },
+  {
+    "lesson_id": "PY-FUNC-003",
+    "title": "return operatori",
+    "objective": "Funksiya natijasini qaytarish.",
+    "theory": [
+      "return funksiyaning natijasini chaqiruvchi kodga uzatadi. Natijani o‘zgaruvchiga saqlash mumkin.",
+      "return bajarilganda funksiya tugaydi. Undan keyingi shu yo‘ldagi kod bajarilmaydi.",
+      "print faqat ekranga chiqaradi, return esa qiymatni keyingi hisoblash uchun beradi.",
+      "return yozilmasa yoki qiymatsiz yozilsa, funksiya None qaytaradi. Bir nechta qiymat vergul bilan qaytarilganda tuple hosil bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "return",
+        "meaning": "Natijani qaytarish"
+      },
+      {
+        "term": "None",
+        "meaning": "Qiymat yo‘qligi"
+      },
+      {
+        "term": "tuple",
+        "meaning": "Bir nechta qiymatni saqlovchi kortej"
+      }
+    ],
+    "examples": [
+      "Savat jami keyingi chegirma hisobiga uzatiladi.",
+      "Ombor hisoboti eng kichik va katta qoldiqni qaytaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "def kvadrat(x):\n    return x*x\nprint(kvadrat(5)+1)",
+        "explanation": "Qaytgan qiymat hisobda ishlatiladi.",
+        "result": "26"
+      },
+      {
+        "code": "def chegaralar(sonlar):\n    return min(sonlar), max(sonlar)\na,b=chegaralar([3,8,1])\nprint(a,b)",
+        "explanation": "Ikki natija alohida nomlarga ajratiladi.",
+        "result": "1 8"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "print natijasini son deb ishlatish",
+        "solution": "Hisoblangan qiymatni return bilan qaytaring."
+      }
+    ],
+    "summary": "return funksiyalarni bir-biriga bog‘lash imkonini beradi."
+  },
+  {
+    "lesson_id": "PY-FUNC-004",
+    "title": "Standart parametr qiymatlari",
+    "objective": "Ixtiyoriy argumentlarni boshqarish.",
+    "theory": [
+      "Parametrga ta’rifda standart qiymat berish mumkin. Argument uzatilmasa shu qiymat ishlatiladi.",
+      "Standart qiymatsiz pozitsion parametrlar standart qiymatli parametrlardan oldin yoziladi.",
+      "Standart qiymat funksiya ta’riflangan paytda bir marta hisoblanadi. O‘zgaruvchan list kabi obyektlar chaqiruvlar orasida saqlanib qolishi mumkin.",
+      "O‘zgaruvchan standart qiymat o‘rniga None ishlatib, funksiya ichida yangi obyekt yaratish xavfsizroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "default",
+        "meaning": "Standart qiymat"
+      },
+      {
+        "term": "optional",
+        "meaning": "Ixtiyoriy parametr"
+      },
+      {
+        "term": "mutable",
+        "meaning": "O‘zgartiriladigan obyekt"
+      }
+    ],
+    "examples": [
+      "Yetkazish usuli odatda standart bo‘ladi.",
+      "Har yangi buyurtma uchun alohida bo‘sh savat yaratiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "def salom(ism=\"Mehmon\"):\n    return f\"Salom, {ism}\"\nprint(salom())\nprint(salom(\"Ali\"))",
+        "explanation": "Standart qiymatni almashtirish mumkin.",
+        "result": "Salom, Mehmon\nSalom, Ali"
+      },
+      {
+        "code": "def savat(nom, items=None):\n    if items is None:\n        items=[]\n    items.append(nom)\n    return items\nprint(savat(\"olma\"))\nprint(savat(\"non\"))",
+        "explanation": "Har chaqiruv yangi ro‘yxat oladi.",
+        "result": "['olma']\n['non']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "items=[] standart qiymati",
+        "solution": "None orqali yangi list yarating."
+      }
+    ],
+    "summary": "Standart parametrlar qulay, lekin o‘zgaruvchan qiymatlardan ehtiyot bo‘ling."
+  },
+  {
+    "lesson_id": "PY-FUNC-005",
+    "title": "args va kwargs",
+    "objective": "O‘zgaruvchan sondagi argumentlarni qabul qilish.",
+    "theory": [
+      "*args ortiqcha pozitsion argumentlarni tuple ko‘rinishida yig‘adi. Nom args bo‘lishi shart emas.",
+      "**kwargs ortiqcha nomlangan argumentlarni dictionary ko‘rinishida yig‘adi.",
+      "Chaqiruvda * yordamida iterable elementlarini argumentlarga yoyish mumkin. ** esa mapping kalitlarini nomlangan argumentlarga aylantiradi.",
+      "Moslashuvchan imzo foydali, ammo aniq parametrlar ma’lum bo‘lsa ularni ochiq yozish tushunarliroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "args",
+        "meaning": "Pozitsion argumentlar korteji"
+      },
+      {
+        "term": "kwargs",
+        "meaning": "Nomlangan argumentlar lug‘ati"
+      },
+      {
+        "term": "unpacking",
+        "meaning": "Argumentlarni yoyish"
+      }
+    ],
+    "examples": [
+      "Kassada istalgan sondagi narxlar jamlanadi.",
+      "Profilga turli qo‘shimcha maydonlar uzatiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "def jami(*args):\n    return sum(args)\nprint(jami(10,20,30))",
+        "explanation": "Uch argument tuple sifatida yig‘iladi.",
+        "result": "60"
+      },
+      {
+        "code": "def profil(**kwargs):\n    for k,v in kwargs.items():\n        print(k,v)\nprofil(ism=\"Ali\", yosh=20)",
+        "explanation": "Nomlangan qiymatlar lug‘atga yig‘iladi.",
+        "result": "ism Ali\nyosh 20"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "kwargs ga pozitsion qiymat uzatish",
+        "solution": "Kalit=qiymat shaklidan foydalaning."
+      }
+    ],
+    "summary": "args va kwargs dinamik argumentlar bilan ishlaydi."
+  },
+  {
+    "lesson_id": "PY-FUNC-006",
+    "title": "Mahalliy va global o‘zgaruvchilar",
+    "objective": "Nomlarning ko‘rinish doirasini tushunish.",
+    "theory": [
+      "Funksiya ichida biriktirilgan nom odatda mahalliy bo‘ladi. Tashqaridan bevosita unga murojaat qilib bo‘lmaydi.",
+      "Python nomlarni LEGB tartibida qidiradi: local, enclosing, global, builtins.",
+      "global kalit so‘zi modul darajasidagi nomga qayta qiymat biriktirish imkonini beradi. Uni ortiqcha ishlatish yashirin bog‘liqlik yaratadi.",
+      "Ichki funksiya tashqi funksiya nomini nonlocal orqali qayta biriktirishi mumkin. Odatda parametr va return orqali ma’lumot almashish aniqroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "scope",
+        "meaning": "Nom ko‘rinish doirasi"
+      },
+      {
+        "term": "global",
+        "meaning": "Modul darajasidagi nom"
+      },
+      {
+        "term": "nonlocal",
+        "meaning": "Tashqi funksiya doirasidagi nom"
+      }
+    ],
+    "examples": [
+      "Har mijoz hisobida alohida mahalliy jami saqlanadi.",
+      "Ilova sozlamalari modul darajasida o‘qiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "x=10\ndef f():\n    x=3\n    print(x)\nf()\nprint(x)",
+        "explanation": "Mahalliy x global x ni o‘zgartirmaydi.",
+        "result": "3\n10"
+      },
+      {
+        "code": "def hisoblagich():\n    n=0\n    def oshir():\n        nonlocal n\n        n+=1\n        return n\n    return oshir\nf=hisoblagich()\nprint(f(),f())",
+        "explanation": "Ichki funksiya tashqi nomni yangilaydi.",
+        "result": "1 2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mahalliy nomni tashqarida ishlatish",
+        "solution": "Qiymatni return bilan qaytaring."
+      }
+    ],
+    "summary": "Scope nomlarning qayerda mavjudligini belgilaydi."
+  },
+  {
+    "lesson_id": "PY-FUNC-007",
+    "title": "Lambda funksiyalari",
+    "objective": "Qisqa anonim funksiyalar yozish.",
+    "theory": [
+      "lambda bitta ifodadan iborat funksiya obyektini yaratadi. Ifoda natijasi avtomatik qaytariladi.",
+      "lambda parametrlaridan keyin ikki nuqta va ifoda yoziladi. Unda oddiy def tanasidek bir nechta operator bo‘lmaydi.",
+      "Saralashdagi key parametri uchun qisqa lambda juda qulay. U har elementdan taqqoslash kalitini oladi.",
+      "Murakkab mantiq, hujjatlashtirish yoki qayta ishlatish kerak bo‘lsa def afzal. lambda ham boshqa funksiyalar kabi obyekt hisoblanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "lambda",
+        "meaning": "Anonim funksiya ifodasi"
+      },
+      {
+        "term": "key",
+        "meaning": "Saralash kaliti funksiyasi"
+      },
+      {
+        "term": "expression",
+        "meaning": "Qiymat hosil qiluvchi ifoda"
+      }
+    ],
+    "examples": [
+      "Mahsulotlar narxiga qarab saralanadi.",
+      "Ismlar uzunligi bo‘yicha tartiblanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "print(sorted([\"Ali\",\"Abdulla\",\"Ona\"],key=lambda s:len(s)))",
+        "explanation": "Kalit sifatida matn uzunligi ishlatiladi.",
+        "result": "['Ali', 'Ona', 'Abdulla']"
+      },
+      {
+        "code": "mahsulot=[(\"non\",3000),(\"sut\",8000)]\nprint(sorted(mahsulot,key=lambda x:x[1],reverse=True))",
+        "explanation": "Narx bo‘yicha kamayish tartibi.",
+        "result": "[('sut', 8000), ('non', 3000)]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "lambda ichida return yozish",
+        "solution": "Faqat natija ifodasini yozing."
+      }
+    ],
+    "summary": "lambda qisqa funksional ifodalar uchun mos."
+  },
+  {
+    "lesson_id": "PY-FUNC-008",
+    "title": "map, filter va funksional uslub",
+    "objective": "To‘plamlarni funksiyalar orqali qayta ishlash.",
+    "theory": [
+      "map funksiyani iterable elementlariga tatbiq qiladi. Python 3 da u iterator qaytaradi.",
+      "filter predikat rost deb baholagan elementlarni saqlaydi. Natija ham iterator bo‘ladi.",
+      "Iterator qiymatlarni talab qilinganda beradi. Uni list orqali to‘liq ro‘yxatga aylantirish mumkin.",
+      "List comprehension ko‘pincha map va filter bilan bir xil vazifani o‘qilishi oson shaklda bajaradi. Katta oqimlarda iterator xotirani tejaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "map",
+        "meaning": "Elementlarni o‘zgartirish"
+      },
+      {
+        "term": "filter",
+        "meaning": "Elementlarni tanlash"
+      },
+      {
+        "term": "iterator",
+        "meaning": "Ketma-ket qiymat beruvchi obyekt"
+      }
+    ],
+    "examples": [
+      "Narxlar soliqqa mos qayta hisoblanadi.",
+      "Faqat mavjud mahsulotlar ajratiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "print(list(map(str,[10,20,30])))",
+        "explanation": "Sonlar matnga aylantiriladi.",
+        "result": "['10', '20', '30']"
+      },
+      {
+        "code": "print(list(filter(lambda x:x%2==0,[1,2,3,4])))",
+        "explanation": "Faqat juft sonlar qoladi.",
+        "result": "[2, 4]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Iteratorni tayyor list deb hisoblash",
+        "solution": "Kerak bo‘lsa list() orqali aylantiring."
+      }
+    ],
+    "summary": "map va filter ma’lumot oqimini qayta ishlaydi."
+  },
+  {
+    "lesson_id": "PY-FUNC-009",
+    "title": "Rekursiya",
+    "objective": "O‘zini chaqiruvchi funksiyalarni tushunish.",
+    "theory": [
+      "Rekursiya funksiyaning o‘zini bevosita yoki bilvosita chaqirishidir. Masala kichikroq masalalarga ajratiladi.",
+      "Bazaviy holat chaqiruvlarni to‘xtatadi. Har qadam shu holatga yaqinlashishi kerak.",
+      "Har chaqiruv stekda alohida holat saqlaydi. Juda chuqur rekursiya RecursionError keltirishi mumkin.",
+      "Daraxtsimon tuzilmalarda rekursiya tabiiy, oddiy uzun takrorlarda esa sikl samaraliroq bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "rekursiya",
+        "meaning": "O‘zini chaqirish"
+      },
+      {
+        "term": "base case",
+        "meaning": "To‘xtash holati"
+      },
+      {
+        "term": "call stack",
+        "meaning": "Chaqiruvlar steki"
+      }
+    ],
+    "examples": [
+      "Papkalarning ichki papkalari ko‘rib chiqiladi.",
+      "Tashkilot bo‘limlari daraxt shaklida hisoblanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "def fakt(n):\n    if n<0:\n        raise ValueError(\"Manfiy son\")\n    if n<=1:\n        return 1\n    return n*fakt(n-1)\nprint(fakt(5))",
+        "explanation": "Bazaviy holat faktorialni yakunlaydi.",
+        "result": "120"
+      },
+      {
+        "code": "def jami(xs):\n    if not xs:\n        return 0\n    return xs[0]+jami(xs[1:])\nprint(jami([2,3,4]))",
+        "explanation": "Ro‘yxat qisqarib boradi; katta ro‘yxatda sum afzal.",
+        "result": "9"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bazaviy holat yo‘q",
+        "solution": "Aniq to‘xtash shartini belgilang."
+      }
+    ],
+    "summary": "Rekursiya kichrayuvchi masala va to‘xtash shartiga tayanadi."
+  },
+  {
+    "lesson_id": "PY-FUNC-010",
+    "title": "Funksiyalarni hujjatlashtirish va type hints",
+    "objective": "Tushunarli funksiya interfeysini yozish.",
+    "theory": [
+      "Docstring funksiya tanasidagi birinchi satrli matn bo‘lib, vazifani hujjatlashtiradi.",
+      "Type hint parametr va natijaning kutilgan turini ko‘rsatadi. Bu muharrir va statik tekshiruv vositalariga yordam beradi.",
+      "Python odatda type hintlarni bajarilish vaqtida majburan tekshirmaydi. Zarur tekshiruvni kodning o‘zida bajarish kerak.",
+      "Hujjatda parametr ma’nosi, qaytadigan qiymat va muhim xatolar ko‘rsatilsa, boshqa dasturchi funksiyani oson ishlatadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "docstring",
+        "meaning": "Funksiya hujjati"
+      },
+      {
+        "term": "annotation",
+        "meaning": "Tur izohi"
+      },
+      {
+        "term": "type hint",
+        "meaning": "Kutilgan tur ko‘rsatmasi"
+      }
+    ],
+    "examples": [
+      "Jamoa narx hisoblash funksiyasining birliklarini biladi.",
+      "API ishlab chiquvchisi kutilgan natija turini ko‘radi."
+    ],
+    "code_examples": [
+      {
+        "code": "def ikki(x:int)->int:\n    \"\"\"Sonni ikki baravar oshiradi.\"\"\"\n    return x*2\nprint(ikki(4))\nprint(ikki.__doc__)",
+        "explanation": "Docstring va tur izohi birga ishlatiladi.",
+        "result": "8\nSonni ikki baravar oshiradi."
+      },
+      {
+        "code": "def uzunlik(s:str)->int:\n    return len(s)\nprint(uzunlik(\"Python\"))",
+        "explanation": "Natija int bo‘lishi kutiladi.",
+        "result": "6"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Type hint avtomatik tekshiradi deb o‘ylash",
+        "solution": "Kerakli validatsiyani alohida yozing."
+      }
+    ],
+    "summary": "Hujjat va tur izohlari kodni tushunarli qiladi."
+  },
+  {
+    "lesson_id": "PY-FUNC-011",
+    "title": "Modullar va import",
+    "objective": "Modullardan funksiyalarni import qilish.",
+    "theory": [
+      "Modul Python kodini alohida nomlar makonida saqlaydi. Ko‘pincha u .py fayl yoki ichki modul bo‘ladi.",
+      "import modul nomini joriy doiraga bog‘laydi. A’zolarga nuqta orqali murojaat qilinadi.",
+      "from import tanlangan nomni bevosita olib kiradi. as yordamida taxallus berish mumkin.",
+      "import * nomlar to‘qnashuviga sabab bo‘lishi mumkin. Aniq importlar kod manbasini tushunarli qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "module",
+        "meaning": "Kod moduli"
+      },
+      {
+        "term": "import",
+        "meaning": "Modulni yuklash"
+      },
+      {
+        "term": "alias",
+        "meaning": "Muqobil nom"
+      }
+    ],
+    "examples": [
+      "Hisoblash dasturi matematik funksiyalarni ishlatadi.",
+      "Hisobot dasturi sana vositalaridan foydalanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "import math\nprint(math.sqrt(81))",
+        "explanation": "math modulidan ildiz olinadi.",
+        "result": "9.0"
+      },
+      {
+        "code": "from math import ceil as yuqori\nprint(yuqori(3.2))",
+        "explanation": "Funksiya taxallus bilan import qilinadi.",
+        "result": "4"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faylni math.py deb nomlash",
+        "solution": "Standart modul nomlari bilan to‘qnashmang."
+      }
+    ],
+    "summary": "Import kodni modullarga ajratish imkonini beradi."
+  },
+  {
+    "lesson_id": "PY-FUNC-012",
+    "title": "Shaxsiy modul va __name__",
+    "objective": "O‘z modulingizni yaratish va kirish nuqtasini ajratish.",
+    "theory": [
+      "Shaxsiy modulga umumiy funksiyalar joylashtiriladi. Boshqa fayllar uni import qilib ishlatadi.",
+      "Modul birinchi import qilinganda yuqori darajadagi kodi bajariladi. Shu sababli keraksiz yon ta’sirlardan qochish lozim.",
+      "__name__ modul nomini bildiradi; bevosita ishga tushirilgan faylda u __main__ bo‘ladi.",
+      "if __name__ == \"__main__\" sharti faqat bevosita ishga tushirishga tegishli kodni ajratadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "__name__",
+        "meaning": "Modul nomi"
+      },
+      {
+        "term": "__main__",
+        "meaning": "Kirish moduli nomi"
+      },
+      {
+        "term": "side effect",
+        "meaning": "Qo‘shimcha tashqi ta’sir"
+      }
+    ],
+    "examples": [
+      "Hisoblash moduli ham dasturda, ham boshqa hisobotda ishlatiladi.",
+      "Import paytida konsol menyusi ochilmasligi kerak."
+    ],
+    "code_examples": [
+      {
+        "code": "import types\nm=types.ModuleType(\"hisob\")\nexec(\"def jami(a,b): return a+b\",m.__dict__)\nprint(m.jami(2,3))",
+        "explanation": "Xotiradagi modul orqali nomlar makoni namoyish etiladi.",
+        "result": "5"
+      },
+      {
+        "code": "def main():\n    print(\"Dastur boshlandi\")\nif __name__ == \"__main__\":\n    main()",
+        "explanation": "Bevosita ishga tushirilganda main chaqiriladi.",
+        "result": "Dastur boshlandi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Import vaqtida menyu ochish",
+        "solution": "Menyuni main himoyasi ichiga joylashtiring."
+      }
+    ],
+    "summary": "Modul interfeysi va ishga tushirish kodini ajrating."
+  },
+  {
+    "lesson_id": "PY-FUNC-013",
+    "title": "Paketlar va loyiha tuzilishi",
+    "objective": "Modullarni paketlarga tashkil qilish.",
+    "theory": [
+      "Paket bir nechta modullarni iyerarxik nomlar ostida birlashtiradi. Oddiy paketda __init__.py fayli bo‘ladi.",
+      "Nuqtali import paket va ichki modul yo‘lini ifodalaydi. Absolyut import yuqori darajadagi nomdan boshlanadi.",
+      "Nisbiy import paket ichidagi joriy joyga nisbatan ishlaydi. Uni oddiy fayl sifatida ishga tushirishda muammo yuz berishi mumkin.",
+      "Loyihada hisoblash, ma’lumot va interfeys qismlarini ajratish bog‘liqliklarni kamaytiradi. Namespace paketlar __init__.py siz ham mavjud bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "package",
+        "meaning": "Modullar guruhi"
+      },
+      {
+        "term": "__init__.py",
+        "meaning": "Oddiy paket boshlang‘ich fayli"
+      },
+      {
+        "term": "absolute import",
+        "meaning": "To‘liq nomdan import"
+      }
+    ],
+    "examples": [
+      "Internet do‘konida to‘lov va katalog modullari ajratiladi.",
+      "Ta’lim platformasida kurs va foydalanuvchi kodlari alohida saqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "from urllib.parse import urlencode\nprint(urlencode({\"q\":\"python\"}))",
+        "explanation": "Standart paket ichki modulidan foydalaniladi.",
+        "result": "q=python"
+      },
+      {
+        "code": "import importlib\nm=importlib.import_module(\"xml.etree.ElementTree\")\nprint(m.fromstring(\"<kurs>Python</kurs>\").text)",
+        "explanation": "Nuqtali modul yo‘li orqali XML o‘qiladi.",
+        "result": "Python"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Paket ichidagi faylni noto‘g‘ri ishga tushirish",
+        "solution": "Loyiha ildizidan python -m paket.modul usulini qo‘llang."
+      }
+    ],
+    "summary": "Paketlar yirik kod bazasini tartiblaydi."
+  },
+  {
+    "lesson_id": "PY-FUNC-014",
+    "title": "Python standart kutubxonasi",
+    "objective": "Tayyor standart vositalardan foydalanish.",
+    "theory": [
+      "Standart kutubxona Python bilan birga keladigan modullar to‘plamidir. Ko‘p kundalik vazifalar uchun tashqi paket shart emas.",
+      "math matematik hisoblar, statistics statistik amallar, datetime sana va vaqt uchun vositalar beradi.",
+      "collections maxsus konteynerlar, itertools esa iteratorlar bilan ishlash imkonini beradi.",
+      "Modul hujjatlaridan parametrlar, natijalar va versiyaga oid cheklovlarni tekshirish kerak. Tayyor vositalar takroriy kodni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "stdlib",
+        "meaning": "Standart kutubxona"
+      },
+      {
+        "term": "statistics",
+        "meaning": "Statistik modul"
+      },
+      {
+        "term": "datetime",
+        "meaning": "Sana va vaqt moduli"
+      }
+    ],
+    "examples": [
+      "O‘quvchilar bahosining o‘rtachasi hisoblanadi.",
+      "Obuna tugash sanasi aniqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "from statistics import mean\nprint(mean([80,90,100]))",
+        "explanation": "Baholarning arifmetik o‘rtachasi.",
+        "result": "90"
+      },
+      {
+        "code": "from datetime import date,timedelta\nprint(date(2026,1,1)+timedelta(days=30))",
+        "explanation": "Boshlanish sanasiga 30 kun qo‘shiladi.",
+        "result": "2026-01-31"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tayyor standart funksiyani qayta yozish",
+        "solution": "Avval standart kutubxonani tekshiring."
+      }
+    ],
+    "summary": "Standart kutubxona ishonchli tayyor vositalarni beradi."
+  },
+  {
+    "lesson_id": "PY-FUNC-015",
+    "title": "pip, venv va tashqi paketlar",
+    "objective": "Loyiha bog‘liqliklarini boshqarish.",
+    "theory": [
+      "venv loyiha uchun ajratilgan Python muhitini yaratadi. Bu turli loyihalarning paket versiyalari to‘qnashuvini kamaytiradi.",
+      "python -m venv .venv buyrug‘i muhit yaratadi. Windows PowerShell da .venv\\Scripts\\Activate.ps1, Unix tizimlarida source .venv/bin/activate orqali faollashtirish mumkin.",
+      "python -m pip install paket buyrug‘i tanlangan interpreter muhitiga paket o‘rnatadi. Ishonchli manba va paket nomini tekshirish muhim.",
+      "requirements.txt bog‘liqliklarni qayta o‘rnatishga yordam beradi. python -m pip install -r requirements.txt orqali ro‘yxat o‘rnatiladi; aniq versiyalar takrorlanuvchanlikni yaxshilaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "pip",
+        "meaning": "Paket o‘rnatish vositasi"
+      },
+      {
+        "term": "venv",
+        "meaning": "Virtual muhit"
+      },
+      {
+        "term": "requirements.txt",
+        "meaning": "Bog‘liqliklar ro‘yxati"
+      }
+    ],
+    "examples": [
+      "Ikki loyiha bir kutubxonaning turli versiyasini ishlatadi.",
+      "Jamoa bir xil bog‘liqliklarni yangi kompyuterga o‘rnatadi."
+    ],
+    "code_examples": [
+      {
+        "code": "import sys\nprint(sys.prefix != sys.base_prefix)",
+        "explanation": "True natija virtual muhitda ishlayotganini bildiradi; natija muhitga bog‘liq.",
+        "result": "True"
+      },
+      {
+        "code": "from importlib.util import find_spec\nprint(find_spec(\"json\") is not None)",
+        "explanation": "Modul mavjudligini import qilmasdan tekshiradi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Paketni noto‘g‘ri interpreterga o‘rnatish",
+        "solution": "Faol muhitda python -m pip ishlating."
+      },
+      {
+        "mistake": "Virtual muhitni Git ga qo‘shish",
+        "solution": " .venv papkasini gitignore ga kiriting."
+      }
+    ],
+    "summary": "Virtual muhit va bog‘liqliklar ro‘yxati loyihani boshqarishni osonlashtiradi."
+  }
+]

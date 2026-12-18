@@ -1,0 +1,722 @@
+[
+  {
+    "lesson_id": "PY-PROJECT-001",
+    "title": "Kalkulyator",
+    "objective": "Hisoblash amallarini funksiyalarga ajratish",
+    "theory": [
+      "Operator tanlash hisoblash mantig‘ini foydalanuvchi interfeysidan ajratadi.",
+      "Nolga bo‘lishdan oldin maxraj tekshiriladi, chunki bunday amal aniqlanmagan.",
+      "Sonlarni float orqali qabul qilish kasrli qiymatlarni ham hisoblash imkonini beradi.",
+      "Natijani formatlash hisoblash aniqligini o‘zgartirmasdan ekrandagi ko‘rinishni boshqaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Operator",
+        "meaning": "Hisoblash amalining belgisi"
+      },
+      {
+        "term": "Operand",
+        "meaning": "Amalda qatnashuvchi qiymat"
+      },
+      {
+        "term": "Validatsiya",
+        "meaning": "Kirish qiymatini tekshirish"
+      }
+    ],
+    "examples": [
+      "Do‘konda chegirmali narxni hisoblash",
+      "Oila xarajatlarini qo‘shish"
+    ],
+    "code_examples": [
+      {
+        "code": "def add(a,b):\n    return a+b\nprint(add(12,8))",
+        "explanation": "Birinchi namuna hisoblash amallarini funksiyalarga ajratish uchun asosiy amalni ko‘rsatadi.",
+        "result": "20"
+      },
+      {
+        "code": "def divide(a,b):\n    return a/b if b else \"Nolga bo‘lib bo‘lmaydi\"\nprint(divide(8,0))",
+        "explanation": "Ikkinchi namuna kalkulyator mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "Nolga bo‘lib bo‘lmaydi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sonlarni matn sifatida qo‘shish",
+        "solution": "Avval son turiga aylantirish"
+      }
+    ],
+    "summary": "Operator tanlash hisoblash mantig‘ini foydalanuvchi interfeysidan ajratadi. Natijani formatlash hisoblash aniqligini o‘zgartirmasdan ekrandagi ko‘rinishni boshqaradi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-002",
+    "title": "Vazifalar ro‘yxati",
+    "objective": "Vazifalarni yaratish va bajarilgan deb belgilash",
+    "theory": [
+      "Har bir vazifa lug‘at shaklida nom va holatni saqlashi mumkin.",
+      "Ro‘yxat vazifalar tartibini saqlaydi, ammo barqaror identifikator indeksdan ishonchliroq.",
+      "Holatni boolean qiymatda saqlash bajarilgan vazifalarni filtrlashni osonlashtiradi.",
+      "Doimiy saqlash uchun ro‘yxat JSON faylga yozilishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Task",
+        "meaning": "Vazifa yozuvi"
+      },
+      {
+        "term": "ID",
+        "meaning": "Barqaror identifikator"
+      },
+      {
+        "term": "Status",
+        "meaning": "Bajarilish holati"
+      }
+    ],
+    "examples": [
+      "Talabaning kunlik rejasi",
+      "Jamoaning ish vazifalari"
+    ],
+    "code_examples": [
+      {
+        "code": "tasks=[]\ntasks.append({\"id\":1,\"name\":\"Python\",\"done\":False})\nprint(tasks)",
+        "explanation": "Birinchi namuna vazifalarni yaratish va bajarilgan deb belgilash uchun asosiy amalni ko‘rsatadi.",
+        "result": "[{'id': 1, 'name': 'Python', 'done': False}]"
+      },
+      {
+        "code": "tasks=[{\"id\":1,\"done\":False},{\"id\":2,\"done\":True}]\nprint([t[\"id\"] for t in tasks if not t[\"done\"]])",
+        "explanation": "Ikkinchi namuna vazifalar ro‘yxati mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "[1]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Indeksni doimiy ID deb olish",
+        "solution": "Alohida ID maydonidan foydalanish"
+      }
+    ],
+    "summary": "Har bir vazifa lug‘at shaklida nom va holatni saqlashi mumkin. Doimiy saqlash uchun ro‘yxat JSON faylga yozilishi mumkin."
+  },
+  {
+    "lesson_id": "PY-PROJECT-003",
+    "title": "Kontaktlar kitobi",
+    "objective": "Kontaktlarni qidirish va yangilash",
+    "theory": [
+      "Lug‘at kontaktlarni noyob kalit orqali tez topish imkonini beradi.",
+      "Telefon raqami son emas, matn sifatida saqlanadi, chunki boshlang‘ich nollar muhim.",
+      "Ism bo‘yicha qidirishda casefold registr farqini kamaytiradi.",
+      "Bir xil ismli odamlar uchun alohida ID ishlatish ma’lumot yo‘qolishini oldini oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kontakt",
+        "meaning": "Aloqa yozuvi"
+      },
+      {
+        "term": "Kalit",
+        "meaning": "Lug‘atdagi identifikator"
+      },
+      {
+        "term": "Qidiruv",
+        "meaning": "Mos yozuvni topish"
+      }
+    ],
+    "examples": [
+      "Mijozlar telefon kitobi",
+      "O‘quv markazi aloqa ro‘yxati"
+    ],
+    "code_examples": [
+      {
+        "code": "contacts={1:{\"name\":\"Ali\",\"phone\":\"+998901234567\"}}\nprint(contacts[1][\"phone\"])",
+        "explanation": "Birinchi namuna kontaktlarni qidirish va yangilash uchun asosiy amalni ko‘rsatadi.",
+        "result": "+998901234567"
+      },
+      {
+        "code": "names=[\"Ali\",\"Vali\"]\nprint([n for n in names if \"ali\" in n.casefold()])",
+        "explanation": "Ikkinchi namuna kontaktlar kitobi mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "['Ali', 'Vali']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Telefonni int qilish",
+        "solution": "Telefonni str sifatida saqlash"
+      }
+    ],
+    "summary": "Lug‘at kontaktlarni noyob kalit orqali tez topish imkonini beradi. Bir xil ismli odamlar uchun alohida ID ishlatish ma’lumot yo‘qolishini oldini oladi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-004",
+    "title": "Xarajatlar hisoboti",
+    "objective": "Xarajatlarni toifalash va jamlash",
+    "theory": [
+      "Pul qiymatini butun tiyinlarda saqlash float yaxlitlash muammosini kamaytiradi.",
+      "Har bir yozuvda sana, toifa va summa bo‘lishi hisobot tuzishni osonlashtiradi.",
+      "Toifalar bo‘yicha jamlash xarajatlarning qayerga ketganini ko‘rsatadi.",
+      "Manfiy qiymatlar qaytarim bo‘lsa alohida qoida asosida qayd etilishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tranzaksiya",
+        "meaning": "Pul harakati"
+      },
+      {
+        "term": "Toifa",
+        "meaning": "Xarajat guruhi"
+      },
+      {
+        "term": "Agregatsiya",
+        "meaning": "Qiymatlarni jamlash"
+      }
+    ],
+    "examples": [
+      "Oylik oilaviy budjet",
+      "Kichik do‘kon xarajatlari"
+    ],
+    "code_examples": [
+      {
+        "code": "expenses=[12000,8000,5000]\nprint(sum(expenses))",
+        "explanation": "Birinchi namuna xarajatlarni toifalash va jamlash uchun asosiy amalni ko‘rsatadi.",
+        "result": "25000"
+      },
+      {
+        "code": "from collections import defaultdict\ntotals=defaultdict(int)\nfor category,amount in [(\"food\",100),(\"food\",50),(\"bus\",20)]:\n    totals[category]+=amount\nprint(dict(totals))",
+        "explanation": "Ikkinchi namuna xarajatlar hisoboti mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "{'food': 150, 'bus': 20}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Pulni float bilan saqlash",
+        "solution": "Butun kichik birlik yoki Decimal ishlatish"
+      }
+    ],
+    "summary": "Pul qiymatini butun tiyinlarda saqlash float yaxlitlash muammosini kamaytiradi. Manfiy qiymatlar qaytarim bo‘lsa alohida qoida asosida qayd etilishi kerak."
+  },
+  {
+    "lesson_id": "PY-PROJECT-005",
+    "title": "Baholar jurnali",
+    "objective": "Baholarni tekshirish va o‘rtacha qiymatni hisoblash",
+    "theory": [
+      "Talaba yozuvi identifikator va baholar ro‘yxatidan tashkil topishi mumkin.",
+      "Baholar belgilangan diapazonga mos bo‘lishi kerak.",
+      "Bo‘sh ro‘yxat uchun o‘rtacha qiymat aniqlanmagan, shuning uchun alohida holat qaytariladi.",
+      "Og‘irlikli o‘rtacha turli topshiriqlar ahamiyatini hisobga oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Baho",
+        "meaning": "Natija qiymati"
+      },
+      {
+        "term": "Mean",
+        "meaning": "Arifmetik o‘rtacha"
+      },
+      {
+        "term": "Weight",
+        "meaning": "Bahoning og‘irligi"
+      }
+    ],
+    "examples": [
+      "Maktab jurnali",
+      "Kurs natijalari hisoboti"
+    ],
+    "code_examples": [
+      {
+        "code": "from statistics import mean\nprint(mean([80,90,100]))",
+        "explanation": "Birinchi namuna baholarni tekshirish va o‘rtacha qiymatni hisoblash uchun asosiy amalni ko‘rsatadi.",
+        "result": "90"
+      },
+      {
+        "code": "scores=[80,100]\nweights=[0.4,0.6]\nprint(sum(s*w for s,w in zip(scores,weights)))",
+        "explanation": "Ikkinchi namuna baholar jurnali mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "92.0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh ro‘yxatni bo‘lish",
+        "solution": "Avval ro‘yxat mavjudligini tekshirish"
+      }
+    ],
+    "summary": "Talaba yozuvi identifikator va baholar ro‘yxatidan tashkil topishi mumkin. Og‘irlikli o‘rtacha turli topshiriqlar ahamiyatini hisobga oladi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-006",
+    "title": "Parol generatori",
+    "objective": "Tasodifiy xavfsiz parol yaratish",
+    "theory": [
+      "secrets moduli xavfsizlikka mos tasodifiy qiymatlarni yaratadi.",
+      "Parol uzunligi oshishi mumkin bo‘lgan kombinatsiyalar sonini ko‘paytiradi.",
+      "Belgilar to‘plami xizmat talablariga mos tanlanadi.",
+      "Haqiqiy parollarni logga yozish yoki kod ichida saqlash xavfli."
+    ],
+    "key_concepts": [
+      {
+        "term": "Entropy",
+        "meaning": "Tasodifiylik o‘lchovi"
+      },
+      {
+        "term": "secrets",
+        "meaning": "Xavfsiz tasodifiylik moduli"
+      },
+      {
+        "term": "Alphabet",
+        "meaning": "Ruxsat etilgan belgilar"
+      }
+    ],
+    "examples": [
+      "Yangi hisob uchun parol",
+      "Vaqtinchalik kirish kodi"
+    ],
+    "code_examples": [
+      {
+        "code": "import secrets,string\np=\"\".join(secrets.choice(string.ascii_letters+string.digits) for _ in range(20))\nprint(len(p))",
+        "explanation": "Birinchi namuna tasodifiy xavfsiz parol yaratish uchun asosiy amalni ko‘rsatadi.",
+        "result": "20"
+      },
+      {
+        "code": "import secrets\ntoken=secrets.token_hex(16)\nprint(len(token))",
+        "explanation": "Ikkinchi namuna parol generatori mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "32"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "random modulini maxfiy parol uchun ishlatish",
+        "solution": "secrets modulidan foydalanish"
+      }
+    ],
+    "summary": "secrets moduli xavfsizlikka mos tasodifiy qiymatlarni yaratadi. Haqiqiy parollarni logga yozish yoki kod ichida saqlash xavfli."
+  },
+  {
+    "lesson_id": "PY-PROJECT-007",
+    "title": "Fayllarni tartiblash",
+    "objective": "Fayllarni kengaytmasi bo‘yicha guruhlash",
+    "theory": [
+      "Pathlib fayl manzillarini operatsion tizimga mos boshqaradi.",
+      "suffix oxirgi kengaytmani beradi, murakkab kengaytmalar uchun suffixes ishlatiladi.",
+      "Ko‘chirishdan oldin manzil band emasligini tekshirish fayl yo‘qolishini kamaytiradi.",
+      "Dastlab rejalashtirilgan amallarni chiqarish xavfsiz sinov imkonini beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Path",
+        "meaning": "Fayl manzili"
+      },
+      {
+        "term": "Suffix",
+        "meaning": "Fayl kengaytmasi"
+      },
+      {
+        "term": "Dry run",
+        "meaning": "O‘zgartirmasdan sinash"
+      }
+    ],
+    "examples": [
+      "Yuklamalar papkasini tartiblash",
+      "Rasmlar arxivini guruhlash"
+    ],
+    "code_examples": [
+      {
+        "code": "from pathlib import Path\nprint(Path(\"photo.JPG\").suffix.lower())",
+        "explanation": "Birinchi namuna fayllarni kengaytmasi bo‘yicha guruhlash uchun asosiy amalni ko‘rsatadi.",
+        "result": ".jpg"
+      },
+      {
+        "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/\"a.txt\"\n    p.write_text(\"hello\",encoding=\"utf-8\")\n    folder=Path(d)/\"txt\"\n    folder.mkdir()\n    p.rename(folder/p.name)\n    print((folder/\"a.txt\").exists())",
+        "explanation": "Ikkinchi namuna fayllarni tartiblash mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mavjud fayl ustiga yozish",
+        "solution": "Manzil mavjudligini oldindan tekshirish"
+      }
+    ],
+    "summary": "Pathlib fayl manzillarini operatsion tizimga mos boshqaradi. Dastlab rejalashtirilgan amallarni chiqarish xavfsiz sinov imkonini beradi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-008",
+    "title": "CSV hisobot tahlili",
+    "objective": "Jadval ma’lumotlarini o‘qish va hisoblash",
+    "theory": [
+      "CSV ustunlari sarlavha orqali nomlanishi mumkin.",
+      "DictReader har bir qatorni lug‘atga aylantiradi.",
+      "CSV qiymatlari matn bo‘lib keladi, hisoblashdan oldin turga aylantiriladi.",
+      "Noto‘g‘ri qatorlarni alohida qayd etish hisobot sifatini oshiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "CSV",
+        "meaning": "Ajratkichli jadval formati"
+      },
+      {
+        "term": "DictReader",
+        "meaning": "Nomlangan ustunlarni o‘quvchi"
+      },
+      {
+        "term": "Schema",
+        "meaning": "Kutilgan ustunlar tuzilishi"
+      }
+    ],
+    "examples": [
+      "Savdo hisobotini tahlil qilish",
+      "Davomat jadvalini hisoblash"
+    ],
+    "code_examples": [
+      {
+        "code": "import csv,io\nrows=list(csv.DictReader(io.StringIO(\"name,amount\\nA,20\\nB,30\")))\nprint(sum(int(r[\"amount\"]) for r in rows))",
+        "explanation": "Birinchi namuna jadval ma’lumotlarini o‘qish va hisoblash uchun asosiy amalni ko‘rsatadi.",
+        "result": "50"
+      },
+      {
+        "code": "import csv,io\nf=io.StringIO()\nw=csv.writer(f,lineterminator=\"\\n\")\nw.writerow([\"name\",\"total\"])\nw.writerow([\"Ali\",50])\nprint(f.getvalue().strip())",
+        "explanation": "Ikkinchi namuna csv hisobot tahlili mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "name,total\nAli,50"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CSVni vergul bilan qo‘lda ajratish",
+        "solution": "csv modulidan foydalanish"
+      }
+    ],
+    "summary": "CSV ustunlari sarlavha orqali nomlanishi mumkin. Noto‘g‘ri qatorlarni alohida qayd etish hisobot sifatini oshiradi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-009",
+    "title": "Valyuta konvertori",
+    "objective": "Kurs asosida pul qiymatini aylantirish",
+    "theory": [
+      "Konvertatsiya summani tegishli almashuv kursiga ko‘paytirish orqali bajariladi.",
+      "Decimal o‘nlik qiymatlarni aniq ifodalash uchun matndan yaratiladi.",
+      "Kursning yo‘nalishi va sanasi natija bilan birga saqlanishi kerak.",
+      "Tashqi kurs xizmati ishlamasa eskirgan qiymatni yangi deb ko‘rsatmaslik kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rate",
+        "meaning": "Almashuv kursi"
+      },
+      {
+        "term": "Decimal",
+        "meaning": "O‘nlik son turi"
+      },
+      {
+        "term": "Base",
+        "meaning": "Boshlang‘ich valyuta"
+      }
+    ],
+    "examples": [
+      "Sayohat budjetini hisoblash",
+      "Import narxini baholash"
+    ],
+    "code_examples": [
+      {
+        "code": "from decimal import Decimal\nprint(Decimal(\"10\")*Decimal(\"12500\"))",
+        "explanation": "Birinchi namuna kurs asosida pul qiymatini aylantirish uchun asosiy amalni ko‘rsatadi.",
+        "result": "125000"
+      },
+      {
+        "code": "from decimal import Decimal\nprint((Decimal(\"100000\")/Decimal(\"12500\")).quantize(Decimal(\"0.01\")))",
+        "explanation": "Ikkinchi namuna valyuta konvertori mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "8.00"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Kurs yo‘nalishini adashtirish",
+        "solution": "Manba va maqsad valyutasini aniq belgilash"
+      }
+    ],
+    "summary": "Konvertatsiya summani tegishli almashuv kursiga ko‘paytirish orqali bajariladi. Tashqi kurs xizmati ishlamasa eskirgan qiymatni yangi deb ko‘rsatmaslik kerak."
+  },
+  {
+    "lesson_id": "PY-PROJECT-010",
+    "title": "API ma’lumotlari paneli",
+    "objective": "API javoblarini qayta ishlash",
+    "theory": [
+      "API mijozida tarmoq va ma’lumotlarni tahlil qilish qatlamlari ajratiladi.",
+      "JSON javobining kerakli maydonlari mavjudligi tekshiriladi.",
+      "Timeout va HTTP xatolari foydalanuvchiga tushunarli xabar bilan qaytariladi.",
+      "Mahalliy namunaviy javoblar tashqi xizmatga bog‘lanmasdan mantiqni tekshirishga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Payload",
+        "meaning": "Javob ma’lumotlari"
+      },
+      {
+        "term": "Timeout",
+        "meaning": "Kutish chegarasi"
+      },
+      {
+        "term": "Fixture",
+        "meaning": "Oldindan tayyorlangan namuna"
+      }
+    ],
+    "examples": [
+      "Ob-havo paneli",
+      "Mahsulot narxlari paneli"
+    ],
+    "code_examples": [
+      {
+        "code": "import json\ndata=json.loads('{\"temperature\":25}')\nprint(data[\"temperature\"])",
+        "explanation": "Birinchi namuna api javoblarini qayta ishlash uchun asosiy amalni ko‘rsatadi.",
+        "result": "25"
+      },
+      {
+        "code": "def parse(data):\n    value=data.get(\"temperature\")\n    if not isinstance(value,(int,float)):\n        return \"Ma’lumot mavjud emas\"\n    return value\nprint(parse({}))",
+        "explanation": "Ikkinchi namuna api ma’lumotlari paneli mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "Ma’lumot mavjud emas"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir javobni muvaffaqiyatli deb hisoblash",
+        "solution": "Status va ma’lumot shaklini tekshirish"
+      }
+    ],
+    "summary": "API mijozida tarmoq va ma’lumotlarni tahlil qilish qatlamlari ajratiladi. Mahalliy namunaviy javoblar tashqi xizmatga bog‘lanmasdan mantiqni tekshirishga yordam beradi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-011",
+    "title": "Ombor boshqaruvi",
+    "objective": "SQLite yordamida mahsulot qoldig‘ini yuritish",
+    "theory": [
+      "Mahsulot ID si noyob bo‘lishi kerak.",
+      "Qoldiq manfiy bo‘lmasligi uchun CHECK cheklovi ishlatiladi.",
+      "Parametrli SQL so‘rovlari qiymatlarni buyruqdan ajratadi.",
+      "Sotuv va qoldiq yangilanishi bitta tranzaksiyada bajarilishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "SKU",
+        "meaning": "Mahsulot kodi"
+      },
+      {
+        "term": "Stock",
+        "meaning": "Qoldiq"
+      },
+      {
+        "term": "Transaction",
+        "meaning": "Atomar amallar guruhi"
+      }
+    ],
+    "examples": [
+      "Do‘kon ombori",
+      "Kutubxona nusxalari"
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\nwith sqlite3.connect(\":memory:\") as db:\n    db.execute(\"CREATE TABLE stock(id INTEGER PRIMARY KEY, qty INTEGER CHECK(qty>=0))\")\n    db.execute(\"INSERT INTO stock VALUES (?,?)\",(1,10))\n    print(db.execute(\"SELECT qty FROM stock\").fetchone()[0])",
+        "explanation": "Birinchi namuna sqlite yordamida mahsulot qoldig‘ini yuritish uchun asosiy amalni ko‘rsatadi.",
+        "result": "10"
+      },
+      {
+        "code": "import sqlite3\nwith sqlite3.connect(\":memory:\") as db:\n    db.execute(\"CREATE TABLE stock(qty INTEGER)\")\n    db.execute(\"INSERT INTO stock VALUES (5)\")\n    cur=db.execute(\"UPDATE stock SET qty=qty-? WHERE qty>=?\",(3,3))\n    print(cur.rowcount)\n    print(db.execute(\"SELECT qty FROM stock\").fetchone()[0])",
+        "explanation": "Ikkinchi namuna ombor boshqaruvi mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "1\n2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Qoldiqni tekshirmasdan kamaytirish",
+        "solution": "Shartli UPDATE va CHECK ishlatish"
+      }
+    ],
+    "summary": "Mahsulot ID si noyob bo‘lishi kerak. Sotuv va qoldiq yangilanishi bitta tranzaksiyada bajarilishi kerak."
+  },
+  {
+    "lesson_id": "PY-PROJECT-012",
+    "title": "Kutubxona tizimi",
+    "objective": "OOP yordamida kitob va ijara modelini yaratish",
+    "theory": [
+      "Kitob klassi kitobga tegishli holat va xatti-harakatlarni birlashtiradi.",
+      "Ijara yozuvi kitob nusxasi va foydalanuvchi orasidagi bog‘lanishni ifodalaydi.",
+      "Bir nusxa bir vaqtning o‘zida faqat bitta faol ijaraga ega bo‘lishi kerak.",
+      "Saqlash qatlami biznes qoidalaridan ajratilsa tizimni kengaytirish osonlashadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Class",
+        "meaning": "Obyekt modeli"
+      },
+      {
+        "term": "Loan",
+        "meaning": "Ijara yozuvi"
+      },
+      {
+        "term": "Repository",
+        "meaning": "Saqlash qatlami"
+      }
+    ],
+    "examples": [
+      "Maktab kutubxonasi",
+      "Jihoz ijarasi"
+    ],
+    "code_examples": [
+      {
+        "code": "from dataclasses import dataclass\n@dataclass\nclass Book:\n    title:str\n    available:bool=True\nb=Book(\"Python\")\nprint(b.available)",
+        "explanation": "Birinchi namuna oop yordamida kitob va ijara modelini yaratish uchun asosiy amalni ko‘rsatadi.",
+        "result": "True"
+      },
+      {
+        "code": "class Copy:\n    def __init__(self):\n        self.available=True\n    def borrow(self):\n        if not self.available:\n            return False\n        self.available=False\n        return True\nc=Copy()\nprint(c.borrow(),c.borrow())",
+        "explanation": "Ikkinchi namuna kutubxona tizimi mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "True False"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bitta kitob nomini nusxa ID sifatida ishlatish",
+        "solution": "Har nusxaga alohida ID berish"
+      }
+    ],
+    "summary": "Kitob klassi kitobga tegishli holat va xatti-harakatlarni birlashtiradi. Saqlash qatlami biznes qoidalaridan ajratilsa tizimni kengaytirish osonlashadi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-013",
+    "title": "REST API loyihasi",
+    "objective": "FastAPI xizmatining biznes mantig‘ini loyihalash",
+    "theory": [
+      "Marshrutlar HTTP so‘rovlarini tegishli biznes funksiyasiga uzatadi.",
+      "Pydantic modellari kirish qiymatlarini tekshiradi.",
+      "Topilmagan resurs uchun 404, yaratilgan resurs uchun 201 statusi mos keladi.",
+      "Xotiradagi saqlash faqat namuna uchun qulay, doimiy xizmatda baza kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Route",
+        "meaning": "HTTP manzil va metod"
+      },
+      {
+        "term": "Model",
+        "meaning": "Ma’lumot shakli"
+      },
+      {
+        "term": "Service",
+        "meaning": "Biznes qoidalari qatlami"
+      }
+    ],
+    "examples": [
+      "Vazifalar API xizmati",
+      "Mahsulot katalogi API"
+    ],
+    "code_examples": [
+      {
+        "code": "def get_item(items,item_id):\n    return (200,items[item_id]) if item_id in items else (404,{\"detail\":\"Not found\"})\nprint(get_item({1:\"Python\"},1))",
+        "explanation": "Birinchi namuna fastapi xizmatining biznes mantig‘ini loyihalash uchun asosiy amalni ko‘rsatadi.",
+        "result": "(200, 'Python')"
+      },
+      {
+        "code": "def create_item(items,name):\n    if not name.strip():\n        return 422\n    items.append(name)\n    return 201\nprint(create_item([],\"Python\"))",
+        "explanation": "Ikkinchi namuna rest api loyihasi mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "201"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "HTTP va biznes mantig‘ini aralashtirish",
+        "solution": "Funksiyalarni alohida qatlamga ajratish"
+      }
+    ],
+    "summary": "Marshrutlar HTTP so‘rovlarini tegishli biznes funksiyasiga uzatadi. Xotiradagi saqlash faqat namuna uchun qulay, doimiy xizmatda baza kerak."
+  },
+  {
+    "lesson_id": "PY-PROJECT-014",
+    "title": "Avtomatlashtirilgan hisobot",
+    "objective": "Hisobot yaratish jarayonini takrorlanadigan qilish",
+    "theory": [
+      "Hisobot jarayoni ma’lumot olish, hisoblash va chiqarish bosqichlariga ajratiladi.",
+      "Logging bajarilish holati va xatolarni qayd etadi, maxfiy qiymatlar logga yozilmaydi.",
+      "Bir xil kirishdan bir xil hisobot olish natijalarni taqqoslashni osonlashtiradi.",
+      "Rejalashtiruvchi vosita ishga tushirish vaqtini boshqaradi, Python funksiyasi esa hisobotni yaratadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pipeline",
+        "meaning": "Ketma-ket ishlov bosqichlari"
+      },
+      {
+        "term": "Logging",
+        "meaning": "Hodisalarni qayd etish"
+      },
+      {
+        "term": "Scheduler",
+        "meaning": "Ishga tushirish rejalashtiruvchisi"
+      }
+    ],
+    "examples": [
+      "Haftalik savdo hisoboti",
+      "Kunlik davomat hisoboti"
+    ],
+    "code_examples": [
+      {
+        "code": "def report(values):\n    return {\"count\":len(values),\"total\":sum(values)}\nprint(report([10,20,30]))",
+        "explanation": "Birinchi namuna hisobot yaratish jarayonini takrorlanadigan qilish uchun asosiy amalni ko‘rsatadi.",
+        "result": "{'count': 3, 'total': 60}"
+      },
+      {
+        "code": "import json\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/\"report.json\"\n    p.write_text(json.dumps({\"total\":60}),encoding=\"utf-8\")\n    print(json.loads(p.read_text(encoding=\"utf-8\"))[\"total\"])",
+        "explanation": "Ikkinchi namuna avtomatlashtirilgan hisobot mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "60"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Xatoni yashirish",
+        "solution": "Istisnoni qayd etish va muvaffaqiyatsizlikni bildirish"
+      }
+    ],
+    "summary": "Hisobot jarayoni ma’lumot olish, hisoblash va chiqarish bosqichlariga ajratiladi. Rejalashtiruvchi vosita ishga tushirish vaqtini boshqaradi, Python funksiyasi esa hisobotni yaratadi."
+  },
+  {
+    "lesson_id": "PY-PROJECT-015",
+    "title": "Yakuniy loyiha arxitekturasi",
+    "objective": "To‘liq Python loyihasini qatlamlarga ajratish",
+    "theory": [
+      "Interfeys, biznes qoidalari va saqlash qatlamlari alohida mas’uliyatga ega.",
+      "Konfiguratsiya muhit o‘zgaruvchilaridan olinishi maxfiy qiymatlarni koddan ajratadi.",
+      "Bog‘liqliklarni aniq uzatish funksiyalarni mustaqil tekshirishni osonlashtiradi.",
+      "README ishga tushirish, bog‘liqliklar va loyiha cheklovlarini hujjatlashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Architecture",
+        "meaning": "Tizim tuzilishi"
+      },
+      {
+        "term": "Dependency",
+        "meaning": "Kerakli tashqi komponent"
+      },
+      {
+        "term": "Configuration",
+        "meaning": "Muhit sozlamalari"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasi backend tizimi",
+      "Kichik biznes boshqaruv dasturi"
+    ],
+    "code_examples": [
+      {
+        "code": "def total_price(items,tax_rate):\n    return round(sum(items)*(1+tax_rate),2)\nprint(total_price([100,200],0.1))",
+        "explanation": "Birinchi namuna to‘liq python loyihasini qatlamlarga ajratish uchun asosiy amalni ko‘rsatadi.",
+        "result": "330.0"
+      },
+      {
+        "code": "class MemoryRepo:\n    def __init__(self):\n        self.items=[]\n    def add(self,item):\n        self.items.append(item)\ndef register(repo,name):\n    repo.add(name)\n    return len(repo.items)\nprint(register(MemoryRepo(),\"Ali\"))",
+        "explanation": "Ikkinchi namuna yakuniy loyiha arxitekturasi mavzusidagi qo‘shimcha holatni ko‘rsatadi.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha kodni bitta katta faylga joylash",
+        "solution": "Mas’uliyat bo‘yicha modullarga ajratish"
+      }
+    ],
+    "summary": "Interfeys, biznes qoidalari va saqlash qatlamlari alohida mas’uliyatga ega. README ishga tushirish, bog‘liqliklar va loyiha cheklovlarini hujjatlashtiradi."
+  }
+]

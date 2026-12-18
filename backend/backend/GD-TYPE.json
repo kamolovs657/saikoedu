@@ -1,0 +1,416 @@
+[
+  {
+    "lesson_id": "GD-TYPE-001",
+    "title": "Tipografika asoslari",
+    "objective": "Matn orqali axborotni tushunarli va jozibali yetkazish.",
+    "theory": [
+      "Tipografika harflarni bezash emas, balki matnning mazmuni, o‘qilishi va vizual tartibini boshqarishdir.",
+      "Shrift tanlashda auditoriya, axborot tashuvchisi va matn vazifasi hisobga olinadi. Kitob bilan reklama bannerining talablari farqlanadi.",
+      "Sarlavha, asosiy matn va izoh uchun alohida uslub belgilanadi. Ularning farqi o‘quvchiga axborotni tez topishga yordam beradi.",
+      "Avval mazmunni guruhlang, keyin shrift va o‘lchamni tanlang, oxirida haqiqiy ekran yoki bosma o‘lchamda o‘qilishini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tipografika",
+        "meaning": "Matnni vizual tashkil etish san’ati"
+      },
+      {
+        "term": "Glif",
+        "meaning": "Belgining grafik ko‘rinishi"
+      },
+      {
+        "term": "O‘qiluvchanlik",
+        "meaning": "Matnni qulay o‘qish darajasi"
+      }
+    ],
+    "examples": [
+      "Kutubxona afishasida tadbir nomi katta, manzil esa kichikroq yoziladi.",
+      "Yangilik saytida maqola matni bezakli shrift emas, ravshan shrift bilan beriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bezakni mazmundan ustun qo‘yish",
+        "solution": "Avval matnning vazifasini aniqlang."
+      },
+      {
+        "mistake": "Barcha matnni bir xil kattalikda yozish",
+        "solution": "Sarlavha va asosiy matnni farqlang."
+      }
+    ],
+    "summary": "Avval mazmunni guruhlang, keyin shrift va o‘lchamni tanlang, oxirida haqiqiy ekran yoki bosma o‘lchamda o‘qilishini tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-002",
+    "title": "Shrift turlari va oilalari",
+    "objective": "Shriftlarni vazifasiga ko‘ra tanlash.",
+    "theory": [
+      "Serif shriftlarda harf uchlarida qo‘shimcha chiziqlar mavjud; sans-serif shriftlarda bunday chiziqlar odatda yo‘q.",
+      "Display shriftlar katta sarlavhalar uchun, monospace shriftlar esa bir xil kenglikdagi belgilar talab etiladigan joylar uchun qulay.",
+      "Shrift oilasi bir dizayn asosidagi Regular, Medium, Bold kabi variantlarni birlashtiradi. Bu variantlar uyg‘un iyerarxiya yaratadi.",
+      "Tanlashda o‘zbekcha O‘ va G‘ belgilarini, raqamlarni, litsenziyani hamda kerakli vaznlarning mavjudligini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Serif",
+        "meaning": "Harf uchida qo‘shimcha chiziqli shrift"
+      },
+      {
+        "term": "Sans-serif",
+        "meaning": "Qo‘shimcha uch chiziqlarisiz shrift"
+      },
+      {
+        "term": "Font family",
+        "meaning": "Bir dizaynga mansub shriftlar oilasi"
+      }
+    ],
+    "examples": [
+      "Kitob muqovasida serif sarlavha an’anaviy ruh beradi.",
+      "Bank ilovasida sans-serif matn va monospace raqamlar ayrim jadval ko‘rinishlarida ishlatilishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat tashqi ko‘rinishga qarab tanlash",
+        "solution": "Til belgilarini va o‘qilishini sinang."
+      },
+      {
+        "mistake": "Soxta qalinlashtirish",
+        "solution": "Haqiqiy Bold variantidan foydalaning."
+      }
+    ],
+    "summary": "Tanlashda o‘zbekcha O‘ va G‘ belgilarini, raqamlarni, litsenziyani hamda kerakli vaznlarning mavjudligini tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-003",
+    "title": "Harf anatomiyasi",
+    "objective": "Harf tuzilishi va metrikalarini tushunish.",
+    "theory": [
+      "Baseline harflarning asosiy tayanch chizig‘idir. Ayrim harflarning pastki qismlari undan pastga tushadi.",
+      "X-height kichik x harfining balandligiga asoslanadi; bir xil punktdagi ikki shrift turlicha katta ko‘rinishi mumkin.",
+      "Ascender kichik harfning yuqoriga chiqadigan, descender esa pastga tushadigan qismidir. Ular satr oralig‘iga ta’sir qiladi.",
+      "Harf ichidagi ochiq yoki yopiq bo‘shliqlar kichik o‘lchamda belgilarni ajratishga yordam beradi. Shriftni haqiqiy matnda solishtiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Baseline",
+        "meaning": "Tayanch chiziq"
+      },
+      {
+        "term": "X-height",
+        "meaning": "Kichik x harfi balandligi"
+      },
+      {
+        "term": "Counter",
+        "meaning": "Harf ichidagi bo‘shliq"
+      },
+      {
+        "term": "Descender",
+        "meaning": "Tayanchdan pastga tushuvchi qism"
+      }
+    ],
+    "examples": [
+      "Mobil menyuda x-height kattaroq shrift kichik o‘lchamda ravshan ko‘rinishi mumkin.",
+      "Logotipda O va A harflarining ichki bo‘shliqlari optik muvozanatga ta’sir qiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat punkt qiymatini solishtirish",
+        "solution": "Shriftning haqiqiy ko‘rinishini tekshiring."
+      },
+      {
+        "mistake": "Pastki qismlarni kesish",
+        "solution": "Matn blokiga yetarli balandlik bering."
+      }
+    ],
+    "summary": "Harf ichidagi ochiq yoki yopiq bo‘shliqlar kichik o‘lchamda belgilarni ajratishga yordam beradi. Shriftni haqiqiy matnda solishtiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-004",
+    "title": "Kerning, tracking va leading",
+    "objective": "Harf va satr oraliqlarini boshqarish.",
+    "theory": [
+      "Kerning muayyan harf juftligi orasidagi masofani optik jihatdan tuzatadi, masalan A va V orasida.",
+      "Tracking tanlangan matndagi harflar oralig‘ini umumiy ravishda o‘zgartiradi. Haddan tashqari qiymat so‘z shaklini buzadi.",
+      "Leading satrlarning tayanch chiziqlari orasidagi masofani anglatadi. Uzun matnda yetarli satr oralig‘i keyingi satrni topishni osonlashtiradi.",
+      "Photoshop Character panelida kerning, tracking va leading qiymatlarini sozlang; Figma Text sozlamalarida Letter spacing va Line height qiymatlarini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kerning",
+        "meaning": "Harf juftligi oralig‘i"
+      },
+      {
+        "term": "Tracking",
+        "meaning": "Umumiy harf oralig‘i"
+      },
+      {
+        "term": "Leading",
+        "meaning": "Satrlar tayanchlari orasidagi masofa"
+      }
+    ],
+    "examples": [
+      "AV harflari qatnashgan logotipda kerning qo‘lda tuzatiladi.",
+      "16 px veb matnda 24 px line height boshlang‘ich sinov qiymati bo‘lishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma harfni haddan tashqari siqish",
+        "solution": "So‘zlarni haqiqiy o‘lchamda o‘qing."
+      },
+      {
+        "mistake": "Satrlarni bir-biriga yopishtirish",
+        "solution": "Line height qiymatini oshiring."
+      }
+    ],
+    "summary": "Photoshop Character panelida kerning, tracking va leading qiymatlarini sozlang; Figma Text sozlamalarida Letter spacing va Line height qiymatlarini tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-005",
+    "title": "Tipografik iyerarxiya",
+    "objective": "Matn darajalarini aniq ajratish.",
+    "theory": [
+      "Iyerarxiya axborotni ahamiyatiga ko‘ra tartiblaydi. O‘quvchi birinchi navbatda asosiy xabarni ko‘rishi kerak.",
+      "O‘lcham, vazn, rang va bo‘sh joy iyerarxiya vositalaridir. Bir vaqtning o‘zida barcha vositalarni keskin ishlatish shart emas.",
+      "Sarlavha, kichik sarlavha, asosiy matn va izoh uchun izchil uslublar yarating. Bir darajadagi elementlar bir xil ko‘rinishi kerak.",
+      "Figma dasturida matn uslublarini saqlab, takroriy elementlarga qo‘llang. Natijani kichik ekran va kulrang ko‘rinishda ham tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hierarchy",
+        "meaning": "Axborot darajalari tartibi"
+      },
+      {
+        "term": "Weight",
+        "meaning": "Shrift chizig‘ining qalinligi"
+      },
+      {
+        "term": "Text style",
+        "meaning": "Qayta ishlatiladigan matn sozlamalari"
+      }
+    ],
+    "examples": [
+      "Restoran menyusida bo‘lim nomi taom nomidan, taom nomi tavsifdan ajraladi.",
+      "Kurs sahifasida kurs nomi asosiy sarlavha, davomiylik esa yordamchi matn bo‘ladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir yozuvni qalin qilish",
+        "solution": "Urg‘uni faqat muhim darajalarga bering."
+      },
+      {
+        "mistake": "Tasodifiy o‘lchamlar",
+        "solution": "Izchil matn uslublarini belgilang."
+      }
+    ],
+    "summary": "Figma dasturida matn uslublarini saqlab, takroriy elementlarga qo‘llang. Natijani kichik ekran va kulrang ko‘rinishda ham tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-006",
+    "title": "Shriftlarni uyg‘unlashtirish",
+    "objective": "Bir nechta shriftni izchil birlashtirish.",
+    "theory": [
+      "Shrift juftligi o‘xshashlik va kontrast orasidagi muvozanatga tayanadi. Ikki deyarli bir xil shrift tasodifiy nomuvofiqlik yaratishi mumkin.",
+      "Bitta oilaning turli vaznlari ko‘p loyihalar uchun yetarli. Ikkinchi shrift faqat aniq vazifasi bo‘lsa qo‘shiladi.",
+      "Juftlikni baholashda x-height, harf proporsiyalari va umumiy kayfiyatni solishtiring. Har bir shrift o‘z vazifasida ravshan bo‘lsin.",
+      "Avval asosiy matn shriftini tanlang, keyin sarlavha variantini sinang, nihoyat raqamlar va o‘zbekcha belgilarni tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Font pairing",
+        "meaning": "Shriftlarni juftlash"
+      },
+      {
+        "term": "Contrast",
+        "meaning": "Ko‘rinishdagi farq"
+      },
+      {
+        "term": "Typeface",
+        "meaning": "Harf shakllarining umumiy dizayni"
+      }
+    ],
+    "examples": [
+      "Madaniy tadbir afishasida serif sarlavha va sodda sans-serif izoh ishlatiladi.",
+      "Ta’lim ilovasida bitta shrift oilasining Regular va Semibold vaznlari yetarli bo‘lishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ko‘plab shriftlarni aralashtirish",
+        "solution": "Bir yoki ikki oiladan boshlang."
+      },
+      {
+        "mistake": "Bir-biriga juda o‘xshash shriftlar",
+        "solution": "Vazifasi va kontrasti aniq juftlik tanlang."
+      }
+    ],
+    "summary": "Avval asosiy matn shriftini tanlang, keyin sarlavha variantini sinang, nihoyat raqamlar va o‘zbekcha belgilarni tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-007",
+    "title": "Matn tekislanishi va satr uzunligi",
+    "objective": "Uzun matnni qulay joylashtirish.",
+    "theory": [
+      "Chapdan o‘ngga o‘qiladigan o‘zbekcha matnda chapga tekislash odatda barqaror boshlanish nuqtasini beradi.",
+      "Markazga tekislash qisqa taklifnoma yoki sarlavhada foydali, lekin uzun paragraflarda satr boshlanishini topishni qiyinlashtiradi.",
+      "Ikki tomonga tekislash so‘zlar orasida notekis bo‘shliqlar hosil qilishi mumkin. Ustun kengligi va bo‘g‘in ko‘chirish imkoniyatlarini tekshiring.",
+      "Uzun matnda taxminan 45–75 belgi kenglik boshlang‘ich mezon bo‘lishi mumkin; ekran va shriftga qarab moslashtiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Alignment",
+        "meaning": "Matnni tekislash"
+      },
+      {
+        "term": "Measure",
+        "meaning": "Satr uzunligi"
+      },
+      {
+        "term": "Justify",
+        "meaning": "Matnni ikki chetga tekislash"
+      }
+    ],
+    "examples": [
+      "Blog maqolasi chapga tekislangan o‘rtacha kenglikdagi ustunda beriladi.",
+      "To‘y taklifnomasidagi qisqa ism va sana markazga tekislanishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Uzun paragrafni markazlash",
+        "solution": "Chapga tekislashni sinang."
+      },
+      {
+        "mistake": "Juda keng satrlar",
+        "solution": "Matn ustunining maksimal kengligini cheklang."
+      }
+    ],
+    "summary": "Uzun matnda taxminan 45–75 belgi kenglik boshlang‘ich mezon bo‘lishi mumkin; ekran va shriftga qarab moslashtiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-008",
+    "title": "Raqamli tipografika va accessibility",
+    "objective": "Ekranda hamma uchun o‘qiladigan matn yaratish.",
+    "theory": [
+      "Ekran matni turli qurilmalar va kattalashtirish darajalarida o‘qilishi kerak. Qat’iy balandlikdagi bloklar matnni kesib yubormasligi lozim.",
+      "WCAG AA mezonida oddiy matn uchun kamida 4,5:1, katta matn uchun 3:1 kontrast nisbati talab qilinadi. Katta matnning mezoni 18 pt yoki qalin 14 pt hisoblanadi.",
+      "Matnni rasmga aylantirish foydalanuvchining nusxalash, kattalashtirish va yordamchi texnologiyalardan foydalanish imkoniyatlarini cheklashi mumkin.",
+      "Figma prototipida kichik ekran, uzun tarjima va kattalashtirilgan matn holatlarini sinang. Yakuniy veb sahifada haqiqiy brauzer orqali tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Accessibility",
+        "meaning": "Turli foydalanuvchilar uchun foydalanish imkoniyati"
+      },
+      {
+        "term": "Contrast ratio",
+        "meaning": "Ranglar yorqinligi nisbati"
+      },
+      {
+        "term": "Responsive",
+        "meaning": "Qurilmaga moslashuvchan"
+      }
+    ],
+    "examples": [
+      "Oq fondagi och kulrang izoh kontrasti yetarli bo‘lmasa to‘qroq rang tanlanadi.",
+      "Mobil ilovada uzun tugma yozuvi kesilmasligi uchun blok moslashuvchan qilinadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat rang orqali ma’no berish",
+        "solution": "Matn yoki belgi bilan ham tushuntiring."
+      },
+      {
+        "mistake": "Mayda yordamchi yozuvlar",
+        "solution": "O‘lcham va kontrastni haqiqiy qurilmada tekshiring."
+      }
+    ],
+    "summary": "Figma prototipida kichik ekran, uzun tarjima va kattalashtirilgan matn holatlarini sinang. Yakuniy veb sahifada haqiqiy brauzer orqali tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-009",
+    "title": "Bosma dizaynda tipografika",
+    "objective": "Bosmaga mos matn va shrift sozlamalarini tayyorlash.",
+    "theory": [
+      "Bosma matnning o‘lchami punktlarda baholanadi. Qog‘oz turi, siyoh va ko‘rish masofasi o‘qilishga ta’sir qiladi.",
+      "Mayda qora matnda bosmaxona tavsiyasiga muvofiq odatda faqat K kanalidan foydalanish rang registratsiyasi muammolarini kamaytiradi.",
+      "PDF eksportida shriftlarni joylashtirish imkoniyati va litsenziyasini tekshiring. Konturga aylantirish zarur bo‘lsa, tahrirlanadigan asl nusxani saqlang.",
+      "Matnni kesish chizig‘idan xavfsiz masofada joylashtiring, sinov nusxasini haqiqiy o‘lchamda chop eting va imlo hamda harf shakllarini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Point",
+        "meaning": "Tipografik o‘lchov birligi"
+      },
+      {
+        "term": "Font embedding",
+        "meaning": "Shriftni fayl ichiga joylash"
+      },
+      {
+        "term": "Outline",
+        "meaning": "Harfni vektor konturga aylantirish"
+      }
+    ],
+    "examples": [
+      "Vizitkada telefon raqami qog‘ozda sinovdan o‘tkaziladi.",
+      "Mahsulot yorlig‘ida mayda tarkib matni kesish chizig‘idan uzoqda joylashtiriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat monitor orqali baholash",
+        "solution": "Sinov nusxasini chop eting."
+      },
+      {
+        "mistake": "Asl matnni yo‘qotish",
+        "solution": "Konturga aylantirishdan oldin tahrirlanadigan nusxani saqlang."
+      }
+    ],
+    "summary": "Matnni kesish chizig‘idan xavfsiz masofada joylashtiring, sinov nusxasini haqiqiy o‘lchamda chop eting va imlo hamda harf shakllarini tekshiring."
+  },
+  {
+    "lesson_id": "GD-TYPE-010",
+    "title": "Professional tipografik tizim va sifat nazorati",
+    "objective": "Loyiha uchun barqaror matn tizimini yaratish.",
+    "theory": [
+      "Tipografik tizim shrift oilalari, vaznlar, o‘lchamlar, satr oralig‘i va qo‘llash qoidalarini hujjatlashtiradi.",
+      "Matn darajalariga vazifasiga mos nom bering: sarlavha, asosiy matn, izoh va tugma. Bu jamoaviy ishda chalkashlikni kamaytiradi.",
+      "Figma Text Styles orqali takroriy sozlamalarni saqlang va komponentlarda ishlating. O‘zgarishdan so‘ng barcha ekranlarni tekshiring.",
+      "Yakuniy nazoratda imlo, o‘zbekcha belgilar, kontrast, satr uzilishi, shrift litsenziyasi va eksport natijasini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Design system",
+        "meaning": "Izchil dizayn qoidalari va komponentlari"
+      },
+      {
+        "term": "Style guide",
+        "meaning": "Uslubdan foydalanish qo‘llanmasi"
+      },
+      {
+        "term": "Quality assurance",
+        "meaning": "Sifatni tizimli tekshirish"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU kurs kartalari bir xil sarlavha va tavsif uslublaridan foydalanadi.",
+      "Brend qo‘llanmasida afisha va ijtimoiy tarmoq matnlari uchun alohida darajalar belgilanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har sahifada yangi uslub yaratish",
+        "solution": "Mavjud uslublarni qayta ishlating."
+      },
+      {
+        "mistake": "Faqat ideal qisqa matnni sinash",
+        "solution": "Uzun sarlavha va turli ekranlarni tekshiring."
+      }
+    ],
+    "summary": "Yakuniy nazoratda imlo, o‘zbekcha belgilar, kontrast, satr uzilishi, shrift litsenziyasi va eksport natijasini tekshiring."
+  }
+]

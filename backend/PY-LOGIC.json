@@ -1,0 +1,722 @@
+[
+  {
+    "lesson_id": "PY-LOGIC-001",
+    "title": "Taqqoslash operatorlari",
+    "objective": "Qiymatlarni solishtirish",
+    "theory": [
+      "== tenglikni, != teng emaslikni tekshiradi.",
+      "< va > qiymatlarning tartibini tekshiradi.",
+      "<= va >= chegarani ham hisobga oladi.",
+      "Taqqoslash natijasi bool turidagi True yoki False qiymatidir."
+    ],
+    "key_concepts": [
+      {
+        "term": "==",
+        "meaning": "tenglik"
+      },
+      {
+        "term": "!=",
+        "meaning": "teng emaslik"
+      },
+      {
+        "term": "bool",
+        "meaning": "mantiqiy tur"
+      }
+    ],
+    "examples": [
+      "Imtihon bali 60 dan kamligini tekshirish.",
+      "Ombordagi mahsulot sonini buyurtma bilan solishtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "print(60 >= 60)",
+        "explanation": "Namuna taqqoslash operatorlari mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "True"
+      },
+      {
+        "code": "print(5 != 8)",
+        "explanation": "Namuna taqqoslash operatorlari mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "= bilan == ni adashtirish",
+        "solution": "Taqqoslash uchun == ishlating."
+      }
+    ],
+    "summary": "== tenglikni, != teng emaslikni tekshiradi. Taqqoslash natijasi bool turidagi True yoki False qiymatidir."
+  },
+  {
+    "lesson_id": "PY-LOGIC-002",
+    "title": "Mantiqiy operatorlar",
+    "objective": "Bir nechta shartni birlashtirish",
+    "theory": [
+      "and ikkala shart rost bo‘lganda rost natija beradi.",
+      "or kamida bitta shart rost bo‘lganda rost natija beradi (bool operandlarda).",
+      "not mantiqiy qiymatni teskarisiga o‘zgartiradi.",
+      "Python qisqa tutashuv orqali zarur bo‘lmagan ikkinchi operandni hisoblamaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "and",
+        "meaning": "mantiqiy va"
+      },
+      {
+        "term": "or",
+        "meaning": "mantiqiy yoki"
+      },
+      {
+        "term": "not",
+        "meaning": "inkor"
+      }
+    ],
+    "examples": [
+      "Kirish uchun parol va loginni tekshirish.",
+      "Chegirma uchun talaba yoki pensioner maqomini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "print(18 >= 18 and 10 > 0)",
+        "explanation": "Namuna mantiqiy operatorlar mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "True"
+      },
+      {
+        "code": "print(not (False or False))",
+        "explanation": "Namuna mantiqiy operatorlar mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "and o‘rniga or ishlatish",
+        "solution": "Har ikkala shart majburiy bo‘lsa and tanlang."
+      }
+    ],
+    "summary": "and ikkala shart rost bo‘lganda rost natija beradi. Python qisqa tutashuv orqali zarur bo‘lmagan ikkinchi operandni hisoblamaydi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-003",
+    "title": "if operatori",
+    "objective": "Shartli kod bajarish",
+    "theory": [
+      "if ifodasidan keyin ikki nuqta yoziladi.",
+      "Shart rost bo‘lsa ichkariga surilgan blok bajariladi.",
+      "Shart yolg‘on bo‘lsa blok o‘tkazib yuboriladi.",
+      "Bir nechta mustaqil if bloklari alohida tekshiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "if",
+        "meaning": "shart operatori"
+      },
+      {
+        "term": "blok",
+        "meaning": "birgalikda bajariladigan kod"
+      },
+      {
+        "term": "indentation",
+        "meaning": "kod chekinishi"
+      }
+    ],
+    "examples": [
+      "Harorat yuqori bo‘lsa ogohlantirish chiqarish.",
+      "Balans yetarli bo‘lsa to‘lovga ruxsat berish."
+    ],
+    "code_examples": [
+      {
+        "code": "if 30 > 25:\n    print(\"Issiq\")",
+        "explanation": "Namuna if operatori mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "Issiq"
+      },
+      {
+        "code": "balance = 100\nif balance >= 50:\n    print(\"Ruxsat\")",
+        "explanation": "Namuna if operatori mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "Ruxsat"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Chekinishni unutish",
+        "solution": "Blokni to‘rtta bo‘sh joy bilan suring."
+      }
+    ],
+    "summary": "if ifodasidan keyin ikki nuqta yoziladi. Bir nechta mustaqil if bloklari alohida tekshiriladi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-004",
+    "title": "if va else",
+    "objective": "Ikki muqobil yo‘lni tanlash",
+    "theory": [
+      "else if sharti yolg‘on bo‘lganda bajariladi.",
+      "Bitta if-else juftligida faqat bitta blok ishlaydi.",
+      "else dan keyin shart yozilmaydi.",
+      "Har ikki blokdan keyingi kod odatdagi tartibda davom etadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "else",
+        "meaning": "muqobil blok"
+      },
+      {
+        "term": "if",
+        "meaning": "asosiy shart"
+      },
+      {
+        "term": "branch",
+        "meaning": "tarmoqlanish"
+      }
+    ],
+    "examples": [
+      "Juft yoki toq sonni aniqlash.",
+      "Imtihondan o‘tgan yoki o‘tmaganini bildirish."
+    ],
+    "code_examples": [
+      {
+        "code": "if 7 % 2 == 0:\n    print(\"Juft\")\nelse:\n    print(\"Toq\")",
+        "explanation": "Namuna if va else mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "Toq"
+      },
+      {
+        "code": "if 75 >= 60:\n    print(\"O‘tdi\")\nelse:\n    print(\"O‘tmadi\")",
+        "explanation": "Namuna if va else mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "O‘tdi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "else ga shart yozish",
+        "solution": "Qo‘shimcha shart uchun elif ishlating."
+      }
+    ],
+    "summary": "else if sharti yolg‘on bo‘lganda bajariladi. Har ikki blokdan keyingi kod odatdagi tartibda davom etadi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-005",
+    "title": "elif operatori",
+    "objective": "Ko‘p variantli shartlarni yozish",
+    "theory": [
+      "elif oldingi shartlar yolg‘on bo‘lsa tekshiriladi.",
+      "Birinchi rost shartning bloki bajariladi.",
+      "Istalgancha elif qo‘shish mumkin.",
+      "Chegaralar tartibi natijaga ta’sir qiladi, shuning uchun yuqori chegaradan boshlash qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "elif",
+        "meaning": "qo‘shimcha shart"
+      },
+      {
+        "term": "branch",
+        "meaning": "tarmoq"
+      },
+      {
+        "term": "threshold",
+        "meaning": "chegara"
+      }
+    ],
+    "examples": [
+      "Ball asosida baho qo‘yish.",
+      "Haroratga qarab kiyim tavsiya qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "ball = 85\nif ball >= 90:\n    print(5)\nelif ball >= 70:\n    print(4)\nelse:\n    print(3)",
+        "explanation": "Namuna elif operatori mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "4"
+      },
+      {
+        "code": "t = 0\nif t > 0:\n    print(\"Musbat\")\nelif t == 0:\n    print(\"Nol\")\nelse:\n    print(\"Manfiy\")",
+        "explanation": "Namuna elif operatori mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "Nol"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Keng shartni avval yozish",
+        "solution": "Maxsus chegaralarni oldin tekshiring."
+      }
+    ],
+    "summary": "elif oldingi shartlar yolg‘on bo‘lsa tekshiriladi. Chegaralar tartibi natijaga ta’sir qiladi, shuning uchun yuqori chegaradan boshlash qulay."
+  },
+  {
+    "lesson_id": "PY-LOGIC-006",
+    "title": "Ichma-ich shartlar",
+    "objective": "Bog‘liq qarorlarni tashkil qilish",
+    "theory": [
+      "if bloki ichida boshqa if yozish mumkin.",
+      "Ichki shart faqat tashqi blok bajarilganda tekshiriladi.",
+      "Har bir daraja uchun chekinish ortadi.",
+      "Oddiy bog‘liq shartlarni and yordamida ham ifodalash mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "nested if",
+        "meaning": "ichma-ich shart"
+      },
+      {
+        "term": "scope",
+        "meaning": "blok konteksti"
+      },
+      {
+        "term": "and",
+        "meaning": "shartlar birikmasi"
+      }
+    ],
+    "examples": [
+      "Yosh va hujjat mavjudligini tekshirish.",
+      "Ombor mavjud bo‘lsa yetkazish hududini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "if 20 >= 18:\n    if True:\n        print(\"Kirish mumkin\")",
+        "explanation": "Namuna ichma-ich shartlar mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "Kirish mumkin"
+      },
+      {
+        "code": "stock = 5\nif stock > 0:\n    if stock >= 3:\n        print(\"Buyurtma qabul qilindi\")",
+        "explanation": "Namuna ichma-ich shartlar mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "Buyurtma qabul qilindi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ortiqcha ichma-ichlik",
+        "solution": "Oddiy shartlarni and bilan birlashtiring."
+      }
+    ],
+    "summary": "if bloki ichida boshqa if yozish mumkin. Oddiy bog‘liq shartlarni and yordamida ham ifodalash mumkin."
+  },
+  {
+    "lesson_id": "PY-LOGIC-007",
+    "title": "Truthy va falsy qiymatlar",
+    "objective": "Qiymatlarning mantiqiy talqinini tushunish",
+    "theory": [
+      "Nol, None va bo‘sh satr yolg‘on sifatida talqin qilinadi.",
+      "Bo‘sh ro‘yxat va lug‘at ham falsy hisoblanadi.",
+      "Nol bo‘lmagan son va bo‘sh bo‘lmagan satr odatda truthy hisoblanadi.",
+      "bool funksiyasi qiymatning mantiqiy talqinini qaytaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "truthy",
+        "meaning": "rost talqin"
+      },
+      {
+        "term": "falsy",
+        "meaning": "yolg‘on talqin"
+      },
+      {
+        "term": "bool",
+        "meaning": "mantiqiy o‘girish"
+      }
+    ],
+    "examples": [
+      "Savat bo‘shligini tekshirish.",
+      "Ism kiritilganini aniqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "print(bool([]), bool([1]))",
+        "explanation": "Namuna truthy va falsy qiymatlar mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "False True"
+      },
+      {
+        "code": "name = \"Ali\"\nif name:\n    print(name)",
+        "explanation": "Namuna truthy va falsy qiymatlar mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "Ali"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "\"False\" satrini yolg‘on deb hisoblash",
+        "solution": "Bo‘sh bo‘lmagan satr truthy ekanini unutmang."
+      }
+    ],
+    "summary": "Nol, None va bo‘sh satr yolg‘on sifatida talqin qilinadi. bool funksiyasi qiymatning mantiqiy talqinini qaytaradi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-008",
+    "title": "Shartli ifoda",
+    "objective": "Qiymatni shartga qarab tanlash",
+    "theory": [
+      "Shartli ifoda x if shart else y ko‘rinishida yoziladi.",
+      "Faqat tanlangan qiymat ifodasi hisoblanadi.",
+      "Natijani o‘zgaruvchiga biriktirish mumkin.",
+      "Murakkab tarmoqlanish uchun oddiy if bloki o‘qishga qulayroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "conditional expression",
+        "meaning": "shartli ifoda"
+      },
+      {
+        "term": "expression",
+        "meaning": "qiymat qaytaruvchi ifoda"
+      },
+      {
+        "term": "else",
+        "meaning": "muqobil qiymat"
+      }
+    ],
+    "examples": [
+      "Yetkazish narxini tanlash.",
+      "Yoshga qarab chipta turini belgilash."
+    ],
+    "code_examples": [
+      {
+        "code": "price = 0 if 120 >= 100 else 10\nprint(price)",
+        "explanation": "Namuna shartli ifoda mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "0"
+      },
+      {
+        "code": "print(\"Katta\" if 20 >= 18 else \"Bola\")",
+        "explanation": "Namuna shartli ifoda mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "Katta"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Uzun ichma-ich ifoda yozish",
+        "solution": "Murakkab holatda if-else blokidan foydalaning."
+      }
+    ],
+    "summary": "Shartli ifoda x if shart else y ko‘rinishida yoziladi. Murakkab tarmoqlanish uchun oddiy if bloki o‘qishga qulayroq."
+  },
+  {
+    "lesson_id": "PY-LOGIC-009",
+    "title": "for sikli",
+    "objective": "Ketma-ketlik elementlarini aylanib chiqish",
+    "theory": [
+      "for iterable obyekt elementlarini navbat bilan oladi.",
+      "Har aylanishda sikl o‘zgaruvchisiga yangi element biriktiriladi.",
+      "Bo‘sh ketma-ketlikda sikl tanasi bajarilmaydi.",
+      "Sikl tanasi chekinish bilan belgilanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "for",
+        "meaning": "takrorlash operatori"
+      },
+      {
+        "term": "iterable",
+        "meaning": "aylanib chiqiladigan obyekt"
+      },
+      {
+        "term": "iteration",
+        "meaning": "bitta aylanish"
+      }
+    ],
+    "examples": [
+      "Mahsulotlar nomini chiqarish.",
+      "Ismlar ro‘yxatini ko‘rib chiqish."
+    ],
+    "code_examples": [
+      {
+        "code": "for name in [\"Ali\", \"Vali\"]:\n    print(name)",
+        "explanation": "Namuna for sikli mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "Ali\nVali"
+      },
+      {
+        "code": "for ch in \"IT\":\n    print(ch)",
+        "explanation": "Namuna for sikli mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "I\nT"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sikl ichida ro‘yxatni o‘zgartirish",
+        "solution": "Nusxa yoki yangi ro‘yxatdan foydalaning."
+      }
+    ],
+    "summary": "for iterable obyekt elementlarini navbat bilan oladi. Sikl tanasi chekinish bilan belgilanadi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-010",
+    "title": "range funksiyasi",
+    "objective": "Sonli ketma-ketliklar bilan ishlash",
+    "theory": [
+      "range(stop) nol dan boshlanadi va stop qiymatini kiritmaydi.",
+      "range(start, stop) boshlanish chegarasini belgilaydi.",
+      "Uchinchi argument qadam bo‘lib, manfiy ham bo‘lishi mumkin.",
+      "range barcha sonlarni birdan ro‘yxatga joylamaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "range",
+        "meaning": "sonlar ketma-ketligi"
+      },
+      {
+        "term": "start",
+        "meaning": "boshlanish"
+      },
+      {
+        "term": "step",
+        "meaning": "qadam"
+      }
+    ],
+    "examples": [
+      "Besh kunlik jadval raqamlarini chiqarish.",
+      "Juft sonlarni sanash."
+    ],
+    "code_examples": [
+      {
+        "code": "print(list(range(1, 6)))",
+        "explanation": "Namuna range funksiyasi mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "[1, 2, 3, 4, 5]"
+      },
+      {
+        "code": "print(list(range(10, 0, -2)))",
+        "explanation": "Namuna range funksiyasi mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "[10, 8, 6, 4, 2]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oxirgi chegarani kiritilgan deb o‘ylash",
+        "solution": "Kerakli oxirgi son uchun stop ni moslang."
+      }
+    ],
+    "summary": "range(stop) nol dan boshlanadi va stop qiymatini kiritmaydi. range barcha sonlarni birdan ro‘yxatga joylamaydi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-011",
+    "title": "while sikli",
+    "objective": "Shart rost ekan takrorlash",
+    "theory": [
+      "while har aylanishdan oldin shartni tekshiradi.",
+      "Boshlang‘ich shart yolg‘on bo‘lsa tana bajarilmaydi.",
+      "Sikl o‘zgaruvchisini yangilash tugashni ta’minlaydi.",
+      "Takrorlar soni oldindan noma’lum bo‘lganda while foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "while",
+        "meaning": "shartli sikl"
+      },
+      {
+        "term": "counter",
+        "meaning": "sanoqchi"
+      },
+      {
+        "term": "condition",
+        "meaning": "shart"
+      }
+    ],
+    "examples": [
+      "Qarz tugaguncha to‘lovlarni hisoblash.",
+      "Ombor to‘lguncha mahsulot qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+        "explanation": "Namuna while sikli mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "3\n2\n1"
+      },
+      {
+        "code": "total = 0\nwhile total < 10:\n    total += 3\nprint(total)",
+        "explanation": "Namuna while sikli mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "12"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sanoqchini yangilamaslik",
+        "solution": "Har aylanishda tugash shartiga yaqinlashing."
+      }
+    ],
+    "summary": "while har aylanishdan oldin shartni tekshiradi. Takrorlar soni oldindan noma’lum bo‘lganda while foydali."
+  },
+  {
+    "lesson_id": "PY-LOGIC-012",
+    "title": "break va continue",
+    "objective": "Sikl oqimini boshqarish",
+    "theory": [
+      "break eng yaqin siklni darhol tugatadi.",
+      "continue joriy aylanishning qolgan qismini o‘tkazadi.",
+      "for siklida continue keyingi elementga o‘tadi.",
+      "while siklida continue dan oldin zarur yangilanishni bajarish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "break",
+        "meaning": "siklni tugatish"
+      },
+      {
+        "term": "continue",
+        "meaning": "aylanishni o‘tkazish"
+      },
+      {
+        "term": "loop",
+        "meaning": "sikl"
+      }
+    ],
+    "examples": [
+      "Kerakli mahsulot topilganda qidiruvni tugatish.",
+      "Yaroqsiz yozuvlarni o‘tkazib yuborish."
+    ],
+    "code_examples": [
+      {
+        "code": "for n in range(5):\n    if n == 3:\n        break\n    print(n)",
+        "explanation": "Namuna break va continue mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "0\n1\n2"
+      },
+      {
+        "code": "for n in range(5):\n    if n % 2 == 0:\n        continue\n    print(n)",
+        "explanation": "Namuna break va continue mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "1\n3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "break barcha sikllarni tugatadi deb o‘ylash",
+        "solution": "U faqat eng yaqin siklga ta’sir qiladi."
+      }
+    ],
+    "summary": "break eng yaqin siklni darhol tugatadi. while siklida continue dan oldin zarur yangilanishni bajarish kerak."
+  },
+  {
+    "lesson_id": "PY-LOGIC-013",
+    "title": "Sikllarda else",
+    "objective": "Sikl tabiiy tugashini aniqlash",
+    "theory": [
+      "for va while sikllariga else bloki qo‘shish mumkin.",
+      "Sikl break siz tugasa else bajariladi.",
+      "continue else bajarilishiga to‘sqinlik qilmaydi.",
+      "Bu usul qidiruvda element topilmaganini bildirishga qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "loop else",
+        "meaning": "siklning muqobil bloki"
+      },
+      {
+        "term": "break",
+        "meaning": "erta tugatish"
+      },
+      {
+        "term": "search",
+        "meaning": "qidiruv"
+      }
+    ],
+    "examples": [
+      "Ro‘yxatda buyurtma raqamini qidirish.",
+      "Mos keladigan mahsulot yo‘qligini bildirish."
+    ],
+    "code_examples": [
+      {
+        "code": "for n in [1, 2, 3]:\n    if n == 5:\n        break\nelse:\n    print(\"Topilmadi\")",
+        "explanation": "Namuna sikllarda else mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "Topilmadi"
+      },
+      {
+        "code": "n = 2\nwhile n > 0:\n    n -= 1\nelse:\n    print(\"Tugadi\")",
+        "explanation": "Namuna sikllarda else mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "Tugadi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "else ni if ga tegishli deb o‘ylash",
+        "solution": "Chekinishni sikl bilan teng yozing."
+      }
+    ],
+    "summary": "for va while sikllariga else bloki qo‘shish mumkin. Bu usul qidiruvda element topilmaganini bildirishga qulay."
+  },
+  {
+    "lesson_id": "PY-LOGIC-014",
+    "title": "Ichma-ich sikllar",
+    "objective": "Ko‘p o‘lchamli takrorlash",
+    "theory": [
+      "Tashqi siklning har aylanishida ichki sikl qayta ishlaydi.",
+      "Ikki mustaqil sikl uzunligi m va n bo‘lsa ichki tana m*n marta bajariladi.",
+      "Ichki va tashqi sanoqchilar uchun turli nomlar tanlanadi.",
+      "Ichki break tashqi siklni avtomatik tugatmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "nested loop",
+        "meaning": "ichma-ich sikl"
+      },
+      {
+        "term": "outer loop",
+        "meaning": "tashqi sikl"
+      },
+      {
+        "term": "inner loop",
+        "meaning": "ichki sikl"
+      }
+    ],
+    "examples": [
+      "Sinfdagi qator va o‘rindiqlarni raqamlash.",
+      "Ko‘paytirish jadvalini yaratish."
+    ],
+    "code_examples": [
+      {
+        "code": "for i in range(2):\n    for j in range(3):\n        print(i, j)",
+        "explanation": "Namuna ichma-ich sikllar mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "0 0\n0 1\n0 2\n1 0\n1 1\n1 2"
+      },
+      {
+        "code": "for a in [1, 2]:\n    for b in [3, 4]:\n        print(a * b)",
+        "explanation": "Namuna ichma-ich sikllar mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "3\n4\n6\n8"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bir xil sanoqchi nomi ishlatish",
+        "solution": "Har darajaga alohida nom bering."
+      }
+    ],
+    "summary": "Tashqi siklning har aylanishida ichki sikl qayta ishlaydi. Ichki break tashqi siklni avtomatik tugatmaydi."
+  },
+  {
+    "lesson_id": "PY-LOGIC-015",
+    "title": "Sikllar yordamida hisoblash",
+    "objective": "Yig‘indi va sanoq algoritmlarini tuzish",
+    "theory": [
+      "Akkumulyator natijani aylanishlar davomida yig‘adi.",
+      "Yig‘indi uchun boshlang‘ich qiymat odatda nol bo‘ladi.",
+      "Shartli sanoq faqat mos elementlar uchun oshiriladi.",
+      "Oddiy yig‘indi uchun sum funksiyasi ham mavjud, lekin sikl maxsus qoidalarni ifodalashga qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "accumulator",
+        "meaning": "yig‘uvchi o‘zgaruvchi"
+      },
+      {
+        "term": "counter",
+        "meaning": "sanoqchi"
+      },
+      {
+        "term": "sum",
+        "meaning": "yig‘indi funksiyasi"
+      }
+    ],
+    "examples": [
+      "Kunlik savdolar jami qiymatini hisoblash.",
+      "Imtihondan o‘tgan talabalar sonini aniqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "total = 0\nfor price in [10, 20, 30]:\n    total += price\nprint(total)",
+        "explanation": "Namuna sikllar yordamida hisoblash mavzusini amalda ko‘rsatadi: birinchi holatdagi qiymatlar tekshiriladi yoki qayta ishlanadi.",
+        "result": "60"
+      },
+      {
+        "code": "count = 0\nfor score in [50, 70, 90]:\n    if score >= 60:\n        count += 1\nprint(count)",
+        "explanation": "Namuna sikllar yordamida hisoblash mavzusini amalda ko‘rsatadi: ikkinchi holatda shu qoida boshqa qiymatlar bilan qo‘llanadi.",
+        "result": "2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Yig‘uvchini sikl ichida nolga tenglash",
+        "solution": "Uni sikldan oldin yarating."
+      }
+    ],
+    "summary": "Akkumulyator natijani aylanishlar davomida yig‘adi. Oddiy yig‘indi uchun sum funksiyasi ham mavjud, lekin sikl maxsus qoidalarni ifodalashga qulay."
+  }
+]

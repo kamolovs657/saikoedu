@@ -1,0 +1,722 @@
+[
+  {
+    "lesson_id": "PY-DB-001",
+    "title": "Ma’lumotlar bazasi asoslari",
+    "objective": "Relyatsion bazaning vazifasi va tuzilishini tushunish.",
+    "theory": [
+      "Ma’lumotlar bazasi axborotni tartibli saqlash va qayta olish imkonini beradi. Oddiy fayldan farqli ravishda u qidirish va yaxlitlik qoidalarini boshqaradi.",
+      "Relyatsion bazada ma’lumotlar jadvallarga ajratiladi. Har bir satr bitta obyektni, ustun esa uning xususiyatini ifodalaydi.",
+      "SQLite alohida server talab qilmaydigan baza dvigatelidir. Python sqlite3 moduli orqali unga ulanish mumkin.",
+      "Diskdagi baza dastur yopilgandan keyin ham saqlanadi. :memory: bazasi esa ulanish yopilganda yo‘qoladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "DBMS",
+        "meaning": "Bazani boshqarish tizimi"
+      },
+      {
+        "term": "Jadval",
+        "meaning": "Satr va ustunlardan iborat tuzilma"
+      },
+      {
+        "term": "SQLite",
+        "meaning": "Server talab qilmaydigan SQL dvigateli"
+      }
+    ],
+    "examples": [
+      "Maktab o‘quvchilar ro‘yxatini bazada saqlaydi.",
+      "Do‘kon mahsulot narxlarini jadvalda yuritadi."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\nprint(con.execute(\"SELECT name FROM sqlite_master WHERE type='table'\").fetchall())\ncon.close()",
+        "explanation": "Bazadagi jadvallar nomini chiqaradi.",
+        "result": "[('products',)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\nprint(con.execute(\"SELECT 2 + 3\").fetchone()[0])\ncon.close()",
+        "explanation": "SQL dvigateli oddiy ifodani hisoblaydi.",
+        "result": "5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Xotiradagi bazani doimiy deb hisoblash.",
+        "solution": "Doimiy saqlash uchun fayl manzilidan foydalaning."
+      }
+    ],
+    "summary": "Relyatsion bazaning vazifasi va tuzilishini tushunish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-002",
+    "title": "SQL va jadval yaratish",
+    "objective": "CREATE TABLE va ustun turlarini qo‘llash.",
+    "theory": [
+      "SQL bazaga deklarativ buyruqlar berish tilidir: qanday natija kerakligini ifodalaydi.",
+      "CREATE TABLE jadval nomi va ustunlarini belgilaydi. Ustunlar ma’lumotning mantiqiy tuzilishini aks ettirishi kerak.",
+      "SQLite INTEGER, REAL, TEXT, BLOB va NULL saqlash sinflaridan foydalanadi. Oddiy jadvallarda turga moyillik qat’iy tekshiruv emas.",
+      "PRIMARY KEY satrni noyob aniqlaydi. INTEGER PRIMARY KEY SQLite da satr identifikatori bilan bog‘lanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "SQL",
+        "meaning": "Tuzilmali so‘rovlar tili"
+      },
+      {
+        "term": "DDL",
+        "meaning": "Sxemani boshqaruvchi buyruqlar"
+      },
+      {
+        "term": "PRIMARY KEY",
+        "meaning": "Noyob satr identifikatori"
+      }
+    ],
+    "examples": [
+      "Kutubxona kitob nomi va ID sini saqlaydi.",
+      "Kurslar jadvali nom va davomiylik ustunlariga ega bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\nprint(con.execute(\"PRAGMA table_info(products)\").fetchall())\ncon.close()",
+        "explanation": "Jadval sxemasini ko‘rsatadi.",
+        "result": "[(0, 'id', 'INTEGER', 0, None, 1), (1, 'name', 'TEXT', 0, None, 0), (2, 'price', 'INTEGER', 0, None, 0)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL)\")\nprint(\"Jadval tayyor\")\ncon.close()",
+        "explanation": "Jadval mavjud bo‘lmasa yaratadi.",
+        "result": "Jadval tayyor"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bir xil jadvalni qayta yaratish.",
+        "solution": "Kerak bo‘lsa IF NOT EXISTS ishlating."
+      }
+    ],
+    "summary": "CREATE TABLE va ustun turlarini qo‘llash. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-003",
+    "title": "INSERT va parametrli so‘rovlar",
+    "objective": "Yangi yozuvlarni xavfsiz kiritish.",
+    "theory": [
+      "INSERT INTO jadvalga yangi satr qo‘shadi. Ustunlar nomini aniq ko‘rsatish sxema o‘zgarishida foydali.",
+      "sqlite3 da ? belgisi qiymat uchun parametr joyidir. Qiymatlar SQL matnidan alohida uzatiladi.",
+      "executemany bir xil buyruqni bir nechta parametrlar to‘plami bilan bajaradi. Bu ommaviy kiritishni soddalashtiradi.",
+      "Diskdagi bazada o‘zgarishlarni commit orqali tasdiqlash kerak. Aks holda tranzaksiya bekor bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "INSERT",
+        "meaning": "Yozuv qo‘shish"
+      },
+      {
+        "term": "Placeholder",
+        "meaning": "Parametr o‘rni"
+      },
+      {
+        "term": "commit",
+        "meaning": "Tranzaksiyani tasdiqlash"
+      }
+    ],
+    "examples": [
+      "Yangi mijozni ro‘yxatdan o‘tkazish.",
+      "Omborga bir nechta mahsulotni kiritish."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.execute(\"INSERT INTO products (name, price) VALUES (?, ?)\", (\"Olma\",5000))\ncon.commit()\nprint(con.execute(\"SELECT name FROM products\").fetchall())\ncon.close()",
+        "explanation": "Bitta mahsulot qo‘shadi.",
+        "result": "[('Olma',)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT COUNT(*) FROM products\").fetchone()[0])\ncon.close()",
+        "explanation": "executemany orqali uchta satr kiritadi.",
+        "result": "3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "SQL matniga foydalanuvchi qiymatini f-string bilan qo‘shish.",
+        "solution": "Qiymatlarni parametr orqali uzating."
+      }
+    ],
+    "summary": "Yangi yozuvlarni xavfsiz kiritish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-004",
+    "title": "SELECT va natijalarni olish",
+    "objective": "Jadvaldan kerakli ustunlarni o‘qish.",
+    "theory": [
+      "SELECT jadvaldan ma’lumot olish uchun ishlatiladi. U odatda saqlangan satrlarni o‘zgartirmaydi.",
+      "Yulduzcha barcha ustunlarni tanlaydi, ammo aniq ustunlar ortiqcha ma’lumotni kamaytiradi.",
+      "fetchone keyingi bitta satrni yoki natija tugaganda None qaytaradi. fetchall qolgan barcha satrlarni ro‘yxatga oladi.",
+      "AS ustun yoki jadvalga vaqtinchalik nom beradi. Bu hisoblangan ustunlarni tushunarli qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "SELECT",
+        "meaning": "Ma’lumot tanlash"
+      },
+      {
+        "term": "Cursor",
+        "meaning": "So‘rov natijasi bilan ishlovchi obyekt"
+      },
+      {
+        "term": "Alias",
+        "meaning": "Vaqtinchalik nom"
+      }
+    ],
+    "examples": [
+      "Katalogda faqat mahsulot nomlarini chiqarish.",
+      "Hisobotda narx ustunini tushunarli nomlash."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT name FROM products ORDER BY id\").fetchall())\ncon.close()",
+        "explanation": "Nomlarni oladi.",
+        "result": "[('Olma',), ('Anor',), ('Nok',)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT price * 2 AS total FROM products WHERE id=1\").fetchone())\ncon.close()",
+        "explanation": "Hisoblangan qiymatni oladi.",
+        "result": "(10000,)"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "fetchone har doim satr beradi deb o‘ylash.",
+        "solution": "None holatini tekshiring."
+      }
+    ],
+    "summary": "Jadvaldan kerakli ustunlarni o‘qish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-005",
+    "title": "WHERE va filtrlash",
+    "objective": "Shartlar orqali kerakli satrlarni ajratish.",
+    "theory": [
+      "WHERE faqat shart rost bo‘lgan satrlarni tanlaydi. Taqqoslashda SQL uchun = ishlatiladi.",
+      "AND ikkala shartni, OR kamida bitta shartni talab qiladi. Qavslar mantiqiy ustuvorlikni aniq qiladi.",
+      "IN qiymatlar ro‘yxatiga moslikni, BETWEEN chegaralarni ham o‘z ichiga olgan oraliqni tekshiradi.",
+      "NULL noma’lum yoki mavjud bo‘lmagan qiymatdir. Uni = NULL emas, IS NULL bilan tekshirish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "WHERE",
+        "meaning": "Filtrlash sharti"
+      },
+      {
+        "term": "IN",
+        "meaning": "Ro‘yxatga moslik"
+      },
+      {
+        "term": "NULL",
+        "meaning": "Mavjud bo‘lmagan qiymat"
+      }
+    ],
+    "examples": [
+      "Arzon mahsulotlarni qidirish.",
+      "Belgilangan narx oralig‘idagi buyumlarni topish."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT name FROM products WHERE price < ? ORDER BY id\",(8000,)).fetchall())\ncon.close()",
+        "explanation": "Narx chegarasini parametr orqali beradi.",
+        "result": "[('Olma',), ('Nok',)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT name FROM products WHERE price BETWEEN 6000 AND 9000 ORDER BY id\").fetchall())\ncon.close()",
+        "explanation": "Oraliqdagi mahsulotlarni oladi.",
+        "result": "[('Anor',), ('Nok',)]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bitta parametrni (8000) shaklida uzatish.",
+        "solution": "Bir elementli tuple uchun (8000,) yozing."
+      }
+    ],
+    "summary": "Shartlar orqali kerakli satrlarni ajratish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-006",
+    "title": "ORDER BY, LIMIT va OFFSET",
+    "objective": "Natijalarni tartiblash va sahifalash.",
+    "theory": [
+      "ORDER BY natijani belgilangan ustun bo‘yicha tartiblaydi. ASC o‘suvchi, DESC kamayuvchi tartibdir.",
+      "ORDER BY bo‘lmasa satrlar tartibi kafolatlanmaydi. Teng qiymatlarda ikkinchi ustunni belgilash barqarorlik beradi.",
+      "LIMIT qaytariladigan satrlar sonini cheklaydi. OFFSET dastlabki satrlarni tashlab ketadi.",
+      "Katta bazada chuqur OFFSET qimmat bo‘lishi mumkin. Bunday holatda oxirgi ID asosidagi sahifalash foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "ORDER BY",
+        "meaning": "Tartiblash"
+      },
+      {
+        "term": "LIMIT",
+        "meaning": "Satrlar chegarasi"
+      },
+      {
+        "term": "OFFSET",
+        "meaning": "Tashlab ketiladigan satrlar soni"
+      }
+    ],
+    "examples": [
+      "Eng qimmat mahsulotni ko‘rsatish.",
+      "Katalogni sahifalarga ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT name FROM products ORDER BY price DESC, id LIMIT 1\").fetchall())\ncon.close()",
+        "explanation": "Eng qimmat mahsulotni oladi.",
+        "result": "[('Anor',)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT name FROM products ORDER BY id LIMIT 1 OFFSET 1\").fetchall())\ncon.close()",
+        "explanation": "Ikkinchi satrni oladi.",
+        "result": "[('Anor',)]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "LIMIT ni tartiblashsiz ishlatish.",
+        "solution": "Barqaror ORDER BY qo‘shing."
+      }
+    ],
+    "summary": "Natijalarni tartiblash va sahifalash. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-007",
+    "title": "UPDATE va DELETE",
+    "objective": "Mavjud yozuvlarni yangilash va o‘chirish.",
+    "theory": [
+      "UPDATE mavjud satrlarning ustun qiymatlarini o‘zgartiradi. SET yangi qiymatni belgilaydi.",
+      "DELETE satrlarni olib tashlaydi, jadval tuzilishini saqlaydi. DROP TABLE esa jadvalning o‘zini yo‘q qiladi.",
+      "WHERE bo‘lmasa UPDATE yoki DELETE barcha satrlarga ta’sir qiladi. Avval mos SELECT orqali shartni tekshirish foydali.",
+      "Tranzaksiya ichida o‘zgarishlarni tasdiqlashdan oldin tekshirish mumkin. rowcount ta’sirlangan satrlar sonini bildiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "UPDATE",
+        "meaning": "Yangilash"
+      },
+      {
+        "term": "DELETE",
+        "meaning": "Satrni o‘chirish"
+      },
+      {
+        "term": "rowcount",
+        "meaning": "Ta’sirlangan satrlar soni"
+      }
+    ],
+    "examples": [
+      "Mahsulot narxini yangilash.",
+      "Bekor qilingan buyurtmani o‘chirish."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\ncon.execute(\"UPDATE products SET price=? WHERE id=?\",(6000,1))\nprint(con.execute(\"SELECT price FROM products WHERE id=1\").fetchone())\ncon.close()",
+        "explanation": "Bitta narxni yangilaydi.",
+        "result": "(6000,)"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\ncur=con.execute(\"DELETE FROM products WHERE id=?\",(2,))\nprint(cur.rowcount)\ncon.close()",
+        "explanation": "Bitta satrni o‘chiradi.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "WHERE yozishni unutish.",
+        "solution": "Aniq identifikator bilan shart yozing."
+      }
+    ],
+    "summary": "Mavjud yozuvlarni yangilash va o‘chirish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-008",
+    "title": "Agregat funksiyalar",
+    "objective": "COUNT, SUM, AVG, MIN va MAX yordamida hisobot tuzish.",
+    "theory": [
+      "Agregat funksiyalar ko‘p satrdan bitta umumiy qiymat hisoblaydi. COUNT(*) satrlarni sanaydi.",
+      "SUM sonli qiymatlarni yig‘adi, AVG o‘rtachasini hisoblaydi. NULL qiymatlar odatda hisobga olinmaydi.",
+      "MIN va MAX eng kichik va eng katta qiymatni topadi. Ular matn ustunlarida ham ishlashi mumkin.",
+      "Bo‘sh natijada COUNT nol, SUM va AVG esa NULL qaytarishi mumkin. COALESCE yordamida muqobil qiymat beriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "COUNT",
+        "meaning": "Satrlar soni"
+      },
+      {
+        "term": "SUM",
+        "meaning": "Yig‘indi"
+      },
+      {
+        "term": "AVG",
+        "meaning": "O‘rtacha qiymat"
+      }
+    ],
+    "examples": [
+      "Ombordagi mahsulot turlarini sanash.",
+      "Narxlarning o‘rtachasini hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT COUNT(*), SUM(price), AVG(price) FROM products\").fetchone())\ncon.close()",
+        "explanation": "Umumiy ko‘rsatkichlarni hisoblaydi.",
+        "result": "(3, 21000, 7000.0)"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT MIN(price), MAX(price) FROM products\").fetchone())\ncon.close()",
+        "explanation": "Narx chegaralarini topadi.",
+        "result": "(5000, 9000)"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "COUNT(price) barcha satrlarni sanaydi deb o‘ylash.",
+        "solution": "NULL ham hisoblanishi kerak bo‘lsa COUNT(*) ishlating."
+      }
+    ],
+    "summary": "COUNT, SUM, AVG, MIN va MAX yordamida hisobot tuzish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-009",
+    "title": "GROUP BY va HAVING",
+    "objective": "Guruhlangan hisobotlarni yaratish.",
+    "theory": [
+      "GROUP BY bir xil kalitga ega satrlarni guruhlaydi. Har bir guruh uchun agregat hisoblash mumkin.",
+      "WHERE guruhlashdan oldin satrlarni filtrlaydi. HAVING esa hosil bo‘lgan guruhlarni filtrlaydi.",
+      "SELECT da guruhlash ustunlari va agregatlarni tanlash aniq natija beradi. Guruhlanmagan ustunlardan qochish kerak.",
+      "Bir nechta ustun bilan guruhlash murakkab hisobotlar yaratadi. ORDER BY natijalarni tartiblaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "GROUP BY",
+        "meaning": "Guruhlash"
+      },
+      {
+        "term": "HAVING",
+        "meaning": "Guruhlarni filtrlash"
+      },
+      {
+        "term": "Agregat",
+        "meaning": "Umumlashtirilgan qiymat"
+      }
+    ],
+    "examples": [
+      "Har bir toifadagi mahsulotlarni sanash.",
+      "Ko‘p buyurtma bergan mijozlarni topish."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT price/5000, COUNT(*) FROM products GROUP BY price/5000\").fetchall())\ncon.close()",
+        "explanation": "Narx oralig‘i bo‘yicha guruhlaydi.",
+        "result": "[(1, 3)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\nprint(con.execute(\"SELECT price/5000, COUNT(*) FROM products GROUP BY price/5000 HAVING COUNT(*)>1\").fetchall())\ncon.close()",
+        "explanation": "Bir nechta satrli guruhni tanlaydi.",
+        "result": "[(1, 3)]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "COUNT shartini WHERE da yozish.",
+        "solution": "Agregat shartini HAVING da yozing."
+      }
+    ],
+    "summary": "Guruhlangan hisobotlarni yaratish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-010",
+    "title": "Kalitlar va jadvallar bog‘lanishi",
+    "objective": "Birlamchi va tashqi kalitlar bilan yaxlitlikni ta’minlash.",
+    "theory": [
+      "PRIMARY KEY satrni noyob aniqlaydi. Tashqi kalit boshqa jadvaldagi kalitga murojaat qiladi.",
+      "Birga-ko‘p bog‘lanishda bitta mijozga ko‘p buyurtma tegishli bo‘lishi mumkin. Tashqi kalit buyurtmalar jadvalida saqlanadi.",
+      "SQLite da tashqi kalit tekshiruvini har bir ulanishda PRAGMA foreign_keys=ON orqali yoqish kerak.",
+      "Ko‘pga-ko‘p bog‘lanish oraliq jadval orqali ifodalanadi. Bu takroriy ma’lumotni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "PRIMARY KEY",
+        "meaning": "Birlamchi kalit"
+      },
+      {
+        "term": "FOREIGN KEY",
+        "meaning": "Tashqi kalit"
+      },
+      {
+        "term": "Referensial yaxlitlik",
+        "meaning": "Bog‘lanishlarning haqiqiyligi"
+      }
+    ],
+    "examples": [
+      "Mijoz va buyurtmalar bog‘lanishi.",
+      "Talaba va kurslar uchun oraliq jadval."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"PRAGMA foreign_keys=ON\")\ncon.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)\")\ncon.execute(\"CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id))\")\ncon.executemany(\"INSERT INTO users VALUES (?,?)\",[(1,\"Ali\"),(2,\"Lola\")])\ncon.execute(\"INSERT INTO orders VALUES (1,1)\")\nprint(con.execute(\"SELECT user_id FROM orders\").fetchall())\ncon.close()",
+        "explanation": "Buyurtmaning mijoz ID sini oladi.",
+        "result": "[(1,)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"PRAGMA foreign_keys=ON\")\ncon.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)\")\ncon.execute(\"CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id))\")\ncon.executemany(\"INSERT INTO users VALUES (?,?)\",[(1,\"Ali\"),(2,\"Lola\")])\ncon.execute(\"INSERT INTO orders VALUES (1,1)\")\ntry:\n    con.execute(\"INSERT INTO orders VALUES (2,99)\")\nexcept sqlite3.IntegrityError:\n    print(\"Mijoz mavjud emas\")\ncon.close()",
+        "explanation": "Noto‘g‘ri tashqi kalitni rad etadi.",
+        "result": "Mijoz mavjud emas"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tashqi kalit tekshiruvini yoqmaslik.",
+        "solution": "Ulanish boshida PRAGMA foreign_keys=ON bajaring."
+      }
+    ],
+    "summary": "Birlamchi va tashqi kalitlar bilan yaxlitlikni ta’minlash. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-011",
+    "title": "JOIN orqali jadvallarni birlashtirish",
+    "objective": "INNER JOIN va LEFT JOIN farqini tushunish.",
+    "theory": [
+      "JOIN bir nechta jadval satrlarini bog‘lanish sharti asosida birlashtiradi. ON sharti mos kalitlarni belgilaydi.",
+      "INNER JOIN faqat ikkala tomonda mos satr bo‘lganda natija beradi.",
+      "LEFT JOIN chap jadvaldagi barcha satrlarni saqlaydi. Mos o‘ng satr bo‘lmasa uning ustunlari NULL bo‘ladi.",
+      "Jadval aliaslari bir xil nomli ustunlarni farqlashga yordam beradi. Noto‘g‘ri ON sharti ortiqcha satrlar yaratishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "JOIN",
+        "meaning": "Jadvallarni birlashtirish"
+      },
+      {
+        "term": "INNER JOIN",
+        "meaning": "Faqat mos satrlar"
+      },
+      {
+        "term": "LEFT JOIN",
+        "meaning": "Chap jadvalning barcha satrlari"
+      }
+    ],
+    "examples": [
+      "Buyurtma bilan mijoz ismini chiqarish.",
+      "Buyurtmasi yo‘q mijozlarni aniqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"PRAGMA foreign_keys=ON\")\ncon.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)\")\ncon.execute(\"CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id))\")\ncon.executemany(\"INSERT INTO users VALUES (?,?)\",[(1,\"Ali\"),(2,\"Lola\")])\ncon.execute(\"INSERT INTO orders VALUES (1,1)\")\nprint(con.execute(\"SELECT u.name,o.id FROM users u JOIN orders o ON u.id=o.user_id\").fetchall())\ncon.close()",
+        "explanation": "Mos mijoz va buyurtmani oladi.",
+        "result": "[('Ali', 1)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"PRAGMA foreign_keys=ON\")\ncon.execute(\"CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT)\")\ncon.execute(\"CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id))\")\ncon.executemany(\"INSERT INTO users VALUES (?,?)\",[(1,\"Ali\"),(2,\"Lola\")])\ncon.execute(\"INSERT INTO orders VALUES (1,1)\")\nprint(con.execute(\"SELECT u.name,o.id FROM users u LEFT JOIN orders o ON u.id=o.user_id ORDER BY u.id\").fetchall())\ncon.close()",
+        "explanation": "Buyurtmasiz mijozni ham chiqaradi.",
+        "result": "[('Ali', 1), ('Lola', None)]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "LEFT JOIN dan keyin o‘ng jadvalni WHERE orqali bexosdan cheklash.",
+        "solution": "Shartning ON yoki WHERE da bo‘lishini maqsadga qarab tanlang."
+      }
+    ],
+    "summary": "INNER JOIN va LEFT JOIN farqini tushunish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-012",
+    "title": "Cheklovlar va normalizatsiya",
+    "objective": "Ma’lumot takrorlanishini kamaytirish va qoidalarni belgilash.",
+    "theory": [
+      "NOT NULL qiymat bo‘lishini talab qiladi, UNIQUE takroriy qiymatlarni cheklaydi.",
+      "CHECK satr qiymatiga mantiqiy shart qo‘yadi. Masalan narx manfiy bo‘lmasligi kerak.",
+      "Normalizatsiya ma’lumotlarni mantiqiy jadvallarga ajratadi. Birinchi normal shaklda takrorlanuvchi guruhlar o‘rniga alohida satrlar ishlatiladi.",
+      "Ikkinchi va uchinchi normal shakllar kalitga bog‘liqliklarni tartibga soladi. Bu yangilashdagi nomuvofiqliklarni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "UNIQUE",
+        "meaning": "Takrorlanmaslik cheklovi"
+      },
+      {
+        "term": "CHECK",
+        "meaning": "Qiymat sharti"
+      },
+      {
+        "term": "Normalizatsiya",
+        "meaning": "Sxemani bog‘liqliklar asosida tartiblash"
+      }
+    ],
+    "examples": [
+      "Elektron pochta manzilining takrorlanishini cheklash.",
+      "Mijoz manzilini har bir buyurtmada qayta saqlamaslik."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE items(price INTEGER CHECK(price>=0))\")\ntry:\n    con.execute(\"INSERT INTO items VALUES (-1)\")\nexcept sqlite3.IntegrityError:\n    print(\"Narx noto‘g‘ri\")\ncon.close()",
+        "explanation": "CHECK manfiy narxni rad etadi.",
+        "result": "Narx noto‘g‘ri"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE accounts(email TEXT NOT NULL UNIQUE)\")\ncon.execute(\"INSERT INTO accounts VALUES (?)\",(\"a@example.com\",))\nprint(con.execute(\"SELECT email FROM accounts\").fetchone())\ncon.close()",
+        "explanation": "Noyob elektron pochta saqlaydi.",
+        "result": "('a@example.com',)"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat dastur kodida tekshirish.",
+        "solution": "Muhim yaxlitlik qoidalarini bazada ham belgilang."
+      }
+    ],
+    "summary": "Ma’lumot takrorlanishini kamaytirish va qoidalarni belgilash. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-013",
+    "title": "Tranzaksiyalar va ACID",
+    "objective": "Bir nechta amalni yaxlit tranzaksiya sifatida bajarish.",
+    "theory": [
+      "Tranzaksiya bir yoki bir nechta amalni yagona mantiqiy birlikka birlashtiradi. Xato yuz bersa hammasini bekor qilish mumkin.",
+      "ACID atomarlik, izchillik, izolyatsiya va chidamlilik xususiyatlarini anglatadi. Ular tranzaksiyalarning ishonchliligini ta’minlaydi.",
+      "commit o‘zgarishlarni tasdiqlaydi, rollback tasdiqlanmagan o‘zgarishlarni bekor qiladi.",
+      "sqlite3 ulanishining with bloki muvaffaqiyatda commit, istisnoda rollback qiladi. U ulanishni avtomatik yopmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "ACID",
+        "meaning": "Tranzaksiya xususiyatlari"
+      },
+      {
+        "term": "commit",
+        "meaning": "Tasdiqlash"
+      },
+      {
+        "term": "rollback",
+        "meaning": "Bekor qilish"
+      }
+    ],
+    "examples": [
+      "Hisoblar orasida pul o‘tkazish.",
+      "Buyurtma va ombor qoldig‘ini birgalikda yangilash."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\ncon.commit()\ncon.execute(\"UPDATE products SET price=0\")\ncon.rollback()\nprint(con.execute(\"SELECT SUM(price) FROM products\").fetchone())\ncon.close()",
+        "explanation": "Tasdiqlanmagan yangilanishni bekor qiladi.",
+        "result": "(21000,)"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\nwith con:\n    con.execute(\"INSERT INTO products VALUES (1,?,?)\",(\"Olma\",5000))\nprint(con.execute(\"SELECT COUNT(*) FROM products\").fetchone())\ncon.close()",
+        "explanation": "Kontekst orqali tranzaksiyani tasdiqlaydi.",
+        "result": "(1,)"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bog‘liq amallarni alohida tasdiqlash.",
+        "solution": "Ularni bitta tranzaksiyada bajaring."
+      }
+    ],
+    "summary": "Bir nechta amalni yaxlit tranzaksiya sifatida bajarish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-014",
+    "title": "Indekslar va so‘rov unumdorligi",
+    "objective": "Indeks va so‘rov rejasidan foydalanish.",
+    "theory": [
+      "Indeks ustun qiymatlari bo‘yicha qidirishni tezlashtiradigan yordamchi tuzilmadir. U disk joyi va yozish xarajatini oshiradi.",
+      "CREATE INDEX oddiy indeks yaratadi. Ko‘p ustunli indeksda ustunlar tartibi muhim.",
+      "EXPLAIN QUERY PLAN SQLite tanlagan qidiruv strategiyasini ko‘rsatadi. Natija versiyaga qarab farqlanishi mumkin.",
+      "Har bir ustunga indeks qo‘yish foydali emas. Tez-tez filtrlanadigan yoki bog‘lanadigan ustunlar asosida tanlash kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "INDEX",
+        "meaning": "Qidiruvni tezlashtiruvchi tuzilma"
+      },
+      {
+        "term": "Query plan",
+        "meaning": "So‘rov bajarilish rejasi"
+      },
+      {
+        "term": "SCAN",
+        "meaning": "Jadvalni ko‘rib chiqish"
+      }
+    ],
+    "examples": [
+      "Katalogda nom bo‘yicha tez qidirish.",
+      "Buyurtmalarni mijoz ID si orqali topish."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\ncon.execute(\"CREATE INDEX idx_price ON products(price)\")\nprint(con.execute(\"SELECT name FROM products WHERE price=9000\").fetchall())\ncon.close()",
+        "explanation": "Narx indeksini yaratib qidiradi.",
+        "result": "[('Anor',)]"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\ncon.execute(\"CREATE INDEX idx_price ON products(price)\")\nplan=con.execute(\"EXPLAIN QUERY PLAN SELECT * FROM products WHERE price=9000\").fetchall()\nprint(any(\"idx_price\" in row[3] for row in plan))\ncon.close()",
+        "explanation": "Rejada indeks ishlatilishini tekshiradi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Indeks barcha so‘rovlarni tezlashtiradi deb o‘ylash.",
+        "solution": "So‘rov rejasini va haqiqiy yuklamani tekshiring."
+      }
+    ],
+    "summary": "Indeks va so‘rov rejasidan foydalanish. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-DB-015",
+    "title": "Python va SQL integratsiyasi",
+    "objective": "Parametrli CRUD funksiyalari va xavfsiz ulanish boshqaruvini qo‘llash.",
+    "theory": [
+      "Bazaga murojaatni alohida funksiyalarga ajratish kodni qayta ishlatishni osonlashtiradi. Funksiya ulanishni parametr sifatida olishi mumkin.",
+      "Parametrli so‘rovlar SQL injection xavfini kamaytiradi. Jadval nomi kabi identifikatorlar parametr bo‘la olmaydi, ular ruxsat etilgan ro‘yxatdan tanlanadi.",
+      "sqlite3.Row satr ustunlariga nom orqali murojaat qilish imkonini beradi. Bu indeksga bog‘liq kodni kamaytiradi.",
+      "Ishlab chiqarish muhitida tranzaksiyalar, zaxira nusxalari va kirish huquqlari rejalashtiriladi. PostgreSQL kabi serverli bazaga o‘tishda drayver va SQL farqlarini hisobga olish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "CRUD",
+        "meaning": "Yaratish, o‘qish, yangilash va o‘chirish"
+      },
+      {
+        "term": "SQL injection",
+        "meaning": "SQL matniga zararli qiymat aralashishi"
+      },
+      {
+        "term": "Row factory",
+        "meaning": "Natija satri shaklini belgilovchi sozlama"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU kurslarini bazadan olish.",
+      "Mahsulot katalogini Python dasturiga ulash."
+    ],
+    "code_examples": [
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ndef create_product(db,name,price):\n    with db:\n        cur=db.execute(\"INSERT INTO products(name,price) VALUES (?,?)\",(name,price))\n        return cur.lastrowid\nprint(create_product(con,\"Olma\",5000))\ncon.close()",
+        "explanation": "Parametrli yaratish funksiyasini ishlatadi.",
+        "result": "1"
+      },
+      {
+        "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute(\"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER)\")\ncon.executemany(\"INSERT INTO products VALUES (?, ?, ?)\", [(1,\"Olma\",5000),(2,\"Anor\",9000),(3,\"Nok\",7000)])\ncon.row_factory=sqlite3.Row\nrow=con.execute(\"SELECT * FROM products WHERE id=?\",(1,)).fetchone()\nprint(dict(row))\ncon.close()",
+        "explanation": "Satrni nomlangan lug‘atga aylantiradi.",
+        "result": "{'id': 1, 'name': 'Olma', 'price': 5000}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ulanishni nazoratsiz ochiq qoldirish.",
+        "solution": "finally yoki contextlib.closing yordamida ulanishni yoping."
+      }
+    ],
+    "summary": "Parametrli CRUD funksiyalari va xavfsiz ulanish boshqaruvini qo‘llash. Bu bilim ma’lumotlar bilan ishlaydigan dasturlar yaratishda qo‘llanadi."
+  }
+]

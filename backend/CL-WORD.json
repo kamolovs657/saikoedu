@@ -1,0 +1,1027 @@
+[
+  {
+    "lesson_id": "CL-WORD-001",
+    "title": "Word interfeysi",
+    "objective": "Word interfeysi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Word matnli hujjatlar muharriri.",
+      "Amalni bajarish tartibi: 1) Word > Blank document. 2) Home lentasini ko‘ring.",
+      "Natijani tekshirish: Home lentasini ko‘ring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Word interfeysi",
+        "meaning": "Word matnli hujjatlar muharriri"
+      },
+      {
+        "term": "Word > Blank document",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Word interfeysi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida word interfeysi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Word > Blank document; Home lentasini ko‘ring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Word matnli hujjatlar muharriri. Asosiy tartib: Word > Blank document; Home lentasini ko‘ring."
+  },
+  {
+    "lesson_id": "CL-WORD-002",
+    "title": "Hujjat yaratish",
+    "objective": "Hujjat yaratish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Yangi hujjat bo‘sh sahifadan boshlanadi.",
+      "Amalni bajarish tartibi: 1) File > New > Blank document. 2) matn yozing.",
+      "Natijani tekshirish: matn yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hujjat yaratish",
+        "meaning": "Yangi hujjat bo‘sh sahifadan boshlanadi"
+      },
+      {
+        "term": "File > New > Blank document",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Hujjat yaratish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida hujjat yaratish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: File > New > Blank document; matn yozing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Yangi hujjat bo‘sh sahifadan boshlanadi. Asosiy tartib: File > New > Blank document; matn yozing."
+  },
+  {
+    "lesson_id": "CL-WORD-003",
+    "title": "Saqlash va ochish",
+    "objective": "Saqlash va ochish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "DOCX tahrirlanadigan hujjat formatidir.",
+      "Amalni bajarish tartibi: 1) Ctrl+S. 2) papka va nom tanlang. 3) Ctrl+O bilan oching.",
+      "Natijani tekshirish: Ctrl+O bilan oching bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Saqlash va ochish",
+        "meaning": "DOCX tahrirlanadigan hujjat formatidir"
+      },
+      {
+        "term": "Ctrl+S",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Saqlash va ochish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida saqlash va ochish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+S; papka va nom tanlang; Ctrl+O bilan oching."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "DOCX tahrirlanadigan hujjat formatidir. Asosiy tartib: Ctrl+S; papka va nom tanlang; Ctrl+O bilan oching."
+  },
+  {
+    "lesson_id": "CL-WORD-004",
+    "title": "Matn kiritish",
+    "objective": "Matn kiritish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Matn kursor turgan joyga yoziladi.",
+      "Amalni bajarish tartibi: 1) Matn yozing. 2) Enter bilan paragraf yarating.",
+      "Natijani tekshirish: Enter bilan paragraf yarating bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matn kiritish",
+        "meaning": "Matn kursor turgan joyga yoziladi"
+      },
+      {
+        "term": "Matn yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn kiritish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matn kiritish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Matn yozing; Enter bilan paragraf yarating."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Matn kursor turgan joyga yoziladi. Asosiy tartib: Matn yozing; Enter bilan paragraf yarating."
+  },
+  {
+    "lesson_id": "CL-WORD-005",
+    "title": "Matn tanlash",
+    "objective": "Matn tanlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Tanlov formatlash doirasini belgilaydi.",
+      "Amalni bajarish tartibi: 1) Sichqoncha bilan belgilang. 2) Ctrl+A.",
+      "Natijani tekshirish: Ctrl+A bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matn tanlash",
+        "meaning": "Tanlov formatlash doirasini belgilaydi"
+      },
+      {
+        "term": "Sichqoncha bilan belgilang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn tanlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matn tanlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Sichqoncha bilan belgilang; Ctrl+A."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Tanlov formatlash doirasini belgilaydi. Asosiy tartib: Sichqoncha bilan belgilang; Ctrl+A."
+  },
+  {
+    "lesson_id": "CL-WORD-006",
+    "title": "Shrift",
+    "objective": "Shrift mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Shrift harflar shakli va o‘lchamini belgilaydi.",
+      "Amalni bajarish tartibi: 1) Home > Font. 2) shrift va o‘lcham tanlang.",
+      "Natijani tekshirish: shrift va o‘lcham tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shrift",
+        "meaning": "Shrift harflar shakli va o‘lchamini belgilaydi"
+      },
+      {
+        "term": "Home > Font",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Shrift bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida shrift mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Font; shrift va o‘lcham tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Shrift harflar shakli va o‘lchamini belgilaydi. Asosiy tartib: Home > Font; shrift va o‘lcham tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-007",
+    "title": "Qalin va kursiv matn",
+    "objective": "Qalin va kursiv matn mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Urg‘u matnning muhim qismini ajratadi.",
+      "Amalni bajarish tartibi: 1) Matnni tanlang. 2) Ctrl+B yoki Ctrl+I.",
+      "Natijani tekshirish: Ctrl+B yoki Ctrl+I bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qalin va kursiv matn",
+        "meaning": "Urg‘u matnning muhim qismini ajratadi"
+      },
+      {
+        "term": "Matnni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Qalin va kursiv matn bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida qalin va kursiv matn mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Matnni tanlang; Ctrl+B yoki Ctrl+I."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Urg‘u matnning muhim qismini ajratadi. Asosiy tartib: Matnni tanlang; Ctrl+B yoki Ctrl+I."
+  },
+  {
+    "lesson_id": "CL-WORD-008",
+    "title": "Matn rangi",
+    "objective": "Matn rangi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Rang matnni ajratish uchun ishlatiladi.",
+      "Amalni bajarish tartibi: 1) Home > Font Color. 2) kontrast rang tanlang.",
+      "Natijani tekshirish: kontrast rang tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matn rangi",
+        "meaning": "Rang matnni ajratish uchun ishlatiladi"
+      },
+      {
+        "term": "Home > Font Color",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn rangi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matn rangi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Font Color; kontrast rang tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Rang matnni ajratish uchun ishlatiladi. Asosiy tartib: Home > Font Color; kontrast rang tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-009",
+    "title": "Paragraf tekislash",
+    "objective": "Paragraf tekislash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Tekislash matnning sahifadagi joylashuvini belgilaydi.",
+      "Amalni bajarish tartibi: 1) Home > Paragraph. 2) Ctrl+L yoki Ctrl+E.",
+      "Natijani tekshirish: Ctrl+L yoki Ctrl+E bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Paragraf tekislash",
+        "meaning": "Tekislash matnning sahifadagi joylashuvini belgilaydi"
+      },
+      {
+        "term": "Home > Paragraph",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Paragraf tekislash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida paragraf tekislash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Paragraph; Ctrl+L yoki Ctrl+E."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Tekislash matnning sahifadagi joylashuvini belgilaydi. Asosiy tartib: Home > Paragraph; Ctrl+L yoki Ctrl+E."
+  },
+  {
+    "lesson_id": "CL-WORD-010",
+    "title": "Qator oralig‘i",
+    "objective": "Qator oralig‘i mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Interval matn qatorlari orasidagi masofadir.",
+      "Amalni bajarish tartibi: 1) Home > Line and Paragraph Spacing. 2) 1.5 tanlang.",
+      "Natijani tekshirish: 1.5 tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qator oralig‘i",
+        "meaning": "Interval matn qatorlari orasidagi masofadir"
+      },
+      {
+        "term": "Home > Line and Paragraph Spacing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Qator oralig‘i bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida qator oralig‘i mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Line and Paragraph Spacing; 1.5 tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Interval matn qatorlari orasidagi masofadir. Asosiy tartib: Home > Line and Paragraph Spacing; 1.5 tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-011",
+    "title": "Ro‘yxatlar",
+    "objective": "Ro‘yxatlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ro‘yxatlar bandlarni tartiblaydi.",
+      "Amalni bajarish tartibi: 1) Home > Bullets yoki Numbering. 2) bandlarni yozing.",
+      "Natijani tekshirish: bandlarni yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ro‘yxatlar",
+        "meaning": "Ro‘yxatlar bandlarni tartiblaydi"
+      },
+      {
+        "term": "Home > Bullets yoki Numbering",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ro‘yxatlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ro‘yxatlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Bullets yoki Numbering; bandlarni yozing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ro‘yxatlar bandlarni tartiblaydi. Asosiy tartib: Home > Bullets yoki Numbering; bandlarni yozing."
+  },
+  {
+    "lesson_id": "CL-WORD-012",
+    "title": "Chekinish",
+    "objective": "Chekinish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Indent paragrafni chetdan suradi.",
+      "Amalni bajarish tartibi: 1) Layout > Paragraph. 2) Left qiymatini sozlang.",
+      "Natijani tekshirish: Left qiymatini sozlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Chekinish",
+        "meaning": "Indent paragrafni chetdan suradi"
+      },
+      {
+        "term": "Layout > Paragraph",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Chekinish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida chekinish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Layout > Paragraph; Left qiymatini sozlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Indent paragrafni chetdan suradi. Asosiy tartib: Layout > Paragraph; Left qiymatini sozlang."
+  },
+  {
+    "lesson_id": "CL-WORD-013",
+    "title": "Sahifa o‘lchami",
+    "objective": "Sahifa o‘lchami mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Qog‘oz formati chop etish maydonini belgilaydi.",
+      "Amalni bajarish tartibi: 1) Layout > Size > A4.",
+      "Natijani tekshirish: Layout > Size > A4 bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sahifa o‘lchami",
+        "meaning": "Qog‘oz formati chop etish maydonini belgilaydi"
+      },
+      {
+        "term": "Layout > Size > A4",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Sahifa o‘lchami bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sahifa o‘lchami mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Layout > Size > A4."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Qog‘oz formati chop etish maydonini belgilaydi. Asosiy tartib: Layout > Size > A4."
+  },
+  {
+    "lesson_id": "CL-WORD-014",
+    "title": "Sahifa yo‘nalishi",
+    "objective": "Sahifa yo‘nalishi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Portrait tik, Landscape yotiq sahifadir.",
+      "Amalni bajarish tartibi: 1) Layout > Orientation. 2) kerakli yo‘nalishni tanlang.",
+      "Natijani tekshirish: kerakli yo‘nalishni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sahifa yo‘nalishi",
+        "meaning": "Portrait tik, Landscape yotiq sahifadir"
+      },
+      {
+        "term": "Layout > Orientation",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Sahifa yo‘nalishi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sahifa yo‘nalishi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Layout > Orientation; kerakli yo‘nalishni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Portrait tik, Landscape yotiq sahifadir. Asosiy tartib: Layout > Orientation; kerakli yo‘nalishni tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-015",
+    "title": "Sahifa chegaralari",
+    "objective": "Sahifa chegaralari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Margins matn bilan qog‘oz cheti orasidagi masofa.",
+      "Amalni bajarish tartibi: 1) Layout > Margins > Normal.",
+      "Natijani tekshirish: Layout > Margins > Normal bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sahifa chegaralari",
+        "meaning": "Margins matn bilan qog‘oz cheti orasidagi masofa"
+      },
+      {
+        "term": "Layout > Margins > Normal",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Sahifa chegaralari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sahifa chegaralari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Layout > Margins > Normal."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Margins matn bilan qog‘oz cheti orasidagi masofa. Asosiy tartib: Layout > Margins > Normal."
+  },
+  {
+    "lesson_id": "CL-WORD-016",
+    "title": "Jadval yaratish",
+    "objective": "Jadval yaratish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Jadval ma’lumotni qator va ustunlarga ajratadi.",
+      "Amalni bajarish tartibi: 1) Insert > Table. 2) 3 ustun va 4 qator tanlang.",
+      "Natijani tekshirish: 3 ustun va 4 qator tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Jadval yaratish",
+        "meaning": "Jadval ma’lumotni qator va ustunlarga ajratadi"
+      },
+      {
+        "term": "Insert > Table",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Jadval yaratish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida jadval yaratish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Table; 3 ustun va 4 qator tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Jadval ma’lumotni qator va ustunlarga ajratadi. Asosiy tartib: Insert > Table; 3 ustun va 4 qator tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-017",
+    "title": "Jadvalni tahrirlash",
+    "objective": "Jadvalni tahrirlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Kataklar qo‘shilishi va birlashtirilishi mumkin.",
+      "Amalni bajarish tartibi: 1) Katakni tanlang. 2) Table Layout > Insert Below.",
+      "Natijani tekshirish: Table Layout > Insert Below bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Jadvalni tahrirlash",
+        "meaning": "Kataklar qo‘shilishi va birlashtirilishi mumkin"
+      },
+      {
+        "term": "Katakni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Jadvalni tahrirlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida jadvalni tahrirlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Katakni tanlang; Table Layout > Insert Below."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Kataklar qo‘shilishi va birlashtirilishi mumkin. Asosiy tartib: Katakni tanlang; Table Layout > Insert Below."
+  },
+  {
+    "lesson_id": "CL-WORD-018",
+    "title": "Rasm qo‘shish",
+    "objective": "Rasm qo‘shish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Rasm hujjatni vizual tushuntiradi.",
+      "Amalni bajarish tartibi: 1) Insert > Pictures. 2) fayl tanlang. 3) Wrap Text ni sozlang.",
+      "Natijani tekshirish: Wrap Text ni sozlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rasm qo‘shish",
+        "meaning": "Rasm hujjatni vizual tushuntiradi"
+      },
+      {
+        "term": "Insert > Pictures",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Rasm qo‘shish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida rasm qo‘shish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Pictures; fayl tanlang; Wrap Text ni sozlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Rasm hujjatni vizual tushuntiradi. Asosiy tartib: Insert > Pictures; fayl tanlang; Wrap Text ni sozlang."
+  },
+  {
+    "lesson_id": "CL-WORD-019",
+    "title": "Shakllar",
+    "objective": "Shakllar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Shapes diagramma va belgi yaratadi.",
+      "Amalni bajarish tartibi: 1) Insert > Shapes. 2) shaklni chizing.",
+      "Natijani tekshirish: shaklni chizing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shakllar",
+        "meaning": "Shapes diagramma va belgi yaratadi"
+      },
+      {
+        "term": "Insert > Shapes",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Shakllar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida shakllar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Shapes; shaklni chizing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Shapes diagramma va belgi yaratadi. Asosiy tartib: Insert > Shapes; shaklni chizing."
+  },
+  {
+    "lesson_id": "CL-WORD-020",
+    "title": "Kolontitul",
+    "objective": "Kolontitul mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Header va Footer takrorlanuvchi sahifa qismlaridir.",
+      "Amalni bajarish tartibi: 1) Insert > Header. 2) matn kiriting. 3) Close Header and Footer.",
+      "Natijani tekshirish: Close Header and Footer bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kolontitul",
+        "meaning": "Header va Footer takrorlanuvchi sahifa qismlaridir"
+      },
+      {
+        "term": "Insert > Header",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Kolontitul bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida kolontitul mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Header; matn kiriting; Close Header and Footer."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Header va Footer takrorlanuvchi sahifa qismlaridir. Asosiy tartib: Insert > Header; matn kiriting; Close Header and Footer."
+  },
+  {
+    "lesson_id": "CL-WORD-021",
+    "title": "Sahifa raqamlari",
+    "objective": "Sahifa raqamlari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Raqamlar hujjatda yo‘nalishni osonlashtiradi.",
+      "Amalni bajarish tartibi: 1) Insert > Page Number. 2) joylashuv tanlang.",
+      "Natijani tekshirish: joylashuv tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sahifa raqamlari",
+        "meaning": "Raqamlar hujjatda yo‘nalishni osonlashtiradi"
+      },
+      {
+        "term": "Insert > Page Number",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Sahifa raqamlari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sahifa raqamlari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Page Number; joylashuv tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Raqamlar hujjatda yo‘nalishni osonlashtiradi. Asosiy tartib: Insert > Page Number; joylashuv tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-022",
+    "title": "Uslublar",
+    "objective": "Uslublar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Styles bir xil formatni izchil qo‘llaydi.",
+      "Amalni bajarish tartibi: 1) Home > Styles > Heading 1.",
+      "Natijani tekshirish: Home > Styles > Heading 1 bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Uslublar",
+        "meaning": "Styles bir xil formatni izchil qo‘llaydi"
+      },
+      {
+        "term": "Home > Styles > Heading 1",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Uslublar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida uslublar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Styles > Heading 1."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Styles bir xil formatni izchil qo‘llaydi. Asosiy tartib: Home > Styles > Heading 1."
+  },
+  {
+    "lesson_id": "CL-WORD-023",
+    "title": "Mundarija",
+    "objective": "Mundarija mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Avtomatik mundarija sarlavha uslublaridan tuziladi.",
+      "Amalni bajarish tartibi: 1) References > Table of Contents. 2) avtomatik variantni tanlang.",
+      "Natijani tekshirish: avtomatik variantni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mundarija",
+        "meaning": "Avtomatik mundarija sarlavha uslublaridan tuziladi"
+      },
+      {
+        "term": "References > Table of Contents",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Mundarija bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida mundarija mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: References > Table of Contents; avtomatik variantni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Avtomatik mundarija sarlavha uslublaridan tuziladi. Asosiy tartib: References > Table of Contents; avtomatik variantni tanlang."
+  },
+  {
+    "lesson_id": "CL-WORD-024",
+    "title": "Qidirish va almashtirish",
+    "objective": "Qidirish va almashtirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Find va Replace matnni topadi va yangilaydi.",
+      "Amalni bajarish tartibi: 1) Ctrl+H. 2) eski va yangi matnni kiriting. 3) Replace.",
+      "Natijani tekshirish: Replace bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qidirish va almashtirish",
+        "meaning": "Find va Replace matnni topadi va yangilaydi"
+      },
+      {
+        "term": "Ctrl+H",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Qidirish va almashtirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida qidirish va almashtirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+H; eski va yangi matnni kiriting; Replace."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Find va Replace matnni topadi va yangilaydi. Asosiy tartib: Ctrl+H; eski va yangi matnni kiriting; Replace."
+  },
+  {
+    "lesson_id": "CL-WORD-025",
+    "title": "PDF va chop etish",
+    "objective": "PDF va chop etish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "PDF sahifa ko‘rinishini saqlaydi.",
+      "Amalni bajarish tartibi: 1) File > Save As > PDF. 2) Ctrl+P orqali oldindan ko‘ring.",
+      "Natijani tekshirish: Ctrl+P orqali oldindan ko‘ring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "PDF va chop etish",
+        "meaning": "PDF sahifa ko‘rinishini saqlaydi"
+      },
+      {
+        "term": "File > Save As > PDF",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "PDF va chop etish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida pdf va chop etish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: File > Save As > PDF; Ctrl+P orqali oldindan ko‘ring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "PDF sahifa ko‘rinishini saqlaydi. Asosiy tartib: File > Save As > PDF; Ctrl+P orqali oldindan ko‘ring."
+  }
+]

@@ -1,0 +1,927 @@
+[
+  {
+    "lesson_id": "GD-UIUX-001",
+    "title": "UI va UX asoslari",
+    "objective": "UI va UX asoslari mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "UI — interfeysning ko‘rinishi va boshqaruv elementlari; UX — mahsulotdan foydalanish jarayonidagi umumiy tajriba.",
+      "Avval foydalanuvchi maqsadini aniqlang, keyin vazifani bajarish yo‘lini chizing va oxirida vizual uslubni tanlang.",
+      "Chiroyli ekran vazifani bajarishni qiyinlashtirsa, UX muammosi saqlanib qoladi.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: vazifa bajarilishini kuzating. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "UI",
+        "meaning": "Interfeysning ko‘rinadigan qismi"
+      },
+      {
+        "term": "UX",
+        "meaning": "Foydalanish tajribasi"
+      },
+      {
+        "term": "Usability",
+        "meaning": "Vazifani bajarish qulayligi"
+      }
+    ],
+    "examples": [
+      "Bank ilovasida pul o‘tkazish tugmasi aniq ko‘rinadi",
+      "Onlayn do‘konda xarid uchta tushunarli bosqichga ajratiladi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat bezakka e’tibor berish",
+        "solution": "Vazifa bajarilishini kuzating"
+      }
+    ],
+    "summary": "UI — interfeysning ko‘rinishi va boshqaruv elementlari; UX — mahsulotdan foydalanish jarayonidagi umumiy tajriba. Chiroyli ekran vazifani bajarishni qiyinlashtirsa, UX muammosi saqlanib qoladi."
+  },
+  {
+    "lesson_id": "GD-UIUX-002",
+    "title": "Dizayn fikrlash",
+    "objective": "Dizayn fikrlash mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Design thinking muammoni inson ehtiyojidan kelib chiqib hal qilish usulidir.",
+      "Empatiya, muammoni aniqlash, g‘oya yaratish, prototiplash va sinash bosqichlarini takroriy bajaring.",
+      "Birinchi g‘oyani yakuniy yechim deb qabul qilmang; sinov natijasiga qarab qayting.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: suhbat va kuzatuvdan boshlang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Empatiya",
+        "meaning": "Inson ehtiyojini tushunish"
+      },
+      {
+        "term": "Ideation",
+        "meaning": "G‘oyalar ishlab chiqish"
+      },
+      {
+        "term": "Iteratsiya",
+        "meaning": "Yechimni takroriy yaxshilash"
+      }
+    ],
+    "examples": [
+      "Klinika navbat olish jarayonini soddalashtiradi",
+      "Kutubxona kitob qidirish prototipini sinaydi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Muammoni tekshirmay yechim tanlash",
+        "solution": "Suhbat va kuzatuvdan boshlang"
+      }
+    ],
+    "summary": "Design thinking muammoni inson ehtiyojidan kelib chiqib hal qilish usulidir. Birinchi g‘oyani yakuniy yechim deb qabul qilmang; sinov natijasiga qarab qayting."
+  },
+  {
+    "lesson_id": "GD-UIUX-003",
+    "title": "UX tadqiqotlari",
+    "objective": "UX tadqiqotlari mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Sifat tadqiqoti sabablarni, miqdoriy tadqiqot esa hodisaning ko‘lamini tushuntiradi.",
+      "Tadqiqot savolini belgilang, mos ishtirokchilarni tanlang, rozilik oling va natijalarni mavzular bo‘yicha guruhlang.",
+      "Kichik tanlanmadan butun auditoriya haqida qat’iy xulosa chiqarmang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: neytral ochiq savollar bering. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Interview",
+        "meaning": "Yakka suhbat"
+      },
+      {
+        "term": "Survey",
+        "meaning": "So‘rovnoma"
+      },
+      {
+        "term": "Sample",
+        "meaning": "Tadqiqot ishtirokchilari tanlanmasi"
+      }
+    ],
+    "examples": [
+      "Talabalar bilan kurs qidirish suhbati",
+      "Do‘konda savatni tark etish ko‘rsatkichini o‘lchash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Yo‘naltiruvchi savollar",
+        "solution": "Neytral ochiq savollar bering"
+      }
+    ],
+    "summary": "Sifat tadqiqoti sabablarni, miqdoriy tadqiqot esa hodisaning ko‘lamini tushuntiradi. Kichik tanlanmadan butun auditoriya haqida qat’iy xulosa chiqarmang."
+  },
+  {
+    "lesson_id": "GD-UIUX-004",
+    "title": "Persona va foydalanuvchi ehtiyojlari",
+    "objective": "Persona va foydalanuvchi ehtiyojlari mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Persona tadqiqotdan olingan xulq va ehtiyojlarni umumlashtiruvchi modeldir.",
+      "Suhbatlardan takrorlanuvchi maqsad, to‘siq va foydalanish sharoitlarini ajrating, keyin persona tuzing.",
+      "Persona stereotip yoki uydirma demografik tavsifga aylanmasligi kerak.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: har bir muhim xususiyatni tadqiqotga bog‘lang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Persona",
+        "meaning": "Auditoriya modelidir"
+      },
+      {
+        "term": "Pain point",
+        "meaning": "Foydalanuvchi duch keladigan muammo"
+      },
+      {
+        "term": "Goal",
+        "meaning": "Erishiladigan natija"
+      }
+    ],
+    "examples": [
+      "Mobil interneti cheklangan talaba",
+      "Tez hisob-faktura izlaydigan tadbirkor"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Dalilsiz persona yaratish",
+        "solution": "Har bir muhim xususiyatni tadqiqotga bog‘lang"
+      }
+    ],
+    "summary": "Persona tadqiqotdan olingan xulq va ehtiyojlarni umumlashtiruvchi modeldir. Persona stereotip yoki uydirma demografik tavsifga aylanmasligi kerak."
+  },
+  {
+    "lesson_id": "GD-UIUX-005",
+    "title": "Customer Journey Map",
+    "objective": "Customer Journey Map mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Sayohat xaritasi foydalanuvchining vaqt davomida mahsulot bilan aloqasini ko‘rsatadi.",
+      "Bosqichlar, harakatlar, aloqa nuqtalari, hislar va muammolarni jadvalga joylang.",
+      "Xaritada faqat ideal jarayon emas, real uzilishlar ham aks etishi lozim.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: dalil va farazlarni ajrating. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Journey map",
+        "meaning": "Tajriba bosqichlari xaritasi"
+      },
+      {
+        "term": "Touchpoint",
+        "meaning": "Aloqa nuqtasi"
+      },
+      {
+        "term": "Opportunity",
+        "meaning": "Yaxshilash imkoniyati"
+      }
+    ],
+    "examples": [
+      "Yetkazib berish buyurtmasini kuzatish",
+      "Kursga yozilishdan sertifikatgacha bo‘lgan yo‘l"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Taxminni fakt sifatida yozish",
+        "solution": "Dalil va farazlarni ajrating"
+      }
+    ],
+    "summary": "Sayohat xaritasi foydalanuvchining vaqt davomida mahsulot bilan aloqasini ko‘rsatadi. Xaritada faqat ideal jarayon emas, real uzilishlar ham aks etishi lozim."
+  },
+  {
+    "lesson_id": "GD-UIUX-006",
+    "title": "Axborot arxitekturasi",
+    "objective": "Axborot arxitekturasi mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Axborot arxitekturasi kontentni topish va tushunishni osonlashtiradi.",
+      "Kontent ro‘yxatini tuzing, mavzularni guruhlang, nomlang va daraxt sinovi bilan tekshiring.",
+      "Navigatsiya tashkilot tuzilmasiga emas, foydalanuvchi fikrlashiga mos bo‘lsin.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: oddiy va tanish so‘zlardan foydalaning. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "IA",
+        "meaning": "Axborot tuzilmasi"
+      },
+      {
+        "term": "Card sorting",
+        "meaning": "Kartalarni guruhlash usuli"
+      },
+      {
+        "term": "Tree testing",
+        "meaning": "Menyu daraxtini sinash"
+      }
+    ],
+    "examples": [
+      "Kurslarni yo‘nalishlarga ajratish",
+      "Yangiliklar saytida ruknlar yaratish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noaniq menyu nomlari",
+        "solution": "Oddiy va tanish so‘zlardan foydalaning"
+      }
+    ],
+    "summary": "Axborot arxitekturasi kontentni topish va tushunishni osonlashtiradi. Navigatsiya tashkilot tuzilmasiga emas, foydalanuvchi fikrlashiga mos bo‘lsin."
+  },
+  {
+    "lesson_id": "GD-UIUX-007",
+    "title": "User Flow",
+    "objective": "User Flow mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "User flow muayyan vazifani bajarish uchun ekranlar va qarorlar ketma-ketligini ifodalaydi.",
+      "Boshlanish nuqtasi, harakat, qaror, muvaffaqiyat va xato yo‘llarini chizing.",
+      "Har bir qarorning muqobil yo‘li va ortga qaytish imkoniyatini hisobga oling.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: xato va bekor qilish yo‘llarini qo‘shing. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Flow",
+        "meaning": "Harakatlar oqimi"
+      },
+      {
+        "term": "Decision",
+        "meaning": "Qaror nuqtasi"
+      },
+      {
+        "term": "Entry point",
+        "meaning": "Boshlanish nuqtasi"
+      }
+    ],
+    "examples": [
+      "Parolni tiklash oqimi",
+      "Mehmon sifatida xarid qilish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat muvaffaqiyat yo‘lini chizish",
+        "solution": "Xato va bekor qilish yo‘llarini qo‘shing"
+      }
+    ],
+    "summary": "User flow muayyan vazifani bajarish uchun ekranlar va qarorlar ketma-ketligini ifodalaydi. Har bir qarorning muqobil yo‘li va ortga qaytish imkoniyatini hisobga oling."
+  },
+  {
+    "lesson_id": "GD-UIUX-008",
+    "title": "Wireframe",
+    "objective": "Wireframe mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Wireframe ekran tuzilmasini rang va bezakdan oldin belgilaydi.",
+      "Asosiy kontentni joylashtiring, navigatsiya va harakat tugmalarini belgilang, so‘ng tuzilmani tekshiring.",
+      "Past aniqlikdagi maketda shrift va rangga ortiqcha vaqt sarflamang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: uzun matnlar bilan maketni tekshiring. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Wireframe",
+        "meaning": "Soddalashtirilgan ekran sxemasi"
+      },
+      {
+        "term": "Low fidelity",
+        "meaning": "Past tafsilot darajasi"
+      },
+      {
+        "term": "Placeholder",
+        "meaning": "Vaqtinchalik kontent"
+      }
+    ],
+    "examples": [
+      "Yangilik sahifasining bloklari",
+      "Kurs katalogining filtr paneli"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Haqiqiy kontent hajmini unutish",
+        "solution": "Uzun matnlar bilan maketni tekshiring"
+      }
+    ],
+    "summary": "Wireframe ekran tuzilmasini rang va bezakdan oldin belgilaydi. Past aniqlikdagi maketda shrift va rangga ortiqcha vaqt sarflamang."
+  },
+  {
+    "lesson_id": "GD-UIUX-009",
+    "title": "Prototiplash",
+    "objective": "Prototiplash mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Prototip interfeys xatti-harakatini dasturlashdan oldin sinash imkonini beradi.",
+      "Figma’da ekranlarni Frame bilan yarating, Prototype bo‘limida elementlarni bog‘lang va Present orqali tekshiring.",
+      "Sinov maqsadiga yetarli aniqlikni tanlang, barcha funksiyalarni taqlid qilish shart emas.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: asosiy vazifa yo‘llarini bog‘lang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Prototype",
+        "meaning": "Sinov modeli"
+      },
+      {
+        "term": "Interaction",
+        "meaning": "O‘zaro ta’sir"
+      },
+      {
+        "term": "Transition",
+        "meaning": "Ekranlar orasidagi o‘tish"
+      }
+    ],
+    "examples": [
+      "Ro‘yxatdan o‘tish prototipi",
+      "Mobil menyu ochilishi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bosilmaydigan muhim tugmalar",
+        "solution": "Asosiy vazifa yo‘llarini bog‘lang"
+      }
+    ],
+    "summary": "Prototip interfeys xatti-harakatini dasturlashdan oldin sinash imkonini beradi. Sinov maqsadiga yetarli aniqlikni tanlang, barcha funksiyalarni taqlid qilish shart emas."
+  },
+  {
+    "lesson_id": "GD-UIUX-010",
+    "title": "Vizual iyerarxiya",
+    "objective": "Vizual iyerarxiya mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "O‘lcham, kontrast, joylashuv va bo‘shliq axborot ahamiyatini bildiradi.",
+      "Ekranning asosiy maqsadini belgilang, birlamchi elementni ajrating va ikkilamchi elementlarni sokinroq ko‘rsating.",
+      "Barcha elementlar bir xil kuchli urg‘uga ega bo‘lsa, foydalanuvchi yo‘nalishni yo‘qotadi.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: bitta asosiy harakatni tanlang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hierarchy",
+        "meaning": "Ahamiyat tartibi"
+      },
+      {
+        "term": "CTA",
+        "meaning": "Harakatga undovchi element"
+      },
+      {
+        "term": "Contrast",
+        "meaning": "Vizual farq"
+      }
+    ],
+    "examples": [
+      "Kurs sahifasida boshlash tugmasi",
+      "Hisobotda asosiy ko‘rsatkichni ajratish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bir nechta raqobatlashuvchi CTA",
+        "solution": "Bitta asosiy harakatni tanlang"
+      }
+    ],
+    "summary": "O‘lcham, kontrast, joylashuv va bo‘shliq axborot ahamiyatini bildiradi. Barcha elementlar bir xil kuchli urg‘uga ega bo‘lsa, foydalanuvchi yo‘nalishni yo‘qotadi."
+  },
+  {
+    "lesson_id": "GD-UIUX-011",
+    "title": "Interfeys ranglari",
+    "objective": "Interfeys ranglari mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Interfeys ranglari brend, holat va harakat ma’nolarini ifodalaydi.",
+      "Asosiy, neytral va semantik ranglarni belgilang, matn kontrastini tekshiring.",
+      "Xato yoki muvaffaqiyatni faqat rang bilan bildirmang; matn va belgi ham ishlating.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: oddiy matnda kamida 4.5:1 nisbatni ko‘zlang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Semantic color",
+        "meaning": "Holat ma’nosini bildiruvchi rang"
+      },
+      {
+        "term": "Token",
+        "meaning": "Nomlangan dizayn qiymati"
+      },
+      {
+        "term": "Contrast ratio",
+        "meaning": "Yorqinliklar nisbati"
+      }
+    ],
+    "examples": [
+      "To‘lov xatosida matn va qizil belgi",
+      "Faol menyu bandida rang va chiziq"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Past kontrastli matn",
+        "solution": "Oddiy matnda kamida 4.5:1 nisbatni ko‘zlang"
+      }
+    ],
+    "summary": "Interfeys ranglari brend, holat va harakat ma’nolarini ifodalaydi. Xato yoki muvaffaqiyatni faqat rang bilan bildirmang; matn va belgi ham ishlating."
+  },
+  {
+    "lesson_id": "GD-UIUX-012",
+    "title": "Interfeys tipografikasi",
+    "objective": "Interfeys tipografikasi mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Tipografika ekranda o‘qish tezligi va axborotni anglashga ta’sir qiladi.",
+      "Sarlavha, asosiy matn va yordamchi matn uslublarini belgilang, satr oralig‘ini va turli ekranlarda o‘ralishni tekshiring.",
+      "Matnni kichraytirish o‘rniga kontent tuzilmasini yaxshilang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: qalinlikni ma’no bo‘yicha ajrating. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Type scale",
+        "meaning": "Shrift o‘lchamlari tizimi"
+      },
+      {
+        "term": "Line height",
+        "meaning": "Satr balandligi"
+      },
+      {
+        "term": "Weight",
+        "meaning": "Shrift qalinligi"
+      }
+    ],
+    "examples": [
+      "Maqola matnida qulay satr oralig‘i",
+      "Bank balansida yirik raqamlar"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma matnni qalin qilish",
+        "solution": "Qalinlikni ma’no bo‘yicha ajrating"
+      }
+    ],
+    "summary": "Tipografika ekranda o‘qish tezligi va axborotni anglashga ta’sir qiladi. Matnni kichraytirish o‘rniga kontent tuzilmasini yaxshilang."
+  },
+  {
+    "lesson_id": "GD-UIUX-013",
+    "title": "Grid va spacing",
+    "objective": "Grid va spacing mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "To‘r va oraliqlar elementlarni izchil joylashtirishga yordam beradi.",
+      "Ustunlar, tashqi chet va ustun oralig‘ini belgilang; 4 yoki 8 pikselga asoslangan oraliq tizimini tanlang.",
+      "Oraliqlar mazmuniy guruhlarni ifodalashi kerak, hamma masofa bir xil bo‘lishi shart emas.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: nomlangan oraliq qiymatlaridan foydalaning. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grid",
+        "meaning": "Joylashuv to‘ri"
+      },
+      {
+        "term": "Gutter",
+        "meaning": "Ustunlar oralig‘i"
+      },
+      {
+        "term": "Spacing",
+        "meaning": "Elementlar orasidagi masofa"
+      }
+    ],
+    "examples": [
+      "Katalog kartalarining ustunlari",
+      "Sozlamalar guruhlari orasidagi bo‘shliq"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tasodifiy masofalar",
+        "solution": "Nomlangan oraliq qiymatlaridan foydalaning"
+      }
+    ],
+    "summary": "To‘r va oraliqlar elementlarni izchil joylashtirishga yordam beradi. Oraliqlar mazmuniy guruhlarni ifodalashi kerak, hamma masofa bir xil bo‘lishi shart emas."
+  },
+  {
+    "lesson_id": "GD-UIUX-014",
+    "title": "Tugmalar va holatlar",
+    "objective": "Tugmalar va holatlar mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Tugma foydalanuvchi boshlaydigan harakatni bildiradi.",
+      "Birlamchi va ikkilamchi tugmalarni yarating, default, hover, focus, pressed va disabled holatlarini belgilang.",
+      "Tugma yorlig‘i natijani aniq ifodalasin; klaviatura fokusi ko‘rinsin.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: harakatni aniq nomlang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Button",
+        "meaning": "Harakat elementi"
+      },
+      {
+        "term": "Focus",
+        "meaning": "Klaviatura tanlovi holati"
+      },
+      {
+        "term": "Disabled",
+        "meaning": "Vaqtincha faol bo‘lmagan holat"
+      }
+    ],
+    "examples": [
+      "Buyurtmani tasdiqlash tugmasi",
+      "Fayl yuklanishidagi kutish holati"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noaniq OK yorlig‘i",
+        "solution": "Harakatni aniq nomlang"
+      }
+    ],
+    "summary": "Tugma foydalanuvchi boshlaydigan harakatni bildiradi. Tugma yorlig‘i natijani aniq ifodalasin; klaviatura fokusi ko‘rinsin."
+  },
+  {
+    "lesson_id": "GD-UIUX-015",
+    "title": "Formalar va validatsiya",
+    "objective": "Formalar va validatsiya mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Forma ma’lumot kiritish jarayonini boshqaradi.",
+      "Maydonlarni mantiqiy tartiblang, doimiy yorliq qo‘ying, xatoni tegishli maydon yonida tushuntiring.",
+      "Faqat zarur ma’lumotlarni so‘rang va kiritilgan qiymatlarni xatodan keyin saqlang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: doimiy label qo‘ying. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Label",
+        "meaning": "Maydon nomi"
+      },
+      {
+        "term": "Validation",
+        "meaning": "Qiymatni tekshirish"
+      },
+      {
+        "term": "Helper text",
+        "meaning": "Yordamchi izoh"
+      }
+    ],
+    "examples": [
+      "Yetkazish manzili formasi",
+      "Kirish formasida parol xatosi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Placeholderni yorliq o‘rnida ishlatish",
+        "solution": "Doimiy label qo‘ying"
+      }
+    ],
+    "summary": "Forma ma’lumot kiritish jarayonini boshqaradi. Faqat zarur ma’lumotlarni so‘rang va kiritilgan qiymatlarni xatodan keyin saqlang."
+  },
+  {
+    "lesson_id": "GD-UIUX-016",
+    "title": "Navigatsiya dizayni",
+    "objective": "Navigatsiya dizayni mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Navigatsiya foydalanuvchiga qayerdaligini va qayerga borishini bildiradi.",
+      "Asosiy bo‘limlarni tanlang, joriy sahifani belgilang va ortga qaytish yo‘lini ko‘rsating.",
+      "Mobil va desktop navigatsiyasi bir xil mazmuniy tuzilmani saqlashi kerak.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: tez-tez ishlatiladigan yo‘llarni ko‘rinadigan qiling. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tab bar",
+        "meaning": "Asosiy bo‘limlar paneli"
+      },
+      {
+        "term": "Breadcrumb",
+        "meaning": "Sahifa joylashuvi zanjiri"
+      },
+      {
+        "term": "Active state",
+        "meaning": "Joriy bo‘lim holati"
+      }
+    ],
+    "examples": [
+      "Mobil bankning pastki menyusi",
+      "Katalogdagi kategoriya zanjiri"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Muhim bo‘limni yashirish",
+        "solution": "Tez-tez ishlatiladigan yo‘llarni ko‘rinadigan qiling"
+      }
+    ],
+    "summary": "Navigatsiya foydalanuvchiga qayerdaligini va qayerga borishini bildiradi. Mobil va desktop navigatsiyasi bir xil mazmuniy tuzilmani saqlashi kerak."
+  },
+  {
+    "lesson_id": "GD-UIUX-017",
+    "title": "Mobil interfeys dizayni",
+    "objective": "Mobil interfeys dizayni mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Mobil dizayn kichik ekran, sensorli boshqaruv va turli foydalanish sharoitlarini hisobga oladi.",
+      "Muhim kontentni ustuvor qiling, sensorli nishonlarni yetarli kattalashtiring va klaviatura ochilgan holatni tekshiring.",
+      "Platforma tavsiyalariga mos o‘lchamlarni tanlang, masalan iOS uchun 44 pt atrofidagi nishonlar.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: bosish hududlari orasida masofa qoldiring. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Touch target",
+        "meaning": "Bosish maydoni"
+      },
+      {
+        "term": "Safe area",
+        "meaning": "Tizim elementlaridan himoyalangan hudud"
+      },
+      {
+        "term": "Gesture",
+        "meaning": "Sensorli harakat"
+      }
+    ],
+    "examples": [
+      "Bir qo‘lda ishlatiladigan taksi ilovasi",
+      "Mobil dars pleeri"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Juda yaqin tugmalar",
+        "solution": "Bosish hududlari orasida masofa qoldiring"
+      }
+    ],
+    "summary": "Mobil dizayn kichik ekran, sensorli boshqaruv va turli foydalanish sharoitlarini hisobga oladi. Platforma tavsiyalariga mos o‘lchamlarni tanlang, masalan iOS uchun 44 pt atrofidagi nishonlar."
+  },
+  {
+    "lesson_id": "GD-UIUX-018",
+    "title": "Responsive veb-dizayn",
+    "objective": "Responsive veb-dizayn mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Moslashuvchan dizayn turli ekran kengliklarida kontentni qulay saqlaydi.",
+      "Kichik ekrandan boshlang, kontent buziladigan kengliklarda breakpoint belgilang va ustunlarni qayta joylashtiring.",
+      "Faqat qurilma nomlariga emas, kontent ehtiyojiga asoslaning.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: oraliq kengliklarni ham sinang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Breakpoint",
+        "meaning": "Joylashuv o‘zgaradigan kenglik"
+      },
+      {
+        "term": "Fluid layout",
+        "meaning": "Moslashuvchan joylashuv"
+      },
+      {
+        "term": "Mobile first",
+        "meaning": "Kichik ekrandan boshlash"
+      }
+    ],
+    "examples": [
+      "Uch ustunli katalogning bir ustunga o‘tishi",
+      "Desktop yon panelining mobil menyuga aylanishi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat ikki ekran o‘lchamini tekshirish",
+        "solution": "Oraliq kengliklarni ham sinang"
+      }
+    ],
+    "summary": "Moslashuvchan dizayn turli ekran kengliklarida kontentni qulay saqlaydi. Faqat qurilma nomlariga emas, kontent ehtiyojiga asoslaning."
+  },
+  {
+    "lesson_id": "GD-UIUX-019",
+    "title": "Accessibility",
+    "objective": "Accessibility mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Accessibility turli qobiliyatga ega insonlar uchun mahsulotdan foydalanish imkonini yaratadi.",
+      "Kontrast, klaviatura navigatsiyasi, fokus tartibi, matn muqobillari va kattalashtirishni tekshiring.",
+      "WCAG 2.2 AA mezonlarini dizayn va ishlab chiqish bosqichlarida birgalikda baholang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: matn va shakl bilan ma’noni mustahkamlang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "WCAG",
+        "meaning": "Veb-kontent qulayligi mezonlari"
+      },
+      {
+        "term": "Alt text",
+        "meaning": "Rasmning matnli muqobili"
+      },
+      {
+        "term": "Screen reader",
+        "meaning": "Ekran mazmunini o‘qiydigan dastur"
+      }
+    ],
+    "examples": [
+      "Klaviatura bilan forma to‘ldirish",
+      "Diagramma uchun matnli tavsif"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat rangga tayanish",
+        "solution": "Matn va shakl bilan ma’noni mustahkamlang"
+      }
+    ],
+    "summary": "Accessibility turli qobiliyatga ega insonlar uchun mahsulotdan foydalanish imkonini yaratadi. WCAG 2.2 AA mezonlarini dizayn va ishlab chiqish bosqichlarida birgalikda baholang."
+  },
+  {
+    "lesson_id": "GD-UIUX-020",
+    "title": "UX writing",
+    "objective": "UX writing mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "UX writing interfeysdagi qisqa matnlar orqali foydalanuvchiga yo‘l ko‘rsatadi.",
+      "Harakat natijasini aniq yozing, ortiqcha so‘zlarni olib tashlang va xato xabarida keyingi qadamni tushuntiring.",
+      "Bir tushuncha uchun butun mahsulotda bir xil atama ishlating.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: tushunarli sabab va yechim yozing. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Microcopy",
+        "meaning": "Interfeysdagi qisqa matn"
+      },
+      {
+        "term": "Tone",
+        "meaning": "Muloqot ohangi"
+      },
+      {
+        "term": "Error message",
+        "meaning": "Xato haqida xabar"
+      }
+    ],
+    "examples": [
+      "Parol talablarini oldindan ko‘rsatish",
+      "Bo‘sh savatda xaridga yo‘naltirish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Texnik xato kodini yolg‘iz ko‘rsatish",
+        "solution": "Tushunarli sabab va yechim yozing"
+      }
+    ],
+    "summary": "UX writing interfeysdagi qisqa matnlar orqali foydalanuvchiga yo‘l ko‘rsatadi. Bir tushuncha uchun butun mahsulotda bir xil atama ishlating."
+  },
+  {
+    "lesson_id": "GD-UIUX-021",
+    "title": "Dizayn tizimlari",
+    "objective": "Dizayn tizimlari mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Dizayn tizimi qayta ishlatiladigan komponentlar, qoidalar va hujjatlardan iborat.",
+      "Rang va tipografika tokenlarini yarating, komponent holatlarini belgilang va foydalanish qoidalarini hujjatlashtiring.",
+      "Tizimni faqat UI kit bilan cheklamang; yangilash va boshqarish tartibini ham belgilang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: asosiy komponent va instance aloqasini saqlang. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Design system",
+        "meaning": "Dizayn qoidalari tizimi"
+      },
+      {
+        "term": "Component",
+        "meaning": "Qayta ishlatiladigan element"
+      },
+      {
+        "term": "Variant",
+        "meaning": "Komponentning muqobil holati"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasida umumiy kartalar",
+      "Bank mahsulotlarida yagona forma uslubi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Komponentlarni nusxalab ajratish",
+        "solution": "Asosiy komponent va instance aloqasini saqlang"
+      }
+    ],
+    "summary": "Dizayn tizimi qayta ishlatiladigan komponentlar, qoidalar va hujjatlardan iborat. Tizimni faqat UI kit bilan cheklamang; yangilash va boshqarish tartibini ham belgilang."
+  },
+  {
+    "lesson_id": "GD-UIUX-022",
+    "title": "Usability testing",
+    "objective": "Usability testing mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Qulaylik sinovi foydalanuvchining real vazifani qanday bajarishini kuzatadi.",
+      "Vazifalarni belgilang, ishtirokchiga neytral ssenariy bering, xatolarni yozing va natijalarni ustuvorlashtiring.",
+      "Sinov vaqtida yechimni aytib bermang; mahsulot sinovdan o‘tmoqda, inson emas.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: betaraf kuzating. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Task success",
+        "meaning": "Vazifaning muvaffaqiyatli bajarilishi"
+      },
+      {
+        "term": "Moderator",
+        "meaning": "Sinovni boshqaruvchi"
+      },
+      {
+        "term": "Observation",
+        "meaning": "Kuzatuv"
+      }
+    ],
+    "examples": [
+      "Kurs topish sinovi",
+      "To‘lov usulini almashtirish sinovi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ishtirokchiga yo‘l ko‘rsatish",
+        "solution": "Betaraf kuzating"
+      }
+    ],
+    "summary": "Qulaylik sinovi foydalanuvchining real vazifani qanday bajarishini kuzatadi. Sinov vaqtida yechimni aytib bermang; mahsulot sinovdan o‘tmoqda, inson emas."
+  },
+  {
+    "lesson_id": "GD-UIUX-023",
+    "title": "UX metrikalari va A/B sinov",
+    "objective": "UX metrikalari va A/B sinov mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Metrikalar dizayn qarorlarining natijasini o‘lchashga yordam beradi.",
+      "Maqsad va asosiy ko‘rsatkichni belgilang, taqqoslash shartlarini tuzing va yetarli ma’lumot yig‘ing.",
+      "A/B sinovda guruhlarni tasodifiy ajrating va natijani erta to‘xtatib talqin qilmang.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: vazifa sifati va yakuniy natijani ham kuzating. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Conversion",
+        "meaning": "Kerakli harakat ulushi"
+      },
+      {
+        "term": "A/B test",
+        "meaning": "Ikki variantni taqqoslash"
+      },
+      {
+        "term": "Retention",
+        "meaning": "Qaytib foydalanish darajasi"
+      }
+    ],
+    "examples": [
+      "Kursga yozilish sahifasini taqqoslash",
+      "Qidiruv muvaffaqiyatini o‘lchash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat kliklarni o‘lchash",
+        "solution": "Vazifa sifati va yakuniy natijani ham kuzating"
+      }
+    ],
+    "summary": "Metrikalar dizayn qarorlarining natijasini o‘lchashga yordam beradi. A/B sinovda guruhlarni tasodifiy ajrating va natijani erta to‘xtatib talqin qilmang."
+  },
+  {
+    "lesson_id": "GD-UIUX-024",
+    "title": "Dasturchiga dizayn topshirish",
+    "objective": "Dasturchiga dizayn topshirish mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Handoff dizayn qarorlarini ishlab chiqish uchun tushunarli shaklga keltiradi.",
+      "Figma faylida ekranlarni nomlang, komponentlar va holatlarni ko‘rsating, moslashuv qoidalari hamda eksport resurslarini belgilang.",
+      "Faqat statik maket emas, xato, yuklanish va bo‘sh holatlarni ham hujjatlashtiring.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: chekka holatlarni ham ko‘rsating. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Handoff",
+        "meaning": "Dizaynni dasturchiga topshirish"
+      },
+      {
+        "term": "Specification",
+        "meaning": "Texnik tavsif"
+      },
+      {
+        "term": "Asset",
+        "meaning": "Eksport qilinadigan resurs"
+      }
+    ],
+    "examples": [
+      "SVG ikonlar to‘plamini topshirish",
+      "Katalogning responsive qoidalarini yozish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat ideal ekran berish",
+        "solution": "Chekka holatlarni ham ko‘rsating"
+      }
+    ],
+    "summary": "Handoff dizayn qarorlarini ishlab chiqish uchun tushunarli shaklga keltiradi. Faqat statik maket emas, xato, yuklanish va bo‘sh holatlarni ham hujjatlashtiring."
+  },
+  {
+    "lesson_id": "GD-UIUX-025",
+    "title": "Professional UI/UX jarayoni",
+    "objective": "Professional UI/UX jarayoni mavzusini tushunish va interfeys loyihalarida asosli qaror qabul qilish.",
+    "theory": [
+      "Professional jarayon tadqiqotdan boshlab ishga tushirilgan mahsulotni kuzatishgacha davom etadi.",
+      "Muammoni aniqlang, muvaffaqiyat mezonini belgilang, oqim va prototip yarating, sinang, topshiring va natijani kuzating.",
+      "Qarorlarni dalillar bilan hujjatlashtiring va yangi ma’lumot kelganda dizaynni takomillashtiring.",
+      "Sifat nazoratida quyidagi mezonga e’tibor bering: muammo, qaror va natijani birga tahlil qiling. Bu qarorni foydalanuvchi vazifasi va foydalanish sharoiti bilan bog‘lab baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Case study",
+        "meaning": "Loyiha jarayoni va natijasi bayoni"
+      },
+      {
+        "term": "Iteration",
+        "meaning": "Takroriy yaxshilash"
+      },
+      {
+        "term": "Outcome",
+        "meaning": "Foydalanuvchi uchun erishilgan natija"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasida darsni davom ettirish oqimi",
+      "Klinikada onlayn navbat tizimi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat yakuniy rasmlarni baholash",
+        "solution": "Muammo, qaror va natijani birga tahlil qiling"
+      }
+    ],
+    "summary": "Professional jarayon tadqiqotdan boshlab ishga tushirilgan mahsulotni kuzatishgacha davom etadi. Qarorlarni dalillar bilan hujjatlashtiring va yangi ma’lumot kelganda dizaynni takomillashtiring."
+  }
+]

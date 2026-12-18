@@ -1,0 +1,557 @@
+[
+  {
+    "lesson_id": "GD-BRAND-001",
+    "title": "Brend va brending asoslari",
+    "objective": "Brend va brending asoslari bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Brend, mijoz ongida shakllanadigan tajriba va tasavvurlar yig‘indisidir; logotip esa uning vizual belgisi.",
+      "Brending, kompaniyaning va’dasi, xatti-harakati va vizual aloqasini bir tizimga keltirish jarayonidir.",
+      "Pozitsiyalash, brendning raqobatchilardan qanday farqlanishini belgilaydi.",
+      "Avval auditoriya ehtiyojini aniqlang, keyin brend va’dasini yozing va vizual qarorlarni shu va’daga bog‘lang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Brend",
+        "meaning": "mijoz ongida shakllanadigan tajriba va tasavvurlar yig‘indisidir; logotip esa uning vizual belgisi."
+      },
+      {
+        "term": "Brending",
+        "meaning": "kompaniyaning va’dasi, xatti-harakati va vizual aloqasini bir tizimga keltirish jarayonidir."
+      },
+      {
+        "term": "Pozitsiyalash",
+        "meaning": "brendning raqobatchilardan qanday farqlanishini belgilaydi."
+      }
+    ],
+    "examples": [
+      "Kichik novvoyxona mahalliy mahsulot va iliq xizmatni asosiy va’da sifatida tanlaydi.",
+      "Bank ishonchlilikni sodda grafik til va izchil hujjatlar orqali ifodalaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Brendni faqat logotip deb hisoblash",
+        "solution": "Xizmat tajribasi va kommunikatsiyani ham hisobga oling."
+      }
+    ],
+    "summary": "Brend va brending asoslari mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Xizmat tajribasi va kommunikatsiyani ham hisobga oling."
+  },
+  {
+    "lesson_id": "GD-BRAND-002",
+    "title": "Brend strategiyasi",
+    "objective": "Brend strategiyasi bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Missiya, tashkilot nima uchun mavjudligini tushuntiradi va qarorlar uchun mezon beradi.",
+      "Qadriyatlar, brend kundalik faoliyatida amal qiladigan tamoyillardir.",
+      "Qiymat taklifi, mijoz nima sababdan aynan shu mahsulotni tanlashini ifodalaydi.",
+      "Strategiya tuzishda bozorni o‘rganing, farqlovchi afzallikni belgilang, va’dani tekshiriladigan shaklda yozing."
+    ],
+    "key_concepts": [
+      {
+        "term": "Missiya",
+        "meaning": "tashkilot nima uchun mavjudligini tushuntiradi va qarorlar uchun mezon beradi."
+      },
+      {
+        "term": "Qadriyatlar",
+        "meaning": "brend kundalik faoliyatida amal qiladigan tamoyillardir."
+      },
+      {
+        "term": "Qiymat taklifi",
+        "meaning": "mijoz nima sababdan aynan shu mahsulotni tanlashini ifodalaydi."
+      }
+    ],
+    "examples": [
+      "Yetkazib berish xizmati tezlikdan ko‘ra aniq yetkazish vaqtini asosiy afzallik qiladi.",
+      "Ta’lim markazi murakkab nazariyani sodda tushuntirish bilan ajralib turadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Asossiz va’da berish",
+        "solution": "Va’dani xizmatning real imkoniyatlari bilan solishtiring."
+      }
+    ],
+    "summary": "Brend strategiyasi mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Va’dani xizmatning real imkoniyatlari bilan solishtiring."
+  },
+  {
+    "lesson_id": "GD-BRAND-003",
+    "title": "Auditoriya va raqobatchilar tahlili",
+    "objective": "Auditoriya va raqobatchilar tahlili bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Segment, ehtiyojlari yoki xatti-harakatlari o‘xshash mijozlar guruhidir.",
+      "Persona, tadqiqot dalillariga asoslangan namunaviy foydalanuvchi tavsifidir.",
+      "Raqobat auditi, boshqa brendlarning taklifi va vizual belgilarini tizimli solishtirishdir.",
+      "Suhbat va kuzatuvdan ma’lumot yig‘ing, segmentlarni ajrating, raqobatchilar jadvalini tuzing va bo‘sh imkoniyatlarni aniqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Segment",
+        "meaning": "ehtiyojlari yoki xatti-harakatlari o‘xshash mijozlar guruhidir."
+      },
+      {
+        "term": "Persona",
+        "meaning": "tadqiqot dalillariga asoslangan namunaviy foydalanuvchi tavsifidir."
+      },
+      {
+        "term": "Raqobat auditi",
+        "meaning": "boshqa brendlarning taklifi va vizual belgilarini tizimli solishtirishdir."
+      }
+    ],
+    "examples": [
+      "Bolalar kitobi brendi ota-onalar va bolalarning turli ehtiyojlarini hisobga oladi.",
+      "Qahvaxona yaqin hududdagi raqobatchilar ranglari va xizmat takliflarini solishtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Auditoriyani taxmin bilan belgilash",
+        "solution": "Haqiqiy suhbat va kuzatuv natijalaridan foydalaning."
+      }
+    ],
+    "summary": "Auditoriya va raqobatchilar tahlili mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Haqiqiy suhbat va kuzatuv natijalaridan foydalaning."
+  },
+  {
+    "lesson_id": "GD-BRAND-004",
+    "title": "Logotip turlari",
+    "objective": "Logotip turlari bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Wordmark, kompaniya nomining maxsus tipografik ko‘rinishidir.",
+      "Piktogramma, brendni matnsiz ifodalay oladigan grafik belgidir.",
+      "Kombinatsiyalangan belgi, matn va grafik ramzni birlashtiradi.",
+      "Nom uzunligi, tanilish darajasi va qo‘llash muhitini baholang; bir nechta turdagi eskizni kichik o‘lchamda solishtiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Wordmark",
+        "meaning": "kompaniya nomining maxsus tipografik ko‘rinishidir."
+      },
+      {
+        "term": "Piktogramma",
+        "meaning": "brendni matnsiz ifodalay oladigan grafik belgidir."
+      },
+      {
+        "term": "Kombinatsiyalangan belgi",
+        "meaning": "matn va grafik ramzni birlashtiradi."
+      }
+    ],
+    "examples": [
+      "Yangi kiyim brendi nomini tanitish uchun wordmark ishlatadi.",
+      "Mobil ilova ikonka uchun ixcham ramz va reklama uchun kombinatsiyalangan belgi ishlatadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Murakkab emblemaga ortiqcha detal qo‘shish",
+        "solution": "Kichik o‘lchamdagi o‘qilishni tekshiring."
+      }
+    ],
+    "summary": "Logotip turlari mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Kichik o‘lchamdagi o‘qilishni tekshiring."
+  },
+  {
+    "lesson_id": "GD-BRAND-005",
+    "title": "Brif va konsepsiya",
+    "objective": "Brif va konsepsiya bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Brif, loyiha maqsadi, auditoriyasi, cheklovlari va topshiriladigan materiallarni belgilovchi hujjatdir.",
+      "Konsepsiya, vizual qarorlarni birlashtiruvchi asosiy g‘oyadir.",
+      "Moodboard, uslub yo‘nalishini muhokama qilish uchun yig‘ilgan vizual namunalar to‘plamidir.",
+      "Brifni tasdiqlang, kalit so‘zlarni ajrating, turli konsepsiyalar uchun moodboard tuzing va tanlovni maqsad bilan asoslang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Brif",
+        "meaning": "loyiha maqsadi, auditoriyasi, cheklovlari va topshiriladigan materiallarni belgilovchi hujjatdir."
+      },
+      {
+        "term": "Konsepsiya",
+        "meaning": "vizual qarorlarni birlashtiruvchi asosiy g‘oyadir."
+      },
+      {
+        "term": "Moodboard",
+        "meaning": "uslub yo‘nalishini muhokama qilish uchun yig‘ilgan vizual namunalar to‘plamidir."
+      }
+    ],
+    "examples": [
+      "Ekologik qadoq loyihasida tabiiy teksturalar va sodda shakllar o‘rganiladi.",
+      "Texnologik xizmat uchun aniqlik va modullilik g‘oyasi tanlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Moodboarddagi belgini ko‘chirish",
+        "solution": "Namunalardan tamoyil oling, original shakl yarating."
+      }
+    ],
+    "summary": "Brif va konsepsiya mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Namunalardan tamoyil oling, original shakl yarating."
+  },
+  {
+    "lesson_id": "GD-BRAND-006",
+    "title": "Eskiz va g‘oya ishlab chiqish",
+    "objective": "Eskiz va g‘oya ishlab chiqish bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Eskiz, g‘oyani tez sinashga xizmat qiladigan dastlabki chizmadir.",
+      "Siluet, belgining ichki detallarsiz tashqi ko‘rinishidir.",
+      "Iteratsiya, fikr-mulohaza asosida dizaynni takroran yaxshilash jarayonidir.",
+      "Kalit tushunchalarni yozing, qog‘ozda turli eskizlar chizing, kuchli siluetlarni tanlang va oq-qora ko‘rinishda tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Eskiz",
+        "meaning": "g‘oyani tez sinashga xizmat qiladigan dastlabki chizmadir."
+      },
+      {
+        "term": "Siluet",
+        "meaning": "belgining ichki detallarsiz tashqi ko‘rinishidir."
+      },
+      {
+        "term": "Iteratsiya",
+        "meaning": "fikr-mulohaza asosida dizaynni takroran yaxshilash jarayonidir."
+      }
+    ],
+    "examples": [
+      "Velosiped ustaxonasi harakat va mexanik shakllarni birlashtiruvchi eskizlar yaratadi.",
+      "Kitob do‘koni ochiq kitobning bir nechta abstrakt talqinini solishtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Birinchi g‘oyaga bog‘lanib qolish",
+        "solution": "Bir nechta mustaqil konsepsiyani baholang."
+      }
+    ],
+    "summary": "Eskiz va g‘oya ishlab chiqish mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Bir nechta mustaqil konsepsiyani baholang."
+  },
+  {
+    "lesson_id": "GD-BRAND-007",
+    "title": "Vektorli logotip yaratish",
+    "objective": "Vektorli logotip yaratish bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Vektor, matematik yo‘llar orqali tasvirlanadigan va sifat yo‘qotmasdan masshtablanadigan grafikadir.",
+      "Anchor point, vektor yo‘lining shaklini boshqaruvchi tayanch nuqtadir.",
+      "Pathfinder, Illustrator dasturida shakllarni birlashtirish yoki kesish imkonini beruvchi paneldir.",
+      "Illustrator dasturida File > New orqali hujjat oching, Pen (P) yoki Rectangle (M) bilan shakl yarating, Window > Pathfinder orqali zarur amallarni bajaring va Direct Selection (A) bilan nuqtalarni tuzating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vektor",
+        "meaning": "matematik yo‘llar orqali tasvirlanadigan va sifat yo‘qotmasdan masshtablanadigan grafikadir."
+      },
+      {
+        "term": "Anchor point",
+        "meaning": "vektor yo‘lining shaklini boshqaruvchi tayanch nuqtadir."
+      },
+      {
+        "term": "Pathfinder",
+        "meaning": "Illustrator dasturida shakllarni birlashtirish yoki kesish imkonini beruvchi paneldir."
+      }
+    ],
+    "examples": [
+      "Kafe belgisi aylana va geometrik shakllardan quriladi.",
+      "Transport kompaniyasi belgisi Pen yordamida silliq egri chiziqlardan yaratiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Keraksiz tayanch nuqtalarni ko‘paytirish",
+        "solution": "Egri chiziqni kamroq nuqta bilan silliq quring."
+      }
+    ],
+    "summary": "Vektorli logotip yaratish mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Egri chiziqni kamroq nuqta bilan silliq quring."
+  },
+  {
+    "lesson_id": "GD-BRAND-008",
+    "title": "Logotip geometriyasi va optik muvozanat",
+    "objective": "Logotip geometriyasi va optik muvozanat bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Grid, elementlarni tartibli joylashtirish uchun yordamchi chiziqlar tizimidir.",
+      "Optik markaz, shaklning ko‘zga muvozanatli ko‘rinadigan markazidir.",
+      "Negativ maydon, shakllar orasidagi yoki ichidagi bo‘sh hududdir.",
+      "Asosiy proporsiyalarni grid bilan belgilang, keyin ko‘z bilan muvozanatni tekshiring; turli o‘lchamlarda sinab optik tuzatish kiriting."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grid",
+        "meaning": "elementlarni tartibli joylashtirish uchun yordamchi chiziqlar tizimidir."
+      },
+      {
+        "term": "Optik markaz",
+        "meaning": "shaklning ko‘zga muvozanatli ko‘rinadigan markazidir."
+      },
+      {
+        "term": "Negativ maydon",
+        "meaning": "shakllar orasidagi yoki ichidagi bo‘sh hududdir."
+      }
+    ],
+    "examples": [
+      "Uchburchak belgi geometrik markazdan biroz siljitilib muvozanatlanadi.",
+      "Ikki harf orasidagi bo‘shliq yashirin ramz hosil qilishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir shaklni majburan oltin nisbatga moslash",
+        "solution": "Geometriyani vosita sifatida ishlating, natijani vizual tekshiring."
+      }
+    ],
+    "summary": "Logotip geometriyasi va optik muvozanat mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Geometriyani vosita sifatida ishlating, natijani vizual tekshiring."
+  },
+  {
+    "lesson_id": "GD-BRAND-009",
+    "title": "Brend ranglari",
+    "objective": "Brend ranglari bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Asosiy rang, brendning eng ko‘p taniladigan rangidir.",
+      "Yordamchi palitra, asosiy rangni to‘ldiradigan ranglar tizimidir.",
+      "Kontrast, elementlar orasidagi vizual farq bo‘lib, matn o‘qilishiga ta’sir qiladi.",
+      "Palitrani strategiyaga mos tanlang, RGB va bosma CMYK qiymatlarini belgilang, fonlarda kontrastni tekshiring va bosma namuna oling."
+    ],
+    "key_concepts": [
+      {
+        "term": "Asosiy rang",
+        "meaning": "brendning eng ko‘p taniladigan rangidir."
+      },
+      {
+        "term": "Yordamchi palitra",
+        "meaning": "asosiy rangni to‘ldiradigan ranglar tizimidir."
+      },
+      {
+        "term": "Kontrast",
+        "meaning": "elementlar orasidagi vizual farq bo‘lib, matn o‘qilishiga ta’sir qiladi."
+      }
+    ],
+    "examples": [
+      "Klinika sokin ko‘k va neytral ranglardan foydalanadi.",
+      "Sport brendi yorqin urg‘u rangini neytral fon bilan muvozanatlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ekrandagi rang bosmada aynan chiqishini kutish",
+        "solution": "ICC profil va bosma sinovdan foydalaning."
+      }
+    ],
+    "summary": "Brend ranglari mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. ICC profil va bosma sinovdan foydalaning."
+  },
+  {
+    "lesson_id": "GD-BRAND-010",
+    "title": "Brend tipografik tizimi",
+    "objective": "Brend tipografik tizimi bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Shrift oilasi, umumiy dizaynga ega shrift uslublari to‘plamidir.",
+      "Tipografik iyerarxiya, matn darajalarini o‘lcham va vazn orqali ajratishdir.",
+      "Shrift litsenziyasi, shriftdan foydalanish va tarqatish huquqlarini belgilaydi.",
+      "Sarlavha va asosiy matn uchun shrift tanlang, o‘zbek harflarini tekshiring, o‘lcham va satr oralig‘i qoidalarini yozing, litsenziyani tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shrift oilasi",
+        "meaning": "umumiy dizaynga ega shrift uslublari to‘plamidir."
+      },
+      {
+        "term": "Tipografik iyerarxiya",
+        "meaning": "matn darajalarini o‘lcham va vazn orqali ajratishdir."
+      },
+      {
+        "term": "Shrift litsenziyasi",
+        "meaning": "shriftdan foydalanish va tarqatish huquqlarini belgilaydi."
+      }
+    ],
+    "examples": [
+      "Mehmonxona sarlavhada nafis serif, matnda o‘qilishi oson sans-serif ishlatadi.",
+      "Ta’lim platformasi interfeysida bitta oilaning turli vaznlaridan foydalanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Juda ko‘p shrift ishlatish",
+        "solution": "Cheklangan va izchil tipografik tizim tuzing."
+      }
+    ],
+    "summary": "Brend tipografik tizimi mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Cheklangan va izchil tipografik tizim tuzing."
+  },
+  {
+    "lesson_id": "GD-BRAND-011",
+    "title": "Vizual identifikatsiya",
+    "objective": "Vizual identifikatsiya bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Grafik motiv, turli materiallarda takrorlanadigan yordamchi vizual elementdir.",
+      "Ikonografiya, bir xil uslubdagi piktogrammalar tizimidir.",
+      "Art direction, tasvirlar va grafik materiallarning umumiy badiiy yo‘nalishidir.",
+      "Logotipdan tashqari shakllar, ikonka qoidalari va foto uslubini belgilang; ularni turli formatlarda sinab ko‘ring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grafik motiv",
+        "meaning": "turli materiallarda takrorlanadigan yordamchi vizual elementdir."
+      },
+      {
+        "term": "Ikonografiya",
+        "meaning": "bir xil uslubdagi piktogrammalar tizimidir."
+      },
+      {
+        "term": "Art direction",
+        "meaning": "tasvirlar va grafik materiallarning umumiy badiiy yo‘nalishidir."
+      }
+    ],
+    "examples": [
+      "Restoran menyu va qadoqda bir xil chiziqli naqshdan foydalanadi.",
+      "Fintech ilovasi ikonkalarda bir xil chiziq qalinligini saqlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har materialda boshqa uslub ishlatish",
+        "solution": "Takrorlanadigan vizual qoidalarni hujjatlashtiring."
+      }
+    ],
+    "summary": "Vizual identifikatsiya mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Takrorlanadigan vizual qoidalarni hujjatlashtiring."
+  },
+  {
+    "lesson_id": "GD-BRAND-012",
+    "title": "Logotip variantlari va himoya maydoni",
+    "objective": "Logotip variantlari va himoya maydoni bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Clear space, logotip atrofida boshqa elementlar kirmasligi kerak bo‘lgan minimal bo‘shliqdir.",
+      "Minimal o‘lcham, belgi o‘qilishi saqlanadigan eng kichik sinovdan o‘tgan o‘lchamdir.",
+      "Responsive logo, turli joy va o‘lchamlarga moslashtirilgan logotip variantlari tizimidir.",
+      "Gorizontal, vertikal va monoxrom variantlarni tayyorlang, himoya maydonini belgi moduliga bog‘lang va kichik formatda sinang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Clear space",
+        "meaning": "logotip atrofida boshqa elementlar kirmasligi kerak bo‘lgan minimal bo‘shliqdir."
+      },
+      {
+        "term": "Minimal o‘lcham",
+        "meaning": "belgi o‘qilishi saqlanadigan eng kichik sinovdan o‘tgan o‘lchamdir."
+      },
+      {
+        "term": "Responsive logo",
+        "meaning": "turli joy va o‘lchamlarga moslashtirilgan logotip variantlari tizimidir."
+      }
+    ],
+    "examples": [
+      "Veb-sayt sarlavhasida gorizontal variant ishlatiladi.",
+      "Ijtimoiy tarmoq avatarida ixcham ramz qo‘llanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Logotipni cho‘zib joylashtirish",
+        "solution": "Proporsiyani saqlang va mos variantni tanlang."
+      }
+    ],
+    "summary": "Logotip variantlari va himoya maydoni mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Proporsiyani saqlang va mos variantni tanlang."
+  },
+  {
+    "lesson_id": "GD-BRAND-013",
+    "title": "Firma uslubi va mockup",
+    "objective": "Firma uslubi va mockup bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Mockup, dizaynning real buyum yoki muhitdagi taxminiy ko‘rinishidir.",
+      "Bleed, bosma mahsulot kesimidan tashqariga chiqadigan zaxira maydondir.",
+      "Touchpoint, mijoz brend bilan uchrashadigan aloqa nuqtasidir.",
+      "Vizitka, blank va qadoq o‘lchamlarini aniqlang, bosmaxona talabiga mos bleed belgilang, maket va mockup tayyorlab haqiqiy o‘lchamni tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mockup",
+        "meaning": "dizaynning real buyum yoki muhitdagi taxminiy ko‘rinishidir."
+      },
+      {
+        "term": "Bleed",
+        "meaning": "bosma mahsulot kesimidan tashqariga chiqadigan zaxira maydondir."
+      },
+      {
+        "term": "Touchpoint",
+        "meaning": "mijoz brend bilan uchrashadigan aloqa nuqtasidir."
+      }
+    ],
+    "examples": [
+      "Kafe stakan va menyuda bir xil firma uslubini qo‘llaydi.",
+      "Konsalting kompaniyasi blank va taqdimotda bir xil tipografik tizimdan foydalanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat chiroyli mockupga tayanish",
+        "solution": "Asl tekis maket va ishlab chiqarish talablarini ham tekshiring."
+      }
+    ],
+    "summary": "Firma uslubi va mockup mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Asl tekis maket va ishlab chiqarish talablarini ham tekshiring."
+  },
+  {
+    "lesson_id": "GD-BRAND-014",
+    "title": "Brandbook yaratish",
+    "objective": "Brandbook yaratish bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "Brandbook, brend strategiyasi va vizual qo‘llash qoidalarini jamlaydigan hujjatdir.",
+      "Design guideline, dizayn elementlarini ishlatish bo‘yicha aniq ko‘rsatmadir.",
+      "Asset library, tasdiqlangan grafik fayllarning tartibli to‘plamidir.",
+      "Brend mazmuni, logotip variantlari, rang, shrift, himoya maydoni va noto‘g‘ri qo‘llash misollarini bo‘limlarga ajrating; fayllarga havola va versiya sanasini kiriting."
+    ],
+    "key_concepts": [
+      {
+        "term": "Brandbook",
+        "meaning": "brend strategiyasi va vizual qo‘llash qoidalarini jamlaydigan hujjatdir."
+      },
+      {
+        "term": "Design guideline",
+        "meaning": "dizayn elementlarini ishlatish bo‘yicha aniq ko‘rsatmadir."
+      },
+      {
+        "term": "Asset library",
+        "meaning": "tasdiqlangan grafik fayllarning tartibli to‘plamidir."
+      }
+    ],
+    "examples": [
+      "Savdo tarmog‘i filiallar uchun yagona reklama qoidalarini beradi.",
+      "Startap hamkorlarga logotipning ruxsat etilgan variantlarini taqdim etadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Qoidalarni faqat nazariy yozish",
+        "solution": "To‘g‘ri va noto‘g‘ri vizual misollar bilan ko‘rsating."
+      }
+    ],
+    "summary": "Brandbook yaratish mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. To‘g‘ri va noto‘g‘ri vizual misollar bilan ko‘rsating."
+  },
+  {
+    "lesson_id": "GD-BRAND-015",
+    "title": "Yakuniy taqdimot va eksport",
+    "objective": "Yakuniy taqdimot va eksport bo‘yicha asosiy tushunchalarni o‘zlashtirish va ularni brend loyihasida asosli qo‘llash.",
+    "theory": [
+      "SVG, vektor grafikani saqlashga mos formatdir.",
+      "PDF, hujjat ko‘rinishini saqlash va bosma almashinuv uchun ishlatiladigan formatdir.",
+      "PNG, shaffof fonni qo‘llaydigan rastr tasvir formatidir.",
+      "Illustrator dasturida tahrirlanadigan AI nusxani saqlang, File > Export > Export As orqali SVG va PNG tayyorlang, PDF nusxani bosmaxona talabiga mos saqlang; fayllarni ochib tekshiring va nomlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "SVG",
+        "meaning": "vektor grafikani saqlashga mos formatdir."
+      },
+      {
+        "term": "PDF",
+        "meaning": "hujjat ko‘rinishini saqlash va bosma almashinuv uchun ishlatiladigan formatdir."
+      },
+      {
+        "term": "PNG",
+        "meaning": "shaffof fonni qo‘llaydigan rastr tasvir formatidir."
+      }
+    ],
+    "examples": [
+      "Ilova jamoasiga SVG ikonka va PNG avatar beriladi.",
+      "Bosmaxonaga kelishilgan rang profili bilan PDF va mijozga AI manba fayli topshiriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat JPEG topshirish",
+        "solution": "Vektor manba, shaffof rastr va foydalanish qo‘llanmasini ham bering."
+      }
+    ],
+    "summary": "Yakuniy taqdimot va eksport mavzusida asosiy mezon — vizual qarorlarni brend maqsadi va foydalanish sharoitiga moslashtirish. Vektor manba, shaffof rastr va foydalanish qo‘llanmasini ham bering."
+  }
+]

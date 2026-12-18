@@ -1,0 +1,372 @@
+[
+  {
+    "lesson_id": "GD-BASIC-001",
+    "title": "Grafik dizayn nima?",
+    "objective": "Grafik dizayn nima? mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Grafik dizayn san’at va kommunikatsiya kesishmasida ishlaydi. Dizayner auditoriya nimani bilishi yoki qilishi kerakligini aniqlab, vizual vositalarni shu maqsadga bo‘ysundiradi.",
+      "Reklama, navigatsiya, nashr va raqamli interfeyslar turli vazifalarni bajaradi; ularning muvaffaqiyati xabarning qanchalik tushunarli ekaniga bog‘liq.",
+      "Vizual aloqa tushunchasi: Axborotni tasvir, matn va shakl orqali yetkazish. Bu tamoyilni amalda ko‘rish mumkin: dorixona belgisi xizmat turini tez anglatadi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: xabarni birinchi o‘ringa qo‘yish. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vizual aloqa",
+        "meaning": "Axborotni tasvir, matn va shakl orqali yetkazish"
+      },
+      {
+        "term": "Auditoriya",
+        "meaning": "Xabar mo‘ljallangan odamlar guruhi"
+      },
+      {
+        "term": "Vizual xabar",
+        "meaning": "Grafik vositalar orqali ifodalangan mazmun"
+      }
+    ],
+    "examples": [
+      "Dorixona belgisi xizmat turini tez anglatadi",
+      "Tadbir afishasi sana va joyni ajratib ko‘rsatadi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bezashni asosiy maqsad deb bilish",
+        "solution": "Xabarni birinchi o‘ringa qo‘yish"
+      }
+    ],
+    "summary": "Grafik dizayn nima? mavzusida asosiy xulosa: xabarni birinchi o‘ringa qo‘yish."
+  },
+  {
+    "lesson_id": "GD-BASIC-002",
+    "title": "Dizaynning vazifalari",
+    "objective": "Dizaynning vazifalari mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Axborot berish, ishontirish va yo‘naltirish dizaynning asosiy vazifalaridir. Bir maketda bir nechta vazifa bo‘lsa, ularning ustuvorligi belgilanadi.",
+      "Bezak funksiyani buzmasligi kerak: tugma tugmaga o‘xshashi, muhim shartlar esa yashirilmasligi lozim.",
+      "Funksionallik tushunchasi: Tasvirning foydalanuvchi ehtiyojiga xizmat qilishi. Bu tamoyilni amalda ko‘rish mumkin: yo‘l belgisi yo‘nalishni bildiradi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: o‘qish va tushunish qulayligini tekshirish. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Funksionallik",
+        "meaning": "Tasvirning foydalanuvchi ehtiyojiga xizmat qilishi"
+      },
+      {
+        "term": "Navigatsiya",
+        "meaning": "Yo‘nalish topishga yordam beruvchi tizim"
+      },
+      {
+        "term": "Kommunikatsiya",
+        "meaning": "Axborot almashish jarayoni"
+      }
+    ],
+    "examples": [
+      "Yo‘l belgisi yo‘nalishni bildiradi",
+      "Mahsulot yorlig‘i tarkibni tushuntiradi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat chiroyga e’tibor berish",
+        "solution": "O‘qish va tushunish qulayligini tekshirish"
+      }
+    ],
+    "summary": "Dizaynning vazifalari mavzusida asosiy xulosa: o‘qish va tushunish qulayligini tekshirish."
+  },
+  {
+    "lesson_id": "GD-BASIC-003",
+    "title": "Dizayn elementlari",
+    "objective": "Dizayn elementlari mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Nuqta, chiziq, shakl, rang, tekstura va bo‘shliq maketning qurilish qismlaridir. Chiziq yo‘nalish beradi, shakl guruhlaydi, tekstura sirt hissini yaratadi.",
+      "Bo‘shliq ham faol element: u guruhlarni ajratadi va ko‘zga dam beradi. Shakllarning hajmi va joylashuvi mazmun bilan bog‘lanadi.",
+      "Shakl tushunchasi: Chegaralangan ikki o‘lchamli vizual maydon. Bu tamoyilni amalda ko‘rish mumkin: doira profil belgisini ajratadi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: har bir elementga vazifa belgilash. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shakl",
+        "meaning": "Chegaralangan ikki o‘lchamli vizual maydon"
+      },
+      {
+        "term": "Tekstura",
+        "meaning": "Sirtning vizual yoki seziladigan xususiyati"
+      },
+      {
+        "term": "Negativ bo‘shliq",
+        "meaning": "Elementlar orasidagi band qilinmagan maydon"
+      }
+    ],
+    "examples": [
+      "Doira profil belgisini ajratadi",
+      "Chiziq katalog bo‘limlarini ajratadi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ortiqcha element ishlatish",
+        "solution": "Har bir elementga vazifa belgilash"
+      }
+    ],
+    "summary": "Dizayn elementlari mavzusida asosiy xulosa: har bir elementga vazifa belgilash."
+  },
+  {
+    "lesson_id": "GD-BASIC-004",
+    "title": "Dizayn tamoyillari",
+    "objective": "Dizayn tamoyillari mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Muvozanat, kontrast, takror, yaqinlik va tekislash elementlarni yaxlit tizimga birlashtiradi. Simmetrik muvozanat barqarorlik, asimmetrik muvozanat dinamika beradi.",
+      "Takroriy uslub birlik yaratadi, yaqin joylashgan elementlar esa bitta guruh sifatida idrok qilinadi.",
+      "Kontrast tushunchasi: Elementlar orasidagi sezilarli farq. Bu tamoyilni amalda ko‘rish mumkin: qora matn oq fonda oson o‘qiladi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: asosiy xabarga ustuvorlik berish. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kontrast",
+        "meaning": "Elementlar orasidagi sezilarli farq"
+      },
+      {
+        "term": "Muvozanat",
+        "meaning": "Vizual og‘irlikning taqsimlanishi"
+      },
+      {
+        "term": "Tekislash",
+        "meaning": "Elementlarni umumiy o‘q bo‘yicha joylashtirish"
+      }
+    ],
+    "examples": [
+      "Qora matn oq fonda oson o‘qiladi",
+      "Katta sarlavha kichik izohdan ajraladi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha elementlarni teng urg‘ulash",
+        "solution": "Asosiy xabarga ustuvorlik berish"
+      }
+    ],
+    "summary": "Dizayn tamoyillari mavzusida asosiy xulosa: asosiy xabarga ustuvorlik berish."
+  },
+  {
+    "lesson_id": "GD-BASIC-005",
+    "title": "Vizual iyerarxiya",
+    "objective": "Vizual iyerarxiya mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "O‘lcham, rang, shrift vazni va joylashuv ko‘zning harakatini boshqaradi. Avval asosiy xabar, keyin yordamchi tafsilotlar o‘qilishi kerak.",
+      "Iyerarxiyani tekshirish uchun maketni kichraytirib ko‘ring: asosiy sarlavha va harakatga chaqiriq ajralib turishi lozim.",
+      "Iyerarxiya tushunchasi: Axborotni muhimlik darajasiga ko‘ra tartiblash. Bu tamoyilni amalda ko‘rish mumkin: menyu narxlari taom nomidan keyin keladi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: uch darajali matn tizimini yaratish. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Iyerarxiya",
+        "meaning": "Axborotni muhimlik darajasiga ko‘ra tartiblash"
+      },
+      {
+        "term": "Fokus",
+        "meaning": "Diqqat markazi"
+      },
+      {
+        "term": "Shrift vazni",
+        "meaning": "Harf chiziqlarining qalinlik darajasi"
+      }
+    ],
+    "examples": [
+      "Menyu narxlari taom nomidan keyin keladi",
+      "Afishada tadbir nomi eng yirik yoziladi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma matnni bir xil kattalikda yozish",
+        "solution": "Uch darajali matn tizimini yaratish"
+      }
+    ],
+    "summary": "Vizual iyerarxiya mavzusida asosiy xulosa: uch darajali matn tizimini yaratish."
+  },
+  {
+    "lesson_id": "GD-BASIC-006",
+    "title": "Raster va vektor grafika",
+    "objective": "Raster va vektor grafika mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Raster tasvir piksel to‘ridan tashkil topadi va fotosuratlar uchun qulay. Vektor grafikada konturlar matematik koordinatalar bilan saqlanadi.",
+      "Vektor ichiga joylangan fotosurat baribir raster bo‘lib qoladi. Formatni almashtirishning o‘zi yo‘qolgan tafsilotni tiklamaydi.",
+      "Vektor tushunchasi: Matematik yo‘llar orqali ifodalangan grafika. Bu tamoyilni amalda ko‘rish mumkin: sVG logotip katta bannerda tiniq qoladi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: logotipning vektor nusxasini saqlash. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vektor",
+        "meaning": "Matematik yo‘llar orqali ifodalangan grafika"
+      },
+      {
+        "term": "Raster",
+        "meaning": "Piksellardan tuzilgan tasvir"
+      },
+      {
+        "term": "Kontur",
+        "meaning": "Shakl chegarasini ifodalovchi yo‘l"
+      }
+    ],
+    "examples": [
+      "SVG logotip katta bannerda tiniq qoladi",
+      "JPEG fotosurat katalogda ishlatiladi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Kichik raster logotipni kattalashtirish",
+        "solution": "Logotipning vektor nusxasini saqlash"
+      }
+    ],
+    "summary": "Raster va vektor grafika mavzusida asosiy xulosa: logotipning vektor nusxasini saqlash."
+  },
+  {
+    "lesson_id": "GD-BASIC-007",
+    "title": "Fayl formatlari",
+    "objective": "Fayl formatlari mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "JPEG yo‘qotishli siqishni, PNG yo‘qotishsiz siqish va shaffoflikni qo‘llaydi. SVG vektor elementlar, PDF esa hujjat almashinuvi uchun qulay.",
+      "Tahrirlanadigan asl faylni eksport nusxasidan alohida saqlang. Bosmaxonadan PDF standarti va rang profili talablarini oldindan so‘rang.",
+      "Shaffoflik tushunchasi: Tasvir fonining ko‘rinmas bo‘lish xususiyati. Bu tamoyilni amalda ko‘rish mumkin: pNG ikonka shaffof fonda ishlaydi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: vazifaga mos format tanlash. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shaffoflik",
+        "meaning": "Tasvir fonining ko‘rinmas bo‘lish xususiyati"
+      },
+      {
+        "term": "Siqish",
+        "meaning": "Fayl hajmini kamaytirish usuli"
+      },
+      {
+        "term": "Eksport",
+        "meaning": "Ishchi fayldan tarqatish nusxasini chiqarish"
+      }
+    ],
+    "examples": [
+      "PNG ikonka shaffof fonda ishlaydi",
+      "PDF bosma bukletni uzatishga xizmat qiladi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "JPEG formatida shaffof fon kutish",
+        "solution": "Vazifaga mos format tanlash"
+      }
+    ],
+    "summary": "Fayl formatlari mavzusida asosiy xulosa: vazifaga mos format tanlash."
+  },
+  {
+    "lesson_id": "GD-BASIC-008",
+    "title": "O‘lcham va aniqlik",
+    "objective": "O‘lcham va aniqlik mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Piksel o‘lchami raqamli tasvir hajmini belgilaydi. Bosma o‘lcham dyuymda piksel sonini PPI qiymatiga bo‘lish orqali topiladi.",
+      "Masalan, 3000 piksel kenglikdagi tasvir 300 PPI da 10 dyuym kenglikda bosiladi. Kerakli aniqlik ko‘rish masofasiga ham bog‘liq.",
+      "PPI tushunchasi: Tasvirning bir dyuymiga to‘g‘ri keladigan piksel soni. Bu tamoyilni amalda ko‘rish mumkin: 300 PPI tasvir yaqin masofadan ko‘riladigan bosmada ishlatiladi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: manba piksel o‘lchamini tekshirish. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "PPI",
+        "meaning": "Tasvirning bir dyuymiga to‘g‘ri keladigan piksel soni"
+      },
+      {
+        "term": "Piksel",
+        "meaning": "Raqamli tasvirning eng kichik namuna elementi"
+      },
+      {
+        "term": "DPI",
+        "meaning": "Printer bir dyuymda joylashtiradigan nuqtalar soni"
+      }
+    ],
+    "examples": [
+      "300 PPI tasvir yaqin masofadan ko‘riladigan bosmada ishlatiladi",
+      "1080 piksel kenglikdagi post ekran uchun tayyorlanadi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "PPI qiymatini oshirib yangi detal paydo bo‘lishini kutish",
+        "solution": "Manba piksel o‘lchamini tekshirish"
+      }
+    ],
+    "summary": "O‘lcham va aniqlik mavzusida asosiy xulosa: manba piksel o‘lchamini tekshirish."
+  },
+  {
+    "lesson_id": "GD-BASIC-009",
+    "title": "Dizayn brifi va auditoriya",
+    "objective": "Dizayn brifi va auditoriya mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Brifda maqsad, auditoriya, xabar, format, muddat va tasdiqlash mezonlari yoziladi. Auditoriya haqidagi taxminlar imkon qadar tadqiqot bilan tekshiriladi.",
+      "Brend qo‘llanmasi rang, shrift va logotip ishlatish chegaralarini belgilaydi. Brif bilan ziddiyat bo‘lsa, ish boshlanishidan oldin aniqlashtiriladi.",
+      "Brif tushunchasi: Loyiha maqsadi va cheklovlarini belgilovchi hujjat. Bu tamoyilni amalda ko‘rish mumkin: bolalar markazi afishasida ota-onalar ehtiyoji hisobga olinadi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: maqsad va yetkaziladigan materiallarni kelishish. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Brif",
+        "meaning": "Loyiha maqsadi va cheklovlarini belgilovchi hujjat"
+      },
+      {
+        "term": "Maqsadli auditoriya",
+        "meaning": "Loyiha mo‘ljallangan foydalanuvchilar"
+      },
+      {
+        "term": "Cheklov",
+        "meaning": "Loyiha bajarilishiga qo‘yilgan talab"
+      }
+    ],
+    "examples": [
+      "Bolalar markazi afishasida ota-onalar ehtiyoji hisobga olinadi",
+      "Bank bannerida ishonch va shartlar aniqligi muhim"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Auditoriyani aniqlamasdan ish boshlash",
+        "solution": "Maqsad va yetkaziladigan materiallarni kelishish"
+      }
+    ],
+    "summary": "Dizayn brifi va auditoriya mavzusida asosiy xulosa: maqsad va yetkaziladigan materiallarni kelishish."
+  },
+  {
+    "lesson_id": "GD-BASIC-010",
+    "title": "Dizayn jarayoni va sifat nazorati",
+    "objective": "Dizayn jarayoni va sifat nazorati mavzusini tushunish va dizayn qarorlarini asoslash.",
+    "theory": [
+      "Jarayon tadqiqot, g‘oya, eskiz, maket, fikr-mulohaza va yakuniy eksportdan iborat. Har bosqichda qarorlar maqsad bilan solishtiriladi.",
+      "Eksportdan oldin imlo, kontrast, tekislash, o‘lcham, rang profili va fayl nomlari tekshiriladi. Asl fayl va yakuniy nusxa alohida saqlanadi.",
+      "Iteratsiya tushunchasi: Fikr-mulohaza asosida yechimni takomillashtirish sikli. Bu tamoyilni amalda ko‘rish mumkin: qadoq maketi bosmadan oldin tekshiriladi.",
+      "Sifat nazoratida quyidagi yondashuv muhim: tekshiruv va tuzatish bosqichlarini rejalash. Natijani maqsadli auditoriya va foydalanish sharoitiga mos holda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Iteratsiya",
+        "meaning": "Fikr-mulohaza asosida yechimni takomillashtirish sikli"
+      },
+      {
+        "term": "Eskiz",
+        "meaning": "G‘oyaning dastlabki tasviri"
+      },
+      {
+        "term": "Preflight",
+        "meaning": "Yakuniy faylning texnik talablarini tekshirish"
+      }
+    ],
+    "examples": [
+      "Qadoq maketi bosmadan oldin tekshiriladi",
+      "Mobil banner kichik ekranda sinovdan o‘tkaziladi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Birinchi variantni yakuniy deb olish",
+        "solution": "Tekshiruv va tuzatish bosqichlarini rejalash"
+      }
+    ],
+    "summary": "Dizayn jarayoni va sifat nazorati mavzusida asosiy xulosa: tekshiruv va tuzatish bosqichlarini rejalash."
+  }
+]

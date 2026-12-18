@@ -1,0 +1,400 @@
+[
+  {
+    "lesson_id": "WEB-HOST-001",
+    "title": "Domen, hosting va server tushunchalari.",
+    "objective": "Domen, hosting va server vazifalarini farqlash.",
+    "theory": [
+      "Domen — foydalanuvchi brauzerga kiritadigan nom. Domen ro‘yxatdan o‘tkaziladi va odatda davriy ravishda uzaytiriladi. Domen sotib olishning o‘zi saytni internetga chiqarmaydi.",
+      "Hosting sayt fayllari yoki dasturini internet orqali xizmat ko‘rsatadigan muhitda saqlaydi. Server esa HTTP so‘rovlarini qabul qilib, fayl yoki hisoblangan javobni qaytaradigan kompyuter yoki dasturdir.",
+      "Brauzer domenni DNS orqali aniqlaydi, serverga ulanadi va sahifani yuklaydi. Bitta server bir nechta domenga xizmat qilishi mumkin. Hosting tanlashda trafik, xotira, ishlash muhiti, zaxira nusxalari va xarajatlarni hisobga olish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Domen",
+        "meaning": "Saytning inson o‘qiy oladigan manzili."
+      },
+      {
+        "term": "Hosting",
+        "meaning": "Saytni ishlatish uchun ajratilgan xizmat muhiti."
+      },
+      {
+        "term": "Server",
+        "meaning": "So‘rovlarga javob beruvchi tizim."
+      }
+    ],
+    "examples": [
+      "Portfolio uchun statik hosting yetarli bo‘lishi mumkin; foydalanuvchi hisoblari va ma’lumotlar bazasi mavjud platformaga backend muhiti ham kerak."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Domen sotib olgach sayt avtomatik ishlaydi deb o‘ylash.",
+        "solution": "Hostingni sozlash, fayllarni joylashtirish va DNS yozuvlarini ulash kerak."
+      }
+    ],
+    "summary": "Domen manzilni, hosting muhitni, server esa javob berish vazifasini ta’minlaydi."
+  },
+  {
+    "lesson_id": "WEB-HOST-002",
+    "title": "DNS qanday ishlaydi?",
+    "objective": "DNS yozuvlari va nomlarni aniqlash jarayonini tushunish.",
+    "theory": [
+      "DNS domen nomlarini IP manzillarga yoki boshqa nomlarga bog‘laydigan taqsimlangan tizimdir. Rekursiv resolver avval keshni tekshiradi; zarur bo‘lsa ildiz, yuqori darajali domen va vakolatli DNS serverlariga murojaat qiladi.",
+      "A yozuvi IPv4, AAAA IPv6, CNAME boshqa domen nomiga taxallus, TXT esa matnli tasdiqlash ma’lumotini bildiradi. MX elektron pochta yo‘nalishini belgilaydi. NS yozuvlari vakolatli nom serverlarini ko‘rsatadi.",
+      "TTL yozuv keshda qancha vaqt saqlanishini belgilaydi. DNS o‘zgarishi hamma joyda bir zumda ko‘rinmasligi mumkin. Domenning asosiy nomida CNAME ishlatish odatda mumkin emas; provayder tavsiya qilgan A yoki ALIAS turidagi yechimdan foydalaniladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Resolver",
+        "meaning": "DNS javobini izlaydigan xizmat."
+      },
+      {
+        "term": "TTL",
+        "meaning": "Keshning amal qilish muddati."
+      },
+      {
+        "term": "CNAME",
+        "meaning": "Boshqa nomga taxallus yozuvi."
+      }
+    ],
+    "examples": [
+      "www subdomenini hosting bergan nomga CNAME orqali yo‘naltirish mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "nslookup example.com",
+        "explanation": "Domen uchun DNS javobini tekshiradi.",
+        "result": "Joriy DNS javobi terminalda ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Pochta yozuvlarini o‘chirib yuborish.",
+        "solution": "Saytga tegishli yozuvlarnigina o‘zgartiring; MX va pochta TXT yozuvlarini saqlang."
+      }
+    ],
+    "summary": "DNS nomlarni resurslarga bog‘laydi; yozuv turi va TTL ni to‘g‘ri tanlash muhim."
+  },
+  {
+    "lesson_id": "WEB-HOST-003",
+    "title": "HTTP, HTTPS va SSL sertifikatlari.",
+    "objective": "HTTP so‘rovlari va TLS orqali himoyalangan ulanishni tushunish.",
+    "theory": [
+      "HTTP brauzer va server o‘rtasidagi so‘rov-javob protokolidir. GET resurs olish, POST ma’lumot yuborish uchun ishlatiladi. 200 muvaffaqiyat, 404 topilmagan resurs, 500 server xatosini anglatadi.",
+      "HTTPS HTTP trafikini TLS orqali shifrlaydi va uzatishdagi o‘zgartirishlardan himoya qiladi. Odatda SSL deb ataladigan zamonaviy sertifikat TLS ulanishida server nomini tasdiqlashga xizmat qiladi.",
+      "Hosting sertifikatni avtomatik chiqarishi va yangilashi mumkin. Domen to‘g‘ri ulanganidan so‘ng HTTPS ni yoqing, HTTP dan HTTPS ga yo‘naltiring va barcha ichki resurslarni xavfsiz manzildan yuklang. HTTPS saytning biznes mantiqi xavfsiz ekanini kafolatlamaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "TLS",
+        "meaning": "Tarmoq ulanishini himoyalovchi protokol."
+      },
+      {
+        "term": "Sertifikat",
+        "meaning": "Server nomi va ochiq kalitni bog‘lovchi hujjat."
+      },
+      {
+        "term": "Mixed content",
+        "meaning": "HTTPS sahifada HTTP resurs yuklanishi."
+      }
+    ],
+    "examples": [
+      "Kirish formasidagi parol HTTPS orqali yuborilishi kerak."
+    ],
+    "code_examples": [
+      {
+        "code": "curl -I https://example.com",
+        "explanation": "HTTP javob sarlavhalarini tekshiradi.",
+        "result": "Server qaytargan status va sarlavhalar chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sertifikat xatosini e’tiborsiz qoldirish.",
+        "solution": "Domen mosligi, amal qilish muddati va sertifikat zanjirini tekshiring."
+      }
+    ],
+    "summary": "HTTPS uzatish kanalini TLS bilan himoyalaydi; sertifikat va resurslar sozlamasi tekshiriladi."
+  },
+  {
+    "lesson_id": "WEB-HOST-004",
+    "title": "Statik va dinamik hosting.",
+    "objective": "Loyiha arxitekturasiga mos hosting turini tanlash.",
+    "theory": [
+      "Statik hosting oldindan tayyorlangan HTML, CSS, JavaScript va media fayllarini tarqatadi. React SPA ham build qilingandan keyin statik fayllar sifatida joylashtirilishi mumkin.",
+      "Dinamik hosting server kodini bajaradi, so‘rov asosida javob yaratadi va ma’lumotlar bazasi bilan ishlashi mumkin. Node.js backend uchun mos runtime yoki serverless funksiyalar talab qilinadi.",
+      "Frontend statik hostingda, backend esa alohida xizmatda ishlashi mumkin. Bunda API manzili, CORS, autentifikatsiya va HTTPS sozlamalari muhim. Statik fayllarga maxfiy kalitlarni joylashtirish mumkin emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "CDN",
+        "meaning": "Fayllarni foydalanuvchiga yaqin nuqtalardan tarqatuvchi tarmoq."
+      },
+      {
+        "term": "Runtime",
+        "meaning": "Server dasturi bajariladigan muhit."
+      },
+      {
+        "term": "Serverless",
+        "meaning": "Infratuzilmani provayder boshqaradigan funksiyalar muhiti."
+      }
+    ],
+    "examples": [
+      "Blogning tayyor HTML sahifalari statik; buyurtmalarni bazaga yozuvchi API dinamik xizmatdir."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Statik hostingda Express serverini ishga tushirishga urinish.",
+        "solution": "Backend uchun mos runtime tanlang yoki API ni alohida joylashtiring."
+      }
+    ],
+    "summary": "Hosting turi server kodi va ma’lumotlar bilan ishlash talabiga qarab tanlanadi."
+  },
+  {
+    "lesson_id": "WEB-HOST-005",
+    "title": "GitHub Pages orqali sayt joylashtirish.",
+    "objective": "GitHub repository orqali statik saytni nashr qilish.",
+    "theory": [
+      "GitHub Pages repositorydagi statik fayllarni internetga chiqaradi. Oddiy HTML loyihasida index.html kirish sahifasi bo‘lib xizmat qiladi. Server tomonidagi Node.js kodi bu xizmatda bajarilmaydi.",
+      "Repositoryga fayllarni push qiling. Settings → Pages bo‘limida branch orqali nashr qilishni tanlab, main va kerakli papkani belgilang. Build talab qiladigan loyihalarda GitHub Actions orqali tayyor artefaktni nashr qilish mumkin.",
+      "Project Pages manzili odatda foydalanuvchi.github.io/repository/ shaklida bo‘ladi. Vite loyihasida base qiymatini repository yo‘liga moslang. SPA ichki yo‘llari uchun HashRouter yoki mos fallback strategiyasi kerak bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pages",
+        "meaning": "GitHub statik sayt nashr qilish xizmati."
+      },
+      {
+        "term": "Branch",
+        "meaning": "Repositorydagi rivojlanish yo‘nalishi."
+      },
+      {
+        "term": "Artefakt",
+        "meaning": "Build natijasida yaratilgan nashr fayllari."
+      }
+    ],
+    "examples": [
+      "HTML portfolio main branch ildizidan nashr qilinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "git add .\ngit commit -m \"Publish website\"\ngit push origin main",
+        "explanation": "Oldindan sozlangan remote repositoryga o‘zgarishlarni yuboradi.",
+        "result": "Push muvaffaqiyatli bo‘lsa Pages sozlamasiga muvofiq nashr boshlanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CSS fayllari 404 qaytarishi.",
+        "solution": "Fayl nomlari registri va repository ostidagi nisbiy yo‘llarni tekshiring."
+      }
+    ],
+    "summary": "GitHub Pages statik loyihalarni Git orqali nashr qilishga mos."
+  },
+  {
+    "lesson_id": "WEB-HOST-006",
+    "title": "Netlify orqali sayt joylashtirish.",
+    "objective": "Netlify orqali Git asosida avtomatik deployment sozlash.",
+    "theory": [
+      "Netlify statik frontendni build qilish va tarqatish imkonini beradi. Git repositoryni ulash orqali tanlangan branchdagi o‘zgarishlar yangi deploymentni boshlashi mumkin.",
+      "Vite loyihasi uchun build buyrug‘i npm run build, standart nashr papkasi dist. Repositoryni import qiling, loyiha ildizi va build sozlamalarini tekshiring, so‘ng deployment jurnalini kuzating.",
+      "React Router history rejimida sahifani yangilashda server ichki URL ni topolmasligi mumkin. Netlify redirect qoidasi orqali mavjud bo‘lmagan frontend yo‘llarini index.html ga yo‘naltirish mumkin. API yo‘llarini bu qoidadan oldin sozlash zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "Publish directory",
+        "meaning": "Nashr qilinadigan build papkasi."
+      },
+      {
+        "term": "Deploy preview",
+        "meaning": "O‘zgarishlarni ishlab chiqarishdan oldin ko‘rish muhiti."
+      },
+      {
+        "term": "Rewrite",
+        "meaning": "URL o‘zgarmasdan boshqa resursni qaytarish."
+      }
+    ],
+    "examples": [
+      "Pull request uchun preview manzilida dizaynni tekshirish mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "/* /index.html 200",
+        "explanation": "Vite public/_redirects fayliga yoziladigan SPA fallback qoidasi.",
+        "result": "Build vaqtida dist papkasiga ko‘chadi va ichki yo‘llarga xizmat qiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Publish directory sifatida src ni tanlash.",
+        "solution": "Vite build natijasi joylashgan dist papkasini tanlang."
+      }
+    ],
+    "summary": "Netlify build, nashr papkasi va routing qoidalarini to‘g‘ri sozlashni talab qiladi."
+  },
+  {
+    "lesson_id": "WEB-HOST-007",
+    "title": "Vercel orqali React loyihasini joylashtirish.",
+    "objective": "Vite asosidagi React loyihasini Vercel orqali nashr qilish.",
+    "theory": [
+      "Vercel Git repositorydan frontend loyihani build qilib, CDN orqali tarqatishi mumkin. Avval lokal muhitda npm ci va npm run build buyruqlari muvaffaqiyatli ishlashini tekshiring; npm ci uchun lock fayl mavjud bo‘lishi kerak.",
+      "Repositoryni import qiling, Vite framework presetini, loyiha ildizini va build sozlamalarini tekshiring. Standart Vite chiqish papkasi dist. Kerakli environment variables ni tegishli muhitga kiriting.",
+      "Deployment yakunlangach berilgan URL orqali sahifalar, API so‘rovlari va mobil ko‘rinishni tekshiring. History asosidagi SPA routing uchun vercel.json rewrite qoidasi kerak bo‘lishi mumkin. Production va preview muhitlarini ajrating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Framework preset",
+        "meaning": "Frameworkga mos avtomatik build sozlamalari."
+      },
+      {
+        "term": "Preview",
+        "meaning": "Productiondan alohida sinov nashri."
+      },
+      {
+        "term": "Production",
+        "meaning": "Haqiqiy foydalanuvchilar ishlatadigan muhit."
+      }
+    ],
+    "examples": [
+      "React kurslar katalogini Git repositorydan avtomatik nashr qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "npm ci\nnpm run build\nnpm run preview",
+        "explanation": "Bog‘liqliklarni o‘rnatadi, build qiladi va lokal ko‘rish serverini ishga tushiradi.",
+        "result": "Build muvaffaqiyatli bo‘lsa tayyor frontend lokal manzilda ochiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Lokal API manzilini productionda qoldirish.",
+        "solution": "Production API URL ni muhit o‘zgaruvchisi orqali sozlang."
+      }
+    ],
+    "summary": "Vercel React loyihasini Git asosida nashr qiladi; muhit va routing alohida tekshiriladi."
+  },
+  {
+    "lesson_id": "WEB-HOST-008",
+    "title": "Shaxsiy domenni loyihaga ulash.",
+    "objective": "Hostingga shaxsiy domenni xavfsiz bog‘lash.",
+    "theory": [
+      "Domen registratori va hosting turli xizmatlar bo‘lishi mumkin. Avval hosting paneliga domenni qo‘shing va egalikni tasdiqlash uchun ko‘rsatilgan DNS yozuvlarini oling.",
+      "DNS boshqaruv panelida hosting bergan aniq A, CNAME yoki TXT yozuvlarini kiriting. Eski zid yozuvlarni tekshiring. IP manzil yoki CNAME qiymatini boshqa loyihadan ko‘chirmang.",
+      "DNS tasdiqlangach TLS sertifikatining tayyor bo‘lishini kuting. www va asosiy domen variantlaridan birini asosiy manzil qilib tanlang, ikkinchisini unga yo‘naltiring. Pochta xizmatining MX va TXT yozuvlariga tegmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Registrar",
+        "meaning": "Domen ro‘yxatdan o‘tkazuvchi xizmat."
+      },
+      {
+        "term": "Apex",
+        "meaning": "www siz asosiy domen nomi."
+      },
+      {
+        "term": "Canonical domain",
+        "meaning": "Sayt uchun tanlangan asosiy domen."
+      }
+    ],
+    "examples": [
+      "example.com va www.example.com manzillarini bitta asosiy HTTPS manzilga birlashtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "nslookup -type=CNAME www.example.com",
+        "explanation": "www nomining CNAME yozuvini so‘raydi.",
+        "result": "Agar CNAME mavjud bo‘lsa uning nishoni ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tasdiqlash tugamasdan DNS yozuvlarini qayta-qayta almashtirish.",
+        "solution": "Provayder bergan qiymatlarni tekshirib, kesh yangilanishiga vaqt bering."
+      }
+    ],
+    "summary": "Domen ulash DNS tasdiqlash, TLS va asosiy manzilni tanlashdan iborat."
+  },
+  {
+    "lesson_id": "WEB-HOST-009",
+    "title": "Build xatolari, Environment Variables va maxfiy kalitlar.",
+    "objective": "Build muammolarini aniqlash va konfiguratsiyani xavfsiz boshqarish.",
+    "theory": [
+      "Build manba kodini nashrga tayyor fayllarga aylantiradi. Xatoda jurnalning birinchi mazmunli xabarini toping; import yo‘llari, fayl registri, Node.js versiyasi, lock fayl va build buyrug‘ini tekshiring.",
+      "Environment variables muhitga qarab o‘zgaradigan konfiguratsiyadir. Vite da VITE_ prefiksli qiymatlar frontend buildiga kiritiladi va foydalanuvchi ularni ko‘ra oladi. Ular maxfiy emas.",
+      "Maxfiy API kalitlari va ma’lumotlar bazasi parollari faqat backend yoki serverless muhitida saqlanishi kerak. .env.local kabi fayllarni Gitdan chiqarib tashlang; oshkor bo‘lgan kalitni bekor qilib yangisini yarating. Build vaqtida o‘qiladigan qiymat o‘zgarsa qayta deployment talab qilinishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Build log",
+        "meaning": "Build jarayonining diagnostika jurnali."
+      },
+      {
+        "term": "Environment variable",
+        "meaning": "Muhitga bog‘liq konfiguratsiya qiymati."
+      },
+      {
+        "term": "Secret",
+        "meaning": "Faqat ruxsatli server muhitida saqlanadigan maxfiy qiymat."
+      }
+    ],
+    "examples": [
+      "Ochiq API bazaviy URL frontendda, API maxfiy kaliti backendda saqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "const apiUrl = import.meta.env.VITE_API_URL;\nconsole.log(apiUrl);",
+        "explanation": "Vite frontendida ochiq API manzilini o‘qiydi.",
+        "result": "Sozlangan URL yoki qiymat berilmagan bo‘lsa undefined chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "VITE_SECRET_KEY orqali maxfiy kalitni yashirish.",
+        "solution": "Kalitni backendga ko‘chiring va oshkor bo‘lgan kalitni almashtiring."
+      }
+    ],
+    "summary": "Build jurnalini tahlil qiling va maxfiy qiymatlarni frontenddan tashqarida saqlang."
+  },
+  {
+    "lesson_id": "WEB-HOST-010",
+    "title": "Sayt monitoringi, yangilash va Deployment.",
+    "objective": "Nashr qilingan loyihani kuzatish va xavfsiz yangilash jarayonini tashkil qilish.",
+    "theory": [
+      "Deployment faqat fayllarni yuklash emas: kodni tekshirish, build qilish, sinov muhiti, production nashri va natijani kuzatish bosqichlaridan iborat. Git commit nashr qilingan versiyani aniqlashga yordam beradi.",
+      "Monitoring sayt mavjudligi, javob vaqti, HTTP xatolari, frontend xatolari va backend holatini kuzatadi. Ogohlantirishlarni muhim chegaralarga sozlang, jurnallarga parol yoki token yozmang.",
+      "Yakuniy loyiha uchun frontend, zarur bo‘lsa backend va ma’lumotlar bazasini alohida qatlamlarda tashkil qiling. Domen, HTTPS, konfiguratsiya va API ulanishini tekshiring. Preview muhitida sinovdan o‘tgan versiyani productionga chiqaring; muammo bo‘lsa oldingi barqaror nashrga qayting. Baza migratsiyalari uchun alohida zaxira va tiklash rejasi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Uptime",
+        "meaning": "Xizmat ishlayotgan vaqt ulushi."
+      },
+      {
+        "term": "Rollback",
+        "meaning": "Oldingi barqaror versiyaga qaytish."
+      },
+      {
+        "term": "Health check",
+        "meaning": "Xizmat holatini tekshiruvchi so‘rov."
+      }
+    ],
+    "examples": [
+      "Portfolio saytida bosh sahifa, ichki havolalar, HTTPS va mobil ko‘rinish har nashrdan keyin tekshiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "curl -fsS -o /dev/null https://example.com",
+        "explanation": "HTTP xatosi yoki ulanish muammosida muvaffaqiyatsiz chiqish kodi beradi.",
+        "result": "Muvaffaqiyatli so‘rovda terminalga sahifa matni chiqarilmaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har qanday o‘zgarishni tekshirmasdan productionga chiqarish.",
+        "solution": "Preview, build tekshiruvi va rollback rejasidan foydalaning."
+      }
+    ],
+    "summary": "Barqaror deployment sinov, monitoring va tiklash imkoniyatiga tayanadi."
+  }
+]

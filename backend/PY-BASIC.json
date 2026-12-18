@@ -1,0 +1,755 @@
+[
+  {
+    "lesson_id": "PY-BASIC-001",
+    "title": "Python nima va qanday ishlaydi?",
+    "objective": "Python nima va qanday ishlaydi? mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "Python umumiy maqsadli, yuqori darajali dasturlash tilidir. CPython kodni baytkodga aylantirib virtual mashinada bajaradi.",
+      "Dastur buyruqlari odatda yuqoridan pastga bajariladi, boshqaruv konstruksiyalari esa bu tartibni o‘zgartiradi.",
+      "Python dinamik tiplashdan foydalanadi: nomga bog‘langan obyektning turi bajarilish vaqtida aniqlanadi.",
+      "Standart kutubxona hisoblash, matn va fayllar bilan ishlash vositalarini taqdim etadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Interpretator",
+        "meaning": "Kodni bajaruvchi dastur"
+      },
+      {
+        "term": "Baytkod",
+        "meaning": "Oraliq buyruqlar"
+      },
+      {
+        "term": "Sintaksis",
+        "meaning": "Kod yozish qoidalari"
+      }
+    ],
+    "examples": [
+      "Do‘konda narxlarni hisoblash",
+      "Maktabda baholarni qayta ishlash"
+    ],
+    "code_examples": [
+      {
+        "code": "print(\"Salom, Python!\")",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. Python umumiy maqsadli, yuqori darajali dasturlash tilidir. CPython kodni baytkodga aylantirib virtual mashinada bajaradi.",
+        "result": "Salom, Python!"
+      },
+      {
+        "code": "print(12 * 5)",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. Python umumiy maqsadli, yuqori darajali dasturlash tilidir. CPython kodni baytkodga aylantirib virtual mashinada bajaradi.",
+        "result": "60"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Python va HTMLni bir xil deb hisoblash",
+        "solution": "Python dastur mantig‘ini bajaradi, HTML hujjat tuzilishini belgilaydi."
+      }
+    ],
+    "summary": "Python umumiy maqsadli, yuqori darajali dasturlash tilidir. CPython kodni baytkodga aylantirib virtual mashinada bajaradi. Standart kutubxona hisoblash, matn va fayllar bilan ishlash vositalarini taqdim etadi."
+  },
+  {
+    "lesson_id": "PY-BASIC-002",
+    "title": "Python o‘rnatish va ishga tushirish",
+    "objective": "Python o‘rnatish va ishga tushirish mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "Python 3 interpretatorini python.org saytidan o‘rnatish mumkin. Windows tizimida PATH sozlamasi terminaldan foydalanishni osonlashtiradi.",
+      "Terminalda python --version yoki py --version buyrug‘i o‘rnatilgan versiyani ko‘rsatadi.",
+      "Interaktiv REPL buyruqlarni darhol bajaradi, .py fayl esa dasturni saqlab qayta ishlatish imkonini beradi.",
+      "Faylni terminalda python main.py buyrug‘i bilan ishga tushirish mumkin; ayrim tizimlarda python3 ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "PATH",
+        "meaning": "Buyruqlar qidiriladigan manzillar"
+      },
+      {
+        "term": "REPL",
+        "meaning": "Interaktiv bajarish muhiti"
+      },
+      {
+        "term": "Skript",
+        "meaning": "Saqlangan dastur fayli"
+      }
+    ],
+    "examples": [
+      "Kalkulyatorni terminalda sinash",
+      "Hisobot dasturini faylda saqlash"
+    ],
+    "code_examples": [
+      {
+        "code": "import sys\nprint(sys.version_info.major)",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. Python 3 interpretatorini python.org saytidan o‘rnatish mumkin. Windows tizimida PATH sozlamasi terminaldan foydalanishni osonlashtiradi.",
+        "result": "3"
+      },
+      {
+        "code": "print(\"Dastur ishga tushdi\")",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. Python 3 interpretatorini python.org saytidan o‘rnatish mumkin. Windows tizimida PATH sozlamasi terminaldan foydalanishni osonlashtiradi.",
+        "result": "Dastur ishga tushdi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Terminal buyrug‘ini REPL ichida yozish",
+        "solution": "Terminalga qaytib buyruqni o‘sha yerda bajaring."
+      }
+    ],
+    "summary": "Python 3 interpretatorini python.org saytidan o‘rnatish mumkin. Windows tizimida PATH sozlamasi terminaldan foydalanishni osonlashtiradi. Faylni terminalda python main.py buyrug‘i bilan ishga tushirish mumkin; ayrim tizimlarda python3 ishlatiladi."
+  },
+  {
+    "lesson_id": "PY-BASIC-003",
+    "title": "Python sintaksisi va izohlar",
+    "objective": "Python sintaksisi va izohlar mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "Python bloklarni ajratish uchun chekinishlardan foydalanadi; odatda to‘rtta bo‘sh joy qo‘llanadi.",
+      "Katta va kichik harflar farqlanadi, masalan, name va Name boshqa nomlardir.",
+      "# belgisi satr oxirigacha izoh yozish imkonini beradi. Izoh dastur tomonidan bajarilmaydi.",
+      "Qavs ichidagi ifodani bir nechta satrga bo‘lish mumkin, bu uzun hisoblarni o‘qishni osonlashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Indentation",
+        "meaning": "Kod chekinishi"
+      },
+      {
+        "term": "Comment",
+        "meaning": "Izoh"
+      },
+      {
+        "term": "Statement",
+        "meaning": "Bajariladigan buyruq"
+      }
+    ],
+    "examples": [
+      "Hisoblash formulasiga izoh yozish",
+      "Shartga bog‘liq xabar chiqarish"
+    ],
+    "code_examples": [
+      {
+        "code": "# Narxni hisoblash\nprint(5 * 2000)",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. Python bloklarni ajratish uchun chekinishlardan foydalanadi; odatda to‘rtta bo‘sh joy qo‘llanadi.",
+        "result": "10000"
+      },
+      {
+        "code": "if True:\n    print(\"Blok\")",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. Python bloklarni ajratish uchun chekinishlardan foydalanadi; odatda to‘rtta bo‘sh joy qo‘llanadi.",
+        "result": "Blok"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Chekinishni unutish",
+        "solution": "Blok ichida bir xil to‘rtta bo‘sh joy ishlating."
+      }
+    ],
+    "summary": "Python bloklarni ajratish uchun chekinishlardan foydalanadi; odatda to‘rtta bo‘sh joy qo‘llanadi. Qavs ichidagi ifodani bir nechta satrga bo‘lish mumkin, bu uzun hisoblarni o‘qishni osonlashtiradi."
+  },
+  {
+    "lesson_id": "PY-BASIC-004",
+    "title": "print() funksiyasi",
+    "objective": "print() funksiyasi mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "print funksiyasi obyektlarni matn ko‘rinishida standart chiqishga uzatadi.",
+      "Bir nechta argument berilsa, ular odatda bo‘sh joy bilan ajratiladi.",
+      "sep parametri argumentlar orasidagi ajratgichni o‘zgartiradi.",
+      "end parametri chiqish oxiridagi belgini belgilaydi; standart qiymat yangi satrdir."
+    ],
+    "key_concepts": [
+      {
+        "term": "print",
+        "meaning": "Chiqish funksiyasi"
+      },
+      {
+        "term": "sep",
+        "meaning": "Ajratgich"
+      },
+      {
+        "term": "end",
+        "meaning": "Yakun belgisi"
+      }
+    ],
+    "examples": [
+      "Chek chiqarish",
+      "Hisobot ustunlarini ajratish"
+    ],
+    "code_examples": [
+      {
+        "code": "print(\"Narx\", 5000, sep=\": \")",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. print funksiyasi obyektlarni matn ko‘rinishida standart chiqishga uzatadi.",
+        "result": "Narx: 5000"
+      },
+      {
+        "code": "print(\"A\", end=\"-\")\nprint(\"B\")",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. print funksiyasi obyektlarni matn ko‘rinishida standart chiqishga uzatadi.",
+        "result": "A-B"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Matnni qo‘shtirnoqsiz yozish",
+        "solution": "Matn literalini qo‘shtirnoqqa oling."
+      }
+    ],
+    "summary": "print funksiyasi obyektlarni matn ko‘rinishida standart chiqishga uzatadi. end parametri chiqish oxiridagi belgini belgilaydi; standart qiymat yangi satrdir."
+  },
+  {
+    "lesson_id": "PY-BASIC-005",
+    "title": "O‘zgaruvchilar va nomlash",
+    "objective": "O‘zgaruvchilar va nomlash mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "O‘zgaruvchi nomi obyektga bog‘lanadi; = operatori ushbu bog‘lanishni yaratadi yoki yangilaydi.",
+      "Nom raqam bilan boshlanmaydi va Python kalit so‘zlari nom sifatida ishlatilmaydi.",
+      "PEP 8 tavsiyasiga ko‘ra oddiy nomlar snake_case uslubida yoziladi.",
+      "Bir nomga yangi qiymat biriktirish avvalgi obyektni majburiy ravishda o‘zgartirmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Assignment",
+        "meaning": "Qiymat biriktirish"
+      },
+      {
+        "term": "Identifier",
+        "meaning": "Identifikator"
+      },
+      {
+        "term": "snake_case",
+        "meaning": "Pastki chiziqli nomlash"
+      }
+    ],
+    "examples": [
+      "Ombordagi mahsulot sonini saqlash",
+      "Oylik maoshni hisoblash"
+    ],
+    "code_examples": [
+      {
+        "code": "price = 5000\nquantity = 3\nprint(price * quantity)",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. O‘zgaruvchi nomi obyektga bog‘lanadi; = operatori ushbu bog‘lanishni yaratadi yoki yangilaydi.",
+        "result": "15000"
+      },
+      {
+        "code": "score = 10\nscore = score + 5\nprint(score)",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. O‘zgaruvchi nomi obyektga bog‘lanadi; = operatori ushbu bog‘lanishni yaratadi yoki yangilaydi.",
+        "result": "15"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "= va == ni chalkashtirish",
+        "solution": "= biriktiradi, == taqqoslaydi."
+      }
+    ],
+    "summary": "O‘zgaruvchi nomi obyektga bog‘lanadi; = operatori ushbu bog‘lanishni yaratadi yoki yangilaydi. Bir nomga yangi qiymat biriktirish avvalgi obyektni majburiy ravishda o‘zgartirmaydi."
+  },
+  {
+    "lesson_id": "PY-BASIC-006",
+    "title": "Butun sonlar — int",
+    "objective": "Butun sonlar — int mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "int butun musbat, manfiy va nol qiymatlarni ifodalaydi.",
+      "Python butun sonlari mavjud xotira doirasida katta qiymatlarni saqlay oladi.",
+      "// operatori pastga yaxlitlangan bo‘linmani, % esa qoldiqni qaytaradi.",
+      "int funksiyasi mos matn yoki sonni butun songa aylantiradi; kasr qismi nol tomonga kesiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "int",
+        "meaning": "Butun son"
+      },
+      {
+        "term": "//",
+        "meaning": "Pastga yaxlitlangan bo‘lish"
+      },
+      {
+        "term": "%",
+        "meaning": "Qoldiq"
+      }
+    ],
+    "examples": [
+      "Mahsulotlarni qutilarga joylash",
+      "Odamlar sonini hisoblash"
+    ],
+    "code_examples": [
+      {
+        "code": "print(23 // 5, 23 % 5)",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. int butun musbat, manfiy va nol qiymatlarni ifodalaydi.",
+        "result": "4 3"
+      },
+      {
+        "code": "print(int(\"125\") + 5)",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. int butun musbat, manfiy va nol qiymatlarni ifodalaydi.",
+        "result": "130"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oddiy bo‘lishdan int kutish",
+        "solution": "/ natijasi float bo‘ladi."
+      }
+    ],
+    "summary": "int butun musbat, manfiy va nol qiymatlarni ifodalaydi. int funksiyasi mos matn yoki sonni butun songa aylantiradi; kasr qismi nol tomonga kesiladi."
+  },
+  {
+    "lesson_id": "PY-BASIC-007",
+    "title": "Kasr sonlar — float",
+    "objective": "Kasr sonlar — float mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "float kasr sonlarni ikkilik suzuvchi nuqta formatida ifodalaydi.",
+      "Ba’zi o‘nlik kasrlar ikkilik formatda aniq saqlanmaydi, shuning uchun kichik hisoblash farqlari yuzaga keladi.",
+      "round funksiyasi qiymatni belgilangan aniqlikda yaxlitlashga yordam beradi.",
+      "Moliyaviy aniq o‘nlik hisoblarda decimal.Decimal turidan foydalanish maqsadga muvofiq."
+    ],
+    "key_concepts": [
+      {
+        "term": "float",
+        "meaning": "Kasr son"
+      },
+      {
+        "term": "round",
+        "meaning": "Yaxlitlash"
+      },
+      {
+        "term": "Decimal",
+        "meaning": "O‘nlik hisoblash turi"
+      }
+    ],
+    "examples": [
+      "Harorat o‘lchash",
+      "Mahsulot vaznini hisoblash"
+    ],
+    "code_examples": [
+      {
+        "code": "print(round(2.3456, 2))",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. float kasr sonlarni ikkilik suzuvchi nuqta formatida ifodalaydi.",
+        "result": "2.35"
+      },
+      {
+        "code": "from decimal import Decimal\nprint(Decimal(\"0.1\") + Decimal(\"0.2\"))",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. float kasr sonlarni ikkilik suzuvchi nuqta formatida ifodalaydi.",
+        "result": "0.3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Kasrlarni aniq tenglik bilan tekshirish",
+        "solution": "Zarur hollarda math.isclose ishlating."
+      }
+    ],
+    "summary": "float kasr sonlarni ikkilik suzuvchi nuqta formatida ifodalaydi. Moliyaviy aniq o‘nlik hisoblarda decimal.Decimal turidan foydalanish maqsadga muvofiq."
+  },
+  {
+    "lesson_id": "PY-BASIC-008",
+    "title": "Matnlar — str",
+    "objective": "Matnlar — str mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "str Unicode belgilaridan iborat o‘zgarmas ketma-ketlikdir.",
+      "Indekslar noldan boshlanadi, manfiy indeks oxiridan hisoblanadi.",
+      "Kesim start:stop shaklida yoziladi va stop indeksidagi belgini olmaydi.",
+      "strip, lower va replace kabi metodlar yangi matn qaytaradi, asl matn o‘zgarmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "str",
+        "meaning": "Matn"
+      },
+      {
+        "term": "Index",
+        "meaning": "Belgi o‘rni"
+      },
+      {
+        "term": "Slice",
+        "meaning": "Kesim"
+      }
+    ],
+    "examples": [
+      "Ismni standartlashtirish",
+      "Telefon prefiksini ajratish"
+    ],
+    "code_examples": [
+      {
+        "code": "name = \"  Ali  \"\nprint(name.strip().lower())",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. str Unicode belgilaridan iborat o‘zgarmas ketma-ketlikdir.",
+        "result": "ali"
+      },
+      {
+        "code": "text = \"Python\"\nprint(text[:3], text[-1])",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. str Unicode belgilaridan iborat o‘zgarmas ketma-ketlikdir.",
+        "result": "Pyt n"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Matn belgisini indeks orqali almashtirish",
+        "solution": "Yangi matn yarating."
+      }
+    ],
+    "summary": "str Unicode belgilaridan iborat o‘zgarmas ketma-ketlikdir. strip, lower va replace kabi metodlar yangi matn qaytaradi, asl matn o‘zgarmaydi."
+  },
+  {
+    "lesson_id": "PY-BASIC-009",
+    "title": "Mantiqiy qiymatlar — bool",
+    "objective": "Mantiqiy qiymatlar — bool mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "bool turi True va False qiymatlaridan iborat.",
+      "Taqqoslash amallari odatda mantiqiy qiymat qaytaradi.",
+      "bool funksiyasi qiymatning rostlik holatini aniqlaydi; nol va bo‘sh to‘plamlar yolg‘on hisoblanadi.",
+      "Bo‘sh bo‘lmagan matn, hatto \"False\" matni ham rost hisoblanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "bool",
+        "meaning": "Mantiqiy tur"
+      },
+      {
+        "term": "True",
+        "meaning": "Rost"
+      },
+      {
+        "term": "False",
+        "meaning": "Yolg‘on"
+      }
+    ],
+    "examples": [
+      "Kirish huquqini tekshirish",
+      "Omborda mahsulot borligini aniqlash"
+    ],
+    "code_examples": [
+      {
+        "code": "print(18 >= 16)",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. bool turi True va False qiymatlaridan iborat.",
+        "result": "True"
+      },
+      {
+        "code": "print(bool(\"False\"), bool(\"\"))",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. bool turi True va False qiymatlaridan iborat.",
+        "result": "True False"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "\"False\" matnini False deb qabul qilish",
+        "solution": "Matnni aniq qiymat bilan taqqoslang."
+      }
+    ],
+    "summary": "bool turi True va False qiymatlaridan iborat. Bo‘sh bo‘lmagan matn, hatto \"False\" matni ham rost hisoblanadi."
+  },
+  {
+    "lesson_id": "PY-BASIC-010",
+    "title": "None va type()",
+    "objective": "None va type() mavzusining asosiy qoidalarini tushunish va kodda qo‘llash.",
+    "theory": [
+      "None qiymat mavjud emasligini ifodalovchi maxsus obyekt hisoblanadi.",
+      "None nol yoki bo‘sh matn bilan bir xil emas.",
+      "type funksiyasi obyektning turini qaytaradi.",
+      "None bilan tekshirishda is None ifodasi tavsiya etiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "None",
+        "meaning": "Qiymat yo‘qligi"
+      },
+      {
+        "term": "type",
+        "meaning": "Turni aniqlash"
+      },
+      {
+        "term": "is",
+        "meaning": "Obyekt aynanligini tekshirish"
+      }
+    ],
+    "examples": [
+      "Hali kiritilmagan telefon raqami",
+      "Topilmagan qidiruv natijasi"
+    ],
+    "code_examples": [
+      {
+        "code": "phone = None\nprint(phone is None)",
+        "explanation": "Birinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. None qiymat mavjud emasligini ifodalovchi maxsus obyekt hisoblanadi.",
+        "result": "True"
+      },
+      {
+        "code": "print(type(42).__name__)",
+        "explanation": "Ikkinchi namuna: Koddagi ifoda bajariladi va print orqali natija chiqariladi. None qiymat mavjud emasligini ifodalovchi maxsus obyekt hisoblanadi.",
+        "result": "int"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "None ni nolga tenglashtirish",
+        "solution": "Qiymat yo‘qligini is None bilan tekshiring."
+      }
+    ],
+    "summary": "None qiymat mavjud emasligini ifodalovchi maxsus obyekt hisoblanadi. None bilan tekshirishda is None ifodasi tavsiya etiladi."
+  },
+  {
+    "lesson_id": "PY-BASIC-011",
+    "title": "Ma’lumot turlarini o‘zgartirish",
+    "objective": "Matn, butun son va kasr son orasida ongli ravishda o‘tish.",
+    "theory": [
+      "Python qiymatning turiga qarab amallarni tanlaydi: ikki matn qo‘shilsa birlashadi, ikki son qo‘shilsa arifmetik yig‘indi hosil bo‘ladi. Shu sababli hisoblashdan oldin qiymat turini aniqlash muhim.",
+      "int() butun son hosil qiladi. Kasr son berilganda u kasr qismini nol tomonga kesadi; bu yaxlitlash emas. Matn berilganda esa matn butun son yozuviga mos bo‘lishi kerak.",
+      "float() son yoki mos matndan suzuvchi nuqtali son hosil qiladi. Masalan, nuqta bilan yozilgan 3.5 matni qabul qilinadi, vergul bilan yozilgan 3,5 esa bevosita qabul qilinmaydi.",
+      "str() qiymatning matnli ko‘rinishini qaytaradi. Bu sonlarni xabarlarga qo‘shishda foydali, ammo hosil bo‘lgan matn bilan arifmetik hisoblash uchun yana son turiga o‘tish kerak.",
+      "bool() qiymatning rostlik holatini aniqlaydi: nol va bo‘sh matn False, bo‘sh bo‘lmagan matn esa True bo‘ladi. Hatto False so‘zidan iborat matn ham bo‘sh emasligi sababli True beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "int()",
+        "meaning": "Butun songa o‘tkazuvchi funksiya"
+      },
+      {
+        "term": "float()",
+        "meaning": "Kasr son turiga o‘tkazuvchi funksiya"
+      },
+      {
+        "term": "str()",
+        "meaning": "Matnga o‘tkazuvchi funksiya"
+      },
+      {
+        "term": "ValueError",
+        "meaning": "Qiymat talab qilingan formatga mos kelmagandagi xato"
+      }
+    ],
+    "examples": [
+      "Do‘konda matn ko‘rinishida saqlangan 12000 narxini songa aylantirib, uchta mahsulotning jami narxini hisoblash mumkin.",
+      "Ob-havo dasturida 18.5 matnini kasr songa aylantirish haroratlar o‘rtachasini hisoblash imkonini beradi."
+    ],
+    "code_examples": [
+      {
+        "code": "price = int(\"12000\")\nprint(price * 3)",
+        "explanation": "Narx matndan butun songa o‘tkaziladi va uchga ko‘paytiriladi.",
+        "result": "36000"
+      },
+      {
+        "code": "temperature = float(\"18.5\")\nprint(temperature + 2)\nprint(int(-3.9))",
+        "explanation": "Birinchi natija kasr son bilan hisoblanadi; ikkinchisida kasr qismi nol tomonga kesiladi.",
+        "result": "20.5\n-3"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "int(\"3.5\") yozish",
+        "solution": "Avval float() ishlating, so‘ng kasr qismini kesish kerak bo‘lsa int() ishlating."
+      },
+      {
+        "mistake": "bool(\"False\") natijasini False deb kutish",
+        "solution": "Matnni kerakli so‘z bilan aniq taqqoslang."
+      }
+    ],
+    "summary": "Tur o‘zgartirish ma’lumotlarni hisoblash va ko‘rsatishga tayyorlaydi. Har bir funksiya qabul qiladigan format va qaytaradigan turni hisobga oling."
+  },
+  {
+    "lesson_id": "PY-BASIC-012",
+    "title": "input() funksiyasi",
+    "objective": "Foydalanuvchidan ma’lumot olish va uni qayta ishlash.",
+    "theory": [
+      "input() konsolda foydalanuvchi yozgan qatorni Enter bosilguncha kutadi. Funksiyaga berilgan matn foydalanuvchiga nima kiritish kerakligini tushuntiradi.",
+      "input() har doim str turidagi qiymatni qaytaradi, hatto foydalanuvchi faqat raqam yozgan bo‘lsa ham. Sonli hisoblash uchun int() yoki float() bilan o‘zgartirish zarur.",
+      "Kiritilgan matnni o‘zgaruvchiga saqlash undan bir necha marta foydalanish imkonini beradi. Har bir input() chaqiruvi yangi qatorni o‘qiydi.",
+      "strip() metodi matn boshidagi va oxiridagi bo‘sh joylarni olib tashlaydi. Bu ism yoki boshqa qisqa matnli ma’lumotlarni tartibga keltirishda yordam beradi.",
+      "Foydalanuvchi noto‘g‘ri formatda qiymat kiritishi mumkin. Hozircha son so‘ralganda to‘g‘ri son kiritish shartini belgilang; keyingi kurslarda xatolarni boshqarish o‘rganiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "input()",
+        "meaning": "Konsoldan qator o‘qiydigan funksiya"
+      },
+      {
+        "term": "Prompt",
+        "meaning": "Ma’lumot kiritish uchun ko‘rsatma"
+      },
+      {
+        "term": "strip()",
+        "meaning": "Matn chetidagi bo‘sh joylarni olib tashlovchi metod"
+      }
+    ],
+    "examples": [
+      "Ro‘yxatdan o‘tish dasturi foydalanuvchidan ismini so‘rab, shaxsiy salomlashuv chiqaradi.",
+      "Kassa dasturi mahsulot sonini so‘rab, belgilangan narx asosida jami summani hisoblaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "name = input(\"Ism: \").strip()\nprint(\"Salom, \" + name)",
+        "explanation": "Ali kiritilganda ism saqlanadi va salomlashuv chiqariladi.",
+        "result": "Ism: Salom, Ali"
+      },
+      {
+        "code": "count = int(input(\"Soni: \"))\nprint(count * 5000)",
+        "explanation": "3 kiritilganda matn songa aylantiriladi va jami narx hisoblanadi.",
+        "result": "Soni: 15000"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "input() natijasini bevosita son sifatida qo‘shish",
+        "solution": "Hisoblashdan oldin kerakli son turiga o‘tkazing."
+      },
+      {
+        "mistake": "Nima kiritish kerakligini ko‘rsatmaslik",
+        "solution": "input() ichida aniq ko‘rsatma yozing."
+      }
+    ],
+    "summary": "input() interaktiv dasturlarning asosidir. Kiritilgan qiymat matn bo‘lishini unutmang."
+  },
+  {
+    "lesson_id": "PY-BASIC-013",
+    "title": "Arifmetik operatorlar",
+    "objective": "Python yordamida asosiy matematik hisoblarni bajarish.",
+    "theory": [
+      "+ va - operatorlari yig‘indi va ayirmani, * esa ko‘paytmani hisoblaydi. / operatori haqiqiy bo‘lishni bajaradi va butun sonlar berilganda ham float qaytaradi.",
+      "// operatori bo‘linmani pastga qarab butunlaydi. Musbat sonlarda bu to‘liq guruhlar soniga mos keladi, manfiy sonlarda esa nol tomonga kesishdan farq qiladi.",
+      "% operatori bo‘lish qoldig‘ini qaytaradi. U to‘liq guruhlardan ortib qolgan miqdorni yoki sonning juftligini aniqlashda ishlatiladi.",
+      "** operatori darajaga ko‘taradi. Masalan, 2 ** 3 qiymati 8 bo‘ladi. Daraja ko‘paytirishdan yuqori ustuvorlikka ega.",
+      "Qavslar hisoblash tartibini aniq belgilaydi. Odatda daraja, ko‘paytirish va bo‘lish, so‘ng qo‘shish va ayirish bajariladi; nolga bo‘lish esa xato keltirib chiqaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Operator",
+        "meaning": "Qiymatlar ustida amal bajaruvchi belgi"
+      },
+      {
+        "term": "Operand",
+        "meaning": "Amal qo‘llanadigan qiymat"
+      },
+      {
+        "term": "Modulo",
+        "meaning": "Bo‘lish qoldig‘i amali"
+      },
+      {
+        "term": "Ustuvorlik",
+        "meaning": "Amallarning bajarilish tartibi"
+      }
+    ],
+    "examples": [
+      "23 ta kitobni 5 tadan qutilarga joylashda to‘liq qutilar soni va ortgan kitoblar aniqlanadi.",
+      "Kvadrat shaklidagi xonaning tomoni 4 metr bo‘lsa, daraja amali bilan yuzasi hisoblanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "books = 23\nprint(books // 5)\nprint(books % 5)",
+        "explanation": "To‘liq qutilar soni va ortgan kitoblar alohida chiqariladi.",
+        "result": "4\n3"
+      },
+      {
+        "code": "print(4 ** 2)\nprint((10 + 5) * 2)\nprint(10 / 4)",
+        "explanation": "Daraja, qavsli hisob va haqiqiy bo‘lish namoyish etiladi.",
+        "result": "16\n30\n2.5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Daraja uchun ^ ishlatish",
+        "solution": "Python tilida daraja operatori ** hisoblanadi."
+      },
+      {
+        "mistake": "Nolga bo‘lish",
+        "solution": "Bo‘luvchi nol emasligini ta’minlang."
+      }
+    ],
+    "summary": "Arifmetik operatorlar yordamida hisob-kitoblarni ifodalash mumkin. Bo‘lish turlari va ustuvorlikni farqlang."
+  },
+  {
+    "lesson_id": "PY-BASIC-014",
+    "title": "Qiymat biriktirish operatorlari",
+    "objective": "O‘zgaruvchilarga qiymat berish va mavjud qiymatni yangilash.",
+    "theory": [
+      "= operatori o‘ng tomondagi ifodani hisoblab, natijaga chap tomondagi nomni bog‘laydi. Bu matematik tenglikni tekshirish emas.",
+      "+= operatori mavjud qiymatga yangi miqdorni qo‘shib, natijani shu nomga qayta biriktiradi. Sonlar uchun x += 2 ifodasi x = x + 2 kabi ishlaydi.",
+      "-=, *= va /= operatorlari mos ravishda ayirish, ko‘paytirish va bo‘lish orqali qiymatni yangilaydi. /= ishlatilganda butun son qiymati float turiga o‘tishi mumkin.",
+      "Bir qatorda bir nechta nomga qiymat berish mumkin: a, b = 10, 20. O‘ng tomondagi qiymatlar soni chap tomondagi nomlar soniga mos bo‘lishi kerak.",
+      "Qisqartirilgan biriktirishdan oldin o‘zgaruvchi mavjud bo‘lishi kerak. Yangilanishlar ketma-ket bajariladi va har bir amal avvalgi natijadan foydalanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Assignment",
+        "meaning": "Qiymatni nomga biriktirish"
+      },
+      {
+        "term": "+=",
+        "meaning": "Qo‘shib yangilash"
+      },
+      {
+        "term": "Multiple assignment",
+        "meaning": "Bir nechta nomga qiymat biriktirish"
+      }
+    ],
+    "examples": [
+      "Omborga yangi mahsulot kelganda mavjud zaxira soniga qo‘shiladi, sotilganda esa ayiriladi.",
+      "O‘yin dasturida har bir yutuqdan so‘ng o‘yinchining ballari oshiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "stock = 20\nstock += 8\nstock -= 3\nprint(stock)",
+        "explanation": "Zaxira avval sakkizga oshiriladi, keyin uchga kamaytiriladi.",
+        "result": "25"
+      },
+      {
+        "code": "a, b = 10, 20\na, b = b, a\nprint(a, b)\na /= 4\nprint(a)",
+        "explanation": "Ikki qiymat o‘rin almashadi, keyin a to‘rtga bo‘linadi.",
+        "result": "20 10\n5.0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Boshlang‘ich qiymatsiz x += 1 yozish",
+        "solution": "Avval x = 0 kabi boshlang‘ich qiymat bering."
+      },
+      {
+        "mistake": "= va == ni adashtirish",
+        "solution": "= biriktirish, == esa tenglikni tekshirish uchun ishlatiladi."
+      }
+    ],
+    "summary": "Biriktirish operatorlari dastur holatini boshqaradi va qiymatlarni ketma-ket yangilashni osonlashtiradi."
+  },
+  {
+    "lesson_id": "PY-BASIC-015",
+    "title": "Matnlarni formatlash va f-string",
+    "objective": "O‘zgaruvchilarni tushunarli matnli xabarlarga joylashtirish.",
+    "theory": [
+      "f-string matn literalidan oldin f harfi yozish orqali yaratiladi. Jingalak qavslar ichidagi Python ifodalari hisoblanib, natijasi matnga joylashtiriladi.",
+      "Jingalak qavs ichiga o‘zgaruvchi bilan birga oddiy arifmetik ifoda ham yozish mumkin. Murakkab hisoblarni oldindan alohida o‘zgaruvchiga saqlash kodni o‘qishni osonlashtiradi.",
+      "Format spetsifikatori qiymatning ko‘rinishini boshqaradi. Masalan, :.2f kasr sonni ikki kasr xonasi bilan ko‘rsatadi, ammo asl o‘zgaruvchi qiymatini o‘zgartirmaydi.",
+      "f-string ichida oddiy jingalak qavsni chiqarish uchun uni ikki marta yozish kerak. Bu matnda qavslarni ifoda sifatida emas, belgi sifatida ko‘rsatadi.",
+      "str.format() ham matn formatlash usuli hisoblanadi. Python 3.6 va undan keyingi versiyalarda f-string ko‘pincha qisqaroq va o‘qilishi osonroq yechimdir."
+    ],
+    "key_concepts": [
+      {
+        "term": "f-string",
+        "meaning": "Ifodalarni matnga joylashtiruvchi literal"
+      },
+      {
+        "term": "Format spetsifikatori",
+        "meaning": "Qiymat ko‘rinishini belgilovchi yozuv"
+      },
+      {
+        "term": "Ifoda",
+        "meaning": "Hisoblanib qiymat hosil qiluvchi kod"
+      }
+    ],
+    "examples": [
+      "Onlayn do‘kon xaridor nomi va buyurtma summasini bitta xabarda chiqaradi.",
+      "Bank hisobotida hisoblangan summalar ikki kasr xonasi bilan bir xil ko‘rinishda taqdim etiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "name = \"Ali\"\ncount = 3\nprint(f\"{name}: {count * 5000} so‘m\")",
+        "explanation": "Ism va hisoblangan summa bitta matnga joylanadi.",
+        "result": "Ali: 15000 so‘m"
+      },
+      {
+        "code": "price = 12.3456\nprint(f\"Narx: {price:.2f}\")\nprint(f\"{{kod}}: {price}\")",
+        "explanation": "Birinchi xabar ikki kasr xonasini ko‘rsatadi, ikkinchisi asl qiymat va oddiy qavslarni chiqaradi.",
+        "result": "Narx: 12.35\n{kod}: 12.3456"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Matn oldidan f harfini unutish",
+        "solution": "Ifodalar hisoblanishi uchun f prefiksini yozing."
+      },
+      {
+        "mistake": "Formatlash asl sonni o‘zgartiradi deb o‘ylash",
+        "solution": "Formatlash faqat hosil bo‘lgan matn ko‘rinishini o‘zgartiradi."
+      }
+    ],
+    "summary": "f-string yordamida son va matnlarni birlashtirib, foydalanuvchiga aniq va tartibli xabarlar chiqarish mumkin."
+  }
+]

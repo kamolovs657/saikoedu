@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-KEY-001",
+    "title": "Klaviatura joylashuvi",
+    "objective": "Klaviatura joylashuvi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Harflar, raqamlar va boshqaruv tugmalari turli vazifani bajaradi.",
+      "Amalni bajarish tartibi: 1) Notepad oching. 2) harf va raqam yozing.",
+      "Natijani tekshirish: harf va raqam yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Klaviatura joylashuvi",
+        "meaning": "Harflar, raqamlar va boshqaruv tugmalari turli vazifani bajaradi"
+      },
+      {
+        "term": "Notepad oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Klaviatura joylashuvi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida klaviatura joylashuvi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Notepad oching; harf va raqam yozing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Harflar, raqamlar va boshqaruv tugmalari turli vazifani bajaradi. Asosiy tartib: Notepad oching; harf va raqam yozing."
+  },
+  {
+    "lesson_id": "CL-KEY-002",
+    "title": "Shift va Caps Lock",
+    "objective": "Shift va Caps Lock mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Shift vaqtincha, Caps Lock doimiy katta harf rejimini beradi.",
+      "Amalni bajarish tartibi: 1) Shift+A. 2) Caps Lock. 3) a. 4) Caps Lock ni o‘chiring.",
+      "Natijani tekshirish: Caps Lock ni o‘chiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shift va Caps Lock",
+        "meaning": "Shift vaqtincha, Caps Lock doimiy katta harf rejimini beradi"
+      },
+      {
+        "term": "Shift+A",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Shift va Caps Lock bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida shift va caps lock mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Shift+A; Caps Lock; a; Caps Lock ni o‘chiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Shift vaqtincha, Caps Lock doimiy katta harf rejimini beradi. Asosiy tartib: Shift+A; Caps Lock; a; Caps Lock ni o‘chiring."
+  },
+  {
+    "lesson_id": "CL-KEY-003",
+    "title": "Enter va Space",
+    "objective": "Enter va Space mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Enter yangi qator yoki tasdiqlash, Space bo‘sh joy beradi.",
+      "Amalni bajarish tartibi: 1) Ikki so‘z orasida Space. 2) yangi qator uchun Enter.",
+      "Natijani tekshirish: yangi qator uchun Enter bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Enter va Space",
+        "meaning": "Enter yangi qator yoki tasdiqlash, Space bo‘sh joy beradi"
+      },
+      {
+        "term": "Ikki so‘z orasida Space",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Enter va Space bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida enter va space mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ikki so‘z orasida Space; yangi qator uchun Enter."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Enter yangi qator yoki tasdiqlash, Space bo‘sh joy beradi. Asosiy tartib: Ikki so‘z orasida Space; yangi qator uchun Enter."
+  },
+  {
+    "lesson_id": "CL-KEY-004",
+    "title": "Backspace va Delete",
+    "objective": "Backspace va Delete mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Backspace chapdagi, Delete o‘ngdagi belgini o‘chiradi.",
+      "Amalni bajarish tartibi: 1) Matn o‘rtasiga kursor qo‘ying. 2) ikkala tugmani sinang.",
+      "Natijani tekshirish: ikkala tugmani sinang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Backspace va Delete",
+        "meaning": "Backspace chapdagi, Delete o‘ngdagi belgini o‘chiradi"
+      },
+      {
+        "term": "Matn o‘rtasiga kursor qo‘ying",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Backspace va Delete bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida backspace va delete mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Matn o‘rtasiga kursor qo‘ying; ikkala tugmani sinang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Backspace chapdagi, Delete o‘ngdagi belgini o‘chiradi. Asosiy tartib: Matn o‘rtasiga kursor qo‘ying; ikkala tugmani sinang."
+  },
+  {
+    "lesson_id": "CL-KEY-005",
+    "title": "Kursorni boshqarish",
+    "objective": "Kursorni boshqarish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Strelkalar va Home/End matnda yurishga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Home. 2) End. 3) Ctrl+Home. 4) Ctrl+End.",
+      "Natijani tekshirish: Ctrl+End bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kursorni boshqarish",
+        "meaning": "Strelkalar va Home/End matnda yurishga yordam beradi"
+      },
+      {
+        "term": "Home",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Kursorni boshqarish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida kursorni boshqarish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home; End; Ctrl+Home; Ctrl+End."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Strelkalar va Home/End matnda yurishga yordam beradi. Asosiy tartib: Home; End; Ctrl+Home; Ctrl+End."
+  },
+  {
+    "lesson_id": "CL-KEY-006",
+    "title": "Matnni tanlash",
+    "objective": "Matnni tanlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Tanlangan matnga umumiy amal qo‘llanadi.",
+      "Amalni bajarish tartibi: 1) Shift+Right. 2) Ctrl+A.",
+      "Natijani tekshirish: Ctrl+A bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matnni tanlash",
+        "meaning": "Tanlangan matnga umumiy amal qo‘llanadi"
+      },
+      {
+        "term": "Shift+Right",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matnni tanlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matnni tanlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Shift+Right; Ctrl+A."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Tanlangan matnga umumiy amal qo‘llanadi. Asosiy tartib: Shift+Right; Ctrl+A."
+  },
+  {
+    "lesson_id": "CL-KEY-007",
+    "title": "Nusxalash kombinatsiyalari",
+    "objective": "Nusxalash kombinatsiyalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Clipboard vaqtincha nusxalangan ma’lumotni saqlaydi.",
+      "Amalni bajarish tartibi: 1) Ctrl+C. 2) Ctrl+V. 3) Ctrl+X.",
+      "Natijani tekshirish: Ctrl+X bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nusxalash kombinatsiyalari",
+        "meaning": "Clipboard vaqtincha nusxalangan ma’lumotni saqlaydi"
+      },
+      {
+        "term": "Ctrl+C",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Nusxalash kombinatsiyalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida nusxalash kombinatsiyalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+C; Ctrl+V; Ctrl+X."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Clipboard vaqtincha nusxalangan ma’lumotni saqlaydi. Asosiy tartib: Ctrl+C; Ctrl+V; Ctrl+X."
+  },
+  {
+    "lesson_id": "CL-KEY-008",
+    "title": "Bekor qilish va takrorlash",
+    "objective": "Bekor qilish va takrorlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Undo oldingi tahrirni bekor qiladi.",
+      "Amalni bajarish tartibi: 1) Ctrl+Z. 2) mos dasturda Ctrl+Y.",
+      "Natijani tekshirish: mos dasturda Ctrl+Y bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Bekor qilish va takrorlash",
+        "meaning": "Undo oldingi tahrirni bekor qiladi"
+      },
+      {
+        "term": "Ctrl+Z",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Bekor qilish va takrorlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida bekor qilish va takrorlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+Z; mos dasturda Ctrl+Y."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Undo oldingi tahrirni bekor qiladi. Asosiy tartib: Ctrl+Z; mos dasturda Ctrl+Y."
+  },
+  {
+    "lesson_id": "CL-KEY-009",
+    "title": "Oynalar tezkor tugmalari",
+    "objective": "Oynalar tezkor tugmalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Tugmalar dasturlar orasida tez o‘tishga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Alt+Tab. 2) Win+D. 3) Win+E.",
+      "Natijani tekshirish: Win+E bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Oynalar tezkor tugmalari",
+        "meaning": "Tugmalar dasturlar orasida tez o‘tishga yordam beradi"
+      },
+      {
+        "term": "Alt+Tab",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Oynalar tezkor tugmalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida oynalar tezkor tugmalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Alt+Tab; Win+D; Win+E."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Tugmalar dasturlar orasida tez o‘tishga yordam beradi. Asosiy tartib: Alt+Tab; Win+D; Win+E."
+  },
+  {
+    "lesson_id": "CL-KEY-010",
+    "title": "Ekran tasviri",
+    "objective": "Ekran tasviri mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Skrinshot ekrandagi tasvirni saqlaydi.",
+      "Amalni bajarish tartibi: 1) Win+Shift+S. 2) hududni tanlang. 3) bildirishnomadan saqlang.",
+      "Natijani tekshirish: bildirishnomadan saqlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ekran tasviri",
+        "meaning": "Skrinshot ekrandagi tasvirni saqlaydi"
+      },
+      {
+        "term": "Win+Shift+S",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ekran tasviri bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ekran tasviri mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win+Shift+S; hududni tanlang; bildirishnomadan saqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Skrinshot ekrandagi tasvirni saqlaydi. Asosiy tartib: Win+Shift+S; hududni tanlang; bildirishnomadan saqlang."
+  }
+]

@@ -1,0 +1,87 @@
+import tempfile, os, secrets, io, time
+tmp=tempfile.TemporaryDirectory()
+os.environ.update(DATA_DIR=tmp.name,OWNER_RECOVERY_KEY=secrets.token_hex(32),OWNER_PROFILE_HASH="")
+import app as m
+owner,student,admin=[m.app.test_client() for i in range(3)]
+def post(c,path,data,code=200):
+ r=c.post('/api/'+path,json=data,headers={"X-Requested-With":"saiko"})
+ assert r.status_code==code,(path,r.status_code,r.data[:200])
+ return r.json
+pw=secrets.token_hex(12)
+def login(c,n):return post(c,'login',dict(code='998',number=n,password=pw))
+args=dict(number=m.OWNER,key=os.environ['OWNER_RECOVERY_KEY'],password=pw)
+post(owner,'owner/reset',args)
+post(owner,'owner/reset',args,409)
+assert login(owner,m.OWNER[4:])['owner']
+for n,role in [('911111111','admin'),('922222222','user')]:
+ post(owner,'admin/students',dict(number=n,role=role,days=30,name='Ali Valiyev',password=pw))
+login(student,'922222222');login(admin,'911111111')
+post(admin,'admin/team/remove',dict(phone=m.OWNER),403)
+post(owner,'admin/team/remove',dict(phone=m.OWNER),403)
+post(owner,'admin/team/remove',dict(phone='+998911111111'))
+assert admin.get('/api/admin/students').status_code==401
+base='admin/student/+998922222222/'
+for course in m.COURSE_SECTIONS:post(owner,base+'course',dict(course=course,enabled=True))
+t='WEB-HTML-001'
+def start():return post(student,'test/start',dict(topic=t))
+def state():return student.get('/api/state').json['topics'][t]['tries_left']
+assert state()==3
+r=start()
+post(student,'test/leave',dict(topic=t,token=r['token']))
+assert state()==2
+with m.app.app_context(): correct=m.lesson_answers(t)
+for _ in range(2):post(student,'test',dict(topic=t,token=start()['token'],answers=[(a+1)%4 for a in correct]))
+assert state()==0
+post(student,'test/start',dict(topic=t),409)
+post(owner,base+'topic',dict(topic=t,action='life'))
+a=dict(topic=t,token=start()['token'],answers=correct)
+assert post(student,'test',a)['passed']
+post(student,'test',a,409)
+assert state()==1
+d=student.get('/api/lesson/'+t)
+assert d.json['lesson']['practice'] and b'admin_only' not in d.data
+assert student.get('/api/admin/answers/'+t).status_code==403
+r=student.post('/api/submit',headers={'X-Requested-With':'saiko'},data={'topic':t,'file':(io.BytesIO(b'test'),'file.txt')})
+assert r.status_code==200,r.data
+post(owner,'admin/submissions/1/review',dict(approve=True,score=95))
+assert student.get('/api/state').json['topics']['WEB-HTML-002']['status']=='open'
+assert len(m.TOPICS)==810 and len(m.TASKS)==649 and len(m.PROJECTS)==21
+print('OK',flush=True)
+user=owner.get('/api/admin/students').json['students'][0]
+assert user['access_end']-user['access_start']==30*86400
+for kind in ['audio','video']:
+ suffix='mp3' if kind=='audio' else 'mp4'
+ r=owner.post('/api/admin/lesson/'+t,headers={'X-Requested-With':'saiko'},data={'kind':kind,'file':(io.BytesIO(b'demo'),'demo.'+suffix)})
+ assert r.status_code==200 and student.get(r.json['lesson'][kind]).data==b'demo'
+assert 'questions' not in owner.get('/api/admin/lessons').json['lessons'][t]
+assert student.get('/api/lesson/GD-BASIC-001').json['lesson']['practice'][0]['lesson_id']=='GD-BASIC-01'
+post(owner,base+'topic',dict(topic='CL-BASIC-010',action='unlock'))
+assert len(student.get('/api/lesson/CL-BASIC-010').json['lesson']['practice'])==2
+post(owner,base+'access',dict(end='2020-01-01T00:00'))
+assert student.get('/api/lesson/'+t).status_code==403
+assert student.get('/admin').status_code==200
+print('Media, expiry, projects OK')
+post(owner,base+'access',dict(end=''))
+from PIL import Image
+img=io.BytesIO()
+Image.new('RGB',(100,120),'blue').save(img,'PNG')
+def upload(c):
+ return c.post('/api/'+base+'profile',headers={'X-Requested-With':'saiko'},data={'mentor':'Ustoz Ali','photo':(io.BytesIO(img.getvalue()),'a.png')})
+assert upload(student).status_code==403
+assert upload(owner).status_code==200
+me=student.get('/api/standings').json['board'][0]
+assert 'phone' not in me and me['mentor']=='Ustoz Ali' and me['xp']==13 and me['works']==1
+assert student.get("/api/avatar/"+me["photo"]).status_code==200
+assert m.app.test_client().get("/api/avatar/"+me["photo"]).status_code==401
+for t,wrong_count,expected in [('WEB-HTML-002',0,10),('WEB-INTRO-001',1,9)]:
+ with m.app.app_context(): correct=m.lesson_answers(t)
+ for i in range(wrong_count):correct[i]=(correct[i]+1)%4
+ assert post(student,'test',dict(topic=t,token=start()['token'],answers=correct))['xp']==expected
+with m.connect() as c:
+ for n in range(60):
+  phone='+99890123'+str(1000+n)
+  c.execute("INSERT INTO users(phone,password_hash,name,created) VALUES(?,?,?,?)",(phone,"disabled","Demo "+str(n),m.now()))
+  c.execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",(phone,40,"Bonus",m.now()))
+board=student.get('/api/standings').json['board']
+assert len(board)==61 and board[-1]['me'] and board[-1]['rank']==61
+print('Coin, photos and 61-student ranking OK')

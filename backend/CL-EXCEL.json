@@ -1,0 +1,1322 @@
+[
+  {
+    "lesson_id": "CL-EXCEL-001",
+    "title": "Excel interfeysi",
+    "objective": "Excel interfeysi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Excel elektron jadvallar bilan ishlaydi.",
+      "Amalni bajarish tartibi: 1) Blank workbook oching. 2) ustun va qatorlarni ko‘ring.",
+      "Natijani tekshirish: ustun va qatorlarni ko‘ring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Excel interfeysi",
+        "meaning": "Excel elektron jadvallar bilan ishlaydi"
+      },
+      {
+        "term": "Blank workbook oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Excel interfeysi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida excel interfeysi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Blank workbook oching; ustun va qatorlarni ko‘ring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Excel elektron jadvallar bilan ishlaydi. Asosiy tartib: Blank workbook oching; ustun va qatorlarni ko‘ring."
+  },
+  {
+    "lesson_id": "CL-EXCEL-002",
+    "title": "Kitob va varaq",
+    "objective": "Kitob va varaq mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Workbook bir yoki bir nechta worksheet saqlaydi.",
+      "Amalni bajarish tartibi: 1) Pastdagi + tugmasini bosing. 2) varaq nomini o‘zgartiring.",
+      "Natijani tekshirish: varaq nomini o‘zgartiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kitob va varaq",
+        "meaning": "Workbook bir yoki bir nechta worksheet saqlaydi"
+      },
+      {
+        "term": "Pastdagi + tugmasini bosing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Kitob va varaq bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida kitob va varaq mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Pastdagi + tugmasini bosing; varaq nomini o‘zgartiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Workbook bir yoki bir nechta worksheet saqlaydi. Asosiy tartib: Pastdagi + tugmasini bosing; varaq nomini o‘zgartiring."
+  },
+  {
+    "lesson_id": "CL-EXCEL-003",
+    "title": "Katak manzili",
+    "objective": "Katak manzili mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Katak ustun harfi va qator raqami bilan belgilanadi.",
+      "Amalni bajarish tartibi: 1) A1 katagini tanlang. 2) Name Box ni ko‘ring.",
+      "Natijani tekshirish: Name Box ni ko‘ring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Katak manzili",
+        "meaning": "Katak ustun harfi va qator raqami bilan belgilanadi"
+      },
+      {
+        "term": "A1 katagini tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Katak manzili bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida katak manzili mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 katagini tanlang; Name Box ni ko‘ring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Katak ustun harfi va qator raqami bilan belgilanadi. Asosiy tartib: A1 katagini tanlang; Name Box ni ko‘ring."
+  },
+  {
+    "lesson_id": "CL-EXCEL-004",
+    "title": "Ma’lumot kiritish",
+    "objective": "Ma’lumot kiritish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Katakka matn, son yoki sana kiritiladi.",
+      "Amalni bajarish tartibi: 1) A1 ga Mahsulot. 2) B1 ga 100 yozing.",
+      "Natijani tekshirish: B1 ga 100 yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ma’lumot kiritish",
+        "meaning": "Katakka matn, son yoki sana kiritiladi"
+      },
+      {
+        "term": "A1 ga Mahsulot",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ma’lumot kiritish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ma’lumot kiritish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga Mahsulot; B1 ga 100 yozing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Katakka matn, son yoki sana kiritiladi. Asosiy tartib: A1 ga Mahsulot; B1 ga 100 yozing."
+  },
+  {
+    "lesson_id": "CL-EXCEL-005",
+    "title": "Katak formatlari",
+    "objective": "Katak formatlari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Format qiymatning ko‘rinishini o‘zgartiradi.",
+      "Amalni bajarish tartibi: 1) Ctrl+1. 2) Number formatini tanlang.",
+      "Natijani tekshirish: Number formatini tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Katak formatlari",
+        "meaning": "Format qiymatning ko‘rinishini o‘zgartiradi"
+      },
+      {
+        "term": "Ctrl+1",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Katak formatlari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida katak formatlari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+1; Number formatini tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Format qiymatning ko‘rinishini o‘zgartiradi. Asosiy tartib: Ctrl+1; Number formatini tanlang."
+  },
+  {
+    "lesson_id": "CL-EXCEL-006",
+    "title": "Qator va ustunlar",
+    "objective": "Qator va ustunlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Qatorlar gorizontal, ustunlar vertikal joylashadi.",
+      "Amalni bajarish tartibi: 1) Ustun chegarasini torting. 2) o‘ng tugma > Insert.",
+      "Natijani tekshirish: o‘ng tugma > Insert bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qator va ustunlar",
+        "meaning": "Qatorlar gorizontal, ustunlar vertikal joylashadi"
+      },
+      {
+        "term": "Ustun chegarasini torting",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Qator va ustunlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida qator va ustunlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ustun chegarasini torting; o‘ng tugma > Insert."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Qatorlar gorizontal, ustunlar vertikal joylashadi. Asosiy tartib: Ustun chegarasini torting; o‘ng tugma > Insert."
+  },
+  {
+    "lesson_id": "CL-EXCEL-007",
+    "title": "Jadval chegaralari",
+    "objective": "Jadval chegaralari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Borders kataklarni ko‘rinadigan chegaralar bilan ajratadi.",
+      "Amalni bajarish tartibi: 1) Diapazonni tanlang. 2) Home > Borders > All Borders.",
+      "Natijani tekshirish: Home > Borders > All Borders bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Jadval chegaralari",
+        "meaning": "Borders kataklarni ko‘rinadigan chegaralar bilan ajratadi"
+      },
+      {
+        "term": "Diapazonni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Jadval chegaralari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida jadval chegaralari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Diapazonni tanlang; Home > Borders > All Borders."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Borders kataklarni ko‘rinadigan chegaralar bilan ajratadi. Asosiy tartib: Diapazonni tanlang; Home > Borders > All Borders."
+  },
+  {
+    "lesson_id": "CL-EXCEL-008",
+    "title": "Avtomatik to‘ldirish",
+    "objective": "Avtomatik to‘ldirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Fill Handle ketma-ketlikni davom ettiradi.",
+      "Amalni bajarish tartibi: 1) A1 ga 1, A2 ga 2 yozing. 2) ikkalasini tanlab pastga torting.",
+      "Natijani tekshirish: ikkalasini tanlab pastga torting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Avtomatik to‘ldirish",
+        "meaning": "Fill Handle ketma-ketlikni davom ettiradi"
+      },
+      {
+        "term": "A1 ga 1, A2 ga 2 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Avtomatik to‘ldirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida avtomatik to‘ldirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 1, A2 ga 2 yozing; ikkalasini tanlab pastga torting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Fill Handle ketma-ketlikni davom ettiradi. Asosiy tartib: A1 ga 1, A2 ga 2 yozing; ikkalasini tanlab pastga torting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-009",
+    "title": "Formulalar",
+    "objective": "Formulalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Formula tenglik belgisi bilan boshlanadi.",
+      "Amalni bajarish tartibi: 1) A1 ga 10, B1 ga 5 yozing. 2) C1 ga =A1+B1 kiriting.",
+      "Natijani tekshirish: C1 ga =A1+B1 kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Formulalar",
+        "meaning": "Formula tenglik belgisi bilan boshlanadi"
+      },
+      {
+        "term": "A1 ga 10, B1 ga 5 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Formulalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida formulalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 10, B1 ga 5 yozing; C1 ga =A1+B1 kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=A1+B1",
+        "explanation": "Formula tenglik belgisi bilan boshlanadi. A1 ga 10, B1 ga 5 yozing; C1 ga =A1+B1 kiriting",
+        "result": "15"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Formula tenglik belgisi bilan boshlanadi. Asosiy tartib: A1 ga 10, B1 ga 5 yozing; C1 ga =A1+B1 kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-010",
+    "title": "Arifmetik amallar",
+    "objective": "Arifmetik amallar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Excel qo‘shish, ayirish, ko‘paytirish va bo‘lishni bajaradi.",
+      "Amalni bajarish tartibi: 1) Katakka =20*3+5 yozing. 2) Enter.",
+      "Natijani tekshirish: Enter bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Arifmetik amallar",
+        "meaning": "Excel qo‘shish, ayirish, ko‘paytirish va bo‘lishni bajaradi"
+      },
+      {
+        "term": "Katakka =20*3+5 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Arifmetik amallar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida arifmetik amallar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Katakka =20*3+5 yozing; Enter."
+    ],
+    "code_examples": [
+      {
+        "code": "=20*3+5",
+        "explanation": "Excel qo‘shish, ayirish, ko‘paytirish va bo‘lishni bajaradi. Katakka =20*3+5 yozing; Enter",
+        "result": "65"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Excel qo‘shish, ayirish, ko‘paytirish va bo‘lishni bajaradi. Asosiy tartib: Katakka =20*3+5 yozing; Enter."
+  },
+  {
+    "lesson_id": "CL-EXCEL-011",
+    "title": "SUM funksiyasi",
+    "objective": "SUM funksiyasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "SUM sonlarni yig‘adi.",
+      "Amalni bajarish tartibi: 1) A1:A3 ga 10,20,30 yozing. 2) A4 ga =SUM(A1:A3).",
+      "Natijani tekshirish: A4 ga =SUM(A1:A3) bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "SUM funksiyasi",
+        "meaning": "SUM sonlarni yig‘adi"
+      },
+      {
+        "term": "A1:A3 ga 10,20,30 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "SUM funksiyasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sum funksiyasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1:A3 ga 10,20,30 yozing; A4 ga =SUM(A1:A3)."
+    ],
+    "code_examples": [
+      {
+        "code": "=SUM(A1:A3)",
+        "explanation": "SUM sonlarni yig‘adi. A1:A3 ga 10,20,30 yozing; A4 ga =SUM(A1:A3)",
+        "result": "60"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "SUM sonlarni yig‘adi. Asosiy tartib: A1:A3 ga 10,20,30 yozing; A4 ga =SUM(A1:A3)."
+  },
+  {
+    "lesson_id": "CL-EXCEL-012",
+    "title": "AVERAGE funksiyasi",
+    "objective": "AVERAGE funksiyasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "AVERAGE sonlarning arifmetik o‘rtachasini hisoblaydi.",
+      "Amalni bajarish tartibi: 1) A1:A3 ga 10,20,30 yozing. 2) A4 ga formula kiriting.",
+      "Natijani tekshirish: A4 ga formula kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "AVERAGE funksiyasi",
+        "meaning": "AVERAGE sonlarning arifmetik o‘rtachasini hisoblaydi"
+      },
+      {
+        "term": "A1:A3 ga 10,20,30 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "AVERAGE funksiyasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida average funksiyasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1:A3 ga 10,20,30 yozing; A4 ga formula kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=AVERAGE(A1:A3)",
+        "explanation": "AVERAGE sonlarning arifmetik o‘rtachasini hisoblaydi. A1:A3 ga 10,20,30 yozing; A4 ga formula kiriting",
+        "result": "20"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "AVERAGE sonlarning arifmetik o‘rtachasini hisoblaydi. Asosiy tartib: A1:A3 ga 10,20,30 yozing; A4 ga formula kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-013",
+    "title": "MIN va MAX",
+    "objective": "MIN va MAX mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "MIN eng kichik, MAX eng katta sonni topadi.",
+      "Amalni bajarish tartibi: 1) A1:A3 ga 10,20,30 yozing. 2) MAX formulasini kiriting.",
+      "Natijani tekshirish: MAX formulasini kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "MIN va MAX",
+        "meaning": "MIN eng kichik, MAX eng katta sonni topadi"
+      },
+      {
+        "term": "A1:A3 ga 10,20,30 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "MIN va MAX bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida min va max mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1:A3 ga 10,20,30 yozing; MAX formulasini kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=MAX(A1:A3)",
+        "explanation": "MIN eng kichik, MAX eng katta sonni topadi. A1:A3 ga 10,20,30 yozing; MAX formulasini kiriting",
+        "result": "30"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "MIN eng kichik, MAX eng katta sonni topadi. Asosiy tartib: A1:A3 ga 10,20,30 yozing; MAX formulasini kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-014",
+    "title": "COUNT va COUNTA",
+    "objective": "COUNT va COUNTA mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "COUNT sonli, COUNTA bo‘sh bo‘lmagan kataklarni sanaydi.",
+      "Amalni bajarish tartibi: 1) A1 ga 10, A2 ga Salom, A3 ga 20 yozing.",
+      "Natijani tekshirish: A1 ga 10, A2 ga Salom, A3 ga 20 yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "COUNT va COUNTA",
+        "meaning": "COUNT sonli, COUNTA bo‘sh bo‘lmagan kataklarni sanaydi"
+      },
+      {
+        "term": "A1 ga 10, A2 ga Salom, A3 ga 20 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "COUNT va COUNTA bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida count va counta mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 10, A2 ga Salom, A3 ga 20 yozing."
+    ],
+    "code_examples": [
+      {
+        "code": "=COUNT(A1:A3)",
+        "explanation": "COUNT sonli, COUNTA bo‘sh bo‘lmagan kataklarni sanaydi. A1 ga 10, A2 ga Salom, A3 ga 20 yozing",
+        "result": "2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "COUNT sonli, COUNTA bo‘sh bo‘lmagan kataklarni sanaydi. Asosiy tartib: A1 ga 10, A2 ga Salom, A3 ga 20 yozing."
+  },
+  {
+    "lesson_id": "CL-EXCEL-015",
+    "title": "Nisbiy havolalar",
+    "objective": "Nisbiy havolalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Nisbiy manzil formula nusxalanganda siljiydi.",
+      "Amalni bajarish tartibi: 1) A1 ga 10, A2 ga 20. 2) B1 ga =A1*2. 3) B2 ga torting.",
+      "Natijani tekshirish: B2 ga torting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nisbiy havolalar",
+        "meaning": "Nisbiy manzil formula nusxalanganda siljiydi"
+      },
+      {
+        "term": "A1 ga 10, A2 ga 20",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Nisbiy havolalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida nisbiy havolalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 10, A2 ga 20; B1 ga =A1*2; B2 ga torting."
+    ],
+    "code_examples": [
+      {
+        "code": "=A2*2",
+        "explanation": "Nisbiy manzil formula nusxalanganda siljiydi. A1 ga 10, A2 ga 20; B1 ga =A1*2; B2 ga torting",
+        "result": "40"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Nisbiy manzil formula nusxalanganda siljiydi. Asosiy tartib: A1 ga 10, A2 ga 20; B1 ga =A1*2; B2 ga torting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-016",
+    "title": "Absolyut havolalar",
+    "objective": "Absolyut havolalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Dollar belgisi manzilni mahkamlaydi.",
+      "Amalni bajarish tartibi: 1) A1 ga 100, B1 ga 0.1 yozing. 2) C1 ga formula kiriting.",
+      "Natijani tekshirish: C1 ga formula kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Absolyut havolalar",
+        "meaning": "Dollar belgisi manzilni mahkamlaydi"
+      },
+      {
+        "term": "A1 ga 100, B1 ga 0.1 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Absolyut havolalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida absolyut havolalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 100, B1 ga 0.1 yozing; C1 ga formula kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=A1*$B$1",
+        "explanation": "Dollar belgisi manzilni mahkamlaydi. A1 ga 100, B1 ga 0.1 yozing; C1 ga formula kiriting",
+        "result": "10"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Dollar belgisi manzilni mahkamlaydi. Asosiy tartib: A1 ga 100, B1 ga 0.1 yozing; C1 ga formula kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-017",
+    "title": "Foiz hisoblash",
+    "objective": "Foiz hisoblash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Foiz yuzdan bir ulushni ifodalaydi.",
+      "Amalni bajarish tartibi: 1) A1 ga 200 yozing. 2) B1 ga =A1*15% kiriting.",
+      "Natijani tekshirish: B1 ga =A1*15% kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Foiz hisoblash",
+        "meaning": "Foiz yuzdan bir ulushni ifodalaydi"
+      },
+      {
+        "term": "A1 ga 200 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Foiz hisoblash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida foiz hisoblash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 200 yozing; B1 ga =A1*15% kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=A1*15%",
+        "explanation": "Foiz yuzdan bir ulushni ifodalaydi. A1 ga 200 yozing; B1 ga =A1*15% kiriting",
+        "result": "30"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Foiz yuzdan bir ulushni ifodalaydi. Asosiy tartib: A1 ga 200 yozing; B1 ga =A1*15% kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-018",
+    "title": "IF funksiyasi",
+    "objective": "IF funksiyasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "IF shartga qarab ikki natijadan birini qaytaradi.",
+      "Amalni bajarish tartibi: 1) A1 ga 75 yozing. 2) B1 ga formula kiriting.",
+      "Natijani tekshirish: B1 ga formula kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "IF funksiyasi",
+        "meaning": "IF shartga qarab ikki natijadan birini qaytaradi"
+      },
+      {
+        "term": "A1 ga 75 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "IF funksiyasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida if funksiyasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1 ga 75 yozing; B1 ga formula kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=IF(A1>=60,\"O‘tdi\",\"O‘tmadi\")",
+        "explanation": "IF shartga qarab ikki natijadan birini qaytaradi. A1 ga 75 yozing; B1 ga formula kiriting",
+        "result": "O‘tdi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "IF shartga qarab ikki natijadan birini qaytaradi. Asosiy tartib: A1 ga 75 yozing; B1 ga formula kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-019",
+    "title": "SUMIF funksiyasi",
+    "objective": "SUMIF funksiyasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "SUMIF shartga mos sonlarni yig‘adi.",
+      "Amalni bajarish tartibi: 1) A1:A3 ga 10,20,30 yozing. 2) formula kiriting.",
+      "Natijani tekshirish: formula kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "SUMIF funksiyasi",
+        "meaning": "SUMIF shartga mos sonlarni yig‘adi"
+      },
+      {
+        "term": "A1:A3 ga 10,20,30 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "SUMIF funksiyasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sumif funksiyasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1:A3 ga 10,20,30 yozing; formula kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=SUMIF(A1:A3,\">15\")",
+        "explanation": "SUMIF shartga mos sonlarni yig‘adi. A1:A3 ga 10,20,30 yozing; formula kiriting",
+        "result": "50"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "SUMIF shartga mos sonlarni yig‘adi. Asosiy tartib: A1:A3 ga 10,20,30 yozing; formula kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-020",
+    "title": "COUNTIF funksiyasi",
+    "objective": "COUNTIF funksiyasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "COUNTIF shartga mos kataklarni sanaydi.",
+      "Amalni bajarish tartibi: 1) A1:A3 ga 10,20,30 yozing. 2) formula kiriting.",
+      "Natijani tekshirish: formula kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "COUNTIF funksiyasi",
+        "meaning": "COUNTIF shartga mos kataklarni sanaydi"
+      },
+      {
+        "term": "A1:A3 ga 10,20,30 yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "COUNTIF funksiyasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida countif funksiyasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: A1:A3 ga 10,20,30 yozing; formula kiriting."
+    ],
+    "code_examples": [
+      {
+        "code": "=COUNTIF(A1:A3,\">15\")",
+        "explanation": "COUNTIF shartga mos kataklarni sanaydi. A1:A3 ga 10,20,30 yozing; formula kiriting",
+        "result": "2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "COUNTIF shartga mos kataklarni sanaydi. Asosiy tartib: A1:A3 ga 10,20,30 yozing; formula kiriting."
+  },
+  {
+    "lesson_id": "CL-EXCEL-021",
+    "title": "ROUND funksiyasi",
+    "objective": "ROUND funksiyasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "ROUND sonni belgilangan kasr xonasigacha yaxlitlaydi.",
+      "Amalni bajarish tartibi: 1) Katakka formula yozing.",
+      "Natijani tekshirish: Katakka formula yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "ROUND funksiyasi",
+        "meaning": "ROUND sonni belgilangan kasr xonasigacha yaxlitlaydi"
+      },
+      {
+        "term": "Katakka formula yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "ROUND funksiyasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida round funksiyasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Katakka formula yozing."
+    ],
+    "code_examples": [
+      {
+        "code": "=ROUND(12.345,2)",
+        "explanation": "ROUND sonni belgilangan kasr xonasigacha yaxlitlaydi. Katakka formula yozing",
+        "result": "12.35"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "ROUND sonni belgilangan kasr xonasigacha yaxlitlaydi. Asosiy tartib: Katakka formula yozing."
+  },
+  {
+    "lesson_id": "CL-EXCEL-022",
+    "title": "Matn funksiyalari",
+    "objective": "Matn funksiyalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "LEN matndagi belgilar sonini hisoblaydi.",
+      "Amalni bajarish tartibi: 1) Katakka formula yozing.",
+      "Natijani tekshirish: Katakka formula yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matn funksiyalari",
+        "meaning": "LEN matndagi belgilar sonini hisoblaydi"
+      },
+      {
+        "term": "Katakka formula yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn funksiyalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matn funksiyalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Katakka formula yozing."
+    ],
+    "code_examples": [
+      {
+        "code": "=LEN(\"SAIKO\")",
+        "explanation": "LEN matndagi belgilar sonini hisoblaydi. Katakka formula yozing",
+        "result": "5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "LEN matndagi belgilar sonini hisoblaydi. Asosiy tartib: Katakka formula yozing."
+  },
+  {
+    "lesson_id": "CL-EXCEL-023",
+    "title": "Sana funksiyalari",
+    "objective": "Sana funksiyalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "DATE yil, oy va kundan sana hosil qiladi.",
+      "Amalni bajarish tartibi: 1) Katakka formula yozing. 2) Date formatini tanlang.",
+      "Natijani tekshirish: Date formatini tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sana funksiyalari",
+        "meaning": "DATE yil, oy va kundan sana hosil qiladi"
+      },
+      {
+        "term": "Katakka formula yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Sana funksiyalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sana funksiyalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Katakka formula yozing; Date formatini tanlang."
+    ],
+    "code_examples": [
+      {
+        "code": "=DATE(2026,12,15)",
+        "explanation": "DATE yil, oy va kundan sana hosil qiladi. Katakka formula yozing; Date formatini tanlang",
+        "result": "15.12.2026"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "DATE yil, oy va kundan sana hosil qiladi. Asosiy tartib: Katakka formula yozing; Date formatini tanlang."
+  },
+  {
+    "lesson_id": "CL-EXCEL-024",
+    "title": "Saralash",
+    "objective": "Saralash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Sort ma’lumotni belgilangan tartibga keltiradi.",
+      "Amalni bajarish tartibi: 1) Jadvalni tanlang. 2) Data > Sort. 3) ustunni tanlang.",
+      "Natijani tekshirish: ustunni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Saralash",
+        "meaning": "Sort ma’lumotni belgilangan tartibga keltiradi"
+      },
+      {
+        "term": "Jadvalni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Saralash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida saralash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Jadvalni tanlang; Data > Sort; ustunni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Sort ma’lumotni belgilangan tartibga keltiradi. Asosiy tartib: Jadvalni tanlang; Data > Sort; ustunni tanlang."
+  },
+  {
+    "lesson_id": "CL-EXCEL-025",
+    "title": "Filtrlash",
+    "objective": "Filtrlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Filter shartga mos qatorlarni ko‘rsatadi.",
+      "Amalni bajarish tartibi: 1) Sarlavhali jadvalni tanlang. 2) Ctrl+Shift+L. 3) filtr tanlang.",
+      "Natijani tekshirish: filtr tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Filtrlash",
+        "meaning": "Filter shartga mos qatorlarni ko‘rsatadi"
+      },
+      {
+        "term": "Sarlavhali jadvalni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Filtrlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida filtrlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Sarlavhali jadvalni tanlang; Ctrl+Shift+L; filtr tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Filter shartga mos qatorlarni ko‘rsatadi. Asosiy tartib: Sarlavhali jadvalni tanlang; Ctrl+Shift+L; filtr tanlang."
+  },
+  {
+    "lesson_id": "CL-EXCEL-026",
+    "title": "Shartli formatlash",
+    "objective": "Shartli formatlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Conditional Formatting qiymatga qarab ko‘rinishni o‘zgartiradi.",
+      "Amalni bajarish tartibi: 1) Home > Conditional Formatting > Highlight Cells Rules.",
+      "Natijani tekshirish: Home > Conditional Formatting > Highlight Cells Rules bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shartli formatlash",
+        "meaning": "Conditional Formatting qiymatga qarab ko‘rinishni o‘zgartiradi"
+      },
+      {
+        "term": "Home > Conditional Formatting > Highlight Cells Rules",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Shartli formatlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida shartli formatlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Home > Conditional Formatting > Highlight Cells Rules."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Conditional Formatting qiymatga qarab ko‘rinishni o‘zgartiradi. Asosiy tartib: Home > Conditional Formatting > Highlight Cells Rules."
+  },
+  {
+    "lesson_id": "CL-EXCEL-027",
+    "title": "Excel Table",
+    "objective": "Excel Table mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Table sarlavhali diapazonni boshqariladigan jadvalga aylantiradi.",
+      "Amalni bajarish tartibi: 1) Diapazonni tanlang. 2) Ctrl+T. 3) sarlavhani tasdiqlang.",
+      "Natijani tekshirish: sarlavhani tasdiqlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Excel Table",
+        "meaning": "Table sarlavhali diapazonni boshqariladigan jadvalga aylantiradi"
+      },
+      {
+        "term": "Diapazonni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Excel Table bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida excel table mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Diapazonni tanlang; Ctrl+T; sarlavhani tasdiqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Table sarlavhali diapazonni boshqariladigan jadvalga aylantiradi. Asosiy tartib: Diapazonni tanlang; Ctrl+T; sarlavhani tasdiqlang."
+  },
+  {
+    "lesson_id": "CL-EXCEL-028",
+    "title": "Diagrammalar",
+    "objective": "Diagrammalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Diagramma sonlarni vizual taqqoslaydi.",
+      "Amalni bajarish tartibi: 1) Nom va qiymatlarni tanlang. 2) Insert > Column Chart.",
+      "Natijani tekshirish: Insert > Column Chart bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Diagrammalar",
+        "meaning": "Diagramma sonlarni vizual taqqoslaydi"
+      },
+      {
+        "term": "Nom va qiymatlarni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Diagrammalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida diagrammalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Nom va qiymatlarni tanlang; Insert > Column Chart."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Diagramma sonlarni vizual taqqoslaydi. Asosiy tartib: Nom va qiymatlarni tanlang; Insert > Column Chart."
+  },
+  {
+    "lesson_id": "CL-EXCEL-029",
+    "title": "PivotTable",
+    "objective": "PivotTable mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "PivotTable katta jadvalni guruhlab umumlashtiradi.",
+      "Amalni bajarish tartibi: 1) Insert > PivotTable. 2) Rows ga toifa, Values ga summa qo‘ying.",
+      "Natijani tekshirish: Rows ga toifa, Values ga summa qo‘ying bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "PivotTable",
+        "meaning": "PivotTable katta jadvalni guruhlab umumlashtiradi"
+      },
+      {
+        "term": "Insert > PivotTable",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "PivotTable bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida pivottable mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > PivotTable; Rows ga toifa, Values ga summa qo‘ying."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "PivotTable katta jadvalni guruhlab umumlashtiradi. Asosiy tartib: Insert > PivotTable; Rows ga toifa, Values ga summa qo‘ying."
+  },
+  {
+    "lesson_id": "CL-EXCEL-030",
+    "title": "Chop etish va PDF",
+    "objective": "Chop etish va PDF mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Print sozlamalari jadvalning qog‘ozga sig‘ishini boshqaradi.",
+      "Amalni bajarish tartibi: 1) Page Layout > Orientation. 2) Ctrl+P. 3) masshtabni tekshiring.",
+      "Natijani tekshirish: masshtabni tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Chop etish va PDF",
+        "meaning": "Print sozlamalari jadvalning qog‘ozga sig‘ishini boshqaradi"
+      },
+      {
+        "term": "Page Layout > Orientation",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Chop etish va PDF bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida chop etish va pdf mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Page Layout > Orientation; Ctrl+P; masshtabni tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Print sozlamalari jadvalning qog‘ozga sig‘ishini boshqaradi. Asosiy tartib: Page Layout > Orientation; Ctrl+P; masshtabni tekshiring."
+  }
+]

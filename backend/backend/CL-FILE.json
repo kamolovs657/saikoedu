@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-FILE-001",
+    "title": "Fayl tushunchasi",
+    "objective": "Fayl tushunchasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Fayl nomlangan ma’lumot birligidir.",
+      "Amalni bajarish tartibi: 1) Win+E. 2) Documents papkasini oching. 3) faylni tanlang.",
+      "Natijani tekshirish: faylni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fayl tushunchasi",
+        "meaning": "Fayl nomlangan ma’lumot birligidir"
+      },
+      {
+        "term": "Win+E",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fayl tushunchasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fayl tushunchasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win+E; Documents papkasini oching; faylni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Fayl nomlangan ma’lumot birligidir. Asosiy tartib: Win+E; Documents papkasini oching; faylni tanlang."
+  },
+  {
+    "lesson_id": "CL-FILE-002",
+    "title": "Papka tushunchasi",
+    "objective": "Papka tushunchasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Papka fayllarni tartiblaydigan joydir.",
+      "Amalni bajarish tartibi: 1) File Explorer. 2) Ctrl+Shift+N. 3) nom kiriting.",
+      "Natijani tekshirish: nom kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Papka tushunchasi",
+        "meaning": "Papka fayllarni tartiblaydigan joydir"
+      },
+      {
+        "term": "File Explorer",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Papka tushunchasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida papka tushunchasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: File Explorer; Ctrl+Shift+N; nom kiriting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Papka fayllarni tartiblaydigan joydir. Asosiy tartib: File Explorer; Ctrl+Shift+N; nom kiriting."
+  },
+  {
+    "lesson_id": "CL-FILE-003",
+    "title": "Fayl kengaytmalari",
+    "objective": "Fayl kengaytmalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Kengaytma fayl formatini bildiradi.",
+      "Amalni bajarish tartibi: 1) View > Show > File name extensions. 2) .pdf va .docx ni farqlang.",
+      "Natijani tekshirish: .pdf va .docx ni farqlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fayl kengaytmalari",
+        "meaning": "Kengaytma fayl formatini bildiradi"
+      },
+      {
+        "term": "View > Show > File name extensions",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fayl kengaytmalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fayl kengaytmalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: View > Show > File name extensions; .pdf va .docx ni farqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Kengaytma fayl formatini bildiradi. Asosiy tartib: View > Show > File name extensions; .pdf va .docx ni farqlang."
+  },
+  {
+    "lesson_id": "CL-FILE-004",
+    "title": "Fayl yaratish",
+    "objective": "Fayl yaratish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Yangi fayl dastur orqali saqlanadi.",
+      "Amalni bajarish tartibi: 1) Notepad ni oching. 2) matn yozing. 3) Ctrl+S. 4) nom bering.",
+      "Natijani tekshirish: nom bering bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fayl yaratish",
+        "meaning": "Yangi fayl dastur orqali saqlanadi"
+      },
+      {
+        "term": "Notepad ni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fayl yaratish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fayl yaratish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Notepad ni oching; matn yozing; Ctrl+S; nom bering."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Yangi fayl dastur orqali saqlanadi. Asosiy tartib: Notepad ni oching; matn yozing; Ctrl+S; nom bering."
+  },
+  {
+    "lesson_id": "CL-FILE-005",
+    "title": "Nusxalash",
+    "objective": "Nusxalash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Nusxalash asl faylni saqlab ikkinchi nusxa yaratadi.",
+      "Amalni bajarish tartibi: 1) Faylni tanlang. 2) Ctrl+C. 3) boshqa papkada Ctrl+V.",
+      "Natijani tekshirish: boshqa papkada Ctrl+V bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nusxalash",
+        "meaning": "Nusxalash asl faylni saqlab ikkinchi nusxa yaratadi"
+      },
+      {
+        "term": "Faylni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Nusxalash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida nusxalash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Faylni tanlang; Ctrl+C; boshqa papkada Ctrl+V."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Nusxalash asl faylni saqlab ikkinchi nusxa yaratadi. Asosiy tartib: Faylni tanlang; Ctrl+C; boshqa papkada Ctrl+V."
+  },
+  {
+    "lesson_id": "CL-FILE-006",
+    "title": "Ko‘chirish",
+    "objective": "Ko‘chirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ko‘chirish fayl joylashuvini o‘zgartiradi.",
+      "Amalni bajarish tartibi: 1) Ctrl+X. 2) manzil papkasini oching. 3) Ctrl+V.",
+      "Natijani tekshirish: Ctrl+V bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ko‘chirish",
+        "meaning": "Ko‘chirish fayl joylashuvini o‘zgartiradi"
+      },
+      {
+        "term": "Ctrl+X",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ko‘chirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ko‘chirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+X; manzil papkasini oching; Ctrl+V."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ko‘chirish fayl joylashuvini o‘zgartiradi. Asosiy tartib: Ctrl+X; manzil papkasini oching; Ctrl+V."
+  },
+  {
+    "lesson_id": "CL-FILE-007",
+    "title": "Nom o‘zgartirish",
+    "objective": "Nom o‘zgartirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Nom faylni topishni osonlashtiradi.",
+      "Amalni bajarish tartibi: 1) Faylni tanlang. 2) F2. 3) yangi nom yozing. 4) Enter.",
+      "Natijani tekshirish: Enter bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nom o‘zgartirish",
+        "meaning": "Nom faylni topishni osonlashtiradi"
+      },
+      {
+        "term": "Faylni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Nom o‘zgartirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida nom o‘zgartirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Faylni tanlang; F2; yangi nom yozing; Enter."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Nom faylni topishni osonlashtiradi. Asosiy tartib: Faylni tanlang; F2; yangi nom yozing; Enter."
+  },
+  {
+    "lesson_id": "CL-FILE-008",
+    "title": "O‘chirish va tiklash",
+    "objective": "O‘chirish va tiklash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Recycle Bin mahalliy o‘chirilgan fayllarni vaqtincha saqlashi mumkin.",
+      "Amalni bajarish tartibi: 1) Delete. 2) Recycle Bin ni oching. 3) Restore.",
+      "Natijani tekshirish: Restore bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "O‘chirish va tiklash",
+        "meaning": "Recycle Bin mahalliy o‘chirilgan fayllarni vaqtincha saqlashi mumkin"
+      },
+      {
+        "term": "Delete",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "O‘chirish va tiklash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida o‘chirish va tiklash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Delete; Recycle Bin ni oching; Restore."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Recycle Bin mahalliy o‘chirilgan fayllarni vaqtincha saqlashi mumkin. Asosiy tartib: Delete; Recycle Bin ni oching; Restore."
+  },
+  {
+    "lesson_id": "CL-FILE-009",
+    "title": "Fayl qidirish",
+    "objective": "Fayl qidirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Qidiruv nom yoki tur bo‘yicha fayl topadi.",
+      "Amalni bajarish tartibi: 1) Win+E. 2) kerakli papkada qidiruv maydoniga nom yozing.",
+      "Natijani tekshirish: kerakli papkada qidiruv maydoniga nom yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fayl qidirish",
+        "meaning": "Qidiruv nom yoki tur bo‘yicha fayl topadi"
+      },
+      {
+        "term": "Win+E",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fayl qidirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fayl qidirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win+E; kerakli papkada qidiruv maydoniga nom yozing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Qidiruv nom yoki tur bo‘yicha fayl topadi. Asosiy tartib: Win+E; kerakli papkada qidiruv maydoniga nom yozing."
+  },
+  {
+    "lesson_id": "CL-FILE-010",
+    "title": "ZIP va zaxira nusxa",
+    "objective": "ZIP va zaxira nusxa mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "ZIP bir nechta faylni arxivga birlashtiradi.",
+      "Amalni bajarish tartibi: 1) Fayllarni tanlang. 2) o‘ng tugma. 3) Compress to ZIP file. 4) arxivni tekshiring.",
+      "Natijani tekshirish: arxivni tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "ZIP va zaxira nusxa",
+        "meaning": "ZIP bir nechta faylni arxivga birlashtiradi"
+      },
+      {
+        "term": "Fayllarni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "ZIP va zaxira nusxa bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida zip va zaxira nusxa mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Fayllarni tanlang; o‘ng tugma; Compress to ZIP file; arxivni tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "ZIP bir nechta faylni arxivga birlashtiradi. Asosiy tartib: Fayllarni tanlang; o‘ng tugma; Compress to ZIP file; arxivni tekshiring."
+  }
+]

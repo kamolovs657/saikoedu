@@ -1,0 +1,482 @@
+[
+  {
+    "lesson_id": "PY-FILE-001",
+    "title": "Fayllarni ochish va o‘qish",
+    "objective": "Fayllarni ochish va o‘qish mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "open funksiyasi fayl manzili va rejimini qabul qiladi. r rejimi mavjud faylni o‘qish uchun ochadi.",
+      "read butun matnni qaytaradi; katta fayllarda satrma-satr o‘qish xotirani tejaydi.",
+      "UTF-8 kodlash o‘zbekcha belgilarni to‘g‘ri saqlashga yordam beradi.",
+      "Fayl ishlatib bo‘lingach yopilishi kerak; with bloki buni avtomatik bajaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "open",
+        "meaning": "Fayl oqimini ochadi"
+      },
+      {
+        "term": "read",
+        "meaning": "Matnni o‘qiydi"
+      },
+      {
+        "term": "encoding",
+        "meaning": "Belgilar kodlash usuli"
+      }
+    ],
+    "examples": [
+      "Elektron kitob matnini yuklash",
+      "Saqlangan hisobotni ko‘rish"
+    ],
+    "code_examples": [
+      {
+        "code": "from pathlib import Path\nPath('a.txt').write_text('Salom', encoding='utf-8')\nwith open('a.txt', encoding='utf-8') as f:\n    print(f.read())",
+        "explanation": "1-namuna. read va readline farqi: birinchisi butun matnni, ikkinchisi bitta satrni oladi.",
+        "result": "Salom"
+      },
+      {
+        "code": "from pathlib import Path\nPath('a.txt').write_text('Bir\\nIkki', encoding='utf-8')\nwith open('a.txt', encoding='utf-8') as f:\n    print(f.readline().strip())",
+        "explanation": "2-namuna. read va readline farqi: birinchisi butun matnni, ikkinchisi bitta satrni oladi.",
+        "result": "Bir"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mavjud bo‘lmagan faylni ochish",
+        "solution": "Manzilni tekshiring yoki FileNotFoundError ni boshqaring."
+      }
+    ],
+    "summary": "Fayl ishlatib bo‘lingach yopilishi kerak; with bloki buni avtomatik bajaradi."
+  },
+  {
+    "lesson_id": "PY-FILE-002",
+    "title": "Faylga yozish va qo‘shish",
+    "objective": "Faylga yozish va qo‘shish mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "w rejimi mavjud mazmunni o‘chirib yangi matn yozadi.",
+      "a rejimi oldingi mazmunni saqlab oxiriga yozadi.",
+      "write avtomatik yangi satr qo‘shmaydi, buning uchun \\n ishlatiladi.",
+      "with bloki tugaganda buferdagi ma’lumot yozilib fayl yopiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "w",
+        "meaning": "Qayta yozish rejimi"
+      },
+      {
+        "term": "a",
+        "meaning": "Oxiriga qo‘shish rejimi"
+      },
+      {
+        "term": "write",
+        "meaning": "Matn yozish metodi"
+      }
+    ],
+    "examples": [
+      "Kundalik yozuvlarini saqlash",
+      "Savdo tarixiga yangi yozuv qo‘shish"
+    ],
+    "code_examples": [
+      {
+        "code": "with open('a.txt','w',encoding='utf-8') as f:\n    f.write('Hisobot')\nwith open('a.txt',encoding='utf-8') as f:\n    print(f.read())",
+        "explanation": "1-namuna. Birinchi kod yangi matn yozadi, ikkinchisi mavjud matnga qo‘shadi.",
+        "result": "Hisobot"
+      },
+      {
+        "code": "from pathlib import Path\nPath('a.txt').write_text('A',encoding='utf-8')\nwith open('a.txt','a',encoding='utf-8') as f:\n    f.write('B')\nprint(Path('a.txt').read_text(encoding='utf-8'))",
+        "explanation": "2-namuna. Birinchi kod yangi matn yozadi, ikkinchisi mavjud matnga qo‘shadi.",
+        "result": "AB"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "a o‘rniga w ishlatish",
+        "solution": "Oldingi yozuvlarni saqlash uchun a rejimini tanlang."
+      }
+    ],
+    "summary": "with bloki tugaganda buferdagi ma’lumot yozilib fayl yopiladi."
+  },
+  {
+    "lesson_id": "PY-FILE-003",
+    "title": "With va kontekst menejeri",
+    "objective": "With va kontekst menejeri mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "Kontekst menejeri resursning ochilishi va yopilishini boshqaradi.",
+      "with ichida xato yuz bersa ham fayl yopiladi.",
+      "as orqali ochilgan fayl obyektiga nom beriladi.",
+      "Blokdan tashqarida yopilgan fayl orqali o‘qish yoki yozish mumkin emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "with",
+        "meaning": "Resursni boshqaruvchi blok"
+      },
+      {
+        "term": "as",
+        "meaning": "Resursga nom beradi"
+      },
+      {
+        "term": "closed",
+        "meaning": "Fayl yopilganligini bildiradi"
+      }
+    ],
+    "examples": [
+      "Hisobot faylini xavfsiz yopish",
+      "Bir nechta fayldan ma’lumot ko‘chirish"
+    ],
+    "code_examples": [
+      {
+        "code": "with open('a.txt','w') as f:\n    f.write('A')\nprint(f.closed)",
+        "explanation": "1-namuna. with resursni avtomatik yopadi va keyin uni qayta ochish mumkin.",
+        "result": "True"
+      },
+      {
+        "code": "with open('a.txt','w') as f:\n    f.write('Python')\nwith open('a.txt') as f:\n    print(f.read())",
+        "explanation": "2-namuna. with resursni avtomatik yopadi va keyin uni qayta ochish mumkin.",
+        "result": "Python"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Yopilgan oqimdan foydalanish",
+        "solution": "Fayl amallarini with ichida bajaring."
+      }
+    ],
+    "summary": "Blokdan tashqarida yopilgan fayl orqali o‘qish yoki yozish mumkin emas."
+  },
+  {
+    "lesson_id": "PY-FILE-004",
+    "title": "Pathlib va papkalar",
+    "objective": "Pathlib va papkalar mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "Path turli operatsion tizimlarda manzillar bilan qulay ishlashni ta’minlaydi.",
+      "Slash operatori Path obyektiga yangi manzil qismini biriktiradi.",
+      "mkdir orqali papka yaratiladi, parents=True ota papkalarni ham yaratadi.",
+      "exists manzil mavjudligini tekshiradi, is_file esa fayl ekanini aniqlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Path",
+        "meaning": "Fayl manzili obyekti"
+      },
+      {
+        "term": "mkdir",
+        "meaning": "Papka yaratish"
+      },
+      {
+        "term": "exists",
+        "meaning": "Manzil mavjudligini tekshirish"
+      }
+    ],
+    "examples": [
+      "Kurs materiallari papkasini yaratish",
+      "Yuklangan fayl mavjudligini aniqlash"
+    ],
+    "code_examples": [
+      {
+        "code": "from pathlib import Path\np=Path('kurs')\np.mkdir(exist_ok=True)\nprint(p.is_dir())",
+        "explanation": "1-namuna. Path yordamida papka yaratish va manzil qismlarini olish ko‘rsatilgan.",
+        "result": "True"
+      },
+      {
+        "code": "from pathlib import Path\np=Path('kurs') / 'dars.txt'\nprint(p.name, p.suffix)",
+        "explanation": "2-namuna. Path yordamida papka yaratish va manzil qismlarini olish ko‘rsatilgan.",
+        "result": "dars.txt .txt"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Manzilni qo‘lda slash bilan yig‘ish",
+        "solution": "Path operatoridan foydalaning."
+      }
+    ],
+    "summary": "exists manzil mavjudligini tekshiradi, is_file esa fayl ekanini aniqlaydi."
+  },
+  {
+    "lesson_id": "PY-FILE-005",
+    "title": "JSON fayllar",
+    "objective": "JSON fayllar mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "JSON tizimlar o‘rtasida tuzilmali ma’lumot almashish formatidir.",
+      "Python lug‘ati JSON obyektiga, ro‘yxat esa massivga mos keladi.",
+      "dump va load fayl oqimlari bilan, dumps va loads matn bilan ishlaydi.",
+      "ensure_ascii=False milliy belgilarni o‘qiladigan ko‘rinishda saqlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "json",
+        "meaning": "JSON bilan ishlash moduli"
+      },
+      {
+        "term": "dump",
+        "meaning": "Obyektni faylga yozadi"
+      },
+      {
+        "term": "load",
+        "meaning": "Fayldan obyektni o‘qiydi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU darslarini saqlash",
+      "Ilova sozlamalarini yuklash"
+    ],
+    "code_examples": [
+      {
+        "code": "import json\nwith open('a.json','w',encoding='utf-8') as f:\n    json.dump({'ism':'Ali'},f,ensure_ascii=False)\nwith open('a.json',encoding='utf-8') as f:\n    print(json.load(f)['ism'])",
+        "explanation": "1-namuna. JSON fayldan va matndan Python obyektiga aylantiriladi.",
+        "result": "Ali"
+      },
+      {
+        "code": "import json\nprint(json.loads('[10,20]')[1])",
+        "explanation": "2-namuna. JSON fayldan va matndan Python obyektiga aylantiriladi.",
+        "result": "20"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JSON ichida bitta tirnoq ishlatish",
+        "solution": "JSON matnida qo‘shtirnoq ishlating yoki json.dump dan foydalaning."
+      }
+    ],
+    "summary": "ensure_ascii=False milliy belgilarni o‘qiladigan ko‘rinishda saqlaydi."
+  },
+  {
+    "lesson_id": "PY-FILE-006",
+    "title": "CSV fayllar",
+    "objective": "CSV fayllar mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "CSV jadval ma’lumotlarini ajratkich yordamida saqlaydi.",
+      "csv.writer qiymatlarni to‘g‘ri qo‘shtirnoqlashni avtomatik bajaradi.",
+      "DictReader birinchi satrdagi ustun nomlarini lug‘at kalitlari sifatida ishlatadi.",
+      "Faylni newline=\"\" bilan ochish ortiqcha satrlar paydo bo‘lishining oldini oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "csv",
+        "meaning": "Jadval fayllari moduli"
+      },
+      {
+        "term": "writer",
+        "meaning": "Satr yozuvchi obyekt"
+      },
+      {
+        "term": "DictReader",
+        "meaning": "Satrlarni lug‘atga aylantiradi"
+      }
+    ],
+    "examples": [
+      "Talabalar ro‘yxatini eksport qilish",
+      "Savdo jadvalini import qilish"
+    ],
+    "code_examples": [
+      {
+        "code": "import csv\nwith open('a.csv','w',newline='') as f:\n    csv.writer(f).writerows([['ism'],['Ali']])\nwith open('a.csv',newline='') as f:\n    print(next(csv.DictReader(f))['ism'])",
+        "explanation": "1-namuna. CSV satrlari lug‘at yoki ro‘yxat ko‘rinishida o‘qiladi.",
+        "result": "Ali"
+      },
+      {
+        "code": "import csv, io\nf=io.StringIO('a,b\\n1,2\\n')\nprint(list(csv.reader(f))[1])",
+        "explanation": "2-namuna. CSV satrlari lug‘at yoki ro‘yxat ko‘rinishida o‘qiladi.",
+        "result": "['1', '2']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CSV satrini split bilan ajratish",
+        "solution": "Qo‘shtirnoqli qiymatlar uchun csv modulini ishlating."
+      }
+    ],
+    "summary": "Faylni newline=\"\" bilan ochish ortiqcha satrlar paydo bo‘lishining oldini oladi."
+  },
+  {
+    "lesson_id": "PY-FILE-007",
+    "title": "Xatolar va istisnolar",
+    "objective": "Xatolar va istisnolar mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "Sintaksis xatosi kod tahlil qilinayotganda aniqlanadi.",
+      "Istisno dastur bajarilishi vaqtida yuz berishi mumkin.",
+      "Traceback xato turi va qaysi satrda yuz berganini ko‘rsatadi.",
+      "Xato sababini aniqlash uchun xabar va tegishli qiymatlarni tekshirish zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "SyntaxError",
+        "meaning": "Sintaksis xatosi"
+      },
+      {
+        "term": "ValueError",
+        "meaning": "Noto‘g‘ri qiymat"
+      },
+      {
+        "term": "TypeError",
+        "meaning": "Mos kelmaydigan tur"
+      }
+    ],
+    "examples": [
+      "Raqam o‘rniga matn kiritish",
+      "Nolga bo‘lish holati"
+    ],
+    "code_examples": [
+      {
+        "code": "try:\n    int('abc')\nexcept ValueError as e:\n    print(type(e).__name__)",
+        "explanation": "1-namuna. Kod ikki turdagi bajarilish xatosini aniqlaydi.",
+        "result": "ValueError"
+      },
+      {
+        "code": "try:\n    5/0\nexcept ZeroDivisionError as e:\n    print(type(e).__name__)",
+        "explanation": "2-namuna. Kod ikki turdagi bajarilish xatosini aniqlaydi.",
+        "result": "ZeroDivisionError"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha xatolarni sintaksis xatosi deb hisoblash",
+        "solution": "Istisno turini traceback orqali aniqlang."
+      }
+    ],
+    "summary": "Xato sababini aniqlash uchun xabar va tegishli qiymatlarni tekshirish zarur."
+  },
+  {
+    "lesson_id": "PY-FILE-008",
+    "title": "Try va except",
+    "objective": "Try va except mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "try blokiga istisno yuz berishi mumkin bo‘lgan kod joylanadi.",
+      "except mos turdagi istisnoni ushlab muqobil amal bajaradi.",
+      "Bir nechta except bloklari turli xatolarga turlicha javob berishi mumkin.",
+      "Aniq istisno turini ushlash dasturdagi boshqa nuqsonlarni yashirmaslikka yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "try",
+        "meaning": "Xavfli amal bloki"
+      },
+      {
+        "term": "except",
+        "meaning": "Istisnoni boshqaradi"
+      },
+      {
+        "term": "Exception",
+        "meaning": "Ko‘p odatiy istisnolar bazaviy klassi"
+      }
+    ],
+    "examples": [
+      "Noto‘g‘ri yosh kiritilishi",
+      "Topilmagan hujjat haqida xabar"
+    ],
+    "code_examples": [
+      {
+        "code": "try:\n    print(int('Ali'))\nexcept ValueError:\n    print('Raqam kerak')",
+        "explanation": "1-namuna. Istisnolar boshqarilib foydalanuvchiga tushunarli xabar beriladi.",
+        "result": "Raqam kerak"
+      },
+      {
+        "code": "try:\n    open('missing.txt')\nexcept FileNotFoundError:\n    print('Fayl topilmadi')",
+        "explanation": "2-namuna. Istisnolar boshqarilib foydalanuvchiga tushunarli xabar beriladi.",
+        "result": "Fayl topilmadi"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh except ishlatish",
+        "solution": "Kutilayotgan istisno turini aniq yozing."
+      }
+    ],
+    "summary": "Aniq istisno turini ushlash dasturdagi boshqa nuqsonlarni yashirmaslikka yordam beradi."
+  },
+  {
+    "lesson_id": "PY-FILE-009",
+    "title": "Else va finally",
+    "objective": "Else va finally mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "try muvaffaqiyatli yakunlansa else bloki ishlaydi.",
+      "finally odatiy yakunlanish va istisno holatlarida ham bajariladi.",
+      "else yordamida xavfli amal va keyingi muvaffaqiyat amallarini ajratish mumkin.",
+      "finally resurslarni bo‘shatish uchun foydali, fayllarda esa with ko‘pincha qulayroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "else",
+        "meaning": "Xato bo‘lmasa ishlaydi"
+      },
+      {
+        "term": "finally",
+        "meaning": "Yakuniy blok"
+      },
+      {
+        "term": "cleanup",
+        "meaning": "Resurslarni bo‘shatish"
+      }
+    ],
+    "examples": [
+      "Hisoblash muvaffaqiyatini bildirish",
+      "Ulanishni yakunda yopish"
+    ],
+    "code_examples": [
+      {
+        "code": "try:\n    n=int('12')\nexcept ValueError:\n    print('Xato')\nelse:\n    print(n)",
+        "explanation": "1-namuna. else muvaffaqiyatda, finally esa xato bo‘lganda ham bajariladi.",
+        "result": "12"
+      },
+      {
+        "code": "try:\n    print(1/0)\nexcept ZeroDivisionError:\n    print('Xato')\nfinally:\n    print('Yakun')",
+        "explanation": "2-namuna. else muvaffaqiyatda, finally esa xato bo‘lganda ham bajariladi.",
+        "result": "Xato\nYakun"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "finally ichida return ishlatish",
+        "solution": "Istisnoni yashirmaslik uchun return ni boshqa blokka joylang."
+      }
+    ],
+    "summary": "finally resurslarni bo‘shatish uchun foydali, fayllarda esa with ko‘pincha qulayroq."
+  },
+  {
+    "lesson_id": "PY-FILE-010",
+    "title": "Raise va maxsus istisnolar",
+    "objective": "Raise va maxsus istisnolar mavzusidagi asosiy amallarni tushunish va Python kodida qo‘llash.",
+    "theory": [
+      "raise dastur qoidasi buzilganda istisno chiqarishga imkon beradi.",
+      "ValueError mos turdagi, ammo yaroqsiz qiymat uchun ishlatiladi.",
+      "Maxsus istisno Exception klassidan voris olinib yaratiladi.",
+      "Istisno xabari muammoni tushuntirishi kerak, maxfiy ma’lumotlarni oshkor qilmasligi lozim."
+    ],
+    "key_concepts": [
+      {
+        "term": "raise",
+        "meaning": "Istisno chiqaradi"
+      },
+      {
+        "term": "ValueError",
+        "meaning": "Qiymatga oid istisno"
+      },
+      {
+        "term": "Custom exception",
+        "meaning": "Maxsus istisno klassi"
+      }
+    ],
+    "examples": [
+      "Manfiy narxni rad etish",
+      "Yetarli bo‘lmagan balansni aniqlash"
+    ],
+    "code_examples": [
+      {
+        "code": "def narx(n):\n    if n<0:\n        raise ValueError('Manfiy narx')\n    return n\ntry:\n    narx(-1)\nexcept ValueError as e:\n    print(e)",
+        "explanation": "1-namuna. Birinchi kod qiymatni tekshiradi, ikkinchisi maxsus istisno yaratadi.",
+        "result": "Manfiy narx"
+      },
+      {
+        "code": "class BalansXatosi(Exception):\n    pass\ntry:\n    raise BalansXatosi('Balans yetarli emas')\nexcept BalansXatosi as e:\n    print(e)",
+        "explanation": "2-namuna. Birinchi kod qiymatni tekshiradi, ikkinchisi maxsus istisno yaratadi.",
+        "result": "Balans yetarli emas"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "raise bilan oddiy matn chiqarish",
+        "solution": "Exception obyektidan foydalaning."
+      }
+    ],
+    "summary": "Istisno xabari muammoni tushuntirishi kerak, maxfiy ma’lumotlarni oshkor qilmasligi lozim."
+  }
+]

@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "GD-COMP-001",
+    "title": "Kompozitsiya asoslari",
+    "objective": "Elementlarni yagona vizual tizimga birlashtirish.",
+    "theory": [
+      "Avval xabarning asosiy maqsadini aniqlang. Masalan, reklamada mahsulotni tanitish va xaridga undash bir xil darajadagi vazifa emas.",
+      "Elementlarni o‘lcham, rang va joylashuv orqali bog‘lang. Katta yoki to‘yingan shakl odatda ko‘proq e’tibor tortadi.",
+      "Eskizda asosiy obyektni joylashtirib, keyin sarlavha va yordamchi axborotni qo‘shing. Har bir elementning vazifasi bo‘lishi kerak.",
+      "Dizaynni kichraytirib ko‘ring: asosiy xabar hali ham ajralib turishi kerak. Keraksiz bezaklarni olib tashlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kompozitsiya",
+        "meaning": "elementlarning maqsadli joylashuvi"
+      },
+      {
+        "term": "Fokus",
+        "meaning": "birinchi e’tibor tushadigan nuqta"
+      },
+      {
+        "term": "Vizual og‘irlik",
+        "meaning": "elementning e’tiborni tortish kuchi"
+      }
+    ],
+    "examples": [
+      "Kafe afishasida ichimlik rasmi markaziy obyekt, narx esa ikkinchi darajali axborot bo‘ladi.",
+      "Kitob muqovasida nom va muallif ismi turli o‘lchamda joylashtiriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma elementni bir xil kattalikda qilish",
+        "solution": "asosiy xabarni kattalashtirib, yordamchi matnni kichraytiring."
+      },
+      {
+        "mistake": "Bezaklarni haddan tashqari ko‘paytirish",
+        "solution": "maqsadga xizmat qilmaydigan elementlarni olib tashlang."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — elementlarni yagona vizual tizimga birlashtirish. Dizaynni kichraytirib ko‘ring: asosiy xabar hali ham ajralib turishi kerak. Keraksiz bezaklarni olib tashlang."
+  },
+  {
+    "lesson_id": "GD-COMP-002",
+    "title": "Vizual muvozanat",
+    "objective": "Simmetrik va asimmetrik muvozanat yaratish.",
+    "theory": [
+      "Simmetrik kompozitsiyada markaziy o‘q atrofida elementlar uyg‘un joylashadi; bu rasmiylik va barqarorlik taassurotini beradi.",
+      "Asimmetrik muvozanatda katta och rangli obyektni kichik to‘q rangli obyekt bilan muvozanatlash mumkin. Og‘irlik faqat maydonga bog‘liq emas.",
+      "Maketingizni ikki qismga tasavvuran ajrating va har tomondagi rang, o‘lcham hamda zichlikni baholang. Obyektlarni asta siljitib tekshiring.",
+      "Bo‘sh maydon ham muvozanatga ta’sir qiladi. Dizaynni akslantirib ko‘rish ortiqcha og‘irlikni aniqlashga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Simmetriya",
+        "meaning": "o‘qning ikki tomonida o‘xshash joylashuv"
+      },
+      {
+        "term": "Asimmetriya",
+        "meaning": "turli elementlar orqali muvozanat"
+      },
+      {
+        "term": "Vizual massa",
+        "meaning": "shaklning seziladigan og‘irligi"
+      }
+    ],
+    "examples": [
+      "Diplomda markaziy simmetriya rasmiy ko‘rinish beradi.",
+      "Jurnal muqovasida katta suratni qarama-qarshi tomondagi matn bloki muvozanatlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Muvozanatni faqat simmetriya deb bilish",
+        "solution": "rang va o‘lcham orqali asimmetrik yechimni sinang."
+      },
+      {
+        "mistake": "Bir chetda barcha to‘q obyektlarni yig‘ish",
+        "solution": "vizual massani qayta taqsimlang."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — simmetrik va asimmetrik muvozanat yaratish. Bo‘sh maydon ham muvozanatga ta’sir qiladi. Dizaynni akslantirib ko‘rish ortiqcha og‘irlikni aniqlashga yordam beradi."
+  },
+  {
+    "lesson_id": "GD-COMP-003",
+    "title": "Vizual iyerarxiya",
+    "objective": "Axborotni muhimlik bo‘yicha tartiblash.",
+    "theory": [
+      "Kontentni asosiy, ikkilamchi va yordamchi darajalarga ajrating. Har bir darajaga aniq tipografik uslub belgilang.",
+      "O‘lcham, kontrast va bo‘shliq yordamida sarlavhani ajrating. Faqat rangga tayanish ayrim foydalanuvchilar uchun muammo tug‘diradi.",
+      "Avval sarlavha, keyin izoh, so‘ng harakat tugmasini joylashtiring. Ko‘zning tabiiy harakatiga mos o‘qish tartibini saqlang.",
+      "Maketni bir necha soniya ko‘rsatib, tomoshabin nimani birinchi eslaganini tekshiring. Natija maqsadga mos kelmasa urg‘ularni o‘zgartiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Iyerarxiya",
+        "meaning": "axborotning muhimlik darajalari"
+      },
+      {
+        "term": "Dominanta",
+        "meaning": "eng kuchli vizual element"
+      },
+      {
+        "term": "Urg‘u",
+        "meaning": "e’tiborni ma’lum qismga yo‘naltirish"
+      }
+    ],
+    "examples": [
+      "Konsert afishasida ijrochi nomi, sana va manzil ketma-ket o‘qiladi.",
+      "Internet do‘konida mahsulot nomi, narx va xarid tugmasi ajralib turadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha matnni qalin qilish",
+        "solution": "faqat muhim darajaga kuchli urg‘u bering."
+      },
+      {
+        "mistake": "Harakat tugmasini yashirish",
+        "solution": "uning kontrasti va atrofidagi bo‘shliqni oshiring."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — axborotni muhimlik bo‘yicha tartiblash. Maketni bir necha soniya ko‘rsatib, tomoshabin nimani birinchi eslaganini tekshiring. Natija maqsadga mos kelmasa urg‘ularni o‘zgartiring."
+  },
+  {
+    "lesson_id": "GD-COMP-004",
+    "title": "Tekislash va vizual to‘r",
+    "objective": "Elementlarni izchil o‘qlar bo‘yicha joylashtirish.",
+    "theory": [
+      "To‘r maketdagi elementlarning umumiy chegaralarini belgilaydi. U tartib yaratadi, ammo ijodiy yechimni cheklashi shart emas.",
+      "Sahifa chetlarida margin, ustunlar orasida gutter belgilang. Ularning qiymatini format va kontentga qarab tanlang.",
+      "Avval ustunlarni yarating, so‘ng matn va tasvir chetlarini shu o‘qlarga tekislang. Figma dasturida frame uchun Layout grid yoki Layout guide sozlamalaridan foydalanish mumkin.",
+      "Optik tekislashda dumaloq shakl yoki notekis harf geometrik chegaradan biroz chiqishi mumkin. Buni ko‘z bilan baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grid",
+        "meaning": "joylashuvni boshqaruvchi to‘r"
+      },
+      {
+        "term": "Ustun",
+        "meaning": "to‘rning vertikal bo‘lagi"
+      },
+      {
+        "term": "Gutter",
+        "meaning": "ustunlar orasidagi masofa"
+      }
+    ],
+    "examples": [
+      "Katalogda mahsulot kartalari bir xil ustunlarga joylashadi.",
+      "Yangiliklar sahifasida sarlavha va maqola matni umumiy chap o‘qqa tekislanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tasodifiy chekinishlar",
+        "solution": "umumiy masofa tizimini belgilang."
+      },
+      {
+        "mistake": "Har bir obyektni markazlash",
+        "solution": "kontentga mos yagona tekislash o‘qini tanlang."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — elementlarni izchil o‘qlar bo‘yicha joylashtirish. Optik tekislashda dumaloq shakl yoki notekis harf geometrik chegaradan biroz chiqishi mumkin. Buni ko‘z bilan baholang."
+  },
+  {
+    "lesson_id": "GD-COMP-005",
+    "title": "Bo‘sh maydon va yaqinlik",
+    "objective": "Axborot guruhlarini masofalar yordamida ajratish.",
+    "theory": [
+      "Bo‘sh maydon kontentni ajratib, o‘qishni yengillashtiradi. U oq rangda bo‘lishi shart emas.",
+      "Bir-biriga tegishli elementlar orasidagi masofa boshqa guruhlar orasidagi masofadan kichik bo‘lsin. Bu Gestalt yaqinlik tamoyiliga mos keladi.",
+      "Masalan, 8 birlik ichki va 24 birlik guruhlararo masofadan boshlang. Formatga qarab qiymatlarni moslashtiring.",
+      "Matn bloklarini tekshirib, sarlavha o‘z paragrafidan uzoqlashmaganiga ishonch hosil qiling. Chegaralarni faqat zarur bo‘lsa qo‘shing."
+    ],
+    "key_concepts": [
+      {
+        "term": "Negativ maydon",
+        "meaning": "obyektlar atrofidagi bo‘sh joy"
+      },
+      {
+        "term": "Yaqinlik",
+        "meaning": "yaqin obyektlarni bir guruh deb qabul qilish"
+      },
+      {
+        "term": "Padding",
+        "meaning": "elementning ichki chekinishi"
+      }
+    ],
+    "examples": [
+      "Vizitkada telefon va elektron pochta bir guruhga yig‘iladi.",
+      "Mobil ilovada mahsulot nomi narxga yaqin, boshqa mahsulotdan uzoq joylashadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh joyni bezak bilan to‘ldirish",
+        "solution": "kontentga nafas olish uchun joy qoldiring."
+      },
+      {
+        "mistake": "Bir xil masofa ishlatish",
+        "solution": "guruh ichidagi va guruhlararo masofani farqlang."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — axborot guruhlarini masofalar yordamida ajratish. Matn bloklarini tekshirib, sarlavha o‘z paragrafidan uzoqlashmaganiga ishonch hosil qiling. Chegaralarni faqat zarur bo‘lsa qo‘shing."
+  },
+  {
+    "lesson_id": "GD-COMP-006",
+    "title": "Kontrast va urg‘u",
+    "objective": "Farqlar orqali e’tibor va o‘qilishni boshqarish.",
+    "theory": [
+      "Kontrast rang, o‘lcham, shakl, yo‘nalish va tekstura orqali hosil qilinadi. Farq aniq vazifaga xizmat qilishi kerak.",
+      "Matn va fonning yorug‘lik kontrastini tekshiring. Raqamli interfeysda WCAG AA odatiy matn uchun kamida 4,5:1 nisbatni talab qiladi.",
+      "Asosiy harakat uchun bitta kuchli aksent tanlang, ikkilamchi harakatlarga sokinroq uslub bering.",
+      "Maketni kulrang ko‘rinishda tekshirib, rangsiz holatda ham asosiy element ajralishini baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kontrast",
+        "meaning": "elementlar orasidagi sezilarli farq"
+      },
+      {
+        "term": "Ton",
+        "meaning": "rangning och yoki to‘qlik darajasi"
+      },
+      {
+        "term": "Aksent",
+        "meaning": "asosiy urg‘u beruvchi element"
+      }
+    ],
+    "examples": [
+      "Oq fondagi to‘q matn o‘qilishni yaxshilaydi.",
+      "Minimalistik afishadagi bitta katta qizil doira asosiy urg‘u vazifasini bajaradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Och kulrang matnni oq fonda ishlatish",
+        "solution": "matnni to‘qlashtirib nisbatni tekshiring."
+      },
+      {
+        "mistake": "Ko‘p aksent rang ishlatish",
+        "solution": "asosiy urg‘ular sonini kamaytiring."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — farqlar orqali e’tibor va o‘qilishni boshqarish. Maketni kulrang ko‘rinishda tekshirib, rangsiz holatda ham asosiy element ajralishini baholang."
+  },
+  {
+    "lesson_id": "GD-COMP-007",
+    "title": "Ritm va takrorlanish",
+    "objective": "Takroriy elementlar orqali yaxlitlik yaratish.",
+    "theory": [
+      "Takrorlanish dizayn qismlarini bir tizimga bog‘laydi. Rang, shakl va tipografik uslubni izchil qo‘llang.",
+      "Muntazam ritm bir xil intervaldan, progressiv ritm esa o‘lcham yoki masofaning bosqichli o‘zgarishidan hosil bo‘ladi.",
+      "Takrorlanadigan kartalar uchun bir xil o‘lcham va ichki chekinish belgilang. Muhim kartaga maqsadli farq kiriting.",
+      "Ritmni buzish kuchli urg‘u yaratadi, lekin tez-tez buzilish tizimni yo‘qqa chiqaradi. Maketni umumiy ko‘rinishda baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ritm",
+        "meaning": "elementlarning tartibli takrorlanishi"
+      },
+      {
+        "term": "Pattern",
+        "meaning": "takrorlanuvchi naqsh"
+      },
+      {
+        "term": "Variatsiya",
+        "meaning": "takror ichidagi maqsadli o‘zgarish"
+      }
+    ],
+    "examples": [
+      "Brend qadoqlarida bir xil geometrik naqsh ishlatiladi.",
+      "Slaydlar to‘plamida sarlavha va sahifa raqami doim bir joyda turadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har sahifada yangi uslub tanlash",
+        "solution": "umumiy komponentlar tizimini yarating."
+      },
+      {
+        "mistake": "Haddan tashqari monotonlik",
+        "solution": "bir muhim elementga nazoratli variatsiya kiriting."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — takroriy elementlar orqali yaxlitlik yaratish. Ritmni buzish kuchli urg‘u yaratadi, lekin tez-tez buzilish tizimni yo‘qqa chiqaradi. Maketni umumiy ko‘rinishda baholang."
+  },
+  {
+    "lesson_id": "GD-COMP-008",
+    "title": "Proporsiya va masshtab",
+    "objective": "Elementlarning o‘lcham nisbatlarini boshqarish.",
+    "theory": [
+      "Proporsiya elementlar orasidagi munosabatni ifodalaydi. Kattaroq obyekt odatda ustunlikni bildiradi, lekin rang ham ta’sir qiladi.",
+      "Matn uchun izchil o‘lchamlar tizimini tanlang, masalan 16, 24 va 36 piksel. O‘qilish talabiga qarab moslashtiring.",
+      "Uchdan bir qoidasi maketni uchta teng qismga bo‘lib, muhim obyektlarni kesishuvlar yaqiniga joylashtirishni taklif qiladi.",
+      "Oltin nisbat majburiy qoida emas. Maketni haqiqiy ekran yoki bosma o‘lchamda tekshirish matematik nisbatdan muhimroq bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Proporsiya",
+        "meaning": "qismlar o‘lchamlarining o‘zaro nisbati"
+      },
+      {
+        "term": "Masshtab",
+        "meaning": "obyektning boshqa obyektga nisbatan kattaligi"
+      },
+      {
+        "term": "Oltin nisbat",
+        "meaning": "taxminan 1,618 ga teng matematik nisbat"
+      }
+    ],
+    "examples": [
+      "Mahsulot reklamasida katta surat va kichik tavsif qo‘llanadi.",
+      "Fotografik muqovada inson yuzi uchdan bir chiziq yaqinida joylashadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tasvirni nomutanosib cho‘zish",
+        "solution": "asl tomonlar nisbatini saqlang."
+      },
+      {
+        "mistake": "Nisbat formulasini majburan qo‘llash",
+        "solution": "kontent va o‘qilish talablarini ustun qo‘ying."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — elementlarning o‘lcham nisbatlarini boshqarish. Oltin nisbat majburiy qoida emas. Maketni haqiqiy ekran yoki bosma o‘lchamda tekshirish matematik nisbatdan muhimroq bo‘lishi mumkin."
+  },
+  {
+    "lesson_id": "GD-COMP-009",
+    "title": "Gestalt tamoyillari",
+    "objective": "Insonning vizual guruhlash xususiyatlaridan foydalanish.",
+    "theory": [
+      "Gestalt tamoyillari inson alohida qismlarni qanday qilib yaxlit shakl sifatida qabul qilishini tushuntiradi.",
+      "O‘xshash rang va shakl elementlarning bir vazifaga ega ekanini bildirishi mumkin. Interfeysda buni izchil ishlating.",
+      "Yopiqlik logotipda to‘liq chizilmagan shaklni anglashga yordam beradi. Biroq belgi haddan tashqari mavhum bo‘lmasin.",
+      "Davomiylik chiziqlar va obyektlar yo‘nalishi orqali ko‘zni yetaklaydi. Shakl va fon munosabatini ham tekshirib, noaniq chegaralarni bartaraf eting."
+    ],
+    "key_concepts": [
+      {
+        "term": "O‘xshashlik",
+        "meaning": "o‘xshash obyektlarni bir guruh deb qabul qilish"
+      },
+      {
+        "term": "Yopiqlik",
+        "meaning": "yetishmayotgan shakl qismlarini ongda to‘ldirish"
+      },
+      {
+        "term": "Davomiylik",
+        "meaning": "ko‘zning uzluksiz yo‘nalishni kuzatishi"
+      }
+    ],
+    "examples": [
+      "Transport xaritasida bir yo‘nalishdagi bekatlar uzluksiz chiziq bilan bog‘lanadi.",
+      "Logotipda uzilgan kontur orqali harf shakli anglashiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bir xil vazifadagi tugmalarni turlicha bezash",
+        "solution": "ularning vizual belgilarini birxillashtiring."
+      },
+      {
+        "mistake": "Haddan tashqari mavhum belgi yaratish",
+        "solution": "tanib olishni foydalanuvchilar bilan tekshiring."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — insonning vizual guruhlash xususiyatlaridan foydalanish. Davomiylik chiziqlar va obyektlar yo‘nalishi orqali ko‘zni yetaklaydi. Shakl va fon munosabatini ham tekshirib, noaniq chegaralarni bartaraf eting."
+  },
+  {
+    "lesson_id": "GD-COMP-010",
+    "title": "Professional kompozitsiyani tahlil qilish",
+    "objective": "Maketni tizimli baholash va takomillashtirish.",
+    "theory": [
+      "Tahlilni auditoriya, format va asosiy xabarni aniqlashdan boshlang. Kompozitsiya samarasi shu maqsadlar bilan baholanadi.",
+      "Bir necha kichik eskizda fokus, to‘r va muvozanat variantlarini solishtiring. Rangdan oldin joylashuvni hal qilish foydali.",
+      "Tanlangan maketda iyerarxiya, tekislash, kontrast va bo‘sh maydonni alohida tekshiring. Mobil va bosma formatlarda turli ko‘rinishlarni sinang.",
+      "Fikr-mulohazani aniq mezonlarga bog‘lang: nimani topish qiyin, qaysi xabar noto‘g‘ri tushunildi? O‘zgarishdan keyin qayta tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vizual audit",
+        "meaning": "maketni mezonlar asosida tekshirish"
+      },
+      {
+        "term": "Eskiz",
+        "meaning": "dastlabki soddalashtirilgan maket"
+      },
+      {
+        "term": "Iteratsiya",
+        "meaning": "yechimni qayta ishlab yaxshilash"
+      }
+    ],
+    "examples": [
+      "Tadbir afishasida sana kichik ko‘rinsa, uning darajasi va kontrasti oshiriladi.",
+      "Mobil sahifada uzun sarlavha tugmani siqib chiqarsa, ustun va matn o‘lchami qayta sozlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat shaxsiy didga tayanish",
+        "solution": "auditoriya va vazifa bo‘yicha mezon belgilang."
+      },
+      {
+        "mistake": "Bir vaqtning o‘zida hamma narsani o‘zgartirish",
+        "solution": "muammolarni navbat bilan tuzatib natijani solishtiring."
+      }
+    ],
+    "summary": "Ushbu darsning asosiy natijasi — maketni tizimli baholash va takomillashtirish. Fikr-mulohazani aniq mezonlarga bog‘lang: nimani topish qiyin, qaysi xabar noto‘g‘ri tushunildi? O‘zgarishdan keyin qayta tekshiring."
+  }
+]

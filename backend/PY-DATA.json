@@ -1,0 +1,962 @@
+[
+  {
+    "lesson_id": "PY-DATA-001",
+    "title": "List — ro‘yxatlar",
+    "objective": "List — ro‘yxatlar mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "List tartiblangan va o‘zgaruvchan to‘plam bo‘lib, kvadrat qavslar bilan yaratiladi.",
+      "Ro‘yxatda turli tipdagi qiymatlar va takroriy elementlar saqlanishi mumkin.",
+      "list() funksiyasi iterable obyektni ro‘yxatga aylantiradi; bo‘sh ro‘yxat [] bilan ifodalanadi.",
+      "Elementlar tartibi saqlanadi, shuning uchun ro‘yxat ketma-ket ma’lumotlarni boshqarishga mos."
+    ],
+    "key_concepts": [
+      {
+        "term": "List",
+        "meaning": "O‘zgaruvchan ketma-ketlik"
+      },
+      {
+        "term": "Element",
+        "meaning": "To‘plamdagi qiymat"
+      },
+      {
+        "term": "Iterable",
+        "meaning": "Navbat bilan o‘qiladigan obyekt"
+      }
+    ],
+    "examples": [
+      "Xaridlar ro‘yxati.",
+      "O‘quvchilar ismlari ro‘yxati."
+    ],
+    "code_examples": [
+      {
+        "code": "a = [\"olma\", \"anor\"]\nprint(a)",
+        "explanation": "Ikki elementli ro‘yxat yaratamiz.",
+        "result": "['olma', 'anor']"
+      },
+      {
+        "code": "print(list(\"ABC\"))",
+        "explanation": "Matn belgilarini ro‘yxatga aylantiramiz.",
+        "result": "['A', 'B', 'C']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "list nomini o‘zgaruvchiga berish.",
+        "solution": "items kabi nom ishlating."
+      }
+    ],
+    "summary": "Elementlar tartibi saqlanadi, shuning uchun ro‘yxat ketma-ket ma’lumotlarni boshqarishga mos."
+  },
+  {
+    "lesson_id": "PY-DATA-002",
+    "title": "Indekslar va elementlarga murojaat",
+    "objective": "Indekslar va elementlarga murojaat mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Indeks elementning joylashuvini bildiradi va noldan boshlanadi.",
+      "Manfiy indekslar oxiridan sanaydi: -1 oxirgi elementdir.",
+      "Indeks mavjud bo‘lmasa IndexError yuz beradi; len() orqali chegarani tekshirish mumkin.",
+      "List elementiga indeks orqali yangi qiymat berish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Index",
+        "meaning": "Element pozitsiyasi"
+      },
+      {
+        "term": "len",
+        "meaning": "Elementlar soni"
+      },
+      {
+        "term": "IndexError",
+        "meaning": "Chegaradan tashqari indeks xatosi"
+      }
+    ],
+    "examples": [
+      "Navbatdagi birinchi mijozni topish.",
+      "Oxirgi buyurtmani ko‘rish."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[10,20,30]\nprint(a[0],a[-1])",
+        "explanation": "Birinchi va oxirgi qiymatni olamiz.",
+        "result": "10 30"
+      },
+      {
+        "code": "a=[10,20]\na[1]=50\nprint(a)",
+        "explanation": "Ikkinchi elementni almashtiramiz.",
+        "result": "[10, 50]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Birinchi indeksni 1 deb olish.",
+        "solution": "Noldan sanang."
+      }
+    ],
+    "summary": "List elementiga indeks orqali yangi qiymat berish mumkin."
+  },
+  {
+    "lesson_id": "PY-DATA-003",
+    "title": "Slicing — kesmalar",
+    "objective": "Slicing — kesmalar mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Kesma [start:stop:step] shaklida ketma-ketlikning bir qismini oladi.",
+      "start kiradi, stop esa natijaga kirmaydi; ularni yozmaslik chegaragacha olishni anglatadi.",
+      "step qadamni belgilaydi; manfiy qadam teskari yo‘nalishda yuradi.",
+      "List kesmasi yangi ro‘yxat yaratadi, ammo ichki obyektlar chuqur nusxalanmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Slice",
+        "meaning": "Ketma-ketlik kesmasi"
+      },
+      {
+        "term": "Stop",
+        "meaning": "Kiritilmaydigan chegara"
+      },
+      {
+        "term": "Step",
+        "meaning": "Qadam"
+      }
+    ],
+    "examples": [
+      "Birinchi uchta yangilikni chiqarish.",
+      "Tarixni teskari tartibda ko‘rish."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[1,2,3,4,5]\nprint(a[1:4])",
+        "explanation": "1–3 indekslarni olamiz.",
+        "result": "[2, 3, 4]"
+      },
+      {
+        "code": "print([1,2,3][::-1])",
+        "explanation": "Teskari ro‘yxat hosil qilamiz.",
+        "result": "[3, 2, 1]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "stop indeksini ham natijaga kiritish.",
+        "solution": "stop qiymatini kerakli oxirgi indeksdan bir katta tanlang."
+      }
+    ],
+    "summary": "List kesmasi yangi ro‘yxat yaratadi, ammo ichki obyektlar chuqur nusxalanmaydi."
+  },
+  {
+    "lesson_id": "PY-DATA-004",
+    "title": "Listga element qo‘shish",
+    "objective": "Listga element qo‘shish mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "append() ro‘yxat oxiriga bitta obyekt qo‘shadi.",
+      "extend() iterable ichidagi elementlarni alohida qo‘shadi.",
+      "insert() berilgan indeks oldiga qiymat joylaydi; o‘rtaga qo‘shish elementlarni siljitadi.",
+      "Bu metodlar ro‘yxatni joyida o‘zgartiradi va None qaytaradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "append",
+        "meaning": "Bitta obyekt qo‘shish"
+      },
+      {
+        "term": "extend",
+        "meaning": "Bir nechta element qo‘shish"
+      },
+      {
+        "term": "insert",
+        "meaning": "Pozitsiyaga qo‘shish"
+      }
+    ],
+    "examples": [
+      "Savatga mahsulot qo‘shish.",
+      "Navbat boshiga ustuvor mijoz qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[1]\na.append(2)\na.extend([3,4])\nprint(a)",
+        "explanation": "Oxiriga qiymatlar qo‘shamiz.",
+        "result": "[1, 2, 3, 4]"
+      },
+      {
+        "code": "a=[\"B\"]\na.insert(0,\"A\")\nprint(a)",
+        "explanation": "Boshiga element joylaymiz.",
+        "result": "['A', 'B']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "a=a.append(2) yozish.",
+        "solution": "append metodini alohida chaqiring."
+      }
+    ],
+    "summary": "Bu metodlar ro‘yxatni joyida o‘zgartiradi va None qaytaradi."
+  },
+  {
+    "lesson_id": "PY-DATA-005",
+    "title": "Listdan element o‘chirish",
+    "objective": "Listdan element o‘chirish mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "remove() berilgan qiymatning birinchi uchrashini o‘chiradi.",
+      "pop() indeks bo‘yicha o‘chiradi va o‘chirilgan qiymatni qaytaradi; standart indeks -1.",
+      "del operatori indeks yoki kesmani o‘chiradi, clear() esa ro‘yxatni bo‘shatadi.",
+      "Mavjud bo‘lmagan qiymatni remove qilish ValueError, bo‘sh ro‘yxatdan pop qilish IndexError beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "remove",
+        "meaning": "Qiymat bo‘yicha o‘chirish"
+      },
+      {
+        "term": "pop",
+        "meaning": "O‘chirib qaytarish"
+      },
+      {
+        "term": "clear",
+        "meaning": "Tozalash"
+      }
+    ],
+    "examples": [
+      "Savatdan mahsulot olib tashlash.",
+      "Oxirgi bajarilgan amalni bekor qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[1,2,2]\na.remove(2)\nprint(a)",
+        "explanation": "Faqat birinchi 2 o‘chadi.",
+        "result": "[1, 2]"
+      },
+      {
+        "code": "a=[1,2,3]\nprint(a.pop())\nprint(a)",
+        "explanation": "Oxirgi elementni ajratamiz.",
+        "result": "3\n[1, 2]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Mavjud bo‘lmagan qiymatni o‘chirish.",
+        "solution": "Avval in bilan tekshiring."
+      }
+    ],
+    "summary": "Mavjud bo‘lmagan qiymatni remove qilish ValueError, bo‘sh ro‘yxatdan pop qilish IndexError beradi."
+  },
+  {
+    "lesson_id": "PY-DATA-006",
+    "title": "Listni saralash",
+    "objective": "Listni saralash mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "sort() ro‘yxatni joyida saralaydi, sorted() yangi ro‘yxat qaytaradi.",
+      "reverse=True kamayish tartibini tanlaydi.",
+      "key parametri saralash mezonini belgilaydi, masalan len matn uzunligi bo‘yicha saralaydi.",
+      "Python saralashi barqaror: teng kalitli elementlar dastlabki tartibini saqlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "sort",
+        "meaning": "Joyida saralash"
+      },
+      {
+        "term": "sorted",
+        "meaning": "Yangi saralangan ro‘yxat"
+      },
+      {
+        "term": "key",
+        "meaning": "Saralash mezoni"
+      }
+    ],
+    "examples": [
+      "Narxlarni o‘sish tartibida ko‘rsatish.",
+      "Ismlarni uzunligi bo‘yicha joylash."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[3,1,2]\nprint(sorted(a))\nprint(a)",
+        "explanation": "Asl ro‘yxat saqlanadi.",
+        "result": "[1, 2, 3]\n[3, 1, 2]"
+      },
+      {
+        "code": "a=[\"anor\",\"olma\",\"nok\"]\na.sort(key=len)\nprint(a)",
+        "explanation": "Uzunlik bo‘yicha saralaymiz.",
+        "result": "['nok', 'anor', 'olma']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "sort natijasini o‘zgaruvchiga yozish.",
+        "solution": "sorted ishlating yoki sortni alohida chaqiring."
+      }
+    ],
+    "summary": "Python saralashi barqaror: teng kalitli elementlar dastlabki tartibini saqlaydi."
+  },
+  {
+    "lesson_id": "PY-DATA-007",
+    "title": "Listda qidirish va hisoblash",
+    "objective": "Listda qidirish va hisoblash mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "in operatori qiymat mavjudligini mantiqiy natija bilan bildiradi.",
+      "index() birinchi mos qiymat indeksini qaytaradi, topilmasa ValueError beradi.",
+      "count() qiymat necha marta uchrashini hisoblaydi.",
+      "Oddiy listda qidirish eng yomon holatda barcha elementlarni tekshiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "in",
+        "meaning": "A’zolik tekshiruvi"
+      },
+      {
+        "term": "index",
+        "meaning": "Birinchi mos indeks"
+      },
+      {
+        "term": "count",
+        "meaning": "Takrorlar soni"
+      }
+    ],
+    "examples": [
+      "Omborda mahsulot borligini tekshirish.",
+      "Ovozlar sonini hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[\"A\",\"B\",\"A\"]\nprint(\"A\" in a,a.count(\"A\"))",
+        "explanation": "Mavjudlik va sonni aniqlaymiz.",
+        "result": "True 2"
+      },
+      {
+        "code": "a=[10,20,30]\nprint(a.index(20))",
+        "explanation": "20 qiymatining indeksini topamiz.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "index har doim qiymat topadi deb o‘ylash.",
+        "solution": "Avval a’zolikni tekshiring."
+      }
+    ],
+    "summary": "Oddiy listda qidirish eng yomon holatda barcha elementlarni tekshiradi."
+  },
+  {
+    "lesson_id": "PY-DATA-008",
+    "title": "List comprehension",
+    "objective": "List comprehension mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "List comprehension ifoda va for yordamida yangi ro‘yxat yaratadi.",
+      "Oxiridagi if filtri faqat shartga mos elementlarni tanlaydi.",
+      "Ifoda har bir tanlangan element uchun hisoblanadi; asl ro‘yxat avtomatik o‘zgarmaydi.",
+      "Murakkab ichma-ich ifodalar o‘rniga tushunarli oddiy sikl tanlash mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Comprehension",
+        "meaning": "Ixcham ro‘yxat yaratish"
+      },
+      {
+        "term": "Expression",
+        "meaning": "Hisoblanadigan ifoda"
+      },
+      {
+        "term": "Filter",
+        "meaning": "Tanlash sharti"
+      }
+    ],
+    "examples": [
+      "Narxlarga chegirma qo‘llash.",
+      "Juft raqamlarni ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "print([x*x for x in range(5)])",
+        "explanation": "Kvadratlar ro‘yxatini tuzamiz.",
+        "result": "[0, 1, 4, 9, 16]"
+      },
+      {
+        "code": "print([x for x in range(10) if x%2==0])",
+        "explanation": "Juft qiymatlarni tanlaymiz.",
+        "result": "[0, 2, 4, 6, 8]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Filtrni ifoda oldiga noto‘g‘ri qo‘yish.",
+        "solution": "Oddiy filtrni for qismidan keyin yozing."
+      }
+    ],
+    "summary": "Murakkab ichma-ich ifodalar o‘rniga tushunarli oddiy sikl tanlash mumkin."
+  },
+  {
+    "lesson_id": "PY-DATA-009",
+    "title": "Ichma-ich ro‘yxatlar",
+    "objective": "Ichma-ich ro‘yxatlar mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "List ichida boshqa list saqlanishi mumkin.",
+      "Ikki indeks yordamida qator va ustundagi elementga murojaat qilinadi.",
+      "Ichki ro‘yxatlar turli uzunlikda bo‘lishi mumkin, shuning uchun chegaralar alohida tekshiriladi.",
+      "Mustaqil qatorlar yaratish uchun comprehension ishlatish umumiy obyektga bog‘lanishning oldini oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nested list",
+        "meaning": "Ichma-ich ro‘yxat"
+      },
+      {
+        "term": "Row",
+        "meaning": "Qator"
+      },
+      {
+        "term": "Column",
+        "meaning": "Ustun"
+      }
+    ],
+    "examples": [
+      "Sinf baholari jadvali.",
+      "O‘yin maydonidagi kataklar."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[[1,2],[3,4]]\nprint(a[1][0])",
+        "explanation": "Ikkinchi qatorning birinchi qiymati.",
+        "result": "3"
+      },
+      {
+        "code": "a=[[0]*2 for _ in range(2)]\na[0][0]=9\nprint(a)",
+        "explanation": "Mustaqil qatorlar yaratamiz.",
+        "result": "[[9, 0], [0, 0]]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "[[0]*2]*2 orqali mustaqil qator kutish.",
+        "solution": "Har qatorni alohida yarating."
+      }
+    ],
+    "summary": "Mustaqil qatorlar yaratish uchun comprehension ishlatish umumiy obyektga bog‘lanishning oldini oladi."
+  },
+  {
+    "lesson_id": "PY-DATA-010",
+    "title": "Tuple — kortejlar",
+    "objective": "Tuple — kortejlar mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Tuple tartiblangan, o‘zgarmas ketma-ketlikdir.",
+      "Kortej odatda yumaloq qavslar bilan yoziladi, bitta elementli tuple uchun vergul zarur.",
+      "Indeks, kesma, count va index tuple bilan ham ishlaydi.",
+      "Tuple ichidagi o‘zgaruvchan obyekt o‘zgarishi mumkin, lekin tuple elementiga yangi obyekt biriktirilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tuple",
+        "meaning": "O‘zgarmas ketma-ketlik"
+      },
+      {
+        "term": "Immutable",
+        "meaning": "Joyida o‘zgarmaydigan"
+      },
+      {
+        "term": "Singleton",
+        "meaning": "Bitta elementli kortej"
+      }
+    ],
+    "examples": [
+      "Koordinatalarni saqlash.",
+      "Hafta kunlari ketma-ketligi."
+    ],
+    "code_examples": [
+      {
+        "code": "p=(10,20)\nprint(p[0])",
+        "explanation": "Koordinataning x qiymatini olamiz.",
+        "result": "10"
+      },
+      {
+        "code": "print(type((5,)).__name__)",
+        "explanation": "Vergul tuple yaratishini tekshiramiz.",
+        "result": "tuple"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "(5) ni tuple deb hisoblash.",
+        "solution": "(5,) yozing."
+      }
+    ],
+    "summary": "Tuple ichidagi o‘zgaruvchan obyekt o‘zgarishi mumkin, lekin tuple elementiga yangi obyekt biriktirilmaydi."
+  },
+  {
+    "lesson_id": "PY-DATA-011",
+    "title": "Packing va unpacking",
+    "objective": "Packing va unpacking mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Packing bir nechta qiymatni bitta tuplega yig‘adi.",
+      "Unpacking ketma-ketlik elementlarini alohida o‘zgaruvchilarga taqsimlaydi.",
+      "Yulduzchali o‘zgaruvchi qolgan elementlarni list sifatida yig‘adi.",
+      "Yulduzchasiz unpackingda o‘zgaruvchilar soni elementlar soniga teng bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Packing",
+        "meaning": "Qiymatlarni yig‘ish"
+      },
+      {
+        "term": "Unpacking",
+        "meaning": "Qiymatlarni taqsimlash"
+      },
+      {
+        "term": "Starred target",
+        "meaning": "Qolgan elementlarni yig‘uvchi nom"
+      }
+    ],
+    "examples": [
+      "Manzil koordinatalarini ajratish.",
+      "Birinchi va qolgan buyurtmalarni ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "x,y=(3,4)\nprint(x,y)",
+        "explanation": "Ikki qiymatni ajratamiz.",
+        "result": "3 4"
+      },
+      {
+        "code": "a,*rest=[1,2,3]\nprint(a,rest)",
+        "explanation": "Qolgan qiymatlarni yig‘amiz.",
+        "result": "1 [2, 3]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ikki nomga uchta qiymat berish.",
+        "solution": "Mos son yoki yulduzcha ishlating."
+      }
+    ],
+    "summary": "Yulduzchasiz unpackingda o‘zgaruvchilar soni elementlar soniga teng bo‘lishi kerak."
+  },
+  {
+    "lesson_id": "PY-DATA-012",
+    "title": "Set — to‘plamlar",
+    "objective": "Set — to‘plamlar mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Set takrorlanmaydigan hashable elementlarni saqlaydi.",
+      "Set indekslanmaydi va elementlar tartibi kafolatlanmaydi.",
+      "Bo‘sh set set() bilan yaratiladi; {} bo‘sh lug‘atdir.",
+      "Set a’zolikni tekshirish va takrorlarni olib tashlash uchun qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "Set",
+        "meaning": "Noyob elementlar to‘plami"
+      },
+      {
+        "term": "Hashable",
+        "meaning": "Barqaror hash qiymatiga ega obyekt"
+      },
+      {
+        "term": "Membership",
+        "meaning": "A’zolik"
+      }
+    ],
+    "examples": [
+      "Noyob tashrifchilarni sanash.",
+      "Takroriy teglarni olib tashlash."
+    ],
+    "code_examples": [
+      {
+        "code": "print(sorted(set([1,2,1,3])))",
+        "explanation": "Takrorlarni olib tashlaymiz.",
+        "result": "[1, 2, 3]"
+      },
+      {
+        "code": "s={\"admin\",\"user\"}\nprint(\"admin\" in s)",
+        "explanation": "A’zolikni tekshiramiz.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Setga indeks bilan murojaat qilish.",
+        "solution": "Kerak bo‘lsa tartiblangan list yarating."
+      }
+    ],
+    "summary": "Set a’zolikni tekshirish va takrorlarni olib tashlash uchun qulay."
+  },
+  {
+    "lesson_id": "PY-DATA-013",
+    "title": "Set metodlari",
+    "objective": "Set metodlari mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "add() bitta hashable element qo‘shadi.",
+      "update() iterable elementlarini to‘plamga qo‘shadi.",
+      "remove() mavjud bo‘lmagan elementda KeyError beradi, discard() esa xato bermaydi.",
+      "clear() barcha elementlarni o‘chiradi; pop() ixtiyoriy elementni ajratadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "add",
+        "meaning": "Element qo‘shish"
+      },
+      {
+        "term": "update",
+        "meaning": "Bir nechta element qo‘shish"
+      },
+      {
+        "term": "discard",
+        "meaning": "Xatosiz olib tashlash"
+      }
+    ],
+    "examples": [
+      "Tadbir qatnashchilarini ro‘yxatga olish.",
+      "Bekor qilingan obunani chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "s={1}\ns.add(2)\ns.update([3,4])\nprint(sorted(s))",
+        "explanation": "To‘plamni kengaytiramiz.",
+        "result": "[1, 2, 3, 4]"
+      },
+      {
+        "code": "s={1,2}\ns.discard(9)\ns.remove(1)\nprint(sorted(s))",
+        "explanation": "Elementlarni xavfsiz o‘chiramiz.",
+        "result": "[2]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "add bilan list qo‘shish.",
+        "solution": "update orqali list elementlarini qo‘shing."
+      }
+    ],
+    "summary": "clear() barcha elementlarni o‘chiradi; pop() ixtiyoriy elementni ajratadi."
+  },
+  {
+    "lesson_id": "PY-DATA-014",
+    "title": "Set amallari",
+    "objective": "Set amallari mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Birlashma | ikkala to‘plamdagi barcha noyob elementlarni oladi.",
+      "Kesishma & ikkala to‘plamda mavjud elementlarni tanlaydi.",
+      "Ayirma - chap to‘plamda bor, o‘ngda yo‘q elementlarni beradi.",
+      "Simmetrik ayirma ^ faqat bitta to‘plamga tegishli elementlarni beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Union",
+        "meaning": "Birlashma"
+      },
+      {
+        "term": "Intersection",
+        "meaning": "Kesishma"
+      },
+      {
+        "term": "Difference",
+        "meaning": "Ayirma"
+      }
+    ],
+    "examples": [
+      "Ikki kursning umumiy talabalarini topish.",
+      "Ikki omborning noyob mahsulotlarini taqqoslash."
+    ],
+    "code_examples": [
+      {
+        "code": "a={1,2}; b={2,3}\nprint(sorted(a|b),sorted(a&b))",
+        "explanation": "Birlashma va kesishmani olamiz.",
+        "result": "[1, 2, 3] [2]"
+      },
+      {
+        "code": "a={1,2}; b={2,3}\nprint(sorted(a-b),sorted(a^b))",
+        "explanation": "Ayirmalarni hisoblaymiz.",
+        "result": "[1] [1, 3]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ayirma yo‘nalishini almashtirish.",
+        "solution": "Chap va o‘ng operand ma’nosini tekshiring."
+      }
+    ],
+    "summary": "Simmetrik ayirma ^ faqat bitta to‘plamga tegishli elementlarni beradi."
+  },
+  {
+    "lesson_id": "PY-DATA-015",
+    "title": "Dictionary — lug‘atlar",
+    "objective": "Dictionary — lug‘atlar mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Dictionary kalit va qiymat juftliklarini saqlaydi.",
+      "Kalitlar noyob va hashable bo‘lishi kerak; qiymatlar istalgan tipda bo‘lishi mumkin.",
+      "Python 3.7 dan boshlab kiritish tartibi til darajasida kafolatlanadi.",
+      "Kalit orqali ma’lumot olish indeks orqali qidirishdan farqli ravishda nomlangan murojaatni ta’minlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dictionary",
+        "meaning": "Kalit-qiymat to‘plami"
+      },
+      {
+        "term": "Key",
+        "meaning": "Noyob kalit"
+      },
+      {
+        "term": "Value",
+        "meaning": "Kalitga tegishli qiymat"
+      }
+    ],
+    "examples": [
+      "Mahsulot kodi va narxi.",
+      "Talabaning ism va bahosi."
+    ],
+    "code_examples": [
+      {
+        "code": "d={\"ism\":\"Ali\",\"yosh\":20}\nprint(d[\"ism\"])",
+        "explanation": "Ism kaliti orqali qiymat olamiz.",
+        "result": "Ali"
+      },
+      {
+        "code": "d=dict(a=1,b=2)\nprint(d)",
+        "explanation": "dict konstruktori bilan lug‘at yaratamiz.",
+        "result": "{'a': 1, 'b': 2}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Listni kalit sifatida ishlatish.",
+        "solution": "Hashable tuple yoki matn ishlating."
+      }
+    ],
+    "summary": "Kalit orqali ma’lumot olish indeks orqali qidirishdan farqli ravishda nomlangan murojaatni ta’minlaydi."
+  },
+  {
+    "lesson_id": "PY-DATA-016",
+    "title": "Dictionary elementlarini boshqarish",
+    "objective": "Dictionary elementlarini boshqarish mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Kalitga qiymat biriktirish yangi juftlik yaratadi yoki mavjudini yangilaydi.",
+      "get() kalit topilmasa standart qiymat qaytaradi.",
+      "update() boshqa lug‘atdagi juftliklarni qo‘shadi yoki almashtiradi.",
+      "pop() kalitni o‘chirib qiymatini qaytaradi; standart qiymat berish xatodan saqlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "get",
+        "meaning": "Xavfsiz qiymat olish"
+      },
+      {
+        "term": "update",
+        "meaning": "Juftliklarni yangilash"
+      },
+      {
+        "term": "pop",
+        "meaning": "Kalitni o‘chirib qiymat olish"
+      }
+    ],
+    "examples": [
+      "Profil ma’lumotlarini yangilash.",
+      "Ombordagi mahsulotni o‘chirish."
+    ],
+    "code_examples": [
+      {
+        "code": "d={\"a\":1}\nd[\"b\"]=2\nprint(d.get(\"c\",0),d)",
+        "explanation": "Qo‘shish va standart qiymat.",
+        "result": "0 {'a': 1, 'b': 2}"
+      },
+      {
+        "code": "d={\"a\":1}\nd.update({\"a\":3,\"b\":4})\nprint(d.pop(\"a\"),d)",
+        "explanation": "Yangilash va o‘chirish.",
+        "result": "3 {'b': 4}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Yo‘q kalitga [] bilan murojaat qilish.",
+        "solution": "get yoki in ishlating."
+      }
+    ],
+    "summary": "pop() kalitni o‘chirib qiymatini qaytaradi; standart qiymat berish xatodan saqlaydi."
+  },
+  {
+    "lesson_id": "PY-DATA-017",
+    "title": "Dictionary bo‘ylab yurish",
+    "objective": "Dictionary bo‘ylab yurish mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Lug‘at ustidagi oddiy for sikli kalitlarni beradi.",
+      "values() qiymatlar ko‘rinishini, keys() kalitlar ko‘rinishini qaytaradi.",
+      "items() kalit-qiymat juftliklarini beradi va unpacking bilan qulay ishlaydi.",
+      "Sikl vaqtida lug‘at hajmini o‘zgartirish xatoga olib kelishi mumkin; zarur bo‘lsa kalitlar nusxasidan yuring."
+    ],
+    "key_concepts": [
+      {
+        "term": "keys",
+        "meaning": "Kalitlar ko‘rinishi"
+      },
+      {
+        "term": "values",
+        "meaning": "Qiymatlar ko‘rinishi"
+      },
+      {
+        "term": "items",
+        "meaning": "Juftliklar ko‘rinishi"
+      }
+    ],
+    "examples": [
+      "Mahsulotlar narxini chiqarish.",
+      "Baholar yig‘indisini hisoblash."
+    ],
+    "code_examples": [
+      {
+        "code": "d={\"a\":2,\"b\":3}\nfor k,v in d.items():\n print(k,v)",
+        "explanation": "Juftliklarni chiqaramiz.",
+        "result": "a 2\nb 3"
+      },
+      {
+        "code": "d={\"a\":2,\"b\":3}\nprint(sum(d.values()))",
+        "explanation": "Qiymatlar yig‘indisini olamiz.",
+        "result": "5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sikl ichida yangi kalit qo‘shish.",
+        "solution": "list(d) nusxasi bo‘ylab yuring."
+      }
+    ],
+    "summary": "Sikl vaqtida lug‘at hajmini o‘zgartirish xatoga olib kelishi mumkin; zarur bo‘lsa kalitlar nusxasidan yuring."
+  },
+  {
+    "lesson_id": "PY-DATA-018",
+    "title": "Dictionary comprehension",
+    "objective": "Dictionary comprehension mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Dictionary comprehension kalit:qiymat ifodasi orqali lug‘at yaratadi.",
+      "for qismi manba elementlarini ketma-ket o‘qiydi.",
+      "if filtri kerakli juftliklarni tanlashga imkon beradi.",
+      "Bir xil kalit bir necha marta hosil bo‘lsa oxirgi qiymat saqlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dict comprehension",
+        "meaning": "Ixcham lug‘at yaratish"
+      },
+      {
+        "term": "Key expression",
+        "meaning": "Kalit ifodasi"
+      },
+      {
+        "term": "Value expression",
+        "meaning": "Qiymat ifodasi"
+      }
+    ],
+    "examples": [
+      "Mahsulotlarga yangi narx belgilash.",
+      "Faol foydalanuvchilarni ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "print({x:x*x for x in range(1,4)})",
+        "explanation": "Son va kvadrat lug‘atini yaratamiz.",
+        "result": "{1: 1, 2: 4, 3: 9}"
+      },
+      {
+        "code": "d={\"a\":10,\"b\":3}\nprint({k:v for k,v in d.items() if v>5})",
+        "explanation": "Qiymat bo‘yicha filtrlaymiz.",
+        "result": "{'a': 10}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Kalit va qiymat orasida vergul yozish.",
+        "solution": "Ikki nuqta ishlating."
+      }
+    ],
+    "summary": "Bir xil kalit bir necha marta hosil bo‘lsa oxirgi qiymat saqlanadi."
+  },
+  {
+    "lesson_id": "PY-DATA-019",
+    "title": "To‘plamlarni nusxalash",
+    "objective": "To‘plamlarni nusxalash mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Oddiy = biriktirish obyektni nusxalamaydi, ikkinchi nom ham shu obyektga ishora qiladi.",
+      "copy() list, dict va set uchun sayoz nusxa yaratadi.",
+      "Sayoz nusxada ichki o‘zgaruvchan obyektlar umumiy bo‘lib qoladi.",
+      "copy.deepcopy() ichma-ich obyektlarni rekursiv nusxalash uchun ishlatiladi; katta tuzilmalarda xarajati yuqori bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Alias",
+        "meaning": "Bir obyektga boshqa nom"
+      },
+      {
+        "term": "Shallow copy",
+        "meaning": "Sayoz nusxa"
+      },
+      {
+        "term": "Deep copy",
+        "meaning": "Chuqur nusxa"
+      }
+    ],
+    "examples": [
+      "Asl savatni saqlab tahrirlash.",
+      "Sozlamalarning mustaqil nusxasini yaratish."
+    ],
+    "code_examples": [
+      {
+        "code": "a=[1,2]\nb=a.copy()\nb.append(3)\nprint(a,b)",
+        "explanation": "Mustaqil tashqi list yaratamiz.",
+        "result": "[1, 2] [1, 2, 3]"
+      },
+      {
+        "code": "from copy import deepcopy\na=[[1]]\nb=deepcopy(a)\nb[0].append(2)\nprint(a,b)",
+        "explanation": "Ichki listni ham nusxalaymiz.",
+        "result": "[[1]] [[1, 2]]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "= bilan mustaqil nusxa kutish.",
+        "solution": "copy yoki deepcopy tanlang."
+      }
+    ],
+    "summary": "copy.deepcopy() ichma-ich obyektlarni rekursiv nusxalash uchun ishlatiladi; katta tuzilmalarda xarajati yuqori bo‘lishi mumkin."
+  },
+  {
+    "lesson_id": "PY-DATA-020",
+    "title": "Ma’lumotlar to‘plamini to‘g‘ri tanlash",
+    "objective": "Ma’lumotlar to‘plamini to‘g‘ri tanlash mavzusini tushunish va Python dasturlarida to‘g‘ri qo‘llash.",
+    "theory": [
+      "List tartibli va o‘zgaruvchan ketma-ketlik uchun mos.",
+      "Tuple o‘zgarmas ketma-ketlikni ifodalaydi, barcha elementlari hashable bo‘lsa kalit bo‘la oladi.",
+      "Set noyob qiymatlar va tez a’zolik tekshiruvi uchun, dict esa kalit orqali ma’lumot topish uchun qulay.",
+      "Set va dict a’zolik yoki kalit qidiruvi odatda o‘rtacha O(1), list a’zoligi O(n); tanlov ma’lumotning vazifasiga bog‘liq."
+    ],
+    "key_concepts": [
+      {
+        "term": "O(1)",
+        "meaning": "O‘rtacha doimiy xarajat"
+      },
+      {
+        "term": "O(n)",
+        "meaning": "Hajmga mutanosib xarajat"
+      },
+      {
+        "term": "Data structure",
+        "meaning": "Ma’lumotni tashkil qilish shakli"
+      }
+    ],
+    "examples": [
+      "Buyurtmalar ketma-ketligini listda saqlash.",
+      "Mahsulot kodidan narxni dict orqali topish."
+    ],
+    "code_examples": [
+      {
+        "code": "users=[\"Ali\",\"Vali\",\"Ali\"]\nprint(len(set(users)))",
+        "explanation": "Noyob foydalanuvchilar sonini topamiz.",
+        "result": "2"
+      },
+      {
+        "code": "prices={\"P01\":12000,\"P02\":8000}\nprint(prices.get(\"P02\"))",
+        "explanation": "Kod orqali narxni olamiz.",
+        "result": "8000"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har qanday vazifada list ishlatish.",
+        "solution": "Tartib, noyoblik va qidiruv talabiga mos to‘plam tanlang."
+      }
+    ],
+    "summary": "Set va dict a’zolik yoki kalit qidiruvi odatda o‘rtacha O(1), list a’zoligi O(n); tanlov ma’lumotning vazifasiga bog‘liq."
+  }
+]

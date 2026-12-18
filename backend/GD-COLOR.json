@@ -1,0 +1,432 @@
+[
+  {
+    "lesson_id": "GD-COLOR-001",
+    "title": "Rang nazariyasiga kirish",
+    "objective": "Rangning vizual xabardagi vazifasini tushunish",
+    "theory": [
+      "Rang yorug‘lik va inson ko‘rish tizimi orqali idrok etiladi. Bir xil rang turli fonlarda boshqacha ko‘rinishi mumkin, shuning uchun uni alohida emas, kompozitsiya ichida baholash kerak.",
+      "Rang axborotni guruhlash, muhim elementni ajratish va kayfiyat yaratishga xizmat qiladi. Har bir rang tanlovi auditoriya va kommunikatsiya maqsadiga mos bo‘lishi lozim.",
+      "Xromatik ranglar muayyan tusga ega, oq, qora va kulrang esa axromatik ranglar hisoblanadi. Neytral ranglar faol aksentlarga vizual joy beradi.",
+      "Palitra yaratishda avval asosiy xabarni aniqlang, keyin asosiy rang, neytral fon va aksentni tanlang. Yakunda matn o‘qilishini turli ekranlarda tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tus",
+        "meaning": "Rangning qizil yoki ko‘k kabi xususiyati"
+      },
+      {
+        "term": "Axromatik rang",
+        "meaning": "Muayyan rang tusiga ega bo‘lmagan rang"
+      },
+      {
+        "term": "Aksent",
+        "meaning": "E’tiborni tortuvchi rang"
+      }
+    ],
+    "examples": [
+      "Dorixona peshlavhasida yashil belgi oq fonda ajralib turadi.",
+      "Yangiliklar saytida qora matn va neytral fon axborotni o‘qishni yengillashtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Rangni faqat shaxsiy didga qarab tanlash",
+        "solution": "Auditoriya va xabar maqsadini aniqlash"
+      },
+      {
+        "mistake": "Hamma elementga yorqin rang berish",
+        "solution": "Aksentni muhim elementlar bilan cheklash"
+      }
+    ],
+    "summary": "Rang bezak emas, vizual aloqa vositasidir."
+  },
+  {
+    "lesson_id": "GD-COLOR-002",
+    "title": "Rang doirasi va asosiy ranglar",
+    "objective": "Rang doirasi yordamida tuslar orasidagi munosabatni aniqlash",
+    "theory": [
+      "Rang doirasi tuslarni aylana shaklida joylashtirib, ularning o‘zaro munosabatini ko‘rsatadi. Qo‘shni va qarama-qarshi tuslarni topish shu model orqali osonlashadi.",
+      "An’anaviy RYB modelida qizil, sariq va ko‘k asosiy ranglardir. Bu model rassomlikda foydali, ammo ekran va bosma ranglarning texnik aralashuvini to‘liq ifodalamaydi.",
+      "RYB modelida ikki asosiy rangdan ikkilamchi rang hosil qilinadi: sariq va ko‘kdan yashil, qizil va sariqdan to‘q sariq, qizil va ko‘kdan binafsha.",
+      "Palitra tanlashda doirada bitta asosiy tusni belgilang, unga yaqin yoki qarama-qarshi tuslarni toping va ularning ochlik darajasini moslang."
+    ],
+    "key_concepts": [
+      {
+        "term": "RYB",
+        "meaning": "An’anaviy qizil sariq ko‘k rang modeli"
+      },
+      {
+        "term": "Ikkilamchi rang",
+        "meaning": "Ikki asosiy rang aralashmasidan hosil bo‘ladigan rang"
+      },
+      {
+        "term": "Rang doirasi",
+        "meaning": "Tuslar munosabatini ko‘rsatuvchi model"
+      }
+    ],
+    "examples": [
+      "Bahor afishasida sariq va yashil qo‘shni tuslar ishlatiladi.",
+      "Sport afishasida ko‘k va to‘q sariq qarama-qarshiligi qo‘llanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "RYB modelini RGB bilan bir xil deb hisoblash",
+        "solution": "Har bir modelning vazifasini ajratish"
+      },
+      {
+        "mistake": "Barcha tuslarni bir xil kuchda ishlatish",
+        "solution": "Asosiy tusni ustun qilish"
+      }
+    ],
+    "summary": "Rang doirasi uyg‘un tuslarni ongli tanlashga yordam beradi."
+  },
+  {
+    "lesson_id": "GD-COLOR-003",
+    "title": "RGB, CMYK va HEX",
+    "objective": "Raqamli va bosma loyiha uchun mos rang modelini tanlash",
+    "theory": [
+      "RGB yorug‘likning additiv modelidir: qizil, yashil va ko‘k kanallar qo‘shilib rang hosil qiladi. Sakkiz bitli kanallarda qiymatlar 0 dan 255 gacha bo‘ladi.",
+      "CMYK bosmada ishlatiladigan sian, magenta, sariq va qora siyoh modelidir. Siyoh yorug‘likning bir qismini yutadi, shu sababli ekrandagi ayrim yorqin ranglar bosmada aynan takrorlanmaydi.",
+      "HEX RGB qiymatlarini o‘n oltilik shaklda ifodalaydi. Masalan, #FF0000 qizil, #FFFFFF oq rangni bildiradi; bu alohida rang modeli emas.",
+      "Bosma loyiha uchun bosmaxonadan ICC profilini so‘rang, mos profil bilan konvertatsiya qiling, soft proof orqali tekshiring va imkon bo‘lsa sinov nusxasini ko‘ring."
+    ],
+    "key_concepts": [
+      {
+        "term": "RGB",
+        "meaning": "Ekran uchun additiv rang modeli"
+      },
+      {
+        "term": "CMYK",
+        "meaning": "Bosma siyohlar modeli"
+      },
+      {
+        "term": "HEX",
+        "meaning": "RGB qiymatlarining o‘n oltilik yozuvi"
+      },
+      {
+        "term": "ICC profil",
+        "meaning": "Qurilmaning rang xususiyatlarini tavsiflovchi profil"
+      }
+    ],
+    "examples": [
+      "Veb tugma uchun #2563EB qiymati ishlatiladi.",
+      "Vizitka bosmaxona tavsiya qilgan CMYK profilida tayyorlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ekran rangini bosmada aynan kutish",
+        "solution": "Sinov bosmasini tekshirish"
+      },
+      {
+        "mistake": "Profilni tasodifiy almashtirish",
+        "solution": "Bosmaxona talabiga muvofiq konvertatsiya qilish"
+      }
+    ],
+    "summary": "Rang modeli loyiha chiqish muhitiga qarab tanlanadi."
+  },
+  {
+    "lesson_id": "GD-COLOR-004",
+    "title": "Tus, to‘yinganlik va yorqinlik",
+    "objective": "Rang parametrlarini mustaqil boshqarish",
+    "theory": [
+      "Hue rangning asosiy tusini bildiradi va ko‘pincha 0–360 darajali doirada ifodalanadi. Qizil tus odatda nol daraja atrofida joylashadi.",
+      "Saturation rangning to‘yinganligini bildiradi. To‘yinganlik pasayganda rang neytral ko‘rinishga yaqinlashadi, biroq natija ishlatilayotgan modelga bog‘liq.",
+      "HSL modelidagi Lightness va HSV modelidagi Value bir xil kattalik emas. Ikkalasi ham rangning och yoki to‘q ko‘rinishini boshqarishga yordam beradi, ammo hisoblash usuli farqlanadi.",
+      "Rang variantlarini yaratishda tusni saqlab, to‘yinganlik va ochlikni o‘zgartiring. So‘ng variantlarni yonma-yon qo‘yib, matn kontrasti va vizual iyerarxiyani baholang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hue",
+        "meaning": "Rang tusi"
+      },
+      {
+        "term": "Saturation",
+        "meaning": "Rang to‘yinganligi"
+      },
+      {
+        "term": "Lightness",
+        "meaning": "HSL modelidagi ochlik"
+      },
+      {
+        "term": "Value",
+        "meaning": "HSV modelidagi qiymat"
+      }
+    ],
+    "examples": [
+      "Mobil ilovada asosiy ko‘k rangning och varianti axborot kartasi fonida ishlatiladi.",
+      "Restoran menyusida to‘yinganligi past jigarrang sokin muhit yaratadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "HSL va HSV qiymatlarini tenglashtirish",
+        "solution": "Model nomini tekshirish"
+      },
+      {
+        "mistake": "Faqat to‘yinganlik bilan kontrast yaratish",
+        "solution": "Ochlik farqini ham tekshirish"
+      }
+    ],
+    "summary": "Rang parametrlarini ajratib boshqarish izchil palitra yaratadi."
+  },
+  {
+    "lesson_id": "GD-COLOR-005",
+    "title": "Rang uyg‘unligi",
+    "objective": "Monoxromatik, analog va komplementar palitralarni farqlash",
+    "theory": [
+      "Monoxromatik palitra bitta tusning turli ochlik va to‘yinganlik variantlaridan tuziladi. U izchil ko‘rinadi, ammo elementlarni ajratish uchun yetarli kontrast kerak.",
+      "Analog palitra rang doirasidagi qo‘shni tuslardan tuziladi. Tabiiy o‘tishlar hosil qiladi, lekin bitta asosiy tus tanlanmasa kompozitsiya tarqoq ko‘rinishi mumkin.",
+      "Komplementar palitra tanlangan rang doirasidagi qarama-qarshi tuslarga asoslanadi. Triadik palitra esa doirada taxminan teng masofadagi uch tusdan foydalanadi.",
+      "Avval uyg‘unlik turini tanlang, keyin asosiy va yordamchi ranglarni belgilang. Neytral fon qo‘shing va aksentni kichik maydonda sinab ko‘ring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Monoxromatik",
+        "meaning": "Bitta tusga asoslangan palitra"
+      },
+      {
+        "term": "Analog",
+        "meaning": "Qo‘shni tuslar uyg‘unligi"
+      },
+      {
+        "term": "Komplementar",
+        "meaning": "Qarama-qarshi tuslar juftligi"
+      },
+      {
+        "term": "Triadik",
+        "meaning": "Doirada teng masofali uch tus"
+      }
+    ],
+    "examples": [
+      "Bank ilovasida ko‘kning turli variantlari izchillik yaratadi.",
+      "Festival afishasida binafsha va sariq aksent e’tiborni tortadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha komplementar ranglarni teng maydonda ishlatish",
+        "solution": "Bitta rangni dominant qilish"
+      },
+      {
+        "mistake": "Uyg‘unlikni o‘qilish bilan adashtirish",
+        "solution": "Matn kontrastini alohida tekshirish"
+      }
+    ],
+    "summary": "Uyg‘unlik turi xabar va vizual iyerarxiyaga xizmat qilishi kerak."
+  },
+  {
+    "lesson_id": "GD-COLOR-006",
+    "title": "Issiq va sovuq ranglar",
+    "objective": "Rang harorati orqali kayfiyat va fazoviy ta’sir yaratish",
+    "theory": [
+      "Qizil, sariq va to‘q sariq ko‘pincha issiq, ko‘k va ayrim yashil tuslar sovuq deb qabul qilinadi. Harorat nisbiy bo‘lib, yonidagi rangga qarab o‘zgarishi mumkin.",
+      "Issiq ranglar ayrim kompozitsiyalarda yaqinroq, sovuq ranglar uzoqroq tuyuladi. Bu ta’sir ochlik, to‘yinganlik va fon bilan birga shakllanadi.",
+      "Sovuq palitra sokinlik yoki texnologik muhitni, issiq palitra faollik yoki qulaylikni ifodalashi mumkin. Bular universal qoidalar emas.",
+      "Loyiha uchun kerakli kayfiyatni belgilang, ikki haroratdagi palitra variantini yarating va auditoriya fikri asosida tanlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Issiq rang",
+        "meaning": "Issiqlik bilan bog‘lanadigan tus"
+      },
+      {
+        "term": "Sovuq rang",
+        "meaning": "Sovuqlik bilan bog‘lanadigan tus"
+      },
+      {
+        "term": "Rang harorati",
+        "meaning": "Tusning nisbiy issiq yoki sovuq taassuroti"
+      }
+    ],
+    "examples": [
+      "Kafe qadoqlarida iliq krem va jigarrang ishlatiladi.",
+      "Bulutli xizmat interfeysida sovuq ko‘k va kulrang ishlatiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Haroratni mutlaq xususiyat deb bilish",
+        "solution": "Ranglarni yonma-yon baholash"
+      },
+      {
+        "mistake": "Kayfiyat uchun o‘qilishni qurbon qilish",
+        "solution": "Matn kontrastini saqlash"
+      }
+    ],
+    "summary": "Rang harorati kontekstga bog‘liq vizual vositadir."
+  },
+  {
+    "lesson_id": "GD-COLOR-007",
+    "title": "Rang psixologiyasi",
+    "objective": "Rang assotsiatsiyalarini auditoriya kontekstida baholash",
+    "theory": [
+      "Ranglar hissiy va madaniy assotsiatsiyalar uyg‘otishi mumkin, ammo har bir rang uchun universal psixologik ma’no mavjud emas.",
+      "Qizil xavf, bayram yoki energiyani anglatishi mumkin. Ma’no tasvir, matn, mahsulot turi va auditoriya tajribasi bilan aniqlanadi.",
+      "Brend ranglari muntazam takrorlanganda tanilish kuchayishi mumkin. Bunda rangning o‘zi emas, izchil vizual tizim va brend tajribasi ham muhim.",
+      "Auditoriya va bozorni o‘rganing, kerakli assotsiatsiyalarni yozing, bir nechta palitra yarating va foydalanuvchilardan fikr oling."
+    ],
+    "key_concepts": [
+      {
+        "term": "Assotsiatsiya",
+        "meaning": "Rang bilan bog‘lanadigan tushuncha"
+      },
+      {
+        "term": "Madaniy kontekst",
+        "meaning": "Jamiyat tajribasi va urf-odatlari"
+      },
+      {
+        "term": "Brend tanilishi",
+        "meaning": "Brendni belgilaridan ajrata olish"
+      }
+    ],
+    "examples": [
+      "Ogohlantirish bannerida qizil rang matn va belgi bilan birga ishlatiladi.",
+      "Bolalar mahsuloti qadoqlarida quvnoq palitra auditoriyaga mos sinovdan o‘tkaziladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ko‘k har doim ishonch beradi deb hisoblash",
+        "solution": "Auditoriyada sinash"
+      },
+      {
+        "mistake": "Raqib rangini ko‘r-ko‘rona ko‘chirish",
+        "solution": "Brendning o‘z xususiyatlarini aniqlash"
+      }
+    ],
+    "summary": "Rang psixologiyasi qat’iy formula emas, kontekstual dizayn vositasidir."
+  },
+  {
+    "lesson_id": "GD-COLOR-008",
+    "title": "Rang kontrasti va o‘qilish",
+    "objective": "Matn va interfeys uchun yetarli kontrast yaratish",
+    "theory": [
+      "Kontrast elementlarni ajratishga xizmat qiladi. Matn o‘qilishida fon va matnning nisbiy yorug‘ligi orasidagi farq ayniqsa muhim.",
+      "WCAG AA mezonida odatiy matn uchun kamida 4.5:1, katta matn uchun 3:1 kontrast nisbati talab qilinadi. Katta matn odatda 18 pt yoki 14 pt qalin matndan boshlanadi.",
+      "Axborotni faqat rang orqali ifodalash rang ajratishda qiynaladigan foydalanuvchilar uchun muammo tug‘diradi. Matn, ikonka yoki shakl kabi qo‘shimcha belgilar ishlating.",
+      "Matn va fon rangini kontrast tekshiruvchisiga kiriting, nisbatni baholang, kerak bo‘lsa rangni to‘qlashtiring yoki ochartiring. Interfeysning hover va fokus holatlarini ham tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kontrast nisbati",
+        "meaning": "Nisbiy yorug‘lik asosida hisoblanadigan nisbat"
+      },
+      {
+        "term": "WCAG",
+        "meaning": "Veb kontent qulayligi bo‘yicha ko‘rsatmalar"
+      },
+      {
+        "term": "Accessibility",
+        "meaning": "Turli imkoniyatdagi foydalanuvchilar uchun qulaylik"
+      }
+    ],
+    "examples": [
+      "Oq fondagi #777777 oddiy matn uchun 4.5:1 chegarasiga yetmaydi.",
+      "Xato maydonida qizil chegara bilan birga xato sababi yoziladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat tus farqiga ishonish",
+        "solution": "Kontrast nisbatini o‘lchash"
+      },
+      {
+        "mistake": "Xatoni faqat qizil rang bilan belgilash",
+        "solution": "Matn va ikonka qo‘shish"
+      }
+    ],
+    "summary": "O‘qilish va qulaylik rang tanlovining asosiy mezonlaridir."
+  },
+  {
+    "lesson_id": "GD-COLOR-009",
+    "title": "Professional rang palitrasini yaratish",
+    "objective": "Ranglarni vazifalar bo‘yicha tizimlashtirish",
+    "theory": [
+      "Palitra asosiy, yordamchi, neytral va funksional ranglardan iborat bo‘lishi mumkin. Har bir rangning vazifasi aniq belgilansa dizayn izchil bo‘ladi.",
+      "60–30–10 nisbati dominant, yordamchi va aksent ranglarni taqsimlash uchun boshlang‘ich tavsiyadir. Bu majburiy qoida emas va loyiha turiga qarab o‘zgaradi.",
+      "Semantik ranglar muvaffaqiyat, xato va ogohlantirish kabi holatlarni bildiradi. Ular brend aksentidan farqli vazifaga ega bo‘lishi mumkin.",
+      "Asosiy rangni tanlang, neytral fon va matn variantlarini yarating, funksional ranglarni belgilang. Har bir juftlik kontrastini tekshirib, HEX qiymatlari va foydalanish qoidalarini hujjatlashtiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dominant rang",
+        "meaning": "Eng katta vizual ulushga ega rang"
+      },
+      {
+        "term": "Neytral palitra",
+        "meaning": "Kam to‘yingan fon va matn ranglari"
+      },
+      {
+        "term": "Semantik rang",
+        "meaning": "Muayyan holatni bildiruvchi rang"
+      },
+      {
+        "term": "Design token",
+        "meaning": "Dizayn qiymatining nomlangan birligi"
+      }
+    ],
+    "examples": [
+      "Internet do‘konida ko‘k xarid tugmasi va kulrang fon ishlatiladi.",
+      "Ta’lim platformasida muvaffaqiyat yashil belgi va izoh bilan ifodalanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Palitraga ortiqcha rang qo‘shish",
+        "solution": "Har bir rangga vazifa belgilash"
+      },
+      {
+        "mistake": "Bir holat uchun turli rang ishlatish",
+        "solution": "Semantik ranglarni hujjatlashtirish"
+      }
+    ],
+    "summary": "Professional palitra ranglar ro‘yxati emas, vazifalar tizimidir."
+  },
+  {
+    "lesson_id": "GD-COLOR-010",
+    "title": "Rang boshqaruvi va yakuniy sifat nazorati",
+    "objective": "Turli qurilma va chiqish muhitida rang sifatini tekshirish",
+    "theory": [
+      "Monitorlar ranglarni turlicha ko‘rsatadi. Kalibrlash va profillash rangni nazorat qilishga yordam beradi, ammo barcha qurilmalarda aynan bir xil natijani kafolatlamaydi.",
+      "Gamut qurilma yoki rang fazosi ifodalay oladigan ranglar diapazonidir. Keng gamutdagi ayrim ranglar sRGB yoki bosma profilga sig‘masligi mumkin.",
+      "Rang profilini biriktirish mavjud qiymatlarning talqinini o‘zgartiradi, profilga konvertatsiya qilish esa ko‘rinishni imkon qadar saqlash uchun qiymatlarni qayta hisoblaydi.",
+      "Eksportdan oldin chiqish muhitini aniqlang, mos profilni tanlang, rang va kontrastni tekshiring. Veb uchun odatda sRGB, bosma uchun bosmaxona belgilagan profilni ishlating va yakuniy faylni qayta ochib ko‘ring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Gamut",
+        "meaning": "Ifodalanadigan ranglar diapazoni"
+      },
+      {
+        "term": "Kalibrlash",
+        "meaning": "Qurilmani maqsadli holatga sozlash"
+      },
+      {
+        "term": "Soft proof",
+        "meaning": "Chiqish ranglarini ekranda taxminiy ko‘rish"
+      },
+      {
+        "term": "sRGB",
+        "meaning": "Keng tarqalgan raqamli rang fazosi"
+      }
+    ],
+    "examples": [
+      "Ijtimoiy tarmoq banneri sRGB profilida eksport qilinadi.",
+      "Mahsulot katalogi bosmaxona profili bilan tekshirilib sinov nusxasi olinadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Profilni sababsiz olib tashlash",
+        "solution": "Mos profilni saqlash"
+      },
+      {
+        "mistake": "Faqat bitta ekranda tekshirish",
+        "solution": "Turli qurilmalar va kerak bo‘lsa sinov bosmasidan foydalanish"
+      }
+    ],
+    "summary": "Rang sifati to‘g‘ri profil, tekshiruv va chiqish muhiti bilan ta’minlanadi."
+  }
+]

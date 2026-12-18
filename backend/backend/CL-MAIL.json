@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-MAIL-001",
+    "title": "Elektron pochta nima?",
+    "objective": "Elektron pochta nima? mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Email internet orqali xabar almashish xizmatidir.",
+      "Amalni bajarish tartibi: 1) Pochta xizmatining rasmiy saytini oching. 2) hisobga kiring.",
+      "Natijani tekshirish: hisobga kiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Elektron pochta nima?",
+        "meaning": "Email internet orqali xabar almashish xizmatidir"
+      },
+      {
+        "term": "Pochta xizmatining rasmiy saytini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Elektron pochta nima? bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida elektron pochta nima? mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Pochta xizmatining rasmiy saytini oching; hisobga kiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Email internet orqali xabar almashish xizmatidir. Asosiy tartib: Pochta xizmatining rasmiy saytini oching; hisobga kiring."
+  },
+  {
+    "lesson_id": "CL-MAIL-002",
+    "title": "Pochta manzili",
+    "objective": "Pochta manzili mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Manzil foydalanuvchi nomi va domendan iborat.",
+      "Amalni bajarish tartibi: 1) Qabul qiluvchi manzilini @ belgisi bilan tekshiring.",
+      "Natijani tekshirish: Qabul qiluvchi manzilini @ belgisi bilan tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pochta manzili",
+        "meaning": "Manzil foydalanuvchi nomi va domendan iborat"
+      },
+      {
+        "term": "Qabul qiluvchi manzilini @ belgisi bilan tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Pochta manzili bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida pochta manzili mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Qabul qiluvchi manzilini @ belgisi bilan tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Manzil foydalanuvchi nomi va domendan iborat. Asosiy tartib: Qabul qiluvchi manzilini @ belgisi bilan tekshiring."
+  },
+  {
+    "lesson_id": "CL-MAIL-003",
+    "title": "Hisob yaratish",
+    "objective": "Hisob yaratish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Pochta hisobi xabarlar va sozlamalarni saqlaydi.",
+      "Amalni bajarish tartibi: 1) Rasmiy ro‘yxatdan o‘tish sahifasini oching. 2) kuchli parol va tiklash usulini belgilang.",
+      "Natijani tekshirish: kuchli parol va tiklash usulini belgilang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hisob yaratish",
+        "meaning": "Pochta hisobi xabarlar va sozlamalarni saqlaydi"
+      },
+      {
+        "term": "Rasmiy ro‘yxatdan o‘tish sahifasini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Hisob yaratish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida hisob yaratish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Rasmiy ro‘yxatdan o‘tish sahifasini oching; kuchli parol va tiklash usulini belgilang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Pochta hisobi xabarlar va sozlamalarni saqlaydi. Asosiy tartib: Rasmiy ro‘yxatdan o‘tish sahifasini oching; kuchli parol va tiklash usulini belgilang."
+  },
+  {
+    "lesson_id": "CL-MAIL-004",
+    "title": "Xat yozish",
+    "objective": "Xat yozish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Xat qabul qiluvchi, mavzu va matndan iborat.",
+      "Amalni bajarish tartibi: 1) Compose. 2) To. 3) Subject. 4) matn. 5) Send.",
+      "Natijani tekshirish: Send bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Xat yozish",
+        "meaning": "Xat qabul qiluvchi, mavzu va matndan iborat"
+      },
+      {
+        "term": "Compose",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Xat yozish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida xat yozish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Compose; To; Subject; matn; Send."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Xat qabul qiluvchi, mavzu va matndan iborat. Asosiy tartib: Compose; To; Subject; matn; Send."
+  },
+  {
+    "lesson_id": "CL-MAIL-005",
+    "title": "Xatga javob berish",
+    "objective": "Xatga javob berish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Reply mavjud suhbatga javob qo‘shadi.",
+      "Amalni bajarish tartibi: 1) Xatni oching. 2) Reply. 3) matnni tekshirib yuboring.",
+      "Natijani tekshirish: matnni tekshirib yuboring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Xatga javob berish",
+        "meaning": "Reply mavjud suhbatga javob qo‘shadi"
+      },
+      {
+        "term": "Xatni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Xatga javob berish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida xatga javob berish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Xatni oching; Reply; matnni tekshirib yuboring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Reply mavjud suhbatga javob qo‘shadi. Asosiy tartib: Xatni oching; Reply; matnni tekshirib yuboring."
+  },
+  {
+    "lesson_id": "CL-MAIL-006",
+    "title": "CC va BCC",
+    "objective": "CC va BCC mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "CC ochiq, BCC yashirin nusxa oluvchilarni belgilaydi.",
+      "Amalni bajarish tartibi: 1) Compose. 2) CC yoki BCC ni oching. 3) manzillarni tekshiring.",
+      "Natijani tekshirish: manzillarni tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "CC va BCC",
+        "meaning": "CC ochiq, BCC yashirin nusxa oluvchilarni belgilaydi"
+      },
+      {
+        "term": "Compose",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "CC va BCC bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida cc va bcc mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Compose; CC yoki BCC ni oching; manzillarni tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "CC ochiq, BCC yashirin nusxa oluvchilarni belgilaydi. Asosiy tartib: Compose; CC yoki BCC ni oching; manzillarni tekshiring."
+  },
+  {
+    "lesson_id": "CL-MAIL-007",
+    "title": "Fayl biriktirish",
+    "objective": "Fayl biriktirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Attachment xat bilan fayl yuboradi.",
+      "Amalni bajarish tartibi: 1) Qog‘oz qisqich belgisini bosing. 2) faylni tanlang. 3) yuklanishini kuting.",
+      "Natijani tekshirish: yuklanishini kuting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fayl biriktirish",
+        "meaning": "Attachment xat bilan fayl yuboradi"
+      },
+      {
+        "term": "Qog‘oz qisqich belgisini bosing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fayl biriktirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fayl biriktirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Qog‘oz qisqich belgisini bosing; faylni tanlang; yuklanishini kuting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Attachment xat bilan fayl yuboradi. Asosiy tartib: Qog‘oz qisqich belgisini bosing; faylni tanlang; yuklanishini kuting."
+  },
+  {
+    "lesson_id": "CL-MAIL-008",
+    "title": "Pochta tartibi",
+    "objective": "Pochta tartibi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Papka va yorliqlar xatlarni guruhlaydi.",
+      "Amalni bajarish tartibi: 1) Xatni tanlang. 2) Label yoki Move orqali tartiblang.",
+      "Natijani tekshirish: Label yoki Move orqali tartiblang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pochta tartibi",
+        "meaning": "Papka va yorliqlar xatlarni guruhlaydi"
+      },
+      {
+        "term": "Xatni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Pochta tartibi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida pochta tartibi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Xatni tanlang; Label yoki Move orqali tartiblang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Papka va yorliqlar xatlarni guruhlaydi. Asosiy tartib: Xatni tanlang; Label yoki Move orqali tartiblang."
+  },
+  {
+    "lesson_id": "CL-MAIL-009",
+    "title": "Spam va fishing",
+    "objective": "Spam va fishing mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Spam keraksiz, fishing aldovchi xabar bo‘lishi mumkin.",
+      "Amalni bajarish tartibi: 1) Shubhali havolani ochmang. 2) Report phishing ni tanlang.",
+      "Natijani tekshirish: Report phishing ni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Spam va fishing",
+        "meaning": "Spam keraksiz, fishing aldovchi xabar bo‘lishi mumkin"
+      },
+      {
+        "term": "Shubhali havolani ochmang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Spam va fishing bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida spam va fishing mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Shubhali havolani ochmang; Report phishing ni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Spam keraksiz, fishing aldovchi xabar bo‘lishi mumkin. Asosiy tartib: Shubhali havolani ochmang; Report phishing ni tanlang."
+  },
+  {
+    "lesson_id": "CL-MAIL-010",
+    "title": "Rasmiy xat yozish",
+    "objective": "Rasmiy xat yozish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Rasmiy xat aniq mavzu va hurmatli murojaatga ega.",
+      "Amalni bajarish tartibi: 1) Mavzu yozing. 2) salomlashuv, maqsad va imzo kiriting.",
+      "Natijani tekshirish: salomlashuv, maqsad va imzo kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rasmiy xat yozish",
+        "meaning": "Rasmiy xat aniq mavzu va hurmatli murojaatga ega"
+      },
+      {
+        "term": "Mavzu yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Rasmiy xat yozish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida rasmiy xat yozish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Mavzu yozing; salomlashuv, maqsad va imzo kiriting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Rasmiy xat aniq mavzu va hurmatli murojaatga ega. Asosiy tartib: Mavzu yozing; salomlashuv, maqsad va imzo kiriting."
+  }
+]

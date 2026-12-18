@@ -1,0 +1,962 @@
+[
+  {
+    "lesson_id": "PY-BACKEND-001",
+    "title": "FastAPI asoslari",
+    "objective": "FastAPI ilovasini yaratish va marshrutni chaqirish.",
+    "theory": [
+      "FastAPI Python yordamida HTTP API yaratadigan ASGI freymvorkidir. U tip annotatsiyalaridan foydalanib kiruvchi ma’lumotlarni tekshiradi.",
+      "FastAPI obyekti ilovaning markazidir; marshrutlar unga dekorator orqali biriktiriladi. Har bir marshrut HTTP metodi va manzil bilan aniqlanadi.",
+      "Funksiya lug‘at qaytarsa, freymvork uni JSON javobiga aylantiradi. Mijoz Python obyektini emas, HTTP javobini oladi.",
+      "TestClient ilovani alohida server ochmasdan chaqirish imkonini beradi. Haqiqiy xizmat uchun ASGI server kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "ASGI",
+        "meaning": "Asinxron server va ilova interfeysi"
+      },
+      {
+        "term": "Marshrut",
+        "meaning": "HTTP metod va manzil juftligi"
+      },
+      {
+        "term": "JSON",
+        "meaning": "Ma’lumot almashish formati"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasi kurslar ro‘yxatini API orqali beradi.",
+      "Do‘kon ilovasi mahsulot narxini serverdan oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/\")\ndef home(): return {\"message\": \"Salom\"}\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Bosh sahifa JSON javob qaytaradi.",
+        "result": "{'message': 'Salom'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/health\")\ndef health(): return {\"ok\": True}\nclient = TestClient(app)\nprint(client.get(\"/health\").status_code)",
+        "explanation": "Xizmat holati HTTP kodi orqali tekshiriladi.",
+        "result": "200"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Marshrutni dekoratorsiz yozish",
+        "solution": "Funksiyani app.get kabi dekorator bilan ro‘yxatdan o‘tkazing."
+      }
+    ],
+    "summary": "FastAPI ilovasini yaratish va marshrutni chaqirish. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-002",
+    "title": "Path parametrlari",
+    "objective": "Path parametrlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Manzil ichidagi o‘zgaruvchi qism resurs identifikatorini ifodalaydi.",
+      "Dekoratordagi parametr nomi funksiya argumenti bilan mos bo‘lishi kerak.",
+      "int annotatsiyasi matnni butun songa aylantiradi; yaroqsiz qiymat 422 javobini beradi.",
+      "Statik marshrutni umumiy dinamik marshrutdan oldin e’lon qilish to‘qnashuvni oldini oladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Path",
+        "meaning": "Manzil qismi"
+      },
+      {
+        "term": "ID",
+        "meaning": "Resurs identifikatori"
+      },
+      {
+        "term": "422",
+        "meaning": "Validatsiya xatosi"
+      }
+    ],
+    "examples": [
+      "Kursni ID bilan ochish",
+      "Buyurtmani raqami bilan topish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/courses/{id}\")\ndef get(id: int): return {\"id\": id}\nclient = TestClient(app)\nprint(client.get(\"/courses/7\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'id': 7}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/users/{id}\")\ndef get(id: int): return {\"id\": id}\nclient = TestClient(app)\nprint(client.get(\"/users/abc\").status_code)",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "422"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Parametr nomlari mos emas",
+        "solution": "Dekorator va funksiya nomlarini moslang."
+      }
+    ],
+    "summary": "Path parametrlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-003",
+    "title": "Query parametrlari",
+    "objective": "Query parametrlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Query qiymatlari manzilda savol belgisidan keyin uzatiladi.",
+      "Standart qiymat parametrni ixtiyoriy qiladi; qiymatsiz majburiy argument esa talab qilinadi.",
+      "Query orqali chegaralar va uzunliklarni tekshirish mumkin.",
+      "Sahifalashda limit va offset natijalar hajmini boshqaradi; limitga yuqori chegara qo‘yish resurslarni asraydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Query",
+        "meaning": "Manzilga qo‘shimcha parametr"
+      },
+      {
+        "term": "Limit",
+        "meaning": "Natijalar soni"
+      },
+      {
+        "term": "Offset",
+        "meaning": "O‘tkaziladigan yozuvlar soni"
+      }
+    ],
+    "examples": [
+      "Kurslarni nomi bilan qidirish",
+      "Mahsulotlarni sahifalab ko‘rsatish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/search\")\ndef search(q: str = \"\"): return {\"q\": q}\nclient = TestClient(app)\nprint(client.get(\"/search?q=python\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'q': 'python'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import Query\n@app.get(\"/items\")\ndef items(limit: int = Query(10, ge=1, le=100)): return {\"limit\": limit}\nclient = TestClient(app)\nprint(client.get(\"/items?limit=200\").status_code)",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "422"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Cheksiz limit",
+        "solution": "Query yordamida maksimal qiymat belgilang."
+      }
+    ],
+    "summary": "Query parametrlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-004",
+    "title": "Pydantic va so‘rov tanasi",
+    "objective": "Pydantic va so‘rov tanasi mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "BaseModel kiruvchi JSON obyektining sxemasini belgilaydi.",
+      "Tiplar qiymatlarni tekshirish va ayrim hollarda aylantirish uchun ishlatiladi.",
+      "Field orqali son chegarasi yoki matn uzunligi belgilanadi.",
+      "Modelni model_dump bilan lug‘atga aylantirish mumkin; bu Pydantic 2 usulidir."
+    ],
+    "key_concepts": [
+      {
+        "term": "BaseModel",
+        "meaning": "Sxema klassi"
+      },
+      {
+        "term": "Field",
+        "meaning": "Maydon cheklovi"
+      },
+      {
+        "term": "Body",
+        "meaning": "So‘rov tanasi"
+      }
+    ],
+    "examples": [
+      "Ro‘yxatdan o‘tish shakli",
+      "Mahsulot yaratish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom pydantic import BaseModel\nclass Item(BaseModel):\n    name: str\n@app.post(\"/items\")\ndef create(item: Item): return item.model_dump()\nclient = TestClient(app)\nprint(client.post(\"/items\", json={\"name\":\"Kitob\"}).json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'name': 'Kitob'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom pydantic import BaseModel, Field\nclass Item(BaseModel):\n    price: int = Field(gt=0)\n@app.post(\"/items\")\ndef create(item: Item): return item\nclient = TestClient(app)\nprint(client.post(\"/items\", json={\"price\":0}).status_code)",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "422"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JSON tanasini tekshirmaslik",
+        "solution": "Pydantic modelidan foydalaning."
+      }
+    ],
+    "summary": "Pydantic va so‘rov tanasi mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-005",
+    "title": "Javob modellari",
+    "objective": "Javob modellari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "response_model chiqish sxemasini belgilaydi va ortiqcha maydonlarni filtrlashi mumkin.",
+      "Kirish va chiqish sxemalarini ajratish maxfiy maydonlarni tasodifan chiqarish xavfini kamaytiradi.",
+      "Javob modeli OpenAPI hujjatiga ham kiritiladi.",
+      "Chiqish sxemasiga mos kelmaydigan ma’lumot server xatosi hisoblanadi; uni test bilan aniqlash kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Response model",
+        "meaning": "Chiqish sxemasi"
+      },
+      {
+        "term": "Schema",
+        "meaning": "Ma’lumot tuzilishi"
+      },
+      {
+        "term": "OpenAPI",
+        "meaning": "API tavsifi"
+      }
+    ],
+    "examples": [
+      "Profil javobidan parolni chiqarib tashlash",
+      "Kurs kartasiga faqat kerakli maydonlarni berish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom pydantic import BaseModel\nclass Public(BaseModel):\n    name: str\n@app.get(\"/user\", response_model=Public)\ndef user(): return {\"name\":\"Ali\", \"secret\":\"demo\"}\nclient = TestClient(app)\nprint(client.get(\"/user\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'name': 'Ali'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom pydantic import BaseModel\nclass Item(BaseModel):\n    id: int\n@app.get(\"/items\", response_model=list[Item])\ndef items(): return [{\"id\":1}]\nclient = TestClient(app)\nprint(client.get(\"/items\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "[{'id': 1}]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ichki obyektni to‘liq qaytarish",
+        "solution": "Alohida ochiq javob modelini belgilang."
+      }
+    ],
+    "summary": "Javob modellari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-006",
+    "title": "HTTP xatolari va status kodlari",
+    "objective": "HTTP xatolari va status kodlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "200 muvaffaqiyatli javobni, 201 yangi resurs yaratilganini bildiradi.",
+      "HTTPException so‘rovni to‘xtatib, belgilangan status va detail qiymatini qaytaradi.",
+      "404 mavjud bo‘lmagan resurs uchun, 403 ruxsat yetishmasligi uchun ishlatiladi.",
+      "Ichki xato tafsilotlarini mijozga chiqarish xavfli; ularni server jurnalida saqlash kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "HTTPException",
+        "meaning": "HTTP xato obyekti"
+      },
+      {
+        "term": "Status",
+        "meaning": "Natija kodi"
+      },
+      {
+        "term": "Detail",
+        "meaning": "Xato izohi"
+      }
+    ],
+    "examples": [
+      "Yo‘q kursga murojaat",
+      "Ruxsatsiz boshqaruv sahifasi"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import HTTPException\n@app.get(\"/missing\")\ndef missing(): raise HTTPException(404, \"Topilmadi\")\nclient = TestClient(app)\nprint(client.get(\"/missing\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'detail': 'Topilmadi'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.post(\"/items\", status_code=201)\ndef create(): return {\"id\":1}\nclient = TestClient(app)\nprint(client.post(\"/items\").status_code)",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "201"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Xatoga 200 qaytarish",
+        "solution": "Mos HTTP status kodini tanlang."
+      }
+    ],
+    "summary": "HTTP xatolari va status kodlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-007",
+    "title": "CRUD: yaratish va o‘qish",
+    "objective": "CRUD: yaratish va o‘qish mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "CRUD yaratish, o‘qish, yangilash va o‘chirish amallarini birlashtiradi.",
+      "POST yangi resurs yaratish uchun, GET esa uni o‘qish uchun ishlatiladi.",
+      "Xotiradagi lug‘at o‘rganish uchun qulay, ammo server qayta ishga tushsa yo‘qoladi.",
+      "Haqiqiy loyihada identifikatorlar va yozuvlar ma’lumotlar bazasida saqlanishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "CRUD",
+        "meaning": "To‘rt asosiy amal"
+      },
+      {
+        "term": "POST",
+        "meaning": "Yaratish metodi"
+      },
+      {
+        "term": "GET",
+        "meaning": "O‘qish metodi"
+      }
+    ],
+    "examples": [
+      "Yangi kurs qo‘shish",
+      "Kurslar katalogini ko‘rish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nitems = []\n@app.post(\"/items\", status_code=201)\ndef create(name: str):\n    items.append(name)\n    return items\nclient = TestClient(app)\nprint(client.post(\"/items?name=Python\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "['Python']"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nitems = {1:\"Python\"}\n@app.get(\"/items/{id}\")\ndef read(id: int): return {\"name\":items[id]}\nclient = TestClient(app)\nprint(client.get(\"/items/1\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "{'name': 'Python'}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Xotirani doimiy baza deb hisoblash",
+        "solution": "Doimiy saqlash uchun SQL bazasidan foydalaning."
+      }
+    ],
+    "summary": "CRUD: yaratish va o‘qish mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-008",
+    "title": "CRUD: yangilash va o‘chirish",
+    "objective": "CRUD: yangilash va o‘chirish mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "PUT odatda resursni to‘liq almashtiradi, PATCH esa qisman yangilaydi.",
+      "DELETE resursni olib tashlash uchun ishlatiladi.",
+      "Yangilashdan oldin resurs mavjudligini tekshirish kerak.",
+      "Bir vaqtdagi o‘zgarishlar uchun bazada tranzaksiya va zarur bo‘lsa versiya nazorati qo‘llanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "PUT",
+        "meaning": "To‘liq almashtirish"
+      },
+      {
+        "term": "PATCH",
+        "meaning": "Qisman yangilash"
+      },
+      {
+        "term": "DELETE",
+        "meaning": "O‘chirish metodi"
+      }
+    ],
+    "examples": [
+      "Kurs nomini yangilash",
+      "Eskirgan e’lonni o‘chirish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nitems={1:{\"name\":\"Old\"}}\n@app.patch(\"/items/{id}\")\ndef update(id:int,name:str):\n    items[id][\"name\"]=name\n    return items[id]\nclient = TestClient(app)\nprint(client.patch(\"/items/1?name=New\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'name': 'New'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nitems={1:\"Python\"}\n@app.delete(\"/items/{id}\")\ndef delete(id:int):\n    items.pop(id,None)\n    return {\"deleted\":True}\nclient = TestClient(app)\nprint(client.delete(\"/items/1\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "{'deleted': True}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "PATCH orqali barcha maydonlarni majburlash",
+        "solution": "Faqat yuborilgan maydonlarni yangilang."
+      }
+    ],
+    "summary": "CRUD: yangilash va o‘chirish mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-009",
+    "title": "APIRouter va loyiha tuzilishi",
+    "objective": "APIRouter va loyiha tuzilishi mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "APIRouter bog‘liq marshrutlarni bir guruhga jamlaydi.",
+      "prefix barcha guruh manzillariga umumiy boshlanish qo‘shadi.",
+      "include_router marshrutlarni asosiy ilovaga ulaydi.",
+      "Katta loyihada router, xizmat, sxema va baza qatlamlarini ajratish o‘zgarishlarni boshqarishni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Router",
+        "meaning": "Marshrutlar guruhi"
+      },
+      {
+        "term": "Prefix",
+        "meaning": "Umumiy manzil boshi"
+      },
+      {
+        "term": "Service",
+        "meaning": "Biznes mantiq qatlami"
+      }
+    ],
+    "examples": [
+      "Kurslar uchun alohida router",
+      "Foydalanuvchilar uchun alohida router"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import APIRouter\nr=APIRouter(prefix=\"/courses\")\n@r.get(\"/\")\ndef courses(): return [\"Python\"]\napp.include_router(r)\nclient = TestClient(app)\nprint(client.get(\"/courses/\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "['Python']"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import APIRouter\nr=APIRouter(tags=[\"users\"])\n@r.get(\"/users\")\ndef users(): return []\napp.include_router(r)\nclient = TestClient(app)\nprint(client.get(\"/openapi.json\").json()[\"paths\"][\"/users\"][\"get\"][\"tags\"])",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "['users']"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Routerni ulashni unutish",
+        "solution": "include_router chaqiruvini qo‘shing."
+      }
+    ],
+    "summary": "APIRouter va loyiha tuzilishi mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-010",
+    "title": "Dependency Injection",
+    "objective": "Dependency Injection mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Depends marshrutga kerakli yordamchi funksiyani deklarativ tarzda bog‘laydi.",
+      "Bog‘liqlik so‘rov parametrlarini ham qabul qilishi mumkin.",
+      "Bir bog‘liqlik natijasi odatda bir so‘rov ichida keshlanadi.",
+      "Testda dependency_overrides orqali haqiqiy xizmat o‘rniga nazorat qilinadigan funksiya berish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Depends",
+        "meaning": "Bog‘liqlik e’loni"
+      },
+      {
+        "term": "Dependency",
+        "meaning": "Yordamchi komponent"
+      },
+      {
+        "term": "Override",
+        "meaning": "Test uchun almashtirish"
+      }
+    ],
+    "examples": [
+      "Joriy foydalanuvchini olish",
+      "Baza sessiyasini uzatish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import Depends\ndef config(): return \"demo\"\n@app.get(\"/\")\ndef home(mode:str=Depends(config)): return mode\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "demo"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import Depends\ndef value(): return 1\n@app.get(\"/\")\ndef home(n:int=Depends(value)): return n\napp.dependency_overrides[value]=lambda: 2\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "2"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Depends ichida funksiyani chaqirib yuborish",
+        "solution": "Depends(value) shaklida funksiya obyektini uzating."
+      }
+    ],
+    "summary": "Dependency Injection mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-011",
+    "title": "SQLite bilan integratsiya",
+    "objective": "SQLite bilan integratsiya mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "sqlite3 Python standart kutubxonasida mavjud va SQL so‘rovlarini bajaradi.",
+      "Parametrli so‘rovlar qiymatlarni SQL matnidan ajratadi.",
+      "Ulanishni so‘rov doirasida ochish va yopish resurslarni boshqaradi.",
+      "Xotiradagi SQLite bazasi har bir mustaqil ulanish uchun alohida; doimiy loyiha uchun fayl yoki server bazasi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "SQLite",
+        "meaning": "Yengil SQL bazasi"
+      },
+      {
+        "term": "Connection",
+        "meaning": "Baza ulanishi"
+      },
+      {
+        "term": "Parameter",
+        "meaning": "SQL qiymat bog‘lamasi"
+      }
+    ],
+    "examples": [
+      "Kurslarni bazadan olish",
+      "Talaba yozuvini saqlash"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport sqlite3\n@app.get(\"/count\")\ndef count():\n    db=sqlite3.connect(\":memory:\")\n    try: return db.execute(\"SELECT 2+3\").fetchone()[0]\n    finally: db.close()\nclient = TestClient(app)\nprint(client.get(\"/count\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "5"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport sqlite3\n@app.get(\"/echo\")\ndef echo(q:str):\n    db=sqlite3.connect(\":memory:\")\n    try: return db.execute(\"SELECT ?\",(q,)).fetchone()[0]\n    finally: db.close()\nclient = TestClient(app)\nprint(client.get(\"/echo?q=Python\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "Python"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "SQL matniga foydalanuvchi qiymatini qo‘shish",
+        "solution": "Parametrli SQL ishlating."
+      }
+    ],
+    "summary": "SQLite bilan integratsiya mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-012",
+    "title": "Tranzaksiyalar va repository",
+    "objective": "Tranzaksiyalar va repository mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Repository ma’lumot olish va saqlash mantiqini HTTP qatlamidan ajratadi.",
+      "Tranzaksiya bir nechta o‘zgarishni yagona amal sifatida bajaradi.",
+      "Commit o‘zgarishlarni tasdiqlaydi, rollback bekor qiladi.",
+      "Biznes qoidalari buzilganda qisman yozuv qoldirmaslik uchun tranzaksiya chegarasini xizmat qatlamida belgilang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Repository",
+        "meaning": "Baza amallari qatlami"
+      },
+      {
+        "term": "Commit",
+        "meaning": "Tasdiqlash"
+      },
+      {
+        "term": "Rollback",
+        "meaning": "Bekor qilish"
+      }
+    ],
+    "examples": [
+      "To‘lov va buyurtmani birga saqlash",
+      "Kursga yozilish hisobini yangilash"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport sqlite3\n@app.get(\"/\")\ndef home():\n    db=sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE t(n)\")\n    with db: db.execute(\"INSERT INTO t VALUES (1)\")\n    result=db.execute(\"SELECT COUNT(*) FROM t\").fetchone()[0]\n    db.close()\n    return result\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "1"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport sqlite3\n@app.get(\"/\")\ndef home():\n    db=sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE t(n)\")\n    db.execute(\"INSERT INTO t VALUES (1)\")\n    db.rollback()\n    result=db.execute(\"SELECT COUNT(*) FROM t\").fetchone()[0]\n    db.close()\n    return result\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "0"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir bog‘liq amalni alohida commit qilish",
+        "solution": "Bog‘liq yozuvlarni bitta tranzaksiyada bajaring."
+      }
+    ],
+    "summary": "Tranzaksiyalar va repository mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-013",
+    "title": "Autentifikatsiya asoslari",
+    "objective": "Autentifikatsiya asoslari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Autentifikatsiya mijoz kimligini tekshiradi, avtorizatsiya esa ruxsatni aniqlaydi.",
+      "Bearer token Authorization sarlavhasida yuboriladi.",
+      "Tokenni tekshirishda imzo, amal qilish muddati va tegishli da’volar nazorat qilinadi; oddiy matn taqqoslash faqat namoyish uchun mos.",
+      "Haqiqiy tizimda HTTPS, xavfsiz token chiqarish va parol xeshlash zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "Bearer",
+        "meaning": "Token uzatish sxemasi"
+      },
+      {
+        "term": "401",
+        "meaning": "Kimlik tasdiqlanmagan"
+      },
+      {
+        "term": "Token",
+        "meaning": "Kimlik dalili"
+      }
+    ],
+    "examples": [
+      "Talaba shaxsiy kabineti",
+      "Administrator API kirishi"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\nfrom fastapi.security import HTTPBearer\nsecurity=HTTPBearer()\n@app.get(\"/me\")\ndef me(c=Depends(security)):\n    if c.credentials != \"demo\": raise HTTPException(401)\n    return {\"user\":\"demo\"}\nclient = TestClient(app)\nprint(client.get(\"/me\",headers={\"Authorization\":\"Bearer demo\"}).json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'user': 'demo'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import HTTPException\n@app.get(\"/private\")\ndef private(): raise HTTPException(401,headers={\"WWW-Authenticate\":\"Bearer\"})\nclient = TestClient(app)\nprint(client.get(\"/private\").status_code)",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "401"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Demo tokenni ishlab chiqarishda ishlatish",
+        "solution": "Tekshirilgan autentifikatsiya tizimini joriy qiling."
+      }
+    ],
+    "summary": "Autentifikatsiya asoslari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-014",
+    "title": "Parollarni xavfsiz saqlash",
+    "objective": "Parollarni xavfsiz saqlash mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Parol ochiq matnda saqlanmasligi kerak; qaytarib bo‘lmaydigan xesh ishlatiladi.",
+      "Salt har bir parol uchun tasodifiy bo‘lib, bir xil parollarning xeshlarini farqlaydi.",
+      "PBKDF2 yoki Argon2 kabi sekin algoritmlar taxmin qilish xarajatini oshiradi.",
+      "Xesh bilan solishtirishda constant-time funksiyasi ishlatiladi; real loyihada sinovdan o‘tgan parol kutubxonasi afzal."
+    ],
+    "key_concepts": [
+      {
+        "term": "Salt",
+        "meaning": "Tasodifiy qo‘shimcha"
+      },
+      {
+        "term": "PBKDF2",
+        "meaning": "Kalit hosil qilish algoritmi"
+      },
+      {
+        "term": "Hash",
+        "meaning": "Bir tomonlama qiymat"
+      }
+    ],
+    "examples": [
+      "Talaba akkaunti parolini saqlash",
+      "Kirishda parolni tekshirish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport hashlib, secrets\n@app.get(\"/\")\ndef home():\n    salt=secrets.token_bytes(16)\n    h=hashlib.pbkdf2_hmac(\"sha256\",b\"demo\",salt,600000)\n    return len(h)\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "32"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport hmac\n@app.get(\"/\")\ndef home(): return hmac.compare_digest(b\"abc\",b\"abc\")\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oddiy SHA256 bilan parol saqlash",
+        "solution": "Maxsus sekin parol xeshlash algoritmini tanlang."
+      }
+    ],
+    "summary": "Parollarni xavfsiz saqlash mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-015",
+    "title": "Avtorizatsiya va rollar",
+    "objective": "Avtorizatsiya va rollar mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Avtorizatsiya autentifikatsiyadan keyin resursga ruxsatni tekshiradi.",
+      "RBAC ruxsatlarni rollar orqali guruhlaydi.",
+      "Obyekt darajasidagi tekshiruv foydalanuvchi faqat o‘z yozuviga kirishini ta’minlaydi.",
+      "Ruxsatni frontendga ishonib topshirmang; server har bir himoyalangan amalni tekshirishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "RBAC",
+        "meaning": "Rolga asoslangan ruxsat"
+      },
+      {
+        "term": "403",
+        "meaning": "Ruxsat rad etildi"
+      },
+      {
+        "term": "Ownership",
+        "meaning": "Egalik tekshiruvi"
+      }
+    ],
+    "examples": [
+      "Ustoz kursni tahrirlaydi",
+      "Talaba faqat o‘z bahosini ko‘radi"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import Depends, HTTPException\ndef role(): return \"student\"\n@app.get(\"/admin\")\ndef admin(r=Depends(role)):\n    if r!=\"admin\": raise HTTPException(403)\n    return True\nclient = TestClient(app)\nprint(client.get(\"/admin\").status_code)",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "403"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi import HTTPException\n@app.get(\"/records/{id}\")\ndef record(id:int):\n    if id!=1: raise HTTPException(403)\n    return {\"id\":id}\nclient = TestClient(app)\nprint(client.get(\"/records/1\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "{'id': 1}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Rolni mijoz yuborgan qiymatdan olish",
+        "solution": "Rolni tasdiqlangan server kimligidan oling."
+      }
+    ],
+    "summary": "Avtorizatsiya va rollar mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-016",
+    "title": "CORS va middleware",
+    "objective": "CORS va middleware mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "Middleware so‘rov marshrutga yetishidan oldin va javob qaytishida ishlaydi.",
+      "CORS brauzerning boshqa origin manziliga so‘rov yuborish qoidalarini boshqaradi.",
+      "Origin protokol, host va portdan iborat.",
+      "CORS autentifikatsiya o‘rnini bosmaydi; ruxsat etilgan originlarni aniq belgilang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Middleware",
+        "meaning": "Oraliq ishlov qatlami"
+      },
+      {
+        "term": "CORS",
+        "meaning": "Originlararo ruxsat"
+      },
+      {
+        "term": "Origin",
+        "meaning": "Protokol host va port"
+      }
+    ],
+    "examples": [
+      "Frontend boshqa portda ishlaydi",
+      "Javobga xizmat sarlavhasi qo‘shish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nfrom fastapi.middleware.cors import CORSMiddleware\napp.add_middleware(CORSMiddleware,allow_origins=[\"https://example.com\"],allow_methods=[\"GET\"])\n@app.get(\"/\")\ndef home(): return True\nclient = TestClient(app)\nprint(client.get(\"/\",headers={\"Origin\":\"https://example.com\"}).headers[\"access-control-allow-origin\"])",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "https://example.com"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.middleware(\"http\")\nasync def header(request,call_next):\n    response=await call_next(request)\n    response.headers[\"X-App\"]=\"Saiko\"\n    return response\n@app.get(\"/\")\ndef home(): return True\nclient = TestClient(app)\nprint(client.get(\"/\").headers[\"X-App\"])",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "Saiko"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CORSni xavfsizlik devori deb hisoblash",
+        "solution": "Serverda mustaqil ruxsat tekshiruvini bajaring."
+      }
+    ],
+    "summary": "CORS va middleware mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-017",
+    "title": "Asinxron marshrutlar",
+    "objective": "Asinxron marshrutlar mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "async def korutina yaratadi; await kutish vaqtida boshqaruvni event loopga qaytaradi.",
+      "Asinxron usul tarmoq kabi I/O kutishlari ko‘p bo‘lgan xizmatlarda foydali.",
+      "Bloklovchi time.sleep yoki sinxron baza drayveri event loopni band qilishi mumkin.",
+      "CPU og‘ir vazifalar uchun alohida jarayon yoki ishchi xizmatdan foydalanish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Coroutine",
+        "meaning": "Asinxron funksiya natijasi"
+      },
+      {
+        "term": "Await",
+        "meaning": "Asinxron kutish"
+      },
+      {
+        "term": "Event loop",
+        "meaning": "Vazifalar boshqaruvchisi"
+      }
+    ],
+    "examples": [
+      "Bir nechta API javobini kutish",
+      "Ko‘p foydalanuvchi so‘rovlarini qabul qilish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport asyncio\n@app.get(\"/\")\nasync def home():\n    await asyncio.sleep(0.01)\n    return \"ok\"\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "ok"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport asyncio\n@app.get(\"/\")\nasync def home():\n    async def value(n):\n        await asyncio.sleep(0)\n        return n\n    return await asyncio.gather(value(1),value(2))\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "[1, 2]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "async ichida time.sleep ishlatish",
+        "solution": "Asinxron kutish uchun asyncio.sleep ishlating."
+      }
+    ],
+    "summary": "Asinxron marshrutlar mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-018",
+    "title": "API testlari",
+    "objective": "API testlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "TestClient HTTP so‘rovlarini ilovaga server ochmasdan yuboradi.",
+      "Test status kodi va javob tanasini alohida tekshirishi kerak.",
+      "Salbiy holatlar, masalan noto‘g‘ri parametr yoki ruxsatsiz kirish ham tekshiriladi.",
+      "Test ma’lumotlari haqiqiy ishlab chiqarish bazasidan ajratilishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "TestClient",
+        "meaning": "Mahalliy HTTP test mijozi"
+      },
+      {
+        "term": "Assert",
+        "meaning": "Natija tekshiruvi"
+      },
+      {
+        "term": "Isolation",
+        "meaning": "Testlarni ajratish"
+      }
+    ],
+    "examples": [
+      "Kurs yaratish javobini tekshirish",
+      "Noto‘g‘ri IDni tekshirish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/\")\ndef home(): return {\"ok\":True}\nclient = TestClient(app)\nprint(client.get(\"/\").json()=={\"ok\":True})",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "True"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/items/{id}\")\ndef item(id:int): return id\nclient = TestClient(app)\nprint(client.get(\"/items/no\").status_code==422)",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "True"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat muvaffaqiyatli holatni tekshirish",
+        "solution": "Xato va chegara holatlarini ham tekshiring."
+      }
+    ],
+    "summary": "API testlari mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-019",
+    "title": "OpenAPI va konfiguratsiya",
+    "objective": "OpenAPI va konfiguratsiya mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "FastAPI marshrutlar va sxemalardan OpenAPI hujjatini avtomatik yaratadi.",
+      "Swagger UI odatda /docs manzilida interaktiv hujjat beradi.",
+      "Muhit o‘zgaruvchilari konfiguratsiyani koddan ajratadi.",
+      "Maxfiy kalitlarni Git omboriga qo‘shmaslik va ishlab chiqarishda maxfiylik boshqaruvchisidan foydalanish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "OpenAPI",
+        "meaning": "API shartnomasi"
+      },
+      {
+        "term": "Swagger UI",
+        "meaning": "Interaktiv hujjat"
+      },
+      {
+        "term": "Environment",
+        "meaning": "Muhit konfiguratsiyasi"
+      }
+    ],
+    "examples": [
+      "Frontend jamoasiga API tavsifi",
+      "Test va ishlab chiqarish sozlamalarini ajratish"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/courses\",summary=\"Kurslar\")\ndef courses(): return []\nclient = TestClient(app)\nprint(client.get(\"/openapi.json\").json()[\"paths\"][\"/courses\"][\"get\"][\"summary\"])",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "Kurslar"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport os\n@app.get(\"/\")\ndef home(): return os.getenv(\"SAIKO_DEMO_MODE\",\"development\")\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "development"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Maxfiy kalitni kodga yozish",
+        "solution": "Muhit o‘zgaruvchisi yoki maxfiylik xizmatidan foydalaning."
+      }
+    ],
+    "summary": "OpenAPI va konfiguratsiya mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  },
+  {
+    "lesson_id": "PY-BACKEND-020",
+    "title": "Deployment va monitoring",
+    "objective": "Deployment va monitoring mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash.",
+    "theory": [
+      "ASGI server ilovani tarmoq orqali xizmat sifatida ishga tushiradi; masalan uvicorn main:app buyrug‘i main modulidagi app obyektini yuklaydi.",
+      "Ishlab chiqarishda reload rejimi o‘chiriladi, HTTPS va jarayon nazorati sozlanadi.",
+      "Health endpoint xizmat tirikligini ko‘rsatadi; readiness tekshiruvi esa zarur bog‘liqliklar tayyorligini bildiradi.",
+      "Strukturali jurnallar, xato ko‘rsatkichlari va javob vaqti monitoringi nosozlikni aniqlashga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Uvicorn",
+        "meaning": "ASGI server"
+      },
+      {
+        "term": "Health check",
+        "meaning": "Xizmat holati tekshiruvi"
+      },
+      {
+        "term": "Monitoring",
+        "meaning": "Ko‘rsatkichlarni kuzatish"
+      }
+    ],
+    "examples": [
+      "Ta’lim API xizmatini serverga chiqarish",
+      "Nosozlikni monitoring orqali aniqlash"
+    ],
+    "code_examples": [
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\n@app.get(\"/health\")\ndef health(): return {\"status\":\"ok\"}\nclient = TestClient(app)\nprint(client.get(\"/health\").json())",
+        "explanation": "Birinchi namuna mavzuning asosiy mexanizmini HTTP so‘rovi orqali ko‘rsatadi.",
+        "result": "{'status': 'ok'}"
+      },
+      {
+        "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\napp = FastAPI()\nimport logging\nlogger=logging.getLogger(\"saiko\")\n@app.get(\"/\")\ndef home():\n    logger.info(\"request processed\")\n    return {\"service\":\"saiko\"}\nclient = TestClient(app)\nprint(client.get(\"/\").json())",
+        "explanation": "Ikkinchi namuna shu mavzuning boshqa holatini HTTP javobi orqali tekshiradi.",
+        "result": "{'service': 'saiko'}"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Development reload rejimini serverda qoldirish",
+        "solution": "Ishlab chiqarish sozlamalarida reloadni o‘chiring."
+      }
+    ],
+    "summary": "Deployment va monitoring mavzusining asosiy mexanizmlarini tushunish va API kodida qo‘llash. Ushbu usul API loyihasida amaliy qo‘llanadi."
+  }
+]

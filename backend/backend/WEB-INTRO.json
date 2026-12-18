@@ -1,0 +1,348 @@
+[
+  {
+    "lesson_id": "WEB-INTRO-001",
+    "title": "Web dasturlash nima?",
+    "objective": "Web sayt va web ilova yaratish jarayonini anglash",
+    "theory": [
+      "Web dasturlash brauzer orqali foydalaniladigan sahifa va xizmatlarni yaratishdir. HTML mazmunni tuzadi, CSS ko‘rinishni belgilaydi, JavaScript esa harakat va mantiqni boshqaradi.",
+      "Oddiy axborot sahifasi statik bo‘lishi mumkin; internet do‘koni esa mahsulotlar, hisoblar va buyurtmalarni server orqali boshqaradi. Web ilova foydalanuvchi bilan faol muloqot qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "HTML",
+        "meaning": "mazmun tuzilishi"
+      },
+      {
+        "term": "CSS",
+        "meaning": "ko‘rinish qoidalari"
+      },
+      {
+        "term": "JavaScript",
+        "meaning": "dasturlash tili"
+      }
+    ],
+    "examples": [
+      "Yangiliklar sayti maqolalarni ko‘rsatadi, ta’lim platformasi esa darslarni ochadi va natijalarni saqlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "HTMLni dasturlash tili deb hisoblash",
+        "solution": "HTML belgilash tili, JavaScript esa dasturlash tilidir."
+      }
+    ],
+    "summary": "Web dasturlash brauzer orqali foydalaniladigan sahifa va xizmatlarni yaratishdir. Web sayt va web ilova yaratish jarayonini anglash — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-002",
+    "title": "Internet, WWW va tarmoq tushunchalari.",
+    "objective": "Internet va Web o‘rtasidagi farqni tushunish",
+    "theory": [
+      "Internet qurilmalarni bog‘laydigan global tarmoqlar tizimidir. WWW internet orqali HTTP yoki HTTPS yordamida bog‘langan resurslardan foydalanish tizimidir.",
+      "DNS domen nomini IP manzilga moslashtirishga yordam beradi. URL resurs manzilini bildiradi; HTTPS uzatilayotgan ma’lumotni shifrlaydi. Elektron pochta ham internetdan foydalanadi, lekin WWW bilan aynan bir narsa emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "DNS",
+        "meaning": "domen nomlarini aniqlash tizimi"
+      },
+      {
+        "term": "URL",
+        "meaning": "resurs manzili"
+      },
+      {
+        "term": "HTTPS",
+        "meaning": "shifrlangan HTTP"
+      }
+    ],
+    "examples": [
+      "Kutubxona manzili URLga, manzilni topish xizmati DNSga o‘xshaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Internet va WWWni bir xil deb bilish",
+        "solution": "WWW internetdagi xizmatlardan biridir."
+      }
+    ],
+    "summary": "Internet qurilmalarni bog‘laydigan global tarmoqlar tizimidir. Internet va Web o‘rtasidagi farqni tushunish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-003",
+    "title": "Brauzer va web sahifalarning ishlash jarayoni.",
+    "objective": "Sahifa yuklanish bosqichlarini bilish",
+    "theory": [
+      "Brauzer URLni tahlil qiladi, zarur bo‘lsa DNS orqali manzilni aniqlaydi va serverga HTTP so‘rovi yuboradi. Server javobida HTML yoki boshqa resurslar keladi.",
+      "Brauzer HTMLdan DOM daraxtini, CSSdan uslub qoidalarini hosil qiladi. Joylashuv hisoblanadi va piksellar chiziladi. JavaScript DOMni o‘zgartirishi mumkin. Kesh ayrim resurslarni qayta yuklashni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "DOM",
+        "meaning": "hujjatning obyekt daraxti"
+      },
+      {
+        "term": "HTTP",
+        "meaning": "so‘rov va javob protokoli"
+      },
+      {
+        "term": "Kesh",
+        "meaning": "vaqtincha saqlangan resurslar"
+      }
+    ],
+    "examples": [
+      "Dars sahifasi ochilganda matn avval, ayrim rasmlar keyin ko‘rinishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Brauzer server kodini ham bajaradi deb o‘ylash",
+        "solution": "server kodi odatda serverda bajariladi."
+      }
+    ],
+    "summary": "Brauzer URLni tahlil qiladi, zarur bo‘lsa DNS orqali manzilni aniqlaydi va serverga HTTP so‘rovi yuboradi. Sahifa yuklanish bosqichlarini bilish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-004",
+    "title": "Frontend dasturchining vazifalari.",
+    "objective": "Frontendning mas’uliyatini ajratish",
+    "theory": [
+      "Frontend foydalanuvchi ko‘radigan va boshqaradigan interfeysdir. Dasturchi semantik HTML, CSS va JavaScript orqali dizaynni ishlaydigan sahifaga aylantiradi.",
+      "Interfeys turli ekranlarda moslashishi, klaviatura orqali boshqarilishi va tez yuklanishi kerak. Frontend API orqali ma’lumot olishi mumkin, ammo maxfiy kalitlar va ishonchli ruxsat tekshiruvlari serverda qoladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "UI",
+        "meaning": "foydalanuvchi interfeysi"
+      },
+      {
+        "term": "Responsive",
+        "meaning": "ekranga moslashuv"
+      },
+      {
+        "term": "API",
+        "meaning": "dasturlar muloqot interfeysi"
+      }
+    ],
+    "examples": [
+      "Kurs kartalari, menyu va ro‘yxatdan o‘tish formasi frontend qismlaridir."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat chiroyli ko‘rinishga e’tibor berish",
+        "solution": "qulaylik, tezlik va accessibilityni ham tekshirish kerak."
+      }
+    ],
+    "summary": "Frontend foydalanuvchi ko‘radigan va boshqaradigan interfeysdir. Frontendning mas’uliyatini ajratish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-005",
+    "title": "Backend dasturlash va ma’lumotlar bazasi tushunchasi.",
+    "objective": "Server va saqlash qatlamini tushunish",
+    "theory": [
+      "Backend so‘rovlarni qabul qiladi, biznes qoidalarini bajaradi va javob qaytaradi. Ma’lumotlar bazasi yozuvlarni tartibli saqlash va izlashga xizmat qiladi.",
+      "Masalan, tizim kirish so‘rovini tekshiradi, parolning xavfsiz xeshini solishtiradi va ruxsat beradi. SQL bazalarida jadvallar va bog‘lanishlar keng qo‘llanadi. Frontendga faqat kerakli ma’lumot yuboriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Server",
+        "meaning": "so‘rovga javob beruvchi tizim"
+      },
+      {
+        "term": "Database",
+        "meaning": "ma’lumotlar ombori"
+      },
+      {
+        "term": "SQL",
+        "meaning": "relatsion bazalar bilan ishlash tili"
+      }
+    ],
+    "examples": [
+      "O‘quvchi darsni tugatganda backend natijani bazaga yozadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Parolni ochiq matnda saqlash",
+        "solution": "mos parol xeshlash algoritmidan foydalaniladi."
+      }
+    ],
+    "summary": "Backend so‘rovlarni qabul qiladi, biznes qoidalarini bajaradi va javob qaytaradi. Server va saqlash qatlamini tushunish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-006",
+    "title": "Dasturchi uchun zarur dasturlarni o‘rnatish.",
+    "objective": "Mahalliy web muhitini tayyorlash",
+    "theory": [
+      "Boshlang‘ich HTML va CSS uchun zamonaviy brauzer hamda matn muharriri yetarli. VS Code va Chrome yoki Firefoxni rasmiy saytlardan yuklab, operatsion tizimga mos o‘rnating.",
+      "Loyiha uchun alohida papka yarating. Fayl kengaytmalari ko‘rinishini yoqing va UTF-8 kodlashdan foydalaning. Git keyinchalik o‘zgarishlarni kuzatishga yordam beradi; Node.js oddiy HTML uchun majburiy emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Editor",
+        "meaning": "kod muharriri"
+      },
+      {
+        "term": "UTF-8",
+        "meaning": "Unicode kodlash shakli"
+      },
+      {
+        "term": "Git",
+        "meaning": "versiyalarni boshqarish vositasi"
+      }
+    ],
+    "examples": [
+      "index.html faylini muharrirda yozib brauzerda ochish mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "HTML faylini index.html.txt qilib saqlash",
+        "solution": "fayl kengaytmasini tekshiring."
+      }
+    ],
+    "summary": "Boshlang‘ich HTML va CSS uchun zamonaviy brauzer hamda matn muharriri yetarli. Mahalliy web muhitini tayyorlash — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-007",
+    "title": "Visual Studio Code bilan tanishish.",
+    "objective": "Muharrirning asosiy imkoniyatlarini o‘rganish",
+    "theory": [
+      "VS Code dasturida File > Open Folder orqali loyiha papkasini oching. Explorer fayllarni, editor kodni, terminal buyruqlarni ko‘rsatadi.",
+      "Ctrl+S Windowsda faylni saqlaydi, Ctrl+F qidiradi. HTML faylida Emmet orqali ! yozib taklifni qabul qilish asosiy hujjat tuzilishini yaratadi. Kengaytmalarni faqat ishonchli manbadan o‘rnating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Explorer",
+        "meaning": "fayllar paneli"
+      },
+      {
+        "term": "Emmet",
+        "meaning": "kod qisqartmalarini kengaytirish vositasi"
+      },
+      {
+        "term": "Terminal",
+        "meaning": "buyruq muhiti"
+      }
+    ],
+    "examples": [
+      "Bir vaqtning o‘zida index.html va style.css fayllarini tahrirlash."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Saqlanmagan faylni brauzerda tekshirish",
+        "solution": "avval saqlang, keyin sahifani yangilang."
+      }
+    ],
+    "summary": "VS Code dasturida File > Open Folder orqali loyiha papkasini oching. Muharrirning asosiy imkoniyatlarini o‘rganish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-008",
+    "title": "Loyihaning fayl va papkalarini tashkil qilish.",
+    "objective": "Tartibli loyiha tuzilishini yaratish",
+    "theory": [
+      "Asosiy sahifani index.html deb nomlash keng tarqalgan. CSSni css, rasmlarni images, skriptlarni js papkasiga ajratish katta loyihada izlashni osonlashtiradi.",
+      "Nisbiy yo‘l joriy fayl joylashuviga qarab hisoblanadi. Masalan index.html yonidagi css papkasiga css/style.css orqali murojaat qilinadi. Fayl nomlarida kichik harflar va izchil nomlash serverdagi muammolarni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nisbiy yo‘l",
+        "meaning": "joriy faylga nisbatan manzil"
+      },
+      {
+        "term": "Kengaytma",
+        "meaning": "fayl turini bildiruvchi qism"
+      },
+      {
+        "term": "Root",
+        "meaning": "loyiha ildiz papkasi"
+      }
+    ],
+    "examples": [
+      "Kurs rasmlari images papkasida, dizayn css papkasida turadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Windowsdagi katta-kichik harf farqiga ishonish",
+        "solution": "serverda nomlar aynan mos bo‘lishi kerak."
+      }
+    ],
+    "summary": "Asosiy sahifani index.html deb nomlash keng tarqalgan. Tartibli loyiha tuzilishini yaratish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-009",
+    "title": "Brauzer Developer Tools vositalari.",
+    "objective": "Sahifani tekshirish va xatoni topish",
+    "theory": [
+      "Brauzerda F12 yoki Inspect orqali Developer Tools ochiladi. Elements DOM va uslublarni, Console xabar va xatolarni, Network tarmoq so‘rovlarini ko‘rsatadi.",
+      "Computed panel yakuniy CSS qiymatlarini ko‘rsatadi. Device toolbar ekran o‘lchamini taqlid qiladi, lekin haqiqiy telefondagi sinovni to‘liq almashtirmaydi. DevToolsda kiritilgan odatiy tahrirlar manba fayliga avtomatik yozilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Elements",
+        "meaning": "DOM tekshiruv paneli"
+      },
+      {
+        "term": "Console",
+        "meaning": "xabarlar paneli"
+      },
+      {
+        "term": "Network",
+        "meaning": "so‘rovlar paneli"
+      }
+    ],
+    "examples": [
+      "Yuklanmagan rasmni Network panelida 404 javobi orqali aniqlash."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Inspectdagi tahrir saqlanadi deb o‘ylash",
+        "solution": "kerakli o‘zgarishni manba fayliga yozing."
+      }
+    ],
+    "summary": "Brauzerda F12 yoki Inspect orqali Developer Tools ochiladi. Sahifani tekshirish va xatoni topish — ushbu darsning asosiy natijasidir."
+  },
+  {
+    "lesson_id": "WEB-INTRO-010",
+    "title": "Dasturchining ishlash tartibi va birinchi web sahifa.",
+    "objective": "Yozish, saqlash va tekshirish siklini o‘rganish",
+    "theory": [
+      "Avval sahifaning maqsadi va mazmunini belgilang. Papka ochib index.html yarating, hujjat tilini, kodlashni, sarlavhani va body mazmunini yozing.",
+      "Faylni saqlab brauzerda oching. Natijani kutilgan ko‘rinish bilan solishtiring, DevTools orqali xatoni aniqlang va kodni tuzating. Kichik o‘zgarishlardan keyin qayta tekshirish xatolarni ajratishni osonlashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Iteratsiya",
+        "meaning": "takroriy takomillashtirish"
+      },
+      {
+        "term": "Debugging",
+        "meaning": "xatoni aniqlash va tuzatish"
+      },
+      {
+        "term": "HTML hujjat",
+        "meaning": "sahifa manba kodi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU uchun salomlashuv sahifasi birinchi prototip bo‘lishi mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Dasturchining ishlash tartibi va birinchi web sahifa.</title>\n<style>\n\n</style>\n</head>\n<body>\n<h1>SAIKO EDU</h1><p>Birinchi web sahifam.</p>\n</body>\n</html>",
+        "explanation": "DOCTYPE standart rejimni tanlaydi. html lang hujjat tilini, meta charset kodlashni, viewport mobil ko‘rinish maydonini belgilaydi. title brauzer varag‘ida, h1 va p sahifada ko‘rinadi.",
+        "result": "Brauzerda SAIKO EDU sarlavhasi va Birinchi web sahifam matni chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha kodni yozib bo‘lgachgina tekshirish",
+        "solution": "har bir kichik o‘zgarishdan keyin sinang."
+      }
+    ],
+    "summary": "Avval sahifaning maqsadi va mazmunini belgilang. Yozish, saqlash va tekshirish siklini o‘rganish — ushbu darsning asosiy natijasidir."
+  }
+]

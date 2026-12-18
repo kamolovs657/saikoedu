@@ -1,0 +1,1424 @@
+[
+  {
+    "lesson_id": "WEB-REACT-001",
+    "title": "React nima va nima uchun kerak?",
+    "objective": "React tushunchasini anglash va kurs kartasini qayta ishlatiladigan komponentga ajratish jarayonini tushuntira olish.",
+    "theory": [
+      "Interfeysni deklarativ komponentlar orqali quradigan JavaScript kutubxonasi.",
+      "Komponent holati o‘zgarganda React yangi elementlar daraxtini hisoblaydi va DOMga kerakli o‘zgarishlarni kiritadi. React o‘zi backend yoki to‘liq routing tizimi emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "React",
+        "meaning": "Interfeysni deklarativ komponentlar orqali quradigan JavaScript kutubxonasi."
+      }
+    ],
+    "examples": [
+      "Kurs kartasini qayta ishlatiladigan komponentga ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "function App() { return <h1>SAIKO EDU</h1>; }",
+        "explanation": "App sarlavhani qaytaradi.",
+        "result": "SAIKO EDU sarlavhasi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "DOMni qo‘lda o‘zgartirish",
+        "solution": "Interfeysni state va props orqali boshqaring."
+      }
+    ],
+    "summary": "React: Interfeysni state va props orqali boshqaring."
+  },
+  {
+    "lesson_id": "WEB-REACT-002",
+    "title": "SPA va komponentlarga asoslangan arxitektura.",
+    "objective": "SPA tushunchasini anglash va katalog va profil bitta ilova ichida ochiladi jarayonini tushuntira olish.",
+    "theory": [
+      "Sahifalar orasida to‘liq hujjat yuklanmasdan navigatsiya qiluvchi ilova.",
+      "Router URLga mos komponentni tanlaydi; umumiy layout saqlanishi mumkin. Server to‘g‘ridan-to‘g‘ri ochilgan marshrut uchun ham ilova hujjatini qaytarishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "SPA",
+        "meaning": "Sahifalar orasida to‘liq hujjat yuklanmasdan navigatsiya qiluvchi ilova."
+      }
+    ],
+    "examples": [
+      "Katalog va profil bitta ilova ichida ochiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir navigatsiyada location.href ishlatish",
+        "solution": "Ichki navigatsiyada router havolasidan foydalaning."
+      }
+    ],
+    "summary": "SPA: Ichki navigatsiyada router havolasidan foydalaning."
+  },
+  {
+    "lesson_id": "WEB-REACT-003",
+    "title": "Node.js va NPM muhitini tayyorlash.",
+    "objective": "npm tushunchasini anglash va terminalda muhit versiyalarini tekshirish jarayonini tushuntira olish.",
+    "theory": [
+      "Paketlarni o‘rnatish va loyiha skriptlarini ishga tushirish vositasi.",
+      "Node.js ishlab chiqish vositalarini brauzerdan tashqarida bajaradi. npm package.json va lock fayli orqali bog‘liqliklarni boshqaradi. Vite talablariga mos Node LTS versiyasini tanlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "npm",
+        "meaning": "Paketlarni o‘rnatish va loyiha skriptlarini ishga tushirish vositasi."
+      }
+    ],
+    "examples": [
+      "Terminalda muhit versiyalarini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "node -v\nnpm -v",
+        "explanation": "Ikki buyruq o‘rnatilgan vositalar versiyasini chiqaradi.",
+        "result": "Versiya raqamlari."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Node o‘rnatilgach eski terminalni ishlatish",
+        "solution": "Terminalni qayta oching va PATH sozlamasini tekshiring."
+      }
+    ],
+    "summary": "npm: Terminalni qayta oching va PATH sozlamasini tekshiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-004",
+    "title": "Vite yordamida React loyihasini yaratish.",
+    "objective": "Vite tushunchasini anglash va yangi kurs katalogi loyihasini boshlash jarayonini tushuntira olish.",
+    "theory": [
+      "Tezkor ishlab chiqish serveri va build vositasi.",
+      "React shabloni JSX transformatsiyasi va modul yuklashni sozlaydi. Dev server kod o‘zgarishlarini tez aks ettiradi; production build alohida yaratiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vite",
+        "meaning": "Tezkor ishlab chiqish serveri va build vositasi."
+      }
+    ],
+    "examples": [
+      "Yangi kurs katalogi loyihasini boshlash."
+    ],
+    "code_examples": [
+      {
+        "code": "npm create vite@latest saiko -- --template react\ncd saiko\nnpm install\nnpm run dev",
+        "explanation": "Shablon yaratiladi, paketlar o‘rnatiladi va server boshlanadi.",
+        "result": "Terminalda mahalliy URL chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "npm install bosqichini unutish",
+        "solution": "Loyiha papkasida bog‘liqliklarni o‘rnating."
+      }
+    ],
+    "summary": "Vite: Loyiha papkasida bog‘liqliklarni o‘rnating."
+  },
+  {
+    "lesson_id": "WEB-REACT-005",
+    "title": "React loyihasining strukturasi.",
+    "objective": "Entry point tushunchasini anglash va src/components ichida CourseCard.jsx saqlash jarayonini tushuntira olish.",
+    "theory": [
+      "Ilova ishga tushadigan boshlang‘ich modul.",
+      "Vite index.html orqali src/main.jsx modulini yuklaydi. main.jsx React ildizini yaratadi, App esa komponentlar daraxtini boshlaydi. Komponentlar, sahifalar va API modullarini vazifasiga ko‘ra ajrating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Entry point",
+        "meaning": "Ilova ishga tushadigan boshlang‘ich modul."
+      }
+    ],
+    "examples": [
+      "src/components ichida CourseCard.jsx saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { createRoot } from 'react-dom/client';\nimport App from './App.jsx';\ncreateRoot(document.getElementById('root')).render(<App />);",
+        "explanation": "main.jsx mavjud root elementiga App komponentini joylaydi.",
+        "result": "Ilova root ichida ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "root ID mos kelmasligi",
+        "solution": "index.html va main.jsx identifikatorlarini moslang."
+      }
+    ],
+    "summary": "Entry point: index.html va main.jsx identifikatorlarini moslang."
+  },
+  {
+    "lesson_id": "WEB-REACT-006",
+    "title": "JSX sintaksisi.",
+    "objective": "JSX tushunchasini anglash va dinamik kurs nomini chiqarish jarayonini tushuntira olish.",
+    "theory": [
+      "JavaScript ichida elementlar tuzilishini ifodalovchi sintaksis.",
+      "JSX build vaqtida JavaScript chaqiruvlariga aylantiriladi. Ifodalar jingalak qavsda yoziladi; bir nechta ildiz element Fragment bilan guruhlanadi. HTMLdan farqli ravishda className ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "JSX",
+        "meaning": "JavaScript ichida elementlar tuzilishini ifodalovchi sintaksis."
+      }
+    ],
+    "examples": [
+      "Dinamik kurs nomini chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "function App() { const name = 'React'; return <><h1 className=\"title\">{name}</h1><p>45 dars</p></>; }",
+        "explanation": "Fragment ortiqcha DOM konteynerisiz ikki elementni qaytaradi.",
+        "result": "React va 45 dars matnlari."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tegni yopmaslik",
+        "solution": "Har bir tegni yoping, masalan <img />."
+      }
+    ],
+    "summary": "JSX: Har bir tegni yoping, masalan <img />."
+  },
+  {
+    "lesson_id": "WEB-REACT-007",
+    "title": "Functional Components.",
+    "objective": "Komponent tushunchasini anglash va kurs kartasini alohida funksiya qilish jarayonini tushuntira olish.",
+    "theory": [
+      "JSX qaytaradigan va interfeysning mustaqil qismini ifodalovchi funksiya.",
+      "Komponent nomi katta harf bilan boshlanadi. React uni render vaqtida chaqiradi; render sof bo‘lishi, tashqi tizimga ta’sir qilmasligi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Komponent",
+        "meaning": "JSX qaytaradigan va interfeysning mustaqil qismini ifodalovchi funksiya."
+      }
+    ],
+    "examples": [
+      "Kurs kartasini alohida funksiya qilish."
+    ],
+    "code_examples": [
+      {
+        "code": "function CourseCard() { return <article>JavaScript</article>; }\nfunction App() { return <CourseCard />; }",
+        "explanation": "App ichida CourseCard ishlatiladi.",
+        "result": "JavaScript kartasi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Komponentni oddiy funksiya kabi chaqirish",
+        "solution": "JSX orqali <CourseCard /> yozing."
+      }
+    ],
+    "summary": "Komponent: JSX orqali <CourseCard /> yozing."
+  },
+  {
+    "lesson_id": "WEB-REACT-008",
+    "title": "Komponentlarni import va export qilish.",
+    "objective": "Named export tushunchasini anglash va button komponentini boshqa faylda ishlatish jarayonini tushuntira olish.",
+    "theory": [
+      "Moduldan nomi bilan eksport qilinadigan qiymat.",
+      "Default eksport modulda bittadan bo‘ladi, named eksport bir nechta bo‘lishi mumkin. Import turi eksportga mos kelishi va nisbiy yo‘l to‘g‘ri bo‘lishi zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "Named export",
+        "meaning": "Moduldan nomi bilan eksport qilinadigan qiymat."
+      }
+    ],
+    "examples": [
+      "Button komponentini boshqa faylda ishlatish."
+    ],
+    "code_examples": [
+      {
+        "code": "// Button.jsx\nexport function Button() { return <button>Ochish</button>; }\n// App.jsx\nimport { Button } from './Button.jsx';\nexport default function App() { return <Button />; }",
+        "explanation": "Ikki alohida faylda named eksport va import ishlatiladi.",
+        "result": "Ochish tugmasi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Default importda qavs ishlatish",
+        "solution": "Eksport turiga mos import yozing."
+      }
+    ],
+    "summary": "Named export: Eksport turiga mos import yozing."
+  },
+  {
+    "lesson_id": "WEB-REACT-009",
+    "title": "Props bilan ishlash.",
+    "objective": "Props tushunchasini anglash va har xil nomdagi kurs kartalari jarayonini tushuntira olish.",
+    "theory": [
+      "Ota komponentdan farzandga uzatiladigan o‘qish uchun qiymatlar.",
+      "Props komponentni turli ma’lumotlar bilan qayta ishlatishga imkon beradi. Farzand propsni mutatsiya qilmaydi; o‘zgarish kerak bo‘lsa ota callback uzatadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Props",
+        "meaning": "Ota komponentdan farzandga uzatiladigan o‘qish uchun qiymatlar."
+      }
+    ],
+    "examples": [
+      "Har xil nomdagi kurs kartalari."
+    ],
+    "code_examples": [
+      {
+        "code": "function Card({ title }) { return <h2>{title}</h2>; }\nfunction App() { return <Card title=\"React\" />; }",
+        "explanation": "title prop destrukturizatsiya qilinadi.",
+        "result": "React sarlavhasi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Propsni o‘zgartirish",
+        "solution": "O‘zgarishni ota state orqali bajaring."
+      }
+    ],
+    "summary": "Props: O‘zgarishni ota state orqali bajaring."
+  },
+  {
+    "lesson_id": "WEB-REACT-010",
+    "title": "Children va komponentlar kompozitsiyasi.",
+    "objective": "children tushunchasini anglash va bir xil panelda turli kurslar jarayonini tushuntira olish.",
+    "theory": [
+      "Komponent ochilish va yopilish teglari orasidagi kontent.",
+      "Kompozitsiya konteyner va kontentni ajratadi. children orqali layout ichiga turli elementlar uzatiladi; bu ko‘p hollarda meros olishdan qulayroq."
+    ],
+    "key_concepts": [
+      {
+        "term": "children",
+        "meaning": "Komponent ochilish va yopilish teglari orasidagi kontent."
+      }
+    ],
+    "examples": [
+      "Bir xil panelda turli kurslar."
+    ],
+    "code_examples": [
+      {
+        "code": "function Panel({ children }) { return <section>{children}</section>; }\nfunction App() { return <Panel><h2>Kurslar</h2></Panel>; }",
+        "explanation": "Panel ichki JSXni children orqali chiqaradi.",
+        "result": "Kurslar sarlavhali panel."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "childrenni render qilmaslik",
+        "solution": "Konteyner ichida {children} yozing."
+      }
+    ],
+    "summary": "children: Konteyner ichida {children} yozing."
+  },
+  {
+    "lesson_id": "WEB-REACT-011",
+    "title": "React Events.",
+    "objective": "Event handler tushunchasini anglash va tugma bosilganda xabar chiqarish jarayonini tushuntira olish.",
+    "theory": [
+      "Hodisa yuz berganda chaqiriladigan funksiya.",
+      "React hodisalari camelCase nomlanadi. Handlerga funksiya havolasi beriladi; preventDefault standart brauzer amalini bekor qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Event handler",
+        "meaning": "Hodisa yuz berganda chaqiriladigan funksiya."
+      }
+    ],
+    "examples": [
+      "Tugma bosilganda xabar chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "function App() { return <button onClick={() => alert('Salom')}>Bosish</button>; }",
+        "explanation": "Callback faqat bosilganda ishlaydi.",
+        "result": "Salom xabari."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "onClick={alert('Salom')} yozish",
+        "solution": "Funksiya havolasini yoki arrow funksiyani uzating."
+      }
+    ],
+    "summary": "Event handler: Funksiya havolasini yoki arrow funksiyani uzating."
+  },
+  {
+    "lesson_id": "WEB-REACT-012",
+    "title": "State tushunchasi.",
+    "objective": "State tushunchasini anglash va dars ochilgan yoki yopilgan holatini saqlash jarayonini tushuntira olish.",
+    "theory": [
+      "Komponent renderlari orasida saqlanadigan ichki ma’lumot.",
+      "State har bir render uchun qiymat suratini beradi. Setter keyingi renderni rejalashtiradi; oddiy lokal o‘zgaruvchi renderlar orasida saqlanmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "State",
+        "meaning": "Komponent renderlari orasida saqlanadigan ichki ma’lumot."
+      }
+    ],
+    "examples": [
+      "Dars ochilgan yoki yopilgan holatini saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction App() { const [open,setOpen]=useState(false); return <button onClick={()=>setOpen(!open)}>{open?'Yopish':'Ochish'}</button>; }",
+        "explanation": "Boolean state tugma matnini belgilaydi.",
+        "result": "Bosilganda matn almashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "State o‘rniga lokal let ishlatish",
+        "solution": "Renderga ta’sir qiluvchi qiymatni state qiling."
+      }
+    ],
+    "summary": "State: Renderga ta’sir qiluvchi qiymatni state qiling."
+  },
+  {
+    "lesson_id": "WEB-REACT-013",
+    "title": "UseState Hook.",
+    "objective": "useState tushunchasini anglash va darslar hisoblagichi jarayonini tushuntira olish.",
+    "theory": [
+      "Boshlang‘ich qiymat va setter orqali state boshqaruvchi Hook.",
+      "Hook komponentning yuqori darajasida chaqiriladi. Oldingi qiymatga bog‘liq yangilanishda funksional setter navbatdagi qiymatni ishonchli hisoblaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "useState",
+        "meaning": "Boshlang‘ich qiymat va setter orqali state boshqaruvchi Hook."
+      }
+    ],
+    "examples": [
+      "Darslar hisoblagichi."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction App(){const [n,setN]=useState(0);return <button onClick={()=>setN(v=>v+1)}>{n}</button>;}",
+        "explanation": "Setter oldingi qiymatdan yangi qiymat hisoblaydi.",
+        "result": "Har bosishda son bittaga ortadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hookni if ichida chaqirish",
+        "solution": "Hooklarni doim bir xil tartibda chaqiring."
+      }
+    ],
+    "summary": "useState: Hooklarni doim bir xil tartibda chaqiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-014",
+    "title": "State ichida obyektlar bilan ishlash.",
+    "objective": "Immutability tushunchasini anglash va profil nomini yangilash jarayonini tushuntira olish.",
+    "theory": [
+      "Mavjud qiymatni o‘zgartirmay yangi qiymat yaratish.",
+      "Obyekt state yangilanganda spread orqali yangi obyekt yarating. Ichma-ich obyektlarda o‘zgargan har bir darajani nusxalash kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Immutability",
+        "meaning": "Mavjud qiymatni o‘zgartirmay yangi qiymat yaratish."
+      }
+    ],
+    "examples": [
+      "Profil nomini yangilash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction App(){const [user,setUser]=useState({name:'Ali',level:1});return <button onClick={()=>setUser(u=>({...u,name:'Vali'}))}>{user.name}</button>;}",
+        "explanation": "Spread level qiymatini saqlab qoladi.",
+        "result": "Ali o‘rniga Vali chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "user.name ni bevosita o‘zgartirish",
+        "solution": "Setterga yangi obyekt qaytaring."
+      }
+    ],
+    "summary": "Immutability: Setterga yangi obyekt qaytaring."
+  },
+  {
+    "lesson_id": "WEB-REACT-015",
+    "title": "State ichida massivlar bilan ishlash.",
+    "objective": "Immutable array update tushunchasini anglash va kurs ro‘yxatiga yangi kurs qo‘shish jarayonini tushuntira olish.",
+    "theory": [
+      "Massivning yangi nusxasi orqali state yangilash.",
+      "Qo‘shishda spread, o‘chirishda filter, tahrirlashda map ishlatiladi. push va splice mavjud massivni mutatsiya qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Immutable array update",
+        "meaning": "Massivning yangi nusxasi orqali state yangilash."
+      }
+    ],
+    "examples": [
+      "Kurs ro‘yxatiga yangi kurs qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction App(){const [items,setItems]=useState(['HTML']);return <><button onClick={()=>setItems(a=>[...a,'CSS'])}>Qo‘shish</button><p>{items.join(', ')}</p></>;}",
+        "explanation": "Yangi massiv oldingi elementlarni saqlaydi.",
+        "result": "HTML, CSS."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "State massiviga push ishlatish",
+        "solution": "Yangi massiv yaratib setterga bering."
+      }
+    ],
+    "summary": "Immutable array update: Yangi massiv yaratib setterga bering."
+  },
+  {
+    "lesson_id": "WEB-REACT-016",
+    "title": "Conditional Rendering.",
+    "objective": "Shartli render tushunchasini anglash va kirish holatiga qarab profilni ko‘rsatish jarayonini tushuntira olish.",
+    "theory": [
+      "Shartga qarab turli JSX chiqarish.",
+      "Ternary ikki holatni, && esa shart bajarilgandagi kontentni ifodalaydi. null hech qanday element chiqarmaydi. 0 && JSX ifodasi 0 chiqarishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shartli render",
+        "meaning": "Shartga qarab turli JSX chiqarish."
+      }
+    ],
+    "examples": [
+      "Kirish holatiga qarab profilni ko‘rsatish."
+    ],
+    "code_examples": [
+      {
+        "code": "function App(){const loggedIn=false;return loggedIn?<p>Profil</p>:<p>Kirish kerak</p>;}",
+        "explanation": "Ternary mos elementni tanlaydi.",
+        "result": "Kirish kerak."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "0 qiymatini && bilan ishlatish",
+        "solution": "Aniq boolean shart yozing, masalan count > 0."
+      }
+    ],
+    "summary": "Shartli render: Aniq boolean shart yozing, masalan count > 0."
+  },
+  {
+    "lesson_id": "WEB-REACT-017",
+    "title": "List Rendering va key atributi.",
+    "objective": "key tushunchasini anglash va kurslar ro‘yxatini ID bilan chiqarish jarayonini tushuntira olish.",
+    "theory": [
+      "Ro‘yxat elementining barqaror identifikatori.",
+      "map ma’lumotlarni JSX elementlariga aylantiradi. key Reactga qo‘shilgan, o‘chirilgan va ko‘chirilgan elementlarni ajratishga yordam beradi; u farzandga oddiy prop sifatida uzatilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "key",
+        "meaning": "Ro‘yxat elementining barqaror identifikatori."
+      }
+    ],
+    "examples": [
+      "Kurslar ro‘yxatini ID bilan chiqarish."
+    ],
+    "code_examples": [
+      {
+        "code": "function App(){const courses=[{id:1,title:'HTML'},{id:2,title:'React'}];return <ul>{courses.map(c=><li key={c.id}>{c.title}</li>)}</ul>;}",
+        "explanation": "Har bir li barqaror ID oladi.",
+        "result": "HTML va React ro‘yxati."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "O‘zgaruvchan ro‘yxatda indeksni key qilish",
+        "solution": "Ma’lumotning barqaror ID sini ishlating."
+      }
+    ],
+    "summary": "key: Ma’lumotning barqaror ID sini ishlating."
+  },
+  {
+    "lesson_id": "WEB-REACT-018",
+    "title": "Controlled Components.",
+    "objective": "Controlled input tushunchasini anglash va qidiruv matnini real vaqtda aks ettirish jarayonini tushuntira olish.",
+    "theory": [
+      "Qiymati React state orqali boshqariladigan forma elementi.",
+      "value inputning joriy qiymatini belgilaydi, onChange esa state yangilaydi. Checkbox uchun checked va event.target.checked ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Controlled input",
+        "meaning": "Qiymati React state orqali boshqariladigan forma elementi."
+      }
+    ],
+    "examples": [
+      "Qidiruv matnini real vaqtda aks ettirish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction App(){const [q,setQ]=useState('');return <><input value={q} onChange={e=>setQ(e.target.value)}/><p>{q}</p></>;}",
+        "explanation": "Input va paragraf bir state bilan bog‘langan.",
+        "result": "Kiritilgan matn darhol chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "value berib onChange bermaslik",
+        "solution": "Tahrirlanadigan inputga handler qo‘shing."
+      }
+    ],
+    "summary": "Controlled input: Tahrirlanadigan inputga handler qo‘shing."
+  },
+  {
+    "lesson_id": "WEB-REACT-019",
+    "title": "Formalar va validatsiya.",
+    "objective": "Validatsiya tushunchasini anglash va ism bo‘sh bo‘lmasligini tekshirish jarayonini tushuntira olish.",
+    "theory": [
+      "Kiritilgan qiymatlarning talablarga mosligini tekshirish.",
+      "onSubmit forma yuborilishini boshqaradi. HTML required va type tekshiruvlari foydali, murakkab qoidalar JavaScriptda yoziladi. Server ham mustaqil tekshirishi shart."
+    ],
+    "key_concepts": [
+      {
+        "term": "Validatsiya",
+        "meaning": "Kiritilgan qiymatlarning talablarga mosligini tekshirish."
+      }
+    ],
+    "examples": [
+      "Ism bo‘sh bo‘lmasligini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "function App(){return <form onSubmit={e=>{e.preventDefault();const name=new FormData(e.currentTarget).get('name').trim();if(!name){alert('Ism kiriting');return;}alert(name);}}><input name=\"name\" required/><button>Yuborish</button></form>;}",
+        "explanation": "FormData qiymatni oladi va trim bo‘sh joylarni olib tashlaydi.",
+        "result": "To‘g‘ri ism xabarda chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat frontend validatsiyasiga ishonish",
+        "solution": "Backendda ham barcha qiymatlarni tekshiring."
+      }
+    ],
+    "summary": "Validatsiya: Backendda ham barcha qiymatlarni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-020",
+    "title": "Lifting State Up.",
+    "objective": "Umumiy state tushunchasini anglash va qidiruv inputi va natija matni jarayonini tushuntira olish.",
+    "theory": [
+      "Bir nechta komponent foydalanadigan qiymatni eng yaqin umumiy otada saqlash.",
+      "Ota qiymat va yangilash callbackini farzandlarga uzatadi. Bu ikki komponentning bir xil ma’lumotga mos ishlashini ta’minlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Umumiy state",
+        "meaning": "Bir nechta komponent foydalanadigan qiymatni eng yaqin umumiy otada saqlash."
+      }
+    ],
+    "examples": [
+      "Qidiruv inputi va natija matni."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction Search({q,onChange}){return <input value={q} onChange={e=>onChange(e.target.value)}/>;}\nfunction App(){const [q,setQ]=useState('');return <><Search q={q} onChange={setQ}/><p>{q}</p></>;}",
+        "explanation": "Ota q qiymatini boshqaradi.",
+        "result": "Input va natija sinxron."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bir qiymatni ikki state da saqlash",
+        "solution": "Bitta umumiy manba yarating."
+      }
+    ],
+    "summary": "Umumiy state: Bitta umumiy manba yarating."
+  },
+  {
+    "lesson_id": "WEB-REACT-021",
+    "title": "UseEffect Hook.",
+    "objective": "useEffect tushunchasini anglash va brauzer tab sarlavhasini yangilash jarayonini tushuntira olish.",
+    "theory": [
+      "Komponentni tashqi tizim bilan sinxronlashtiruvchi Hook.",
+      "Effect renderdan keyin bajariladi. DOMdan tashqari tizimlar, obunalar va hujjat sarlavhasi bilan ishlashga mos; renderda hisoblanadigan qiymat uchun effect kerak emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "useEffect",
+        "meaning": "Komponentni tashqi tizim bilan sinxronlashtiruvchi Hook."
+      }
+    ],
+    "examples": [
+      "Brauzer tab sarlavhasini yangilash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useEffect } from 'react';\nfunction App(){useEffect(()=>{document.title='SAIKO EDU';},[]);return <h1>Kurslar</h1>;}",
+        "explanation": "Effect hujjat sarlavhasini sozlaydi.",
+        "result": "Tabda SAIKO EDU yozuvi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Effect ichida keraksiz state hisoblash",
+        "solution": "Hosila qiymatni renderda hisoblang."
+      }
+    ],
+    "summary": "useEffect: Hosila qiymatni renderda hisoblang."
+  },
+  {
+    "lesson_id": "WEB-REACT-022",
+    "title": "Effect Dependencies va Cleanup.",
+    "objective": "Cleanup tushunchasini anglash va taymerni tozalash jarayonini tushuntira olish.",
+    "theory": [
+      "Effect yaratgan resursni bo‘shatuvchi qaytarilgan funksiya.",
+      "Dependency ro‘yxati effect o‘qiydigan reaktiv qiymatlarni aks ettiradi. React qayta sinxronlashdan oldin va unmountda cleanup chaqiradi. Strict Mode ishlab chiqishda qo‘shimcha sikl bajarishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Cleanup",
+        "meaning": "Effect yaratgan resursni bo‘shatuvchi qaytarilgan funksiya."
+      }
+    ],
+    "examples": [
+      "Taymerni tozalash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useEffect,useState } from 'react';\nfunction App(){const [n,setN]=useState(0);useEffect(()=>{const id=setInterval(()=>setN(v=>v+1),1000);return ()=>clearInterval(id);},[]);return <p>{n}</p>;}",
+        "explanation": "Cleanup intervalni to‘xtatadi.",
+        "result": "Son har soniyada ortadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Intervalni tozalamaslik",
+        "solution": "clearInterval ni cleanupda chaqiring."
+      }
+    ],
+    "summary": "Cleanup: clearInterval ni cleanupda chaqiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-023",
+    "title": "UseRef Hook.",
+    "objective": "useRef tushunchasini anglash va inputga fokus berish jarayonini tushuntira olish.",
+    "theory": [
+      "Renderlar orasida saqlanadigan mutable current qiymatli obyekt.",
+      "Ref o‘zgarsa render boshlanmaydi. DOM elementiga ref biriktirish fokus kabi imperativ amallar uchun qulay; ekranda ko‘rinadigan qiymat uchun state ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "useRef",
+        "meaning": "Renderlar orasida saqlanadigan mutable current qiymatli obyekt."
+      }
+    ],
+    "examples": [
+      "Inputga fokus berish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useRef } from 'react';\nfunction App(){const ref=useRef(null);return <><input ref={ref}/><button onClick={()=>ref.current?.focus()}>Fokus</button></>;}",
+        "explanation": "Ref DOM inputiga ulanadi.",
+        "result": "Tugma inputga fokus beradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Refni state o‘rnida ishlatish",
+        "solution": "UI yangilanishi uchun state tanlang."
+      }
+    ],
+    "summary": "useRef: UI yangilanishi uchun state tanlang."
+  },
+  {
+    "lesson_id": "WEB-REACT-024",
+    "title": "UseContext Hook.",
+    "objective": "Context tushunchasini anglash va til sozlamasini uzatish jarayonini tushuntira olish.",
+    "theory": [
+      "Komponent daraxti bo‘ylab qiymat uzatish mexanizmi.",
+      "Provider qiymat beradi, useContext eng yaqin providerdan o‘qiydi. Qiymat o‘zgarsa iste’molchilar qayta renderlanadi. Context har bir lokal state uchun shart emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Context",
+        "meaning": "Komponent daraxti bo‘ylab qiymat uzatish mexanizmi."
+      }
+    ],
+    "examples": [
+      "Til sozlamasini uzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { createContext,useContext } from 'react';\nconst Lang=createContext('uz');\nfunction Label(){return <p>{useContext(Lang)}</p>;}\nfunction App(){return <Lang.Provider value=\"en\"><Label/></Lang.Provider>;}",
+        "explanation": "Label provider qiymatini o‘qiydi.",
+        "result": "en."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Provider tashqarisida qiymatni kutish",
+        "solution": "Iste’molchini tegishli provider ichiga joylang."
+      }
+    ],
+    "summary": "Context: Iste’molchini tegishli provider ichiga joylang."
+  },
+  {
+    "lesson_id": "WEB-REACT-025",
+    "title": "UseReducer Hook.",
+    "objective": "Reducer tushunchasini anglash va hisoblagich amallarini ajratish jarayonini tushuntira olish.",
+    "theory": [
+      "State va actiondan yangi state hisoblovchi sof funksiya.",
+      "useReducer murakkab holat o‘tishlarini markazlashtiradi. dispatch action yuboradi; reducer tashqi ta’sir bajarmasligi va state mutatsiya qilmasligi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Reducer",
+        "meaning": "State va actiondan yangi state hisoblovchi sof funksiya."
+      }
+    ],
+    "examples": [
+      "Hisoblagich amallarini ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useReducer } from 'react';\nfunction reducer(n,a){return a.type==='inc'?n+1:n;}\nfunction App(){const [n,dispatch]=useReducer(reducer,0);return <button onClick={()=>dispatch({type:'inc'})}>{n}</button>;}",
+        "explanation": "Action reducer orqali yangi qiymatga aylanadi.",
+        "result": "Son ortadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Reducerda API chaqirish",
+        "solution": "Tashqi amallarni handler yoki effectga ajrating."
+      }
+    ],
+    "summary": "Reducer: Tashqi amallarni handler yoki effectga ajrating."
+  },
+  {
+    "lesson_id": "WEB-REACT-026",
+    "title": "Custom Hooks.",
+    "objective": "Custom Hook tushunchasini anglash va ochish-yopish mantiqini ajratish jarayonini tushuntira olish.",
+    "theory": [
+      "Qayta ishlatiladigan state va Hook mantiqini birlashtiruvchi funksiya.",
+      "Nomi use bilan boshlanadi va Hook qoidalariga amal qiladi. Har bir chaqiruv mustaqil state oladi; umumiy state avtomatik yaratilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Custom Hook",
+        "meaning": "Qayta ishlatiladigan state va Hook mantiqini birlashtiruvchi funksiya."
+      }
+    ],
+    "examples": [
+      "Ochish-yopish mantiqini ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useState } from 'react';\nfunction useToggle(){const [on,setOn]=useState(false);return [on,()=>setOn(v=>!v)];}\nfunction App(){const [on,toggle]=useToggle();return <button onClick={toggle}>{on?'On':'Off'}</button>;}",
+        "explanation": "Hook holat va amalni qaytaradi.",
+        "result": "On va Off almashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hookni oddiy event handler ichida chaqirish",
+        "solution": "Komponent yuqori darajasida chaqiring."
+      }
+    ],
+    "summary": "Custom Hook: Komponent yuqori darajasida chaqiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-027",
+    "title": "UseMemo Hook.",
+    "objective": "useMemo tushunchasini anglash va kurslar filtrini keshlash jarayonini tushuntira olish.",
+    "theory": [
+      "Dependency o‘zgarmaguncha hisoblangan qiymatni keshlash vositasi.",
+      "Qimmat sof hisoblashlarda foydali; semantik kafolat emas, optimizatsiya. Dependencylar hisoblashda ishlatilgan reaktiv qiymatlarni qamrashi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "useMemo",
+        "meaning": "Dependency o‘zgarmaguncha hisoblangan qiymatni keshlash vositasi."
+      }
+    ],
+    "examples": [
+      "Kurslar filtrini keshlash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useMemo,useState } from 'react';\nconst courses=['HTML','React'];\nfunction App(){const [q,setQ]=useState('');const filtered=useMemo(()=>courses.filter(c=>c.toLowerCase().includes(q.toLowerCase())),[q]);return <><input value={q} onChange={e=>setQ(e.target.value)}/><p>{filtered.join(', ')}</p></>;}",
+        "explanation": "Filtr q o‘zgarganda qayta hisoblanadi.",
+        "result": "Mos kurslar chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir oddiy hisobni memo qilish",
+        "solution": "Avval profiler bilan ehtiyojni aniqlang."
+      }
+    ],
+    "summary": "useMemo: Avval profiler bilan ehtiyojni aniqlang."
+  },
+  {
+    "lesson_id": "WEB-REACT-028",
+    "title": "UseCallback va React.memo.",
+    "objective": "useCallback tushunchasini anglash va memo qilingan tugmaga callback uzatish jarayonini tushuntira olish.",
+    "theory": [
+      "Funksiya identifikatorini dependencylar asosida keshlovchi Hook.",
+      "React.memo props yuzaki teng bo‘lsa farzand renderini o‘tkazib yuborishi mumkin. useCallback barqaror callback beradi; state yoki context o‘zgarishi baribir renderga sabab bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "useCallback",
+        "meaning": "Funksiya identifikatorini dependencylar asosida keshlovchi Hook."
+      }
+    ],
+    "examples": [
+      "Memo qilingan tugmaga callback uzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { memo,useCallback,useState } from 'react';\nconst Button=memo(function Button({onClick}){return <button onClick={onClick}>+</button>;});\nfunction App(){const [n,setN]=useState(0);const inc=useCallback(()=>setN(v=>v+1),[]);return <><Button onClick={inc}/>{n}</>;}",
+        "explanation": "Funksional setter callbackni n ga bog‘lamaydi.",
+        "result": "Hisoblagich ortadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Dependencylarni ataylab olib tashlash",
+        "solution": "Callback o‘qiydigan reaktiv qiymatlarni kiriting."
+      }
+    ],
+    "summary": "useCallback: Callback o‘qiydigan reaktiv qiymatlarni kiriting."
+  },
+  {
+    "lesson_id": "WEB-REACT-029",
+    "title": "React Router bilan tanishish.",
+    "objective": "Router tushunchasini anglash va katalog uchun routing muhitini tayyorlash jarayonini tushuntira olish.",
+    "theory": [
+      "URL va komponentlar o‘rtasidagi moslikni boshqaruvchi kutubxona.",
+      "React Router brauzer tarixidan foydalanib SPA navigatsiyasini tashkil etadi. BrowserRouter ilovani kontekst bilan o‘raydi. Paketni avval npm orqali o‘rnating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Router",
+        "meaning": "URL va komponentlar o‘rtasidagi moslikni boshqaruvchi kutubxona."
+      }
+    ],
+    "examples": [
+      "Katalog uchun routing muhitini tayyorlash."
+    ],
+    "code_examples": [
+      {
+        "code": "npm install react-router-dom",
+        "explanation": "Terminal buyrug‘i router paketini o‘rnatadi.",
+        "result": "Paket package.json ga qo‘shiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Router tashqarisida routing Hook ishlatish",
+        "solution": "Ilovani BrowserRouter bilan o‘rang."
+      }
+    ],
+    "summary": "Router: Ilovani BrowserRouter bilan o‘rang."
+  },
+  {
+    "lesson_id": "WEB-REACT-030",
+    "title": "Routes, Route, Link va NavLink.",
+    "objective": "Route tushunchasini anglash va bosh sahifa va katalog jarayonini tushuntira olish.",
+    "theory": [
+      "URL yo‘liga mos elementni belgilovchi komponent.",
+      "Routes mos Route ni tanlaydi. Link ichki navigatsiya qiladi; NavLink faol yo‘l holatini stil uchun beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Route",
+        "meaning": "URL yo‘liga mos elementni belgilovchi komponent."
+      }
+    ],
+    "examples": [
+      "Bosh sahifa va katalog."
+    ],
+    "code_examples": [
+      {
+        "code": "import { BrowserRouter,Routes,Route,Link,NavLink } from 'react-router-dom';\nfunction App(){return <BrowserRouter><Link to=\"/\">Bosh</Link><NavLink to=\"/courses\">Kurslar</NavLink><Routes><Route path=\"/\" element={<h1>Bosh</h1>}/><Route path=\"/courses\" element={<h1>Kurslar</h1>}/></Routes></BrowserRouter>;}",
+        "explanation": "Havolalar URLni almashtiradi.",
+        "result": "Mos sarlavha chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Route uchun href ishlatish",
+        "solution": "path va element propslarini yozing."
+      }
+    ],
+    "summary": "Route: path va element propslarini yozing."
+  },
+  {
+    "lesson_id": "WEB-REACT-031",
+    "title": "Dynamic Routes va URL parametrlari.",
+    "objective": "useParams tushunchasini anglash va /courses/42 orqali kurs tafsiloti jarayonini tushuntira olish.",
+    "theory": [
+      "Dinamik marshrut segmentlarini o‘qiydigan Hook.",
+      ":id segmenti URLdagi qiymatni tutadi. Parametr satr bo‘ladi; uni tekshirish va mavjud resursga moslashtirish kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "useParams",
+        "meaning": "Dinamik marshrut segmentlarini o‘qiydigan Hook."
+      }
+    ],
+    "examples": [
+      "/courses/42 orqali kurs tafsiloti."
+    ],
+    "code_examples": [
+      {
+        "code": "import { BrowserRouter,Routes,Route,useParams } from 'react-router-dom';\nfunction Course(){const {id}=useParams();return <h1>Kurs {id}</h1>;}\nfunction App(){return <BrowserRouter><Routes><Route path=\"/courses/:id\" element={<Course/>}/></Routes></BrowserRouter>;}",
+        "explanation": "Course dinamik id ni o‘qiydi.",
+        "result": "/courses/42 da Kurs 42."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Parametrni avtomatik son deb hisoblash",
+        "solution": "Kerak bo‘lsa Number bilan aylantiring va tekshiring."
+      }
+    ],
+    "summary": "useParams: Kerak bo‘lsa Number bilan aylantiring va tekshiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-032",
+    "title": "Nested Routes va Layouts.",
+    "objective": "Outlet tushunchasini anglash va kabinet menyusi va profil sahifasi jarayonini tushuntira olish.",
+    "theory": [
+      "Ichki marshrut elementini chiqaradigan joy.",
+      "Ota route umumiy layoutni saqlaydi, farzand route uning Outlet qismida ko‘rinadi. Index route ota URLning standart kontentidir."
+    ],
+    "key_concepts": [
+      {
+        "term": "Outlet",
+        "meaning": "Ichki marshrut elementini chiqaradigan joy."
+      }
+    ],
+    "examples": [
+      "Kabinet menyusi va profil sahifasi."
+    ],
+    "code_examples": [
+      {
+        "code": "import { BrowserRouter,Routes,Route,Outlet } from 'react-router-dom';\nfunction Layout(){return <><header>Kabinet</header><Outlet/></>;}\nfunction App(){return <BrowserRouter><Routes><Route path=\"/\" element={<Layout/>}><Route index element={<p>Profil</p>}/><Route path=\"courses\" element={<p>Kurslar</p>}/></Route></Routes></BrowserRouter>;}",
+        "explanation": "Layout ichki sahifalarni Outlet orqali chiqaradi.",
+        "result": "/ da Profil, /courses da Kurslar."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Outletni unutish",
+        "solution": "Layoutda Outlet joylashtiring."
+      }
+    ],
+    "summary": "Outlet: Layoutda Outlet joylashtiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-033",
+    "title": "API orqali ma’lumotlarni olish.",
+    "objective": "Fetch API tushunchasini anglash va ochiq demo API dan post olish jarayonini tushuntira olish.",
+    "theory": [
+      "HTTP so‘rovlarini yuboruvchi brauzer interfeysi.",
+      "Fetch Promise qaytaradi; HTTP xato statuslari avtomatik reject bo‘lmaydi, response.ok tekshiriladi. Effect cleanup eskirgan so‘rovni bekor qilishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fetch API",
+        "meaning": "HTTP so‘rovlarini yuboruvchi brauzer interfeysi."
+      }
+    ],
+    "examples": [
+      "Ochiq demo API dan post olish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { useEffect,useState } from 'react';\nfunction App(){const [title,setTitle]=useState('');useEffect(()=>{const c=new AbortController();fetch('https://jsonplaceholder.typicode.com/posts/1',{signal:c.signal}).then(r=>{if(!r.ok)throw Error('HTTP');return r.json();}).then(d=>setTitle(d.title)).catch(e=>{if(e.name!=='AbortError')setTitle('Xato');});return ()=>c.abort();},[]);return <p>{title}</p>;}",
+        "explanation": "So‘rov natijasi state ga yoziladi.",
+        "result": "Tarmoq mavjud bo‘lsa post nomi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "response.ok ni tekshirmaslik",
+        "solution": "Statusni JSON o‘qishdan oldin tekshiring."
+      }
+    ],
+    "summary": "Fetch API: Statusni JSON o‘qishdan oldin tekshiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-034",
+    "title": "Loading, Error va Empty State.",
+    "objective": "UI holatlari tushunchasini anglash va kurs katalogining bo‘sh holati jarayonini tushuntira olish.",
+    "theory": [
+      "So‘rovning kutish, xato, bo‘sh va muvaffaqiyatli natijalarini ajratish.",
+      "Loading foydalanuvchiga jarayonni bildiradi, error qayta urinish imkonini berishi mumkin, empty esa muvaffaqiyatli lekin bo‘sh natijani anglatadi. Bu holatlarni aralashtirmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "UI holatlari",
+        "meaning": "So‘rovning kutish, xato, bo‘sh va muvaffaqiyatli natijalarini ajratish."
+      }
+    ],
+    "examples": [
+      "Kurs katalogining bo‘sh holati."
+    ],
+    "code_examples": [
+      {
+        "code": "function Catalog({loading,error,items=[]}){if(loading)return <p>Yuklanmoqda...</p>;if(error)return <p role=\"alert\">Xato yuz berdi</p>;if(!items.length)return <p>Kurs topilmadi</p>;return <ul>{items.map(i=><li key={i.id}>{i.title}</li>)}</ul>;}\nfunction App(){return <Catalog items={[]}/>;}",
+        "explanation": "Shartlar ustuvorlik bilan tekshiriladi.",
+        "result": "Kurs topilmadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh natijani xato deb ko‘rsatish",
+        "solution": "Muvaffaqiyatli bo‘sh javobni alohida tasvirlang."
+      }
+    ],
+    "summary": "UI holatlari: Muvaffaqiyatli bo‘sh javobni alohida tasvirlang."
+  },
+  {
+    "lesson_id": "WEB-REACT-035",
+    "title": "CRUD amallarini API orqali bajarish.",
+    "objective": "CRUD tushunchasini anglash va demo API ga yangi post yuborish jarayonini tushuntira olish.",
+    "theory": [
+      "Create, Read, Update va Delete amallari.",
+      "REST interfeyslarida odatda POST yaratadi, GET o‘qiydi, PATCH yoki PUT yangilaydi, DELETE o‘chiradi. Server javobini tekshirib UI ma’lumotini sinxronlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "CRUD",
+        "meaning": "Create, Read, Update va Delete amallari."
+      }
+    ],
+    "examples": [
+      "Demo API ga yangi post yuborish."
+    ],
+    "code_examples": [
+      {
+        "code": "async function createPost(title){const r=await fetch('https://jsonplaceholder.typicode.com/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,body:'Dars',userId:1})});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}\nfunction App(){return <button onClick={()=>createPost('React').then(console.log).catch(console.error)}>Yaratish</button>;}",
+        "explanation": "POST JSON yuboradi; demo server saqlashni imitatsiya qiladi.",
+        "result": "Konsolda demo javob."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Demo API doimiy saqlaydi deb o‘ylash",
+        "solution": "Haqiqiy CRUD uchun doimiy backend ishlating."
+      }
+    ],
+    "summary": "CRUD: Haqiqiy CRUD uchun doimiy backend ishlating."
+  },
+  {
+    "lesson_id": "WEB-REACT-036",
+    "title": "TanStack Query bilan server ma’lumotlarini boshqarish.",
+    "objective": "Query cache tushunchasini anglash va postni query orqali olish jarayonini tushuntira olish.",
+    "theory": [
+      "Serverdan olingan ma’lumotlarni kalit asosida keshlash tizimi.",
+      "TanStack Query yuklanish, qayta so‘rash va keshni boshqaradi. Mutation muvaffaqiyatidan keyin tegishli query invalidation qilinadi. npm install @tanstack/react-query buyrug‘i kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Query cache",
+        "meaning": "Serverdan olingan ma’lumotlarni kalit asosida keshlash tizimi."
+      }
+    ],
+    "examples": [
+      "Postni query orqali olish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { QueryClient,QueryClientProvider,useQuery } from '@tanstack/react-query';\nconst client=new QueryClient();\nfunction Post(){const q=useQuery({queryKey:['post',1],queryFn:async()=>{const r=await fetch('https://jsonplaceholder.typicode.com/posts/1');if(!r.ok)throw Error('HTTP');return r.json();}});return <p>{q.isPending?'Yuklanmoqda':q.isError?'Xato':q.data.title}</p>;}\nfunction App(){return <QueryClientProvider client={client}><Post/></QueryClientProvider>;}",
+        "explanation": "Provider kesh beradi, useQuery natijani boshqaradi.",
+        "result": "Post nomi yoki holat xabari."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har resursga bir xil queryKey berish",
+        "solution": "Resurs va parametrlarni kalitga kiriting."
+      }
+    ],
+    "summary": "Query cache: Resurs va parametrlarni kalitga kiriting."
+  },
+  {
+    "lesson_id": "WEB-REACT-037",
+    "title": "Global State Management va Redux Toolkit.",
+    "objective": "Redux store tushunchasini anglash va umumiy hisoblagich jarayonini tushuntira olish.",
+    "theory": [
+      "Ilova bo‘ylab umumiy client state saqlovchi konteyner.",
+      "Slice reducer va actionlarni birlashtiradi. Redux Toolkit Immer orqali reducer ichidagi mutatsiyaga o‘xshash yozuvni immutable yangilanishga aylantiradi. npm install @reduxjs/toolkit react-redux kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Redux store",
+        "meaning": "Ilova bo‘ylab umumiy client state saqlovchi konteyner."
+      }
+    ],
+    "examples": [
+      "Umumiy hisoblagich."
+    ],
+    "code_examples": [
+      {
+        "code": "import { configureStore,createSlice } from '@reduxjs/toolkit';\nimport { Provider,useSelector,useDispatch } from 'react-redux';\nconst slice=createSlice({name:'count',initialState:0,reducers:{inc:n=>n+1}});const store=configureStore({reducer:{count:slice.reducer}});\nfunction Counter(){const n=useSelector(s=>s.count);const dispatch=useDispatch();return <button onClick={()=>dispatch(slice.actions.inc())}>{n}</button>;}\nfunction App(){return <Provider store={store}><Counter/></Provider>;}",
+        "explanation": "Dispatch action yuboradi, selector qiymatni o‘qiydi.",
+        "result": "Son ortadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha lokal state ni Reduxga ko‘chirish",
+        "solution": "Faqat umumiy murakkab state uchun ishlating."
+      }
+    ],
+    "summary": "Redux store: Faqat umumiy murakkab state uchun ishlating."
+  },
+  {
+    "lesson_id": "WEB-REACT-038",
+    "title": "Autentifikatsiya va avtorizatsiya tushunchalari.",
+    "objective": "Autentifikatsiya tushunchasini anglash va talaba o‘z progressini, administrator boshqaruv sahifasini ko‘radi jarayonini tushuntira olish.",
+    "theory": [
+      "Foydalanuvchi kimligini tekshirish; avtorizatsiya esa uning ruxsatlarini tekshiradi.",
+      "Backend login ma’lumotlarini tekshiradi va sessiya yaratadi. Har bir himoyalangan so‘rovda server ruxsatni tekshiradi. HttpOnly Secure cookie ishlatilsa CSRF himoyasi ham hisobga olinadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Autentifikatsiya",
+        "meaning": "Foydalanuvchi kimligini tekshirish; avtorizatsiya esa uning ruxsatlarini tekshiradi."
+      }
+    ],
+    "examples": [
+      "Talaba o‘z progressini, administrator boshqaruv sahifasini ko‘radi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Parolni localStorage da saqlash",
+        "solution": "Parolni saqlamang; serverda xavfsiz sessiya mexanizmini ishlating."
+      }
+    ],
+    "summary": "Autentifikatsiya: Parolni saqlamang; serverda xavfsiz sessiya mexanizmini ishlating."
+  },
+  {
+    "lesson_id": "WEB-REACT-039",
+    "title": "Protected Routes va server tomonidagi ruxsatlar.",
+    "objective": "Protected Route tushunchasini anglash va kirish qilmagan foydalanuvchini login sahifasiga yo‘naltirish jarayonini tushuntira olish.",
+    "theory": [
+      "UI navigatsiyasini sessiya holatiga qarab cheklovchi marshrut.",
+      "Frontend guard foydalanuvchi tajribasini yaxshilaydi, lekin xavfsizlik chegarasi emas. Backend har bir resurs uchun autentifikatsiya va ruxsatni tekshiradi; sessiya yuklanayotgan holat ham ajratiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Protected Route",
+        "meaning": "UI navigatsiyasini sessiya holatiga qarab cheklovchi marshrut."
+      }
+    ],
+    "examples": [
+      "Kirish qilmagan foydalanuvchini login sahifasiga yo‘naltirish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { Navigate,Outlet } from 'react-router-dom';\nfunction Protected({user,loading}){if(loading)return <p>Tekshirilmoqda</p>;return user?<Outlet/>:<Navigate to=\"/login\" replace/>;}",
+        "explanation": "Router ichida ota route elementi sifatida ishlatiladi.",
+        "result": "Sessiya yo‘q bo‘lsa login yo‘liga o‘tadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Guardni server himoyasi deb bilish",
+        "solution": "API da har bir amal uchun ruxsat tekshiring."
+      }
+    ],
+    "summary": "Protected Route: API da har bir amal uchun ruxsat tekshiring."
+  },
+  {
+    "lesson_id": "WEB-REACT-040",
+    "title": "React loyihasida CSS Modules va UI komponentlari.",
+    "objective": "CSS Modules tushunchasini anglash va kurs kartasiga lokal stil berish jarayonini tushuntira olish.",
+    "theory": [
+      "CSS klasslarini modul doirasida noyob nomlarga aylantirish usuli.",
+      "Vite .module.css fayllarini qo‘llaydi. Import qilingan obyekt orqali klass tanlanadi; umumiy UI komponentlari dizayn tokenlari va accessibility qoidalarini bir joyda saqlashi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "CSS Modules",
+        "meaning": "CSS klasslarini modul doirasida noyob nomlarga aylantirish usuli."
+      }
+    ],
+    "examples": [
+      "Kurs kartasiga lokal stil berish."
+    ],
+    "code_examples": [
+      {
+        "code": "/* Card.module.css fayli: .card { padding: 1rem; border: 1px solid #ccc; } */\nimport styles from './Card.module.css';\nfunction App(){return <article className={styles.card}>React</article>;}",
+        "explanation": "Izohdagi CSSni alohida faylga yozing; JSX modul klassini oladi.",
+        "result": "Chegarali va ichki bo‘shliqli karta."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oddiy CSSni modul kabi import qilish",
+        "solution": ".module.css kengaytmasini ishlating."
+      }
+    ],
+    "summary": "CSS Modules: .module.css kengaytmasini ishlating."
+  },
+  {
+    "lesson_id": "WEB-REACT-041",
+    "title": "React bilan TypeScript asoslari.",
+    "objective": "TypeScript tushunchasini anglash va kurs kartasi propslarini tiplash jarayonini tushuntira olish.",
+    "theory": [
+      "JavaScriptga statik tip tekshiruvini qo‘shuvchi til.",
+      "React props va state tiplarini ifodalash mumkin. Tiplar build vaqtida olib tashlanadi; tashqi API javobi runtime validatsiyasiga muhtoj. Vite react-ts shabloni mos muhit beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "TypeScript",
+        "meaning": "JavaScriptga statik tip tekshiruvini qo‘shuvchi til."
+      }
+    ],
+    "examples": [
+      "Kurs kartasi propslarini tiplash."
+    ],
+    "code_examples": [
+      {
+        "code": "type CardProps={title:string;lessons:number};\nfunction Card({title,lessons}:CardProps){return <p>{title}: {lessons}</p>;}\nexport default function App(){return <Card title=\"React\" lessons={45}/>;}",
+        "explanation": "TSX faylida props tiplari tekshiriladi.",
+        "result": "React: 45."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir qiymatga any berish",
+        "solution": "Aniq tiplar yoki tekshiriladigan unknown ishlating."
+      }
+    ],
+    "summary": "TypeScript: Aniq tiplar yoki tekshiriladigan unknown ishlating."
+  },
+  {
+    "lesson_id": "WEB-REACT-042",
+    "title": "React Testing Library va komponentlarni testlash.",
+    "objective": "Testing Library tushunchasini anglash va tugma bosilganda matn o‘zgarishini tekshirish jarayonini tushuntira olish.",
+    "theory": [
+      "Komponentni foydalanuvchi nuqtai nazaridan tekshirish vositasi.",
+      "Test ichki state emas, ko‘rinadigan natija va hodisalarni tekshiradi. Vite loyihasida Vitest, jsdom va @testing-library/react paketlari hamda jsdom test muhiti kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Testing Library",
+        "meaning": "Komponentni foydalanuvchi nuqtai nazaridan tekshirish vositasi."
+      }
+    ],
+    "examples": [
+      "Tugma bosilganda matn o‘zgarishini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "import { test,expect } from 'vitest';\nimport { render,screen,fireEvent } from '@testing-library/react';\nimport { useState } from 'react';\nfunction Counter(){const [n,setN]=useState(0);return <button onClick={()=>setN(v=>v+1)}>{n}</button>;}\ntest('counter',()=>{render(<Counter/>);fireEvent.click(screen.getByRole('button',{name:'0'}));expect(screen.getByRole('button',{name:'1'})).toBeTruthy();});",
+        "explanation": "Test foydalanuvchi bosishini simulyatsiya qiladi.",
+        "result": "Test muvaffaqiyatli o‘tishi kutiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat CSS klass orqali element izlash",
+        "solution": "Role va accessible name orqali izlang."
+      }
+    ],
+    "summary": "Testing Library: Role va accessible name orqali izlang."
+  },
+  {
+    "lesson_id": "WEB-REACT-043",
+    "title": "Performance, Lazy Loading va Code Splitting.",
+    "objective": "Lazy loading tushunchasini anglash va og‘ir kabinet sahifasini kech yuklash jarayonini tushuntira olish.",
+    "theory": [
+      "Komponent kodini kerak bo‘lganda yuklash usuli.",
+      "React.lazy dinamik import bilan alohida chunk yuklaydi; Suspense kutish holatini ko‘rsatadi. Profiler bilan sekin joylarni o‘lchang, keraksiz memoizatsiyadan qoching."
+    ],
+    "key_concepts": [
+      {
+        "term": "Lazy loading",
+        "meaning": "Komponent kodini kerak bo‘lganda yuklash usuli."
+      }
+    ],
+    "examples": [
+      "Og‘ir kabinet sahifasini kech yuklash."
+    ],
+    "code_examples": [
+      {
+        "code": "import { lazy,Suspense } from 'react';\nconst Dashboard=lazy(()=>import('./Dashboard.jsx'));\nfunction App(){return <Suspense fallback={<p>Yuklanmoqda...</p>}><Dashboard/></Suspense>;}",
+        "explanation": "Dashboard.jsx default komponent eksport qilishi kerak.",
+        "result": "Avval fallback, keyin kabinet."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "lazy ni render ichida e’lon qilish",
+        "solution": "Modul yuqori darajasida e’lon qiling."
+      }
+    ],
+    "summary": "Lazy loading: Modul yuqori darajasida e’lon qiling."
+  },
+  {
+    "lesson_id": "WEB-REACT-044",
+    "title": "Environment Variables, Build va Deployment.",
+    "objective": "VITE_ prefiksi tushunchasini anglash va aPI bazaviy URLini muhitga moslash jarayonini tushuntira olish.",
+    "theory": [
+      "Vite client kodiga ochiladigan muhit o‘zgaruvchilari prefiksi.",
+      "import.meta.env orqali build konfiguratsiyasi o‘qiladi. VITE_ qiymatlari brauzerga oshkor bo‘ladi, maxfiy kalitlar backendda qoladi. npm run build dist yaratadi, preview mahalliy tekshiruvga xizmat qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "VITE_ prefiksi",
+        "meaning": "Vite client kodiga ochiladigan muhit o‘zgaruvchilari prefiksi."
+      }
+    ],
+    "examples": [
+      "API bazaviy URLini muhitga moslash."
+    ],
+    "code_examples": [
+      {
+        "code": "// .env: VITE_API_URL=https://example.com\nfunction App(){return <p>{import.meta.env.VITE_API_URL}</p>;}",
+        "explanation": ".env faylini alohida yarating va dev serverni qayta boshlang.",
+        "result": "Sozlangan URL chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "VITE_ ichiga maxfiy token yozish",
+        "solution": "Maxfiy ma’lumotni server muhitida saqlang."
+      }
+    ],
+    "summary": "VITE_ prefiksi: Maxfiy ma’lumotni server muhitida saqlang."
+  },
+  {
+    "lesson_id": "WEB-REACT-045",
+    "title": "Yakuniy professional React loyihasi.",
+    "objective": "Ilova arxitekturasi tushunchasini anglash va talaba katalogdan kurs tanlaydi, darsni yakunlaydi va progress serverda saqlanadi; administrator ruxsat bilan kursni tahrirlaydi jarayonini tushuntira olish.",
+    "theory": [
+      "Sahifalar, UI, server ma’lumotlari va biznes mantiqini mas’uliyat bo‘yicha ajratish.",
+      "Katalog, kurs tafsiloti, kabinet va admin uchun route yaratiladi. Query kesh server ma’lumotlarini, lokal state qidiruv va formalarni boshqaradi. Backend foydalanuvchi, kurs, dars va progress resurslarini saqlaydi; server ruxsatlarni tekshiradi. Progress dars ID va foydalanuvchi ID asosida yangilanadi. Loading, error, empty holatlari, accessibility, integratsion testlar va deployment tekshiruvi loyiha sifatini belgilaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ilova arxitekturasi",
+        "meaning": "Sahifalar, UI, server ma’lumotlari va biznes mantiqini mas’uliyat bo‘yicha ajratish."
+      }
+    ],
+    "examples": [
+      "Talaba katalogdan kurs tanlaydi, darsni yakunlaydi va progress serverda saqlanadi; administrator ruxsat bilan kursni tahrirlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha mantiqni App.jsx ichiga yozish",
+        "solution": "features, pages, components va api modullariga ajrating; backend ruxsatlarini alohida tekshiring."
+      }
+    ],
+    "summary": "Ilova arxitekturasi: features, pages, components va api modullariga ajrating; backend ruxsatlarini alohida tekshiring."
+  }
+]

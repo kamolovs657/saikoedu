@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-AI-001",
+    "title": "Sun’iy intellekt nima?",
+    "objective": "Sun’iy intellekt nima? mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "AI ma’lumot asosida vazifalarni bajaradigan hisoblash tizimlari majmuasidir.",
+      "Amalni bajarish tartibi: 1) Oddiy savol kiriting. 2) javobni mustaqil manba bilan tekshiring.",
+      "Natijani tekshirish: javobni mustaqil manba bilan tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sun’iy intellekt nima?",
+        "meaning": "AI ma’lumot asosida vazifalarni bajaradigan hisoblash tizimlari majmuasidir"
+      },
+      {
+        "term": "Oddiy savol kiriting",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Sun’iy intellekt nima? bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida sun’iy intellekt nima? mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Oddiy savol kiriting; javobni mustaqil manba bilan tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "AI ma’lumot asosida vazifalarni bajaradigan hisoblash tizimlari majmuasidir. Asosiy tartib: Oddiy savol kiriting; javobni mustaqil manba bilan tekshiring."
+  },
+  {
+    "lesson_id": "CL-AI-002",
+    "title": "Generativ AI",
+    "objective": "Generativ AI mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Generativ AI matn, rasm yoki boshqa kontent hosil qiladi.",
+      "Amalni bajarish tartibi: 1) Matn yaratish vositasini oching. 2) aniq vazifa yozing.",
+      "Natijani tekshirish: aniq vazifa yozing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Generativ AI",
+        "meaning": "Generativ AI matn, rasm yoki boshqa kontent hosil qiladi"
+      },
+      {
+        "term": "Matn yaratish vositasini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Generativ AI bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida generativ ai mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Matn yaratish vositasini oching; aniq vazifa yozing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Generativ AI matn, rasm yoki boshqa kontent hosil qiladi. Asosiy tartib: Matn yaratish vositasini oching; aniq vazifa yozing."
+  },
+  {
+    "lesson_id": "CL-AI-003",
+    "title": "ChatGPT bilan ishlash",
+    "objective": "ChatGPT bilan ishlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "ChatGPT suhbat orqali matnli vazifalarga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Savol yozing. 2) javobni o‘qing. 3) aniqlashtiruvchi savol bering.",
+      "Natijani tekshirish: aniqlashtiruvchi savol bering bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "ChatGPT bilan ishlash",
+        "meaning": "ChatGPT suhbat orqali matnli vazifalarga yordam beradi"
+      },
+      {
+        "term": "Savol yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "ChatGPT bilan ishlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida chatgpt bilan ishlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Savol yozing; javobni o‘qing; aniqlashtiruvchi savol bering."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "ChatGPT suhbat orqali matnli vazifalarga yordam beradi. Asosiy tartib: Savol yozing; javobni o‘qing; aniqlashtiruvchi savol bering."
+  },
+  {
+    "lesson_id": "CL-AI-004",
+    "title": "Prompt yozish",
+    "objective": "Prompt yozish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Prompt modelga beriladigan vazifa va kontekstdir.",
+      "Amalni bajarish tartibi: 1) Maqsad, auditoriya va formatni yozing. 2) natijani baholang.",
+      "Natijani tekshirish: natijani baholang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Prompt yozish",
+        "meaning": "Prompt modelga beriladigan vazifa va kontekstdir"
+      },
+      {
+        "term": "Maqsad, auditoriya va formatni yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Prompt yozish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida prompt yozish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Maqsad, auditoriya va formatni yozing; natijani baholang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Prompt modelga beriladigan vazifa va kontekstdir. Asosiy tartib: Maqsad, auditoriya va formatni yozing; natijani baholang."
+  },
+  {
+    "lesson_id": "CL-AI-005",
+    "title": "Matn yaratish va tahrirlash",
+    "objective": "Matn yaratish va tahrirlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "AI matn loyihasini tayyorlashi va qayta ishlashi mumkin.",
+      "Amalni bajarish tartibi: 1) Maxfiy bo‘lmagan matnni kiriting. 2) uslub va uzunlikni belgilang.",
+      "Natijani tekshirish: uslub va uzunlikni belgilang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matn yaratish va tahrirlash",
+        "meaning": "AI matn loyihasini tayyorlashi va qayta ishlashi mumkin"
+      },
+      {
+        "term": "Maxfiy bo‘lmagan matnni kiriting",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn yaratish va tahrirlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matn yaratish va tahrirlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Maxfiy bo‘lmagan matnni kiriting; uslub va uzunlikni belgilang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "AI matn loyihasini tayyorlashi va qayta ishlashi mumkin. Asosiy tartib: Maxfiy bo‘lmagan matnni kiriting; uslub va uzunlikni belgilang."
+  },
+  {
+    "lesson_id": "CL-AI-006",
+    "title": "Tarjima vositalari",
+    "objective": "Tarjima vositalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "AI tillar orasida matn mazmunini o‘girishga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Manba va maqsad tilini ko‘rsating. 2) terminlarni tekshiring.",
+      "Natijani tekshirish: terminlarni tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tarjima vositalari",
+        "meaning": "AI tillar orasida matn mazmunini o‘girishga yordam beradi"
+      },
+      {
+        "term": "Manba va maqsad tilini ko‘rsating",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Tarjima vositalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida tarjima vositalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Manba va maqsad tilini ko‘rsating; terminlarni tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "AI tillar orasida matn mazmunini o‘girishga yordam beradi. Asosiy tartib: Manba va maqsad tilini ko‘rsating; terminlarni tekshiring."
+  },
+  {
+    "lesson_id": "CL-AI-007",
+    "title": "Rasm yaratish vositalari",
+    "objective": "Rasm yaratish vositalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Generativ model tavsifdan tasvir yaratishi mumkin.",
+      "Amalni bajarish tartibi: 1) Obyekt, fon va uslubni tavsiflang. 2) natijani tekshiring.",
+      "Natijani tekshirish: natijani tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rasm yaratish vositalari",
+        "meaning": "Generativ model tavsifdan tasvir yaratishi mumkin"
+      },
+      {
+        "term": "Obyekt, fon va uslubni tavsiflang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Rasm yaratish vositalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida rasm yaratish vositalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Obyekt, fon va uslubni tavsiflang; natijani tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Generativ model tavsifdan tasvir yaratishi mumkin. Asosiy tartib: Obyekt, fon va uslubni tavsiflang; natijani tekshiring."
+  },
+  {
+    "lesson_id": "CL-AI-008",
+    "title": "AI bilan o‘rganish",
+    "objective": "AI bilan o‘rganish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "AI tushuntirish va misollar orqali o‘qishga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Mavzuni boshlang‘ich darajada tushuntirishni so‘rang. 2) darslik bilan solishtiring.",
+      "Natijani tekshirish: darslik bilan solishtiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "AI bilan o‘rganish",
+        "meaning": "AI tushuntirish va misollar orqali o‘qishga yordam beradi"
+      },
+      {
+        "term": "Mavzuni boshlang‘ich darajada tushuntirishni so‘rang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "AI bilan o‘rganish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ai bilan o‘rganish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Mavzuni boshlang‘ich darajada tushuntirishni so‘rang; darslik bilan solishtiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "AI tushuntirish va misollar orqali o‘qishga yordam beradi. Asosiy tartib: Mavzuni boshlang‘ich darajada tushuntirishni so‘rang; darslik bilan solishtiring."
+  },
+  {
+    "lesson_id": "CL-AI-009",
+    "title": "AI xatolari va tekshirish",
+    "objective": "AI xatolari va tekshirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Model ishonchli ko‘ringan noto‘g‘ri javob yaratishi mumkin.",
+      "Amalni bajarish tartibi: 1) Da’volarni ajrating. 2) birlamchi manbalardan tekshiring.",
+      "Natijani tekshirish: birlamchi manbalardan tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "AI xatolari va tekshirish",
+        "meaning": "Model ishonchli ko‘ringan noto‘g‘ri javob yaratishi mumkin"
+      },
+      {
+        "term": "Da’volarni ajrating",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "AI xatolari va tekshirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ai xatolari va tekshirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Da’volarni ajrating; birlamchi manbalardan tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Model ishonchli ko‘ringan noto‘g‘ri javob yaratishi mumkin. Asosiy tartib: Da’volarni ajrating; birlamchi manbalardan tekshiring."
+  },
+  {
+    "lesson_id": "CL-AI-010",
+    "title": "AI xavfsizligi va etikasi",
+    "objective": "AI xavfsizligi va etikasi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Mas’uliyatli foydalanish maxfiylik va mualliflik huquqini hisobga oladi.",
+      "Amalni bajarish tartibi: 1) Promptdan shaxsiy ma’lumotni olib tashlang. 2) natijani tekshirib ishlating.",
+      "Natijani tekshirish: natijani tekshirib ishlating bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "AI xavfsizligi va etikasi",
+        "meaning": "Mas’uliyatli foydalanish maxfiylik va mualliflik huquqini hisobga oladi"
+      },
+      {
+        "term": "Promptdan shaxsiy ma’lumotni olib tashlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "AI xavfsizligi va etikasi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ai xavfsizligi va etikasi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Promptdan shaxsiy ma’lumotni olib tashlang; natijani tekshirib ishlating."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Mas’uliyatli foydalanish maxfiylik va mualliflik huquqini hisobga oladi. Asosiy tartib: Promptdan shaxsiy ma’lumotni olib tashlang; natijani tekshirib ishlating."
+  }
+]

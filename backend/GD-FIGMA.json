@@ -1,0 +1,927 @@
+[
+  {
+    "lesson_id": "GD-FIGMA-001",
+    "title": "Figma va bulutli dizayn",
+    "objective": "Figma va bulutli dizayn mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Figma fayli brauzer yoki desktop ilovada tahrirlanadi; o‘zgarishlar internet mavjudligida sinxronlanadi.",
+      "Drafts bo‘limidan yangi Design fayl oching, nom bering va Share orqali ruxsatlarni belgilang.",
+      "View va Edit ruxsatlarini ajrating; maxfiy mijoz faylini ommaga ochmang.",
+      "Sifat nazorati: Faqat mas’ul dizaynerlarga tahrirlash huquqini bering. Natijani jamoaviy sayt maketi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Drafts",
+        "meaning": "shaxsiy qoralamalar"
+      },
+      {
+        "term": "Canvas",
+        "meaning": "dizayn ish maydoni"
+      },
+      {
+        "term": "Share",
+        "meaning": "ulashish boshqaruvi"
+      }
+    ],
+    "examples": [
+      "Jamoaviy sayt maketi: Figma fayli brauzer yoki desktop ilovada tahrirlanadi; o‘zgarishlar internet mavjudligida sinxronlanadi.",
+      "Mijozga faqat ko‘rish huquqi bilan yuborilgan banner: View va Edit ruxsatlarini ajrating; maxfiy mijoz faylini ommaga ochmang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hammaga Edit berish",
+        "solution": "faqat mas’ul dizaynerlarga tahrirlash huquqini bering"
+      }
+    ],
+    "summary": "Figma va bulutli dizayn bo‘yicha asosiy qoida: View va Edit ruxsatlarini ajrating; maxfiy mijoz faylini ommaga ochmang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-002",
+    "title": "Interfeys va navigatsiya",
+    "objective": "Interfeys va navigatsiya mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Layers paneli obyektlar daraxtini, o‘ng panel esa tanlangan obyekt xususiyatlarini ko‘rsatadi.",
+      "V bilan Move asbobini tanlang, Space bosib maydonni suring, Shift+1 bilan barcha obyektlarni ko‘ring.",
+      "Qatlamlarni mazmunli nomlash katta faylda qidirish va hamkorlikni osonlashtiradi.",
+      "Sifat nazorati: W va H qiymatlarini tekshiring. Natijani mobil ekranlar orasida navigatsiya kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Layers",
+        "meaning": "qatlamlar ro‘yxati"
+      },
+      {
+        "term": "Properties",
+        "meaning": "xususiyatlar paneli"
+      },
+      {
+        "term": "Zoom",
+        "meaning": "ko‘rish masshtabi"
+      }
+    ],
+    "examples": [
+      "Mobil ekranlar orasida navigatsiya: Layers paneli obyektlar daraxtini, o‘ng panel esa tanlangan obyekt xususiyatlarini ko‘rsatadi.",
+      "Banner qatlamlarini nomlash: Qatlamlarni mazmunli nomlash katta faylda qidirish va hamkorlikni osonlashtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Masshtabni obyekt o‘lchami bilan adashtirish",
+        "solution": "W va H qiymatlarini tekshiring"
+      }
+    ],
+    "summary": "Interfeys va navigatsiya bo‘yicha asosiy qoida: Qatlamlarni mazmunli nomlash katta faylda qidirish va hamkorlikni osonlashtiradi."
+  },
+  {
+    "lesson_id": "GD-FIGMA-003",
+    "title": "Frame va Group",
+    "objective": "Frame va Group mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Frame mustaqil konteyner bo‘lib, o‘lcham, clipping va joylashuv qoidalariga ega; Group obyektlarni birgalikda boshqaradi.",
+      "F bilan Frame yarating, W va H ni belgilang; obyektlarni tanlab Ctrl+G bilan guruhlang.",
+      "Ekran va komponent konteynerlari uchun Frame, oddiy vaqtinchalik birlashtirish uchun Group ishlating.",
+      "Sifat nazorati: Frame ishlating. Natijani 390 px mobil ekran kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Frame",
+        "meaning": "konteyner"
+      },
+      {
+        "term": "Group",
+        "meaning": "guruh"
+      },
+      {
+        "term": "Clip content",
+        "meaning": "chegaradan tashqarini yashirish"
+      }
+    ],
+    "examples": [
+      "390 px mobil ekran: Frame mustaqil konteyner bo‘lib, o‘lcham, clipping va joylashuv qoidalariga ega; Group obyektlarni birgalikda boshqaradi.",
+      "Birlashtirilgan ikonka qismlari: Ekran va komponent konteynerlari uchun Frame, oddiy vaqtinchalik birlashtirish uchun Group ishlating."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha ekranlarni Group qilish",
+        "solution": "Frame ishlating"
+      }
+    ],
+    "summary": "Frame va Group bo‘yicha asosiy qoida: Ekran va komponent konteynerlari uchun Frame, oddiy vaqtinchalik birlashtirish uchun Group ishlating."
+  },
+  {
+    "lesson_id": "GD-FIGMA-004",
+    "title": "Geometrik shakllar",
+    "objective": "Geometrik shakllar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Rectangle va Ellipse kabi vektor shakllari sifat yo‘qotmasdan o‘lchamini o‘zgartiradi.",
+      "R bilan to‘rtburchak, O bilan ellips chizing; Fill, Stroke va Corner radius qiymatlarini sozlang.",
+      "Bir xil vazifali elementlarda radius va chiziq qalinligini izchil saqlang.",
+      "Sifat nazorati: Umumiy radius tizimini belgilang. Natijani mahsulot kartasi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fill",
+        "meaning": "ichki rang"
+      },
+      {
+        "term": "Stroke",
+        "meaning": "kontur"
+      },
+      {
+        "term": "Radius",
+        "meaning": "burchak yumaloqligi"
+      }
+    ],
+    "examples": [
+      "Mahsulot kartasi: Rectangle va Ellipse kabi vektor shakllari sifat yo‘qotmasdan o‘lchamini o‘zgartiradi.",
+      "Dumaloq avatar foni: Bir xil vazifali elementlarda radius va chiziq qalinligini izchil saqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tasodifiy radiuslar",
+        "solution": "umumiy radius tizimini belgilang"
+      }
+    ],
+    "summary": "Geometrik shakllar bo‘yicha asosiy qoida: Bir xil vazifali elementlarda radius va chiziq qalinligini izchil saqlang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-005",
+    "title": "Vektor va Pen asbobi",
+    "objective": "Vektor va Pen asbobi mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Vektor yo‘li nuqtalar va egri segmentlardan iborat; Bézier tutqichlari egri shaklni boshqaradi.",
+      "P bilan Pen asbobini oching, nuqtalarni bosing, egri chiziq uchun torting va yo‘lni yakunlang.",
+      "Ikonkada ortiqcha nuqtalarni kamaytirish tahrirni va eksportni soddalashtiradi.",
+      "Sifat nazorati: Shaklni kamroq tayanch nuqta bilan chizing. Natijani maxsus yurak ikonkasi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Path",
+        "meaning": "vektor yo‘li"
+      },
+      {
+        "term": "Anchor",
+        "meaning": "tayanch nuqta"
+      },
+      {
+        "term": "Bézier",
+        "meaning": "egri chiziq boshqaruvi"
+      }
+    ],
+    "examples": [
+      "Maxsus yurak ikonkasi: Vektor yo‘li nuqtalar va egri segmentlardan iborat; Bézier tutqichlari egri shaklni boshqaradi.",
+      "Brendning egri belgisi: Ikonkada ortiqcha nuqtalarni kamaytirish tahrirni va eksportni soddalashtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ortiqcha nuqtalar",
+        "solution": "shaklni kamroq tayanch nuqta bilan chizing"
+      }
+    ],
+    "summary": "Vektor va Pen asbobi bo‘yicha asosiy qoida: Ikonkada ortiqcha nuqtalarni kamaytirish tahrirni va eksportni soddalashtiradi."
+  },
+  {
+    "lesson_id": "GD-FIGMA-006",
+    "title": "Boolean amallari",
+    "objective": "Boolean amallari mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Union shakllarni birlashtiradi, Subtract kesadi, Intersect kesishgan qismni saqlaydi, Exclude kesishmani chiqaradi.",
+      "Ikki shaklni tanlang, yuqori paneldagi Boolean menyusidan amalni tanlang va natijani tekshiring.",
+      "Tahrirlanadigan Boolean guruhini saqlash keyingi o‘zgarishlarni osonlashtiradi.",
+      "Sifat nazorati: Qatlamlar tartibini tekshiring. Natijani yarim oy belgisi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Union",
+        "meaning": "birlashma"
+      },
+      {
+        "term": "Subtract",
+        "meaning": "ayirma"
+      },
+      {
+        "term": "Intersect",
+        "meaning": "kesishma"
+      }
+    ],
+    "examples": [
+      "Yarim oy belgisi: Union shakllarni birlashtiradi, Subtract kesadi, Intersect kesishgan qismni saqlaydi, Exclude kesishmani chiqaradi.",
+      "Kesilgan geometrik logotip: Tahrirlanadigan Boolean guruhini saqlash keyingi o‘zgarishlarni osonlashtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Subtract tartibini adashtirish",
+        "solution": "qatlamlar tartibini tekshiring"
+      }
+    ],
+    "summary": "Boolean amallari bo‘yicha asosiy qoida: Tahrirlanadigan Boolean guruhini saqlash keyingi o‘zgarishlarni osonlashtiradi."
+  },
+  {
+    "lesson_id": "GD-FIGMA-007",
+    "title": "Ranglar va gradientlar",
+    "objective": "Ranglar va gradientlar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Fill bir tekis rang yoki gradient bo‘lishi mumkin; opacity rangning shaffofligini belgilaydi.",
+      "Obyektni tanlang, Fill rang oynasini oching, HEX kiriting yoki Linear gradient tanlab nuqtalarini sozlang.",
+      "Matn va fon kontrastini tekshiring, gradient ustidagi matnning barcha qismlari o‘qilsin.",
+      "Sifat nazorati: Matn yoki fon rangini o‘zgartiring. Natijani ilova fonidagi gradient kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "HEX",
+        "meaning": "rang kodi"
+      },
+      {
+        "term": "Gradient",
+        "meaning": "rang o‘tishi"
+      },
+      {
+        "term": "Opacity",
+        "meaning": "shaffoflik darajasi"
+      }
+    ],
+    "examples": [
+      "Ilova fonidagi gradient: Fill bir tekis rang yoki gradient bo‘lishi mumkin; opacity rangning shaffofligini belgilaydi.",
+      "Brend rangidagi tugma: Matn va fon kontrastini tekshiring, gradient ustidagi matnning barcha qismlari o‘qilsin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Past kontrast",
+        "solution": "matn yoki fon rangini o‘zgartiring"
+      }
+    ],
+    "summary": "Ranglar va gradientlar bo‘yicha asosiy qoida: Matn va fon kontrastini tekshiring, gradient ustidagi matnning barcha qismlari o‘qilsin."
+  },
+  {
+    "lesson_id": "GD-FIGMA-008",
+    "title": "Matn va tipografika",
+    "objective": "Matn va tipografika mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Matn qatlamida shrift oilasi, vazni, o‘lchami, satr balandligi va harf oralig‘i boshqariladi.",
+      "T bilan matn yarating, Typography panelida shrift va line height belgilang; matn konteyneri o‘lchamini tekshiring.",
+      "Sarlavha va asosiy matn uchun aniq iyerarxiya yarating, o‘zbekcha belgilarni sinang.",
+      "Sifat nazorati: Konteyner va matn resizing sozlamasini tekshiring. Natijani yangilik sarlavhasi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Font weight",
+        "meaning": "shrift vazni"
+      },
+      {
+        "term": "Line height",
+        "meaning": "satr balandligi"
+      },
+      {
+        "term": "Letter spacing",
+        "meaning": "harf oralig‘i"
+      }
+    ],
+    "examples": [
+      "Yangilik sarlavhasi: Matn qatlamida shrift oilasi, vazni, o‘lchami, satr balandligi va harf oralig‘i boshqariladi.",
+      "Ilovadagi izoh matni: Sarlavha va asosiy matn uchun aniq iyerarxiya yarating, o‘zbekcha belgilarni sinang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Matn kesilishi",
+        "solution": "konteyner va matn resizing sozlamasini tekshiring"
+      }
+    ],
+    "summary": "Matn va tipografika bo‘yicha asosiy qoida: Sarlavha va asosiy matn uchun aniq iyerarxiya yarating, o‘zbekcha belgilarni sinang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-009",
+    "title": "Rasmlar va maskalar",
+    "objective": "Rasmlar va maskalar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Rasm Fill sifatida joylashishi mumkin; maska pastki maska qatlamining shakli orqali kontentni ko‘rsatadi.",
+      "Shift+Ctrl+K bilan rasm joylang; shakl va rasmni tanlab Use as mask amalini qo‘llang, qatlam tartibini tekshiring.",
+      "Rasmni cho‘zish o‘rniga Crop yoki Fill rejimi bilan nisbatini saqlang.",
+      "Sifat nazorati: Nisbatni saqlab qirqing. Natijani dumaloq profil rasmi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Crop",
+        "meaning": "qirqish"
+      },
+      {
+        "term": "Mask",
+        "meaning": "ko‘rinish chegarasi"
+      },
+      {
+        "term": "Image fill",
+        "meaning": "rasmli to‘ldirish"
+      }
+    ],
+    "examples": [
+      "Dumaloq profil rasmi: Rasm Fill sifatida joylashishi mumkin; maska pastki maska qatlamining shakli orqali kontentni ko‘rsatadi.",
+      "Mahsulot fotosi kartasi: Rasmni cho‘zish o‘rniga Crop yoki Fill rejimi bilan nisbatini saqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Rasm deformatsiyasi",
+        "solution": "nisbatni saqlab qirqing"
+      }
+    ],
+    "summary": "Rasmlar va maskalar bo‘yicha asosiy qoida: Rasmni cho‘zish o‘rniga Crop yoki Fill rejimi bilan nisbatini saqlang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-010",
+    "title": "Tekislash va masofalar",
+    "objective": "Tekislash va masofalar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Alignment obyektlarni umumiy chiziqqa keltiradi; distribution ular orasidagi masofani tartiblaydi.",
+      "Bir nechta obyektni tanlang, Align va Distribute boshqaruvlarini qo‘llang; Alt bosib masofalarni ko‘ring.",
+      "Masofalarni 4 yoki 8 px kabi izchil tizimga asoslang, lekin kontent ehtiyojini hisobga oling.",
+      "Sifat nazorati: Panel qiymatlari orqali tekshiring. Natijani navigatsiya ikonkalari kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Alignment",
+        "meaning": "tekislash"
+      },
+      {
+        "term": "Distribution",
+        "meaning": "taqsimlash"
+      },
+      {
+        "term": "Spacing",
+        "meaning": "oraliq"
+      }
+    ],
+    "examples": [
+      "Navigatsiya ikonkalari: Alignment obyektlarni umumiy chiziqqa keltiradi; distribution ular orasidagi masofani tartiblaydi.",
+      "Uchta tarif kartasi: Masofalarni 4 yoki 8 px kabi izchil tizimga asoslang, lekin kontent ehtiyojini hisobga oling."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ko‘z bilan taxminiy tekislash",
+        "solution": "panel qiymatlari orqali tekshiring"
+      }
+    ],
+    "summary": "Tekislash va masofalar bo‘yicha asosiy qoida: Masofalarni 4 yoki 8 px kabi izchil tizimga asoslang, lekin kontent ehtiyojini hisobga oling."
+  },
+  {
+    "lesson_id": "GD-FIGMA-011",
+    "title": "Layout grid",
+    "objective": "Layout grid mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Layout grid ustunlar va chet bo‘shliqlarini belgilashga yordam beradi, lekin obyektlarni avtomatik joylashtirmaydi.",
+      "Frame tanlang, Layout grid yoki Layout guide bo‘limida Columns qo‘shing, count, margin va gutter ni sozlang.",
+      "Desktop va mobil uchun alohida mos ustun tizimlarini belgilang.",
+      "Sifat nazorati: Obyektlarni alohida tekislang. Natijani 12 ustunli desktop sayt kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Column",
+        "meaning": "ustun"
+      },
+      {
+        "term": "Gutter",
+        "meaning": "ustun oralig‘i"
+      },
+      {
+        "term": "Margin",
+        "meaning": "chet bo‘shlig‘i"
+      }
+    ],
+    "examples": [
+      "12 ustunli desktop sayt: Layout grid ustunlar va chet bo‘shliqlarini belgilashga yordam beradi, lekin obyektlarni avtomatik joylashtirmaydi.",
+      "4 ustunli mobil katalog: Desktop va mobil uchun alohida mos ustun tizimlarini belgilang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Gridni majburiy joylashuv deb bilish",
+        "solution": "obyektlarni alohida tekislang"
+      }
+    ],
+    "summary": "Layout grid bo‘yicha asosiy qoida: Desktop va mobil uchun alohida mos ustun tizimlarini belgilang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-012",
+    "title": "Constraints",
+    "objective": "Constraints mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Constraints ota Frame o‘lchami o‘zgarganda erkin joylashgan obyektning qaysi chetga bog‘lanishini belgilaydi.",
+      "Frame ichidagi obyektni tanlang, Constraints orqali Left, Right yoki Center ni belgilang va ota Frame ni kengaytiring.",
+      "Auto Layout ichidagi odatiy oqim elementlari uchun resizing qoidalaridan foydalaning.",
+      "Sifat nazorati: Frame ni bir necha kenglikda sinang. Natijani o‘ngga bog‘langan yopish tugmasi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Constraints",
+        "meaning": "bog‘lanish qoidasi"
+      },
+      {
+        "term": "Scale",
+        "meaning": "nisbiy masshtab"
+      },
+      {
+        "term": "Parent",
+        "meaning": "ota konteyner"
+      }
+    ],
+    "examples": [
+      "O‘ngga bog‘langan yopish tugmasi: Constraints ota Frame o‘lchami o‘zgarganda erkin joylashgan obyektning qaysi chetga bog‘lanishini belgilaydi.",
+      "Markazdagi logotip: Auto Layout ichidagi odatiy oqim elementlari uchun resizing qoidalaridan foydalaning."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat bitta o‘lchamda tekshirish",
+        "solution": "Frame ni bir necha kenglikda sinang"
+      }
+    ],
+    "summary": "Constraints bo‘yicha asosiy qoida: Auto Layout ichidagi odatiy oqim elementlari uchun resizing qoidalaridan foydalaning."
+  },
+  {
+    "lesson_id": "GD-FIGMA-013",
+    "title": "Auto Layout asoslari",
+    "objective": "Auto Layout asoslari mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Auto Layout elementlarni gorizontal yoki vertikal oqimda joylashtirib, padding va gap orqali masofani boshqaradi.",
+      "Obyektlarni tanlang, Shift+A bosing, yo‘nalish, gap va padding ni o‘rnating.",
+      "Tugma va kartalarda ichki bo‘shliqni qo‘lda siljitish o‘rniga Auto Layout orqali boshqaring.",
+      "Sifat nazorati: Gap va padding ishlating. Natijani matnli tugma kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Padding",
+        "meaning": "ichki bo‘shliq"
+      },
+      {
+        "term": "Gap",
+        "meaning": "elementlar oralig‘i"
+      },
+      {
+        "term": "Direction",
+        "meaning": "oqim yo‘nalishi"
+      }
+    ],
+    "examples": [
+      "Matnli tugma: Auto Layout elementlarni gorizontal yoki vertikal oqimda joylashtirib, padding va gap orqali masofani boshqaradi.",
+      "Vertikal yangilik kartasi: Tugma va kartalarda ichki bo‘shliqni qo‘lda siljitish o‘rniga Auto Layout orqali boshqaring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Qo‘lda masofa berish",
+        "solution": "gap va padding ishlating"
+      }
+    ],
+    "summary": "Auto Layout asoslari bo‘yicha asosiy qoida: Tugma va kartalarda ichki bo‘shliqni qo‘lda siljitish o‘rniga Auto Layout orqali boshqaring."
+  },
+  {
+    "lesson_id": "GD-FIGMA-014",
+    "title": "Auto Layout resizing",
+    "objective": "Auto Layout resizing mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Fixed o‘lchamni saqlaydi, Hug contents kontentga moslashadi, Fill container mavjud joyni egallaydi.",
+      "Auto Layout ichidagi qatlamni tanlang, Width va Height resizing rejimlarini sozlang; matnni uzaytirib sinang.",
+      "Ichma-ich Auto Layout orqali murakkab kartalarni moslashuvchan qiling.",
+      "Sifat nazorati: Mos joyda Hug yoki Fill tanlang. Natijani uzun matnli tugma kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fixed",
+        "meaning": "qat’iy o‘lcham"
+      },
+      {
+        "term": "Hug",
+        "meaning": "kontentga mos o‘lcham"
+      },
+      {
+        "term": "Fill",
+        "meaning": "mavjud joyni to‘ldirish"
+      }
+    ],
+    "examples": [
+      "Uzun matnli tugma: Fixed o‘lchamni saqlaydi, Hug contents kontentga moslashadi, Fill container mavjud joyni egallaydi.",
+      "Kengayadigan qidiruv qatori: Ichma-ich Auto Layout orqali murakkab kartalarni moslashuvchan qiling."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma qatlamga Fixed berish",
+        "solution": "mos joyda Hug yoki Fill tanlang"
+      }
+    ],
+    "summary": "Auto Layout resizing bo‘yicha asosiy qoida: Ichma-ich Auto Layout orqali murakkab kartalarni moslashuvchan qiling."
+  },
+  {
+    "lesson_id": "GD-FIGMA-015",
+    "title": "Komponentlar",
+    "objective": "Komponentlar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Main component qayta ishlatiladigan asosiy dizayn bo‘lib, instance uning bog‘langan nusxasidir.",
+      "Elementni tanlang, Ctrl+Alt+K bilan komponent yarating; Assets panelidan instance joylang.",
+      "Takrorlanadigan tugma va inputlarni komponentga aylantiring; instance ni sababsiz ajratmang.",
+      "Sifat nazorati: Bitta komponentdan foydalaning. Natijani sayt tugmalari kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Component",
+        "meaning": "asosiy qayta ishlatiladigan element"
+      },
+      {
+        "term": "Instance",
+        "meaning": "bog‘langan nusxa"
+      },
+      {
+        "term": "Override",
+        "meaning": "nusxadagi mahalliy o‘zgarish"
+      }
+    ],
+    "examples": [
+      "Sayt tugmalari: Main component qayta ishlatiladigan asosiy dizayn bo‘lib, instance uning bog‘langan nusxasidir.",
+      "Mobil navigatsiya elementi: Takrorlanadigan tugma va inputlarni komponentga aylantiring; instance ni sababsiz ajratmang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har safar yangi tugma chizish",
+        "solution": "bitta komponentdan foydalaning"
+      }
+    ],
+    "summary": "Komponentlar bo‘yicha asosiy qoida: Takrorlanadigan tugma va inputlarni komponentga aylantiring; instance ni sababsiz ajratmang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-016",
+    "title": "Variantlar",
+    "objective": "Variantlar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Variantlar bir komponent oilasining holat va o‘lchamlarini property orqali tartiblaydi.",
+      "Bir nechta komponentni tanlang, Combine as variants ni bosing, State va Size kabi xususiyatlarni nomlang.",
+      "Faqat kerakli kombinatsiyalarni yarating, variantlar sonini asossiz oshirmang.",
+      "Sifat nazorati: Mazmunli property qiymatlarini yozing. Natijani default va disabled tugma kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Variant",
+        "meaning": "komponent ko‘rinishi"
+      },
+      {
+        "term": "Component set",
+        "meaning": "variantlar to‘plami"
+      },
+      {
+        "term": "Property",
+        "meaning": "xususiyat"
+      }
+    ],
+    "examples": [
+      "Default va Disabled tugma: Variantlar bir komponent oilasining holat va o‘lchamlarini property orqali tartiblaydi.",
+      "Small va Large input: Faqat kerakli kombinatsiyalarni yarating, variantlar sonini asossiz oshirmang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Variantlarni nomsiz qoldirish",
+        "solution": "mazmunli property qiymatlarini yozing"
+      }
+    ],
+    "summary": "Variantlar bo‘yicha asosiy qoida: Faqat kerakli kombinatsiyalarni yarating, variantlar sonini asossiz oshirmang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-017",
+    "title": "Component properties",
+    "objective": "Component properties mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Text, Boolean va Instance swap xususiyatlari nusxani bosh komponentni buzmasdan sozlashga yordam beradi.",
+      "Main component ichida matn yoki ikonka qatlamini tanlang, mos component property yarating va instance orqali sinang.",
+      "Foydalanuvchiga faqat kerakli sozlamalarni oching, ichki tuzilmani izchil saqlang.",
+      "Sifat nazorati: Property imkoniyatlarini ishlating. Natijani ikonkali yoki ikonkasiz tugma kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Boolean property",
+        "meaning": "ko‘rsatish yoki yashirish"
+      },
+      {
+        "term": "Text property",
+        "meaning": "matn sozlamasi"
+      },
+      {
+        "term": "Instance swap",
+        "meaning": "komponent almashtirish"
+      }
+    ],
+    "examples": [
+      "Ikonkali yoki ikonkasiz tugma: Text, Boolean va Instance swap xususiyatlari nusxani bosh komponentni buzmasdan sozlashga yordam beradi.",
+      "Turli belgili ogohlantirish: Foydalanuvchiga faqat kerakli sozlamalarni oching, ichki tuzilmani izchil saqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har o‘zgarish uchun variant yaratish",
+        "solution": "property imkoniyatlarini ishlating"
+      }
+    ],
+    "summary": "Component properties bo‘yicha asosiy qoida: Foydalanuvchiga faqat kerakli sozlamalarni oching, ichki tuzilmani izchil saqlang."
+  },
+  {
+    "lesson_id": "GD-FIGMA-018",
+    "title": "Styles",
+    "objective": "Styles mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Style rang, matn yoki effekt sozlamalarini qayta ishlatishga imkon beradi.",
+      "Matn yoki Fill sozlang, tegishli style tanlash oynasidan yangi style yarating va boshqa qatlamga qo‘llang.",
+      "Nomlarni vazifaga qarab bering, masalan Text/Body yoki Effect/Card.",
+      "Sifat nazorati: Umumiy style qo‘llang. Natijani bir xil sarlavhalar kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Text style",
+        "meaning": "matn sozlamalari to‘plami"
+      },
+      {
+        "term": "Color style",
+        "meaning": "rang sozlamasi"
+      },
+      {
+        "term": "Effect style",
+        "meaning": "effekt sozlamasi"
+      }
+    ],
+    "examples": [
+      "Bir xil sarlavhalar: Style rang, matn yoki effekt sozlamalarini qayta ishlatishga imkon beradi.",
+      "Kartalardagi umumiy soya: Nomlarni vazifaga qarab bering, masalan Text/Body yoki Effect/Card."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har qatlamda alohida qiymat",
+        "solution": "umumiy style qo‘llang"
+      }
+    ],
+    "summary": "Styles bo‘yicha asosiy qoida: Nomlarni vazifaga qarab bering, masalan Text/Body yoki Effect/Card."
+  },
+  {
+    "lesson_id": "GD-FIGMA-019",
+    "title": "Variables va modes",
+    "objective": "Variables va modes mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Variables rang, son, matn yoki Boolean qiymatlarini saqlaydi; modes bir qiymatning turli kontekstlarini ifodalaydi.",
+      "Local variables oynasida collection yarating, variable qo‘shing, mos property ga bog‘lang va mavjud bo‘lsa mode sozlang.",
+      "Semantik nomlar ishlating; ayrim mode va kutubxona imkoniyatlari tarifga bog‘liq.",
+      "Sifat nazorati: Vazifaviy nom bering. Natijani light va dark fon kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Variable",
+        "meaning": "o‘zgaruvchi qiymat"
+      },
+      {
+        "term": "Collection",
+        "meaning": "o‘zgaruvchilar to‘plami"
+      },
+      {
+        "term": "Mode",
+        "meaning": "qiymatlar konteksti"
+      }
+    ],
+    "examples": [
+      "Light va Dark fon: Variables rang, son, matn yoki Boolean qiymatlarini saqlaydi; modes bir qiymatning turli kontekstlarini ifodalaydi.",
+      "Umumiy spacing qiymati: Semantik nomlar ishlating; ayrim mode va kutubxona imkoniyatlari tarifga bog‘liq."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ranglarni faqat HEX bilan nomlash",
+        "solution": "vazifaviy nom bering"
+      }
+    ],
+    "summary": "Variables va modes bo‘yicha asosiy qoida: Semantik nomlar ishlating; ayrim mode va kutubxona imkoniyatlari tarifga bog‘liq."
+  },
+  {
+    "lesson_id": "GD-FIGMA-020",
+    "title": "Prototiplash asoslari",
+    "objective": "Prototiplash asoslari mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Prototype ekranlar o‘rtasidagi harakatni namoyish qiladi, lekin haqiqiy backend yoki ishlaydigan mahsulot emas.",
+      "Frame tanlang, Prototype paneliga o‘ting, tugma ulanish nuqtasini maqsad Frame ga torting, On click va Navigate to ni belgilang.",
+      "Asosiy foydalanuvchi oqimining boshlanish nuqtasi va qaytish yo‘lini tekshiring.",
+      "Sifat nazorati: Back yoki mos navigatsiya qo‘shing. Natijani kirishdan bosh sahifaga o‘tish kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Trigger",
+        "meaning": "harakatni boshlovchi hodisa"
+      },
+      {
+        "term": "Action",
+        "meaning": "bajariladigan amal"
+      },
+      {
+        "term": "Flow",
+        "meaning": "ekranlar oqimi"
+      }
+    ],
+    "examples": [
+      "Kirishdan bosh sahifaga o‘tish: Prototype ekranlar o‘rtasidagi harakatni namoyish qiladi, lekin haqiqiy backend yoki ishlaydigan mahsulot emas.",
+      "Katalogdan mahsulotga o‘tish: Asosiy foydalanuvchi oqimining boshlanish nuqtasi va qaytish yo‘lini tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Orqaga yo‘l yo‘qligi",
+        "solution": "Back yoki mos navigatsiya qo‘shing"
+      }
+    ],
+    "summary": "Prototiplash asoslari bo‘yicha asosiy qoida: Asosiy foydalanuvchi oqimining boshlanish nuqtasi va qaytish yo‘lini tekshiring."
+  },
+  {
+    "lesson_id": "GD-FIGMA-021",
+    "title": "Overlay va Smart Animate",
+    "objective": "Overlay va Smart Animate mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Overlay boshqa ekran ustida vaqtinchalik kontent ochadi; Smart Animate mos qatlamlar o‘zgarishini animatsiyalaydi.",
+      "Prototype ulanishida Open overlay ni tanlang; animatsiya uchun mos nom va tuzilishga ega qatlamlar bilan Smart Animate ni sinang.",
+      "Animatsiya vazifani tushuntirsin, ortiqcha kechikish va chalg‘itishni kamaytiring.",
+      "Sifat nazorati: Nom va tuzilmani uyg‘unlashtiring. Natijani tasdiqlash modali kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Overlay",
+        "meaning": "ustki oyna"
+      },
+      {
+        "term": "Smart Animate",
+        "meaning": "qatlamlararo animatsiya"
+      },
+      {
+        "term": "Easing",
+        "meaning": "harakat tezligi egri chizig‘i"
+      }
+    ],
+    "examples": [
+      "Tasdiqlash modali: Overlay boshqa ekran ustida vaqtinchalik kontent ochadi; Smart Animate mos qatlamlar o‘zgarishini animatsiyalaydi.",
+      "Ochilib yopiladigan menyu: Animatsiya vazifani tushuntirsin, ortiqcha kechikish va chalg‘itishni kamaytiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Mos kelmaydigan qatlam nomlari",
+        "solution": "nom va tuzilmani uyg‘unlashtiring"
+      }
+    ],
+    "summary": "Overlay va Smart Animate bo‘yicha asosiy qoida: Animatsiya vazifani tushuntirsin, ortiqcha kechikish va chalg‘itishni kamaytiring."
+  },
+  {
+    "lesson_id": "GD-FIGMA-022",
+    "title": "Responsive interfeys",
+    "objective": "Responsive interfeys mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Moslashuvchan maket kontentni turli ekran kengliklarida o‘qiladigan va ishlatiladigan holda saqlaydi.",
+      "Desktop va mobil Frame yarating, Auto Layout, Fill va Constraints ni moslang, oraliq kengliklarda tekshiring.",
+      "Figma maketi brauzerdagi CSS breakpointlarini avtomatik amalga oshirmaydi; o‘zgarish qoidalarini hujjatlashtiring.",
+      "Sifat nazorati: Kontentni qayta joylashtiring. Natijani mobilga o‘tuvchi katalog kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Responsive",
+        "meaning": "ekranga moslashuv"
+      },
+      {
+        "term": "Breakpoint",
+        "meaning": "maket o‘zgarish chegarasi"
+      },
+      {
+        "term": "Reflow",
+        "meaning": "kontent qayta joylashuvi"
+      }
+    ],
+    "examples": [
+      "Mobilga o‘tuvchi katalog: Moslashuvchan maket kontentni turli ekran kengliklarida o‘qiladigan va ishlatiladigan holda saqlaydi.",
+      "Yig‘iladigan navigatsiya: Figma maketi brauzerdagi CSS breakpointlarini avtomatik amalga oshirmaydi; o‘zgarish qoidalarini hujjatlashtiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Desktopni shunchaki kichraytirish",
+        "solution": "kontentni qayta joylashtiring"
+      }
+    ],
+    "summary": "Responsive interfeys bo‘yicha asosiy qoida: Figma maketi brauzerdagi CSS breakpointlarini avtomatik amalga oshirmaydi; o‘zgarish qoidalarini hujjatlashtiring."
+  },
+  {
+    "lesson_id": "GD-FIGMA-023",
+    "title": "Dizayn tizimi va kutubxonalar",
+    "objective": "Dizayn tizimi va kutubxonalar mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Dizayn tizimi komponentlar, tokenlar va foydalanish qoidalarini birlashtiradi.",
+      "Asosiy komponent va styles sahifasini yarating, nomlang, hujjatlashtiring; tarif ruxsat etsa Library orqali publish qiling.",
+      "Komponent o‘zgarishlarini jamoa bilan kelishib, bog‘langan fayllarga ta’sirini tekshiring.",
+      "Sifat nazorati: Foydalanish qoidalarini ham yozing. Natijani bank ilovasi komponentlari kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Design system",
+        "meaning": "dizayn qoidalari tizimi"
+      },
+      {
+        "term": "Token",
+        "meaning": "nomlangan dizayn qiymati"
+      },
+      {
+        "term": "Library",
+        "meaning": "umumiy resurslar kutubxonasi"
+      }
+    ],
+    "examples": [
+      "Bank ilovasi komponentlari: Dizayn tizimi komponentlar, tokenlar va foydalanish qoidalarini birlashtiradi.",
+      "Ta’lim platformasi UI kit: Komponent o‘zgarishlarini jamoa bilan kelishib, bog‘langan fayllarga ta’sirini tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat komponentlar yig‘ish",
+        "solution": "foydalanish qoidalarini ham yozing"
+      }
+    ],
+    "summary": "Dizayn tizimi va kutubxonalar bo‘yicha asosiy qoida: Komponent o‘zgarishlarini jamoa bilan kelishib, bog‘langan fayllarga ta’sirini tekshiring."
+  },
+  {
+    "lesson_id": "GD-FIGMA-024",
+    "title": "Hamkorlik va developer handoff",
+    "objective": "Hamkorlik va developer handoff mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Izohlar, versiyalar va o‘lcham ma’lumotlari dizayner hamda dasturchi o‘rtasida aniqlik yaratadi.",
+      "Share orqali ruxsat bering, C bilan izoh qoldiring, tayyor ekranlarni belgilang; mavjud bo‘lsa Dev Mode orqali xususiyatlarni ko‘ring.",
+      "Holatlar, responsive qoidalar va xatolik matnlarini hujjatlashtiring; Dev Mode imkoniyatlari tarifga bog‘liq.",
+      "Sifat nazorati: O‘lcham va holatlarni ham taqdim eting. Natijani login ekranini topshirish kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Handoff",
+        "meaning": "dasturchiga topshirish"
+      },
+      {
+        "term": "Comment",
+        "meaning": "izoh"
+      },
+      {
+        "term": "Dev Mode",
+        "meaning": "dasturchi uchun ko‘rish rejimi"
+      }
+    ],
+    "examples": [
+      "Login ekranini topshirish: Izohlar, versiyalar va o‘lcham ma’lumotlari dizayner hamda dasturchi o‘rtasida aniqlik yaratadi.",
+      "Komponentdagi xatoni izoh bilan ko‘rsatish: Holatlar, responsive qoidalar va xatolik matnlarini hujjatlashtiring; Dev Mode imkoniyatlari tarifga bog‘liq."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat skrinshot yuborish",
+        "solution": "o‘lcham va holatlarni ham taqdim eting"
+      }
+    ],
+    "summary": "Hamkorlik va developer handoff bo‘yicha asosiy qoida: Holatlar, responsive qoidalar va xatolik matnlarini hujjatlashtiring; Dev Mode imkoniyatlari tarifga bog‘liq."
+  },
+  {
+    "lesson_id": "GD-FIGMA-025",
+    "title": "Eksport va yakuniy sifat nazorati",
+    "objective": "Eksport va yakuniy sifat nazorati mavzusidagi tushunchalarni anglash va Figma loyihasida to‘g‘ri qo‘llash.",
+    "theory": [
+      "PNG rastr, SVG vektor, PDF hujjat almashish uchun qulay; format maqsadga qarab tanlanadi.",
+      "Qatlam yoki Frame tanlang, Export bo‘limida format va scale belgilang, Export ni bosing va natijani ochib tekshiring.",
+      "Matn kontrasti, qatlam nomlari, prototip yo‘llari va eksport chegaralarini topshirishdan oldin tekshiring.",
+      "Sifat nazorati: Vektor ikonka uchun SVG, rastr uchun PNG ishlating. Natijani svg interfeys ikonkasi kabi dizayn kontekstida tekshiring; elementning vazifasi va ko‘rinishi bir-biriga mos bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "PNG",
+        "meaning": "rastr format"
+      },
+      {
+        "term": "SVG",
+        "meaning": "vektor format"
+      },
+      {
+        "term": "Export scale",
+        "meaning": "chiqarish masshtabi"
+      }
+    ],
+    "examples": [
+      "SVG interfeys ikonkasi: PNG rastr, SVG vektor, PDF hujjat almashish uchun qulay; format maqsadga qarab tanlanadi.",
+      "2x PNG reklama rasmi: Matn kontrasti, qatlam nomlari, prototip yo‘llari va eksport chegaralarini topshirishdan oldin tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri format tanlash",
+        "solution": "vektor ikonka uchun SVG, rastr uchun PNG ishlating"
+      }
+    ],
+    "summary": "Eksport va yakuniy sifat nazorati bo‘yicha asosiy qoida: Matn kontrasti, qatlam nomlari, prototip yo‘llari va eksport chegaralarini topshirishdan oldin tekshiring."
+  }
+]

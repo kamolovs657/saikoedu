@@ -1,0 +1,372 @@
+[
+  {
+    "lesson_id": "WEB-GIT-001",
+    "title": "Version Control va Git tushunchasi",
+    "objective": "Versiyalar tarixini boshqarish va Git bilan GitHub farqini anglash.",
+    "theory": [
+      "Version Control fayllardagi o‘zgarishlar tarixini saqlash, avvalgi holatlarni tiklash va bir nechta dasturchining ishini birlashtirish imkonini beradi. Git taqsimlangan versiya boshqaruv tizimi: har bir odatiy lokal repository o‘z tarixiga ega.",
+      "Git loyihaning holatini commit deb ataladigan suratlar orqali qayd etadi. Working tree tahrirlanadigan fayllarni, staging area keyingi commit uchun tanlangan o‘zgarishlarni, repository esa saqlangan tarixni ifodalaydi.",
+      "GitHub Git repositorylarini internetda saqlash va jamoaviy ishlash xizmatidir. Git internet bo‘lmasa ham lokal commit yaratishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Commit",
+        "meaning": "Loyiha holatining tarixda qayd etilgan nusxasi."
+      },
+      {
+        "term": "Working tree",
+        "meaning": "Hozir tahrirlanayotgan loyiha fayllari."
+      }
+    ],
+    "examples": [
+      "Ikki dasturchi bir saytning turli qismlarini mustaqil o‘zgartirib, keyin ishlarini birlashtiradi."
+    ],
+    "code_examples": [
+      {
+        "code": "git --version",
+        "explanation": "Git dasturi mavjudligini tekshiradi.",
+        "result": "O‘rnatilgan Git versiyasi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Git va GitHub bir xil deb hisoblash",
+        "solution": "Git lokal vosita, GitHub esa masofaviy hamkorlik xizmati ekanini ajrating."
+      }
+    ],
+    "summary": "Versiyalar tarixini boshqarish va Git bilan GitHub farqini anglash. GitHub Git repositorylarini internetda saqlash va jamoaviy ishlash xizmatidir."
+  },
+  {
+    "lesson_id": "WEB-GIT-002",
+    "title": "Gitni o‘rnatish va sozlash",
+    "objective": "Git muhitini tayyorlash va commit muallifini sozlash.",
+    "theory": [
+      "Windows uchun Git for Windows, macOS uchun tizim vositalari yoki paket menejeri, Linux uchun distributiv paket menejeri orqali Git o‘rnatiladi. Terminalni qayta ochib versiyani tekshiring.",
+      "Git konfiguratsiyasi system, global va local darajalarga ega. Global sozlamalar foydalanuvchining repositorylariga tatbiq etiladi, local sozlamalar esa muayyan repositoryda ustun keladi.",
+      "user.name va user.email commit muallifi metama’lumotlaridir; ular GitHub hisobiga kirish vazifasini bajarmaydi. Maxfiylik uchun GitHub taqdim etadigan noreply manzilidan foydalanish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Global config",
+        "meaning": "Foydalanuvchi darajasidagi Git sozlamalari."
+      },
+      {
+        "term": "Local config",
+        "meaning": "Muayyan repositoryga tegishli sozlamalar."
+      }
+    ],
+    "examples": [
+      "Ish va shaxsiy loyihalarda turli muallif email manzillarini belgilash mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "git --version\ngit config --global user.name \"Ali Valiyev\"\ngit config --global user.email \"ali@example.com\"\ngit config --global init.defaultBranch main\ngit config --global --list",
+        "explanation": "Namuna ism va emailni o‘zingiznikiga almashtiring. Oxirgi buyruq global sozlamalarni ko‘rsatadi.",
+        "result": "Git versiyasi va saqlangan konfiguratsiya chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Email sozlamasini autentifikatsiya deb tushunish",
+        "solution": "Masofaviy xizmatga kirish uchun alohida SSH yoki HTTPS autentifikatsiyasini sozlang."
+      }
+    ],
+    "summary": "Git muhitini tayyorlash va commit muallifini sozlash. user.name va user.email commit muallifi metama’lumotlaridir; ular GitHub hisobiga kirish vazifasini bajarmaydi."
+  },
+  {
+    "lesson_id": "WEB-GIT-003",
+    "title": "Repository va git init",
+    "objective": "Lokal Git repository yaratish va uning tuzilishini tushunish.",
+    "theory": [
+      "Repository loyiha fayllari bilan bog‘liq versiyalar tarixini saqlaydi. git init mavjud yoki yangi katalogda Git boshqaruvini boshlaydi.",
+      "Buyruq yashirin .git katalogini yaratadi. Unda obyektlar, konfiguratsiya va tarixga ishoralar saqlanadi. Uni qo‘lda tahrirlash odatda kerak emas.",
+      "Yangi repositoryda fayllar avtomatik commit qilinmaydi. git status orqali kuzatilmagan fayllar va joriy branch holatini ko‘rish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Repository",
+        "meaning": "Git boshqaradigan loyiha va uning tarixi."
+      },
+      {
+        "term": "Untracked",
+        "meaning": "Git hali kuzatishni boshlamagan fayl."
+      }
+    ],
+    "examples": [
+      "Yangi portfolio katalogini Git nazoratiga olish."
+    ],
+    "code_examples": [
+      {
+        "code": "mkdir portfolio\ncd portfolio\ngit init -b main\ngit status",
+        "explanation": "Yangi katalog yaratadi va main branch nomi bilan repository boshlaydi.",
+        "result": "Bo‘sh repository va hali commit yo‘qligi ko‘rsatiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri katalogda git init bajarish",
+        "solution": "Avval pwd yoki Windows terminalida cd orqali joriy manzilni tekshiring."
+      }
+    ],
+    "summary": "Lokal Git repository yaratish va uning tuzilishini tushunish. Yangi repositoryda fayllar avtomatik commit qilinmaydi."
+  },
+  {
+    "lesson_id": "WEB-GIT-004",
+    "title": "Git add, status va commit",
+    "objective": "O‘zgarishlarni tanlash va mazmunli commit yaratish.",
+    "theory": [
+      "git status working tree va staging area holatini ko‘rsatadi. git add tanlangan faylning joriy mazmunini staging area ga joylaydi.",
+      "git commit staging area dagi holatni tarixga yozadi. Commit xabari o‘zgarishning maqsadini ifodalashi kerak. Bir commitda bir mantiqiy vazifani jamlash keyinchalik tekshirishni osonlashtiradi.",
+      "Fayl add dan keyin qayta tahrirlansa, yangi tahrir avtomatik stage qilinmaydi. Commitdan oldin git diff --staged bilan tanlangan o‘zgarishlarni tekshirish foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "Staging area",
+        "meaning": "Keyingi commit uchun tayyorlangan holat."
+      },
+      {
+        "term": "Commit message",
+        "meaning": "O‘zgarish maqsadini ifodalovchi xabar."
+      }
+    ],
+    "examples": [
+      "README.md faylini yaratib, loyiha tavsifini birinchi commitga kiritish."
+    ],
+    "code_examples": [
+      {
+        "code": "git status\ngit add README.md\ngit diff --staged\ngit commit -m \"Loyiha tavsifini qo‘shish\"",
+        "explanation": "README.md mavjud va Git muallifi sozlangan repositoryda bajariladi.",
+        "result": "README.md mazmuni yangi commitda saqlanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tekshirmasdan git add . ishlatish",
+        "solution": "Maxfiy yoki keraksiz fayllar stage qilinmaganini tekshiring."
+      }
+    ],
+    "summary": "O‘zgarishlarni tanlash va mazmunli commit yaratish. Fayl add dan keyin qayta tahrirlansa, yangi tahrir avtomatik stage qilinmaydi."
+  },
+  {
+    "lesson_id": "WEB-GIT-005",
+    "title": "Git log, diff va restore",
+    "objective": "Tarixni ko‘rish, farqlarni tahlil qilish va lokal tahrirlarni tiklash.",
+    "theory": [
+      "git log commitlar tarixini ko‘rsatadi. --oneline parametri qisqa hash va xabarni bir qatorda chiqaradi.",
+      "git diff odatda stage qilinmagan kuzatiluvchi o‘zgarishlarni, git diff --staged esa keyingi commitga tayyorlangan farqlarni ko‘rsatadi.",
+      "git restore faylning working tree holatini tiklaydi; odatiy holatda manba staging area hisoblanadi. git restore --staged faylni stage dan chiqaradi, lekin working tree tahririni saqlaydi. Oddiy restore saqlanmagan tahrirlarni yo‘qotishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hash",
+        "meaning": "Commitni aniqlovchi identifikator."
+      },
+      {
+        "term": "Diff",
+        "meaning": "Ikki holat orasidagi matn farqi."
+      }
+    ],
+    "examples": [
+      "CSS faylidagi tasodifiy o‘zgarishni avval diff orqali ko‘rib chiqish."
+    ],
+    "code_examples": [
+      {
+        "code": "git log --oneline\ngit diff\ngit diff --staged\ngit restore --staged README.md",
+        "explanation": "Oxirgi buyruq README.md stage qilingan va avvalgi commit mavjud holatda uni stage dan chiqaradi.",
+        "result": "Tarix va farqlar chiqadi; lokal tahrir saqlanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Restore bilan o‘chirilgan tahrir doim tiklanadi deb o‘ylash",
+        "solution": "Restore oldidan diff ni ko‘ring va kerakli tahrirni saqlang."
+      }
+    ],
+    "summary": "Tarixni ko‘rish, farqlarni tahlil qilish va lokal tahrirlarni tiklash. git restore faylning working tree holatini tiklaydi; odatiy holatda manba staging area hisoblanadi."
+  },
+  {
+    "lesson_id": "WEB-GIT-006",
+    "title": "Branch yaratish va almashtirish",
+    "objective": "Mustaqil ishlab chiqish tarmoqlarini boshqarish.",
+    "theory": [
+      "Branch commitga harakatlanuvchi ishora bo‘lib, alohida rivojlanish yo‘nalishini yaratadi. HEAD odatda joriy branchga ishora qiladi.",
+      "git switch -c yangi branch yaratib unga o‘tadi. git switch mavjud branchga o‘tadi. Yangi commitlar joriy branch ishorasini oldinga siljitadi.",
+      "Branch almashtirishdan oldin status tekshiriladi. Saqlanmagan tahrirlar boshqa branchga ko‘chishi yoki almashtirishni bloklashi mumkin; ularni commit qilish yoki ehtiyotkorlik bilan stash ishlatish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Branch",
+        "meaning": "Commitlar rivojlanish yo‘nalishiga ishora."
+      },
+      {
+        "term": "HEAD",
+        "meaning": "Joriy checkout holatiga ishora."
+      }
+    ],
+    "examples": [
+      "Navbar funksiyasini main branchga tegmasdan ishlab chiqish."
+    ],
+    "code_examples": [
+      {
+        "code": "git switch -c feature/navbar\ngit branch\ngit switch main",
+        "explanation": "main branch va kamida bir commit mavjud repositoryda bajariladi.",
+        "result": "Yangi branch yaratiladi, ro‘yxat chiqadi va main ga qaytiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Branch yaratish fayllarni alohida katalogga nusxalaydi deb o‘ylash",
+        "solution": "Git branchlar commit ishoralari ekanini tushuning."
+      }
+    ],
+    "summary": "Mustaqil ishlab chiqish tarmoqlarini boshqarish. Branch almashtirishdan oldin status tekshiriladi."
+  },
+  {
+    "lesson_id": "WEB-GIT-007",
+    "title": "Merge va konfliktlarni hal qilish",
+    "objective": "Branchlarni birlashtirish va konfliktlarni xavfsiz hal qilish.",
+    "theory": [
+      "Merge bir branchdagi tarixni joriy branchga birlashtiradi. Agar joriy branch ikkinchisining ajdodi bo‘lsa, fast-forward orqali ishora siljishi mumkin.",
+      "Ikki branch bir xil matn qismini mos kelmaydigan tarzda o‘zgartirsa, Git konfliktni avtomatik hal qila olmasligi mumkin. Konflikt belgilarida ikkala variant ko‘rsatiladi.",
+      "Konfliktli faylni ochib kerakli yakuniy mazmunni yozing, belgilarni olib tashlang, testlang va git add bilan hal qilinganini bildiring. git merge --continue birlashtirishni yakunlaydi; git merge --abort davom etayotgan merge ni bekor qilishga xizmat qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Merge",
+        "meaning": "Tarixlarni birlashtirish amali."
+      },
+      {
+        "term": "Conflict",
+        "meaning": "Avtomatik birlashtirib bo‘lmaydigan o‘zgarish."
+      }
+    ],
+    "examples": [
+      "Ikki dasturchi bir sarlavhani turlicha o‘zgartirganida yakuniy matn kelishiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "git switch main\ngit merge feature/navbar\ngit status",
+        "explanation": "feature/navbar mavjud bo‘lishi kerak. Konflikt chiqsa, fayllarni tuzatib git add va git merge --continue bajaring.",
+        "result": "Branch birlashadi yoki hal qilinishi kerak bo‘lgan konfliktlar ko‘rsatiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Konflikt belgilarini faylda qoldirish",
+        "solution": "Yakuniy mazmunni tekshiring va testlardan keyin merge ni tugating."
+      }
+    ],
+    "summary": "Branchlarni birlashtirish va konfliktlarni xavfsiz hal qilish. Konfliktli faylni ochib kerakli yakuniy mazmunni yozing, belgilarni olib tashlang, testlang va git add bilan hal qilinganini bildiring."
+  },
+  {
+    "lesson_id": "WEB-GIT-008",
+    "title": "GitHub, remote repository, push va pull",
+    "objective": "Lokal va masofaviy repositorylar orasida tarix almashish.",
+    "theory": [
+      "Remote masofaviy repository manziliga berilgan nomdir. origin keng tarqalgan nom, lekin majburiy emas. GitHubda bo‘sh repository yaratib lokal loyihani ulash mumkin.",
+      "git push lokal commitlarni masofaviy branchga yuboradi. -u upstream bog‘lanishini o‘rnatadi. git fetch masofaviy tarixni olib keladi, lekin joriy branchga avtomatik birlashtirmaydi.",
+      "git pull fetch va konfiguratsiyaga qarab merge yoki rebase amallarini bajaradi. --ff-only faqat fast-forward mumkin bo‘lganda yangilaydi. HTTPS uchun token yoki credential manager, SSH uchun kalit ishlatilishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Remote",
+        "meaning": "Masofaviy repositoryga nomlangan bog‘lanish."
+      },
+      {
+        "term": "Upstream",
+        "meaning": "Lokal branch kuzatadigan masofaviy branch."
+      }
+    ],
+    "examples": [
+      "Lokal portfolio tarixini GitHubga yuborish va boshqa qurilmada yangilash."
+    ],
+    "code_examples": [
+      {
+        "code": "git remote add origin https://github.com/USERNAME/portfolio.git\ngit remote -v\ngit push -u origin main\ngit pull --ff-only",
+        "explanation": "USERNAME ni almashtiring; bo‘sh masofaviy repository, lokal main commit va yozish ruxsati talab qilinadi.",
+        "result": "Commitlar yuboriladi va keyingi pull masofaviy yangilanishni tekshiradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Push rad etilganda darhol force push qilish",
+        "solution": "Avval fetch qilib tarix farqini tekshiring va jamoa bilan kelishing."
+      }
+    ],
+    "summary": "Lokal va masofaviy repositorylar orasida tarix almashish. git pull fetch va konfiguratsiyaga qarab merge yoki rebase amallarini bajaradi."
+  },
+  {
+    "lesson_id": "WEB-GIT-009",
+    "title": "Clone, Fork va Pull Request",
+    "objective": "Mavjud loyihani olish va hamkorlik orqali o‘zgarish taklif qilish.",
+    "theory": [
+      "git clone masofaviy repositoryning lokal nusxasini yaratadi, odatda origin remote ni sozlaydi va standart branchni checkout qiladi.",
+      "Fork GitHubdagi boshqa repositoryning o‘z hisobingizga bog‘langan nusxasidir. Asl repositoryga yozish ruxsati bo‘lmaganda fork orqali o‘zgarish taklif qilish mumkin.",
+      "Pull Request branchdagi o‘zgarishlarni boshqa branchga birlashtirish taklifidir. Unda tavsif, diff, muhokama, review va avtomatik tekshiruvlar bo‘ladi. Forkdan ishlaganda asl repositoryni upstream nomi bilan ulash foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fork",
+        "meaning": "Hosting xizmatidagi mustaqil repository nusxasi."
+      },
+      {
+        "term": "Pull Request",
+        "meaning": "O‘zgarishlarni ko‘rib chiqish va birlashtirish taklifi."
+      }
+    ],
+    "examples": [
+      "Ochiq manbali loyiha hujjatidagi xatoni fork orqali tuzatish."
+    ],
+    "code_examples": [
+      {
+        "code": "git clone https://github.com/USERNAME/PROJECT.git\ncd PROJECT\ngit switch -c docs/fix-readme",
+        "explanation": "USERNAME va PROJECT ni mavjud repository qiymatlariga almashtiring. Tahrir va commitdan keyin o‘z forkiga push qilib GitHubda Pull Request ochiladi.",
+        "result": "Lokal nusxa va yangi ish branchi yaratiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Pull Request avtomatik merge bo‘ladi deb o‘ylash",
+        "solution": "Review, tekshiruvlar va loyiha ruxsatlarini hisobga oling."
+      }
+    ],
+    "summary": "Mavjud loyihani olish va hamkorlik orqali o‘zgarish taklif qilish. Pull Request branchdagi o‘zgarishlarni boshqa branchga birlashtirish taklifidir."
+  },
+  {
+    "lesson_id": "WEB-GIT-010",
+    "title": "Gitignore, README va jamoaviy ishlash",
+    "objective": "Professional GitHub repositorysini hujjatlashtirish va jamoaviy jarayonni tashkil qilish.",
+    "theory": [
+      ".gitignore Git hali kuzatmayotgan fayllarni odatiy add jarayonidan chetlatish uchun ishlatiladi. node_modules, build natijalari va maxfiy konfiguratsiyalar odatda ignore qilinadi.",
+      "README.md loyiha maqsadi, texnologiyalari, o‘rnatish, ishga tushirish va konfiguratsiya talablarini tushuntiradi. .env.example maxfiy qiymatlarsiz kerakli o‘zgaruvchilar nomini ko‘rsatishi mumkin.",
+      "Jamoaviy jarayonda main barqaror saqlanadi, vazifalar alohida branchlarda bajariladi, Pull Request orqali review va testdan o‘tkaziladi. Yakuniy repositoryda manba kodi, README, ignore qoidalari va mazmunli commitlar tarixi bo‘lishi kerak. Maxfiy kalit tarixga tushsa, uni bekor qilib yangilang; ignore eski tarixni tozalamaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Gitignore",
+        "meaning": "Kuzatilmagan fayllarni chetlatish qoidalari."
+      },
+      {
+        "term": "README",
+        "meaning": "Loyihadan foydalanish bo‘yicha asosiy hujjat."
+      }
+    ],
+    "examples": [
+      "Vite portfolio repositorysida bog‘liqliklar emas, package.json va lock faylini saqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "git add .gitignore README.md\ngit diff --staged\ngit commit -m \"Repository hujjatlarini tayyorlash\"",
+        "explanation": "Oldindan .gitignore fayliga node_modules/, dist/, .env va .env.* qoidalarini, zarur bo‘lsa !.env.example istisnosini yozing. README.md ni loyiha ma’lumotlari bilan to‘ldiring.",
+        "result": "Hujjatlar va ignore qoidalari commitga yoziladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oldin kuzatilgan maxfiy faylni ignore qilish yetarli deb hisoblash",
+        "solution": "Kalitni almashtiring, kuzatuvdan chiqarish va tarixni tozalashni jamoa bilan rejalashtiring."
+      }
+    ],
+    "summary": "Professional GitHub repositorysini hujjatlashtirish va jamoaviy jarayonni tashkil qilish. Jamoaviy jarayonda main barqaror saqlanadi, vazifalar alohida branchlarda bajariladi, Pull Request orqali review va testdan o‘tkaziladi."
+  }
+]

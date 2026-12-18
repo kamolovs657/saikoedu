@@ -1,0 +1,1232 @@
+[
+  {
+    "lesson_id": "GD-PS-001",
+    "title": "Photoshop interfeysi",
+    "objective": "Photoshop interfeysi mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Photoshop interfeysi mavzusida asosiy tushunchalar: Workspace — panellar joylashuvi. Tools — asboblar paneli. Options — faol asbob sozlamalari.",
+      "Ishlash ketma-ketligi: 1) Window > Workspace orqali ish muhitini tanlang. 2) Tools panelidan asbobni, Options panelidan uning parametrlarini boshqaring.",
+      "Windows tezkor tugmalari: Tab panellarni yashiradi; F ekran rejimini almashtiradi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Panel yo‘qolsa Window menyusidan qayta oching. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Workspace",
+        "meaning": "panellar joylashuvi"
+      },
+      {
+        "term": "Tools",
+        "meaning": "asboblar paneli"
+      },
+      {
+        "term": "Options",
+        "meaning": "faol asbob sozlamalari"
+      }
+    ],
+    "examples": [
+      "Fotostudiya retush uchun Layers va Properties panellarini ochadi",
+      "reklama dizayneri Character panelini ochadi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Panel yo‘qolsa Window menyusidan qayta oching",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Window > Workspace orqali ish muhitini tanlang; Tools panelidan asbobni, Options panelidan uning parametrlarini boshqaring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Photoshop interfeysi: Window > Workspace orqali ish muhitini tanlang; Tools panelidan asbobni, Options panelidan uning parametrlarini boshqaring."
+  },
+  {
+    "lesson_id": "GD-PS-002",
+    "title": "Hujjat yaratish va o‘lchamlar",
+    "objective": "Hujjat yaratish va o‘lchamlar mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Hujjat yaratish va o‘lchamlar mavzusida asosiy tushunchalar: Pixel — rastrning eng kichik elementi. PPI — bir dyuymdagi piksel soni. Resample — piksel sonini qayta hisoblash.",
+      "Ishlash ketma-ketligi: 1) File > New orqali piksel o‘lchami, rang rejimi va fonni belgilang. 2) Image > Image Size orqali mavjud tasvir o‘lchamini tekshiring.",
+      "Windows tezkor tugmalari: Ctrl+N yangi hujjat; Ctrl+Alt+I tasvir o‘lchami. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: PPI qiymatini oshirish yo‘qolgan detalni tiklamaydi. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pixel",
+        "meaning": "rastrning eng kichik elementi"
+      },
+      {
+        "term": "PPI",
+        "meaning": "bir dyuymdagi piksel soni"
+      },
+      {
+        "term": "Resample",
+        "meaning": "piksel sonini qayta hisoblash"
+      }
+    ],
+    "examples": [
+      "1080×1350 ijtimoiy tarmoq posti",
+      "A4 bosma maket uchun 300 PPI atrofidagi manba"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "PPI qiymatini oshirish yo‘qolgan detalni tiklamaydi",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; File > New orqali piksel o‘lchami, rang rejimi va fonni belgilang; Image > Image Size orqali mavjud tasvir o‘lchamini tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Hujjat yaratish va o‘lchamlar: File > New orqali piksel o‘lchami, rang rejimi va fonni belgilang; Image > Image Size orqali mavjud tasvir o‘lchamini tekshiring."
+  },
+  {
+    "lesson_id": "GD-PS-003",
+    "title": "Rastr va vektor grafika",
+    "objective": "Rastr va vektor grafika mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Rastr va vektor grafika mavzusida asosiy tushunchalar: Rastr — piksellardan tuzilgan tasvir. Vektor — matematik konturlar. Smart Object — manbani saqlovchi qatlam.",
+      "Ishlash ketma-ketligi: 1) File > Place Embedded orqali vektor yoki rastr manbani Smart Object sifatida joylang. 2) kattalashtirishdan oldin manba sifatini tekshiring.",
+      "Windows tezkor tugmalari: Ctrl+T transformatsiya; Z masshtab ko‘rish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Kichik rastr logotipni haddan tashqari kattalashtirmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rastr",
+        "meaning": "piksellardan tuzilgan tasvir"
+      },
+      {
+        "term": "Vektor",
+        "meaning": "matematik konturlar"
+      },
+      {
+        "term": "Smart Object",
+        "meaning": "manbani saqlovchi qatlam"
+      }
+    ],
+    "examples": [
+      "Fotosurat rastr sifatida tahrirlanadi",
+      "logotip vektor manbadan joylanadi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Kichik rastr logotipni haddan tashqari kattalashtirmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; File > Place Embedded orqali vektor yoki rastr manbani Smart Object sifatida joylang; kattalashtirishdan oldin manba sifatini tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Rastr va vektor grafika: File > Place Embedded orqali vektor yoki rastr manbani Smart Object sifatida joylang; kattalashtirishdan oldin manba sifatini tekshiring."
+  },
+  {
+    "lesson_id": "GD-PS-004",
+    "title": "Qatlamlar bilan ishlash",
+    "objective": "Qatlamlar bilan ishlash mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Qatlamlar bilan ishlash mavzusida asosiy tushunchalar: Layer — mustaqil tasvir qatlami. Opacity — shaffoflik darajasi. Group — qatlamlar guruhi.",
+      "Ishlash ketma-ketligi: 1) Layers panelida yangi qatlam yarating. 2) nomlang, tartibini o‘zgartiring va ko‘z belgisi bilan ko‘rinishini boshqaring.",
+      "Windows tezkor tugmalari: Ctrl+Shift+N yangi qatlam; Ctrl+G guruhlash. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Barcha elementlarni bitta qatlamga birlashtirmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Layer",
+        "meaning": "mustaqil tasvir qatlami"
+      },
+      {
+        "term": "Opacity",
+        "meaning": "shaffoflik darajasi"
+      },
+      {
+        "term": "Group",
+        "meaning": "qatlamlar guruhi"
+      }
+    ],
+    "examples": [
+      "Banner matni fonidan ajratiladi",
+      "kollajdagi har bir surat alohida qatlamda turadi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha elementlarni bitta qatlamga birlashtirmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Layers panelida yangi qatlam yarating; nomlang, tartibini o‘zgartiring va ko‘z belgisi bilan ko‘rinishini boshqaring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Qatlamlar bilan ishlash: Layers panelida yangi qatlam yarating; nomlang, tartibini o‘zgartiring va ko‘z belgisi bilan ko‘rinishini boshqaring."
+  },
+  {
+    "lesson_id": "GD-PS-005",
+    "title": "Move va Free Transform",
+    "objective": "Move va Free Transform mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Move va Free Transform mavzusida asosiy tushunchalar: Transform — geometrik o‘zgartirish. Bounding box — chegaralovchi ramka. Alignment — tekislash.",
+      "Ishlash ketma-ketligi: 1) Move Tool bilan qatlamni tanlang. 2) Ctrl+T orqali o‘lcham va burilishni sozlang. 3) Enter bilan tasdiqlang.",
+      "Windows tezkor tugmalari: V Move; Ctrl+T Free Transform. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Proporsiyani buzmaslik uchun nisbat sozlamasini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Transform",
+        "meaning": "geometrik o‘zgartirish"
+      },
+      {
+        "term": "Bounding box",
+        "meaning": "chegaralovchi ramka"
+      },
+      {
+        "term": "Alignment",
+        "meaning": "tekislash"
+      }
+    ],
+    "examples": [
+      "Mahsulotni banner markaziga joylash",
+      "suratni kollaj ramkasiga moslash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Proporsiyani buzmaslik uchun nisbat sozlamasini tekshiring",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Move Tool bilan qatlamni tanlang; Ctrl+T orqali o‘lcham va burilishni sozlang; Enter bilan tasdiqlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Move va Free Transform: Move Tool bilan qatlamni tanlang; Ctrl+T orqali o‘lcham va burilishni sozlang; Enter bilan tasdiqlang."
+  },
+  {
+    "lesson_id": "GD-PS-006",
+    "title": "Crop va Canvas Size",
+    "objective": "Crop va Canvas Size mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Crop va Canvas Size mavzusida asosiy tushunchalar: Crop — kadrni kesish. Canvas — ish maydoni. Aspect ratio — tomonlar nisbati.",
+      "Ishlash ketma-ketligi: 1) Crop Tool yordamida kadr chegarasini belgilang. 2) Delete Cropped Pixels parametrini o‘chirib saqlang. 3) Image > Canvas Size orqali ish maydonini kengaytiring.",
+      "Windows tezkor tugmalari: C Crop; Ctrl+Alt+C Canvas Size. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Muhim obyektni kadr chetida kesib yubormang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Crop",
+        "meaning": "kadrni kesish"
+      },
+      {
+        "term": "Canvas",
+        "meaning": "ish maydoni"
+      },
+      {
+        "term": "Aspect ratio",
+        "meaning": "tomonlar nisbati"
+      }
+    ],
+    "examples": [
+      "Portretni 4:5 formatga moslash",
+      "mahsulot atrofida oq joy qo‘shish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Muhim obyektni kadr chetida kesib yubormang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Crop Tool yordamida kadr chegarasini belgilang; Delete Cropped Pixels parametrini o‘chirib saqlang; Image > Canvas Size orqali ish maydonini kengaytiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Crop va Canvas Size: Crop Tool yordamida kadr chegarasini belgilang; Delete Cropped Pixels parametrini o‘chirib saqlang; Image > Canvas Size orqali ish maydonini kengaytiring."
+  },
+  {
+    "lesson_id": "GD-PS-007",
+    "title": "Tanlash asboblari",
+    "objective": "Tanlash asboblari mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Tanlash asboblari mavzusida asosiy tushunchalar: Selection — faol tanlov. Feather — chegarani yumshatish. Marquee — geometrik tanlov.",
+      "Ishlash ketma-ketligi: 1) Marquee bilan geometrik sohani, Lasso bilan erkin kontur tanlang. 2) Shift bilan qo‘shing va Alt bilan ayiring.",
+      "Windows tezkor tugmalari: M Marquee; L Lasso; Ctrl+D tanlovni bekor qilish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Tanlov chetlarini kattalashtirib tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Selection",
+        "meaning": "faol tanlov"
+      },
+      {
+        "term": "Feather",
+        "meaning": "chegarani yumshatish"
+      },
+      {
+        "term": "Marquee",
+        "meaning": "geometrik tanlov"
+      }
+    ],
+    "examples": [
+      "To‘rtburchak banner qismini ajratish",
+      "notekis qog‘oz bo‘lagini tanlash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tanlov chetlarini kattalashtirib tekshiring",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Marquee bilan geometrik sohani, Lasso bilan erkin kontur tanlang; Shift bilan qo‘shing va Alt bilan ayiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Tanlash asboblari: Marquee bilan geometrik sohani, Lasso bilan erkin kontur tanlang; Shift bilan qo‘shing va Alt bilan ayiring."
+  },
+  {
+    "lesson_id": "GD-PS-008",
+    "title": "Object Selection va Select and Mask",
+    "objective": "Object Selection va Select and Mask mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Object Selection va Select and Mask mavzusida asosiy tushunchalar: Object Selection — obyektni aniqlash. Refine Edge — chegarani aniqlashtirish. Decontaminate Colors — chetdagi rang aralashuvini kamaytirish.",
+      "Ishlash ketma-ketligi: 1) Object Selection bilan obyektni belgilang. 2) Select and Mask oynasida Refine Edge Brush bilan soch chegarasini ishlang. 3) Output To orqali Layer Mask tanlang.",
+      "Windows tezkor tugmalari: W tanlash asboblari guruhi; Ctrl+Alt+R Select and Mask. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Avtomatik tanlovni yakuniy natija deb qabul qilmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Object Selection",
+        "meaning": "obyektni aniqlash"
+      },
+      {
+        "term": "Refine Edge",
+        "meaning": "chegarani aniqlashtirish"
+      },
+      {
+        "term": "Decontaminate Colors",
+        "meaning": "chetdagi rang aralashuvini kamaytirish"
+      }
+    ],
+    "examples": [
+      "Model sochini fondan ajratish",
+      "mahsulotni katalogga tayyorlash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Avtomatik tanlovni yakuniy natija deb qabul qilmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Object Selection bilan obyektni belgilang; Select and Mask oynasida Refine Edge Brush bilan soch chegarasini ishlang; Output To orqali Layer Mask tanlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Object Selection va Select and Mask: Object Selection bilan obyektni belgilang; Select and Mask oynasida Refine Edge Brush bilan soch chegarasini ishlang; Output To orqali Layer Mask tanlang."
+  },
+  {
+    "lesson_id": "GD-PS-009",
+    "title": "Layer Mask",
+    "objective": "Layer Mask mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Layer Mask mavzusida asosiy tushunchalar: Mask — ko‘rinishni boshqaruvchi kanal. Non-destructive — manbani buzmaydigan tahrir. Grayscale — kulrang qiymatlar.",
+      "Ishlash ketma-ketligi: 1) Qatlamni tanlab Add Layer Mask tugmasini bosing. 2) maskada qora bilan yashiring, oq bilan qaytaring. 3) kulrang bilan qisman ko‘rsating.",
+      "Windows tezkor tugmalari: B Brush; D standart ranglar; X ranglarni almashtirish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Maska o‘rniga suratning o‘ziga chizib yubormang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mask",
+        "meaning": "ko‘rinishni boshqaruvchi kanal"
+      },
+      {
+        "term": "Non-destructive",
+        "meaning": "manbani buzmaydigan tahrir"
+      },
+      {
+        "term": "Grayscale",
+        "meaning": "kulrang qiymatlar"
+      }
+    ],
+    "examples": [
+      "Ikki landshaftni birlashtirish",
+      "mahsulot fonini yashirish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Maska o‘rniga suratning o‘ziga chizib yubormang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Qatlamni tanlab Add Layer Mask tugmasini bosing; maskada qora bilan yashiring, oq bilan qaytaring; kulrang bilan qisman ko‘rsating."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Layer Mask: Qatlamni tanlab Add Layer Mask tugmasini bosing; maskada qora bilan yashiring, oq bilan qaytaring; kulrang bilan qisman ko‘rsating."
+  },
+  {
+    "lesson_id": "GD-PS-010",
+    "title": "Brush va Eraser",
+    "objective": "Brush va Eraser mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Brush va Eraser mavzusida asosiy tushunchalar: Hardness — cho‘tka cheti qattiqligi. Flow — bo‘yoq oqimi. Opacity — bo‘yoqning maksimal ko‘rinishi.",
+      "Ishlash ketma-ketligi: 1) Brush Tool tanlang. 2) Options panelida Size, Hardness va Flow ni sozlang. 3) yangi qatlam yoki maskada chizing.",
+      "Windows tezkor tugmalari: B Brush; E Eraser; [ va ] cho‘tka o‘lchami. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Asl qatlamni Eraser bilan qaytarib bo‘lmas tarzda o‘chirmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hardness",
+        "meaning": "cho‘tka cheti qattiqligi"
+      },
+      {
+        "term": "Flow",
+        "meaning": "bo‘yoq oqimi"
+      },
+      {
+        "term": "Opacity",
+        "meaning": "bo‘yoqning maksimal ko‘rinishi"
+      }
+    ],
+    "examples": [
+      "Yumshoq soya chizish",
+      "maskada mayda nuqsonlarni tozalash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Asl qatlamni Eraser bilan qaytarib bo‘lmas tarzda o‘chirmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Brush Tool tanlang; Options panelida Size, Hardness va Flow ni sozlang; yangi qatlam yoki maskada chizing."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Brush va Eraser: Brush Tool tanlang; Options panelida Size, Hardness va Flow ni sozlang; yangi qatlam yoki maskada chizing."
+  },
+  {
+    "lesson_id": "GD-PS-011",
+    "title": "Rang tanlash va Gradient",
+    "objective": "Rang tanlash va Gradient mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Rang tanlash va Gradient mavzusida asosiy tushunchalar: Foreground — old rang. Gradient — ranglarning silliq o‘tishi. Color stop — gradientdagi rang nuqtasi.",
+      "Ishlash ketma-ketligi: 1) Foreground rangini Color Picker orqali belgilang. 2) Gradient Tool bilan boshlanish va tugash nuqtalarini belgilang. 3) gradient fill qatlamidan foydalaning.",
+      "Windows tezkor tugmalari: I Eyedropper; G Gradient guruhi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Gradient matn kontrastini pasaytirmasin. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Foreground",
+        "meaning": "old rang"
+      },
+      {
+        "term": "Gradient",
+        "meaning": "ranglarning silliq o‘tishi"
+      },
+      {
+        "term": "Color stop",
+        "meaning": "gradientdagi rang nuqtasi"
+      }
+    ],
+    "examples": [
+      "Ko‘k-binafsha reklama foni",
+      "portret ustida yumshoq qorayish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Gradient matn kontrastini pasaytirmasin",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Foreground rangini Color Picker orqali belgilang; Gradient Tool bilan boshlanish va tugash nuqtalarini belgilang; gradient fill qatlamidan foydalaning."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Rang tanlash va Gradient: Foreground rangini Color Picker orqali belgilang; Gradient Tool bilan boshlanish va tugash nuqtalarini belgilang; gradient fill qatlamidan foydalaning."
+  },
+  {
+    "lesson_id": "GD-PS-012",
+    "title": "Adjustment Layers",
+    "objective": "Adjustment Layers mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Adjustment Layers mavzusida asosiy tushunchalar: Adjustment Layer — sozlovchi qatlam. Levels — ton chegaralari. Curves — ton egri chizig‘i.",
+      "Ishlash ketma-ketligi: 1) Layers panelidagi adjustment tugmasidan Levels yoki Curves tanlang. 2) Properties panelida sozlang. 3) maska bilan ta’sir hududini cheklang.",
+      "Windows tezkor tugmalari: Ctrl+L va Ctrl+M bevosita tahrir oynalari; qatlamli usul uchun paneldan foydalaning. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Asl pikselga bevosita sozlashni odatiy usul qilmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Adjustment Layer",
+        "meaning": "sozlovchi qatlam"
+      },
+      {
+        "term": "Levels",
+        "meaning": "ton chegaralari"
+      },
+      {
+        "term": "Curves",
+        "meaning": "ton egri chizig‘i"
+      }
+    ],
+    "examples": [
+      "Qorong‘i portretni yoritish",
+      "mahsulot kontrastini yaxshilash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Asl pikselga bevosita sozlashni odatiy usul qilmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Layers panelidagi adjustment tugmasidan Levels yoki Curves tanlang; Properties panelida sozlang; maska bilan ta’sir hududini cheklang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Adjustment Layers: Layers panelidagi adjustment tugmasidan Levels yoki Curves tanlang; Properties panelida sozlang; maska bilan ta’sir hududini cheklang."
+  },
+  {
+    "lesson_id": "GD-PS-013",
+    "title": "Levels va histogramma",
+    "objective": "Levels va histogramma mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Levels va histogramma mavzusida asosiy tushunchalar: Histogram — tonlar taqsimoti. Clipping — detalning kesilishi. Midtone — o‘rta yorug‘lik qiymati.",
+      "Ishlash ketma-ketligi: 1) Levels adjustment qatlamini oching. 2) histogrammani kuzatib qora, oq va o‘rta ton slayderlarini sozlang. 3) detal yo‘qolishini tekshiring.",
+      "Windows tezkor tugmalari: Ctrl+L bevosita Levels; F8 Info paneli. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Histogrammani majburan butun diapazonga yoymang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Histogram",
+        "meaning": "tonlar taqsimoti"
+      },
+      {
+        "term": "Clipping",
+        "meaning": "detalning kesilishi"
+      },
+      {
+        "term": "Midtone",
+        "meaning": "o‘rta yorug‘lik qiymati"
+      }
+    ],
+    "examples": [
+      "Xira skan kontrastini tiklash",
+      "katalog suratida oq fonni sozlash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Histogrammani majburan butun diapazonga yoymang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Levels adjustment qatlamini oching; histogrammani kuzatib qora, oq va o‘rta ton slayderlarini sozlang; detal yo‘qolishini tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Levels va histogramma: Levels adjustment qatlamini oching; histogrammani kuzatib qora, oq va o‘rta ton slayderlarini sozlang; detal yo‘qolishini tekshiring."
+  },
+  {
+    "lesson_id": "GD-PS-014",
+    "title": "Curves bilan rang tuzatish",
+    "objective": "Curves bilan rang tuzatish mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Curves bilan rang tuzatish mavzusida asosiy tushunchalar: Curve — kirish va chiqish tonlari bog‘lanishi. Channel — rang kanali. S-curve — kontrastni oshiruvchi egri chiziq.",
+      "Ishlash ketma-ketligi: 1) Curves adjustment qatlamini yarating. 2) RGB egri chizig‘ida tonlarni, alohida kanallarda rang og‘ishini sozlang. 3) kichik o‘zgarishlar kiriting.",
+      "Windows tezkor tugmalari: Ctrl+M bevosita Curves; Ctrl+Z bekor qilish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Keskin egri chiziqlar ton uzilishiga olib kelishi mumkin. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Curve",
+        "meaning": "kirish va chiqish tonlari bog‘lanishi"
+      },
+      {
+        "term": "Channel",
+        "meaning": "rang kanali"
+      },
+      {
+        "term": "S-curve",
+        "meaning": "kontrastni oshiruvchi egri chiziq"
+      }
+    ],
+    "examples": [
+      "Portret soyalarini yumshatish",
+      "sariq rang og‘ishini kamaytirish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Keskin egri chiziqlar ton uzilishiga olib kelishi mumkin",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Curves adjustment qatlamini yarating; RGB egri chizig‘ida tonlarni, alohida kanallarda rang og‘ishini sozlang; kichik o‘zgarishlar kiriting."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Curves bilan rang tuzatish: Curves adjustment qatlamini yarating; RGB egri chizig‘ida tonlarni, alohida kanallarda rang og‘ishini sozlang; kichik o‘zgarishlar kiriting."
+  },
+  {
+    "lesson_id": "GD-PS-015",
+    "title": "Hue Saturation va Color Balance",
+    "objective": "Hue Saturation va Color Balance mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Hue Saturation va Color Balance mavzusida asosiy tushunchalar: Hue — rang tusi. Saturation — to‘yinganlik. Color Balance — rang muvozanati.",
+      "Ishlash ketma-ketligi: 1) Hue/Saturation adjustment qatlamida kerakli rang diapazonini tanlang. 2) Color Balance bilan soyalar va yorug‘ joylar rangini sozlang.",
+      "Windows tezkor tugmalari: Ctrl+U va Ctrl+B bevosita sozlash oynalari. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Teri rangini haddan tashqari to‘yintirmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hue",
+        "meaning": "rang tusi"
+      },
+      {
+        "term": "Saturation",
+        "meaning": "to‘yinganlik"
+      },
+      {
+        "term": "Color Balance",
+        "meaning": "rang muvozanati"
+      }
+    ],
+    "examples": [
+      "Ko‘ylak rangini o‘zgartirish",
+      "sovuq suratga iliq kayfiyat berish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Teri rangini haddan tashqari to‘yintirmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Hue/Saturation adjustment qatlamida kerakli rang diapazonini tanlang; Color Balance bilan soyalar va yorug‘ joylar rangini sozlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Hue Saturation va Color Balance: Hue/Saturation adjustment qatlamida kerakli rang diapazonini tanlang; Color Balance bilan soyalar va yorug‘ joylar rangini sozlang."
+  },
+  {
+    "lesson_id": "GD-PS-016",
+    "title": "Blending Modes",
+    "objective": "Blending Modes mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Blending Modes mavzusida asosiy tushunchalar: Blend mode — qatlamlar aralashish qoidasi. Multiply — qoraytiruvchi rejim. Screen — yorituvchi rejim.",
+      "Ishlash ketma-ketligi: 1) Layers panelida yuqori qatlam uchun Multiply, Screen yoki Soft Light rejimini sinang. 2) Opacity bilan kuchini boshqaring.",
+      "Windows tezkor tugmalari: Shift+Plus yoki Shift+Minus mos asbob faol bo‘lganda rejimlarni almashtiradi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Aralashish rejimini fon o‘zgarganda ham tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Blend mode",
+        "meaning": "qatlamlar aralashish qoidasi"
+      },
+      {
+        "term": "Multiply",
+        "meaning": "qoraytiruvchi rejim"
+      },
+      {
+        "term": "Screen",
+        "meaning": "yorituvchi rejim"
+      }
+    ],
+    "examples": [
+      "Qog‘oz teksturasini posterga qo‘shish",
+      "yorug‘lik effektini kollajga qo‘shish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Aralashish rejimini fon o‘zgarganda ham tekshiring",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Layers panelida yuqori qatlam uchun Multiply, Screen yoki Soft Light rejimini sinang; Opacity bilan kuchini boshqaring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Blending Modes: Layers panelida yuqori qatlam uchun Multiply, Screen yoki Soft Light rejimini sinang; Opacity bilan kuchini boshqaring."
+  },
+  {
+    "lesson_id": "GD-PS-017",
+    "title": "Smart Objects va Smart Filters",
+    "objective": "Smart Objects va Smart Filters mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Smart Objects va Smart Filters mavzusida asosiy tushunchalar: Smart Object — manbani saqlovchi obyekt. Smart Filter — qayta sozlanadigan filtr. Embedded — ichki saqlangan manba.",
+      "Ishlash ketma-ketligi: 1) Qatlam ustida Convert to Smart Object tanlang. 2) Filter menyusidan filtr qo‘llang. 3) Layers panelida filtr nomini ikki marta bosib qayta sozlang.",
+      "Windows tezkor tugmalari: Ctrl+T transformatsiya; Ctrl+S saqlash. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Smart Object past sifatli manbaga yangi detal qo‘shmaydi. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Smart Object",
+        "meaning": "manbani saqlovchi obyekt"
+      },
+      {
+        "term": "Smart Filter",
+        "meaning": "qayta sozlanadigan filtr"
+      },
+      {
+        "term": "Embedded",
+        "meaning": "ichki saqlangan manba"
+      }
+    ],
+    "examples": [
+      "Bir mahsulotni turli bannerlarga moslash",
+      "qayta sozlanadigan blur yaratish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Smart Object past sifatli manbaga yangi detal qo‘shmaydi",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Qatlam ustida Convert to Smart Object tanlang; Filter menyusidan filtr qo‘llang; Layers panelida filtr nomini ikki marta bosib qayta sozlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Smart Objects va Smart Filters: Qatlam ustida Convert to Smart Object tanlang; Filter menyusidan filtr qo‘llang; Layers panelida filtr nomini ikki marta bosib qayta sozlang."
+  },
+  {
+    "lesson_id": "GD-PS-018",
+    "title": "Healing va Spot Healing",
+    "objective": "Healing va Spot Healing mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Healing va Spot Healing mavzusida asosiy tushunchalar: Healing — tekstura va tonni moslab tuzatish. Sample — namuna olish. Retouch — tasvir nuqsonlarini tuzatish.",
+      "Ishlash ketma-ketligi: 1) Bo‘sh qatlam yarating. 2) Spot Healing Brush uchun Sample All Layers ni yoqing. 3) kichik nuqsonlarni alohida zarbalar bilan tuzating.",
+      "Windows tezkor tugmalari: J healing asboblari guruhi; Alt Healing Brush namunasini olish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Tabiiy teri teksturasini yo‘qotmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Healing",
+        "meaning": "tekstura va tonni moslab tuzatish"
+      },
+      {
+        "term": "Sample",
+        "meaning": "namuna olish"
+      },
+      {
+        "term": "Retouch",
+        "meaning": "tasvir nuqsonlarini tuzatish"
+      }
+    ],
+    "examples": [
+      "Portretdagi vaqtinchalik dog‘ni olib tashlash",
+      "skandagi changni tozalash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tabiiy teri teksturasini yo‘qotmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Bo‘sh qatlam yarating; Spot Healing Brush uchun Sample All Layers ni yoqing; kichik nuqsonlarni alohida zarbalar bilan tuzating."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Healing va Spot Healing: Bo‘sh qatlam yarating; Spot Healing Brush uchun Sample All Layers ni yoqing; kichik nuqsonlarni alohida zarbalar bilan tuzating."
+  },
+  {
+    "lesson_id": "GD-PS-019",
+    "title": "Clone Stamp va obyekt olib tashlash",
+    "objective": "Clone Stamp va obyekt olib tashlash mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Clone Stamp va obyekt olib tashlash mavzusida asosiy tushunchalar: Clone — namunani nusxalash. Aligned — namuna siljishini davom ettirish. Content-Aware Fill — atrofga mos to‘ldirish.",
+      "Ishlash ketma-ketligi: 1) Clone Stamp uchun bo‘sh qatlam va Current & Below namunasini tanlang. 2) Alt bilan manba belgilang. 3) qisqa zarbalar bilan ishlang.",
+      "Windows tezkor tugmalari: S Clone Stamp; Alt namuna olish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Takrorlanuvchi tekstura izlarini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Clone",
+        "meaning": "namunani nusxalash"
+      },
+      {
+        "term": "Aligned",
+        "meaning": "namuna siljishini davom ettirish"
+      },
+      {
+        "term": "Content-Aware Fill",
+        "meaning": "atrofga mos to‘ldirish"
+      }
+    ],
+    "examples": [
+      "Devor ustidagi kichik dog‘ni yo‘qotish",
+      "mahsulot fonidagi simni olib tashlash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Takrorlanuvchi tekstura izlarini tekshiring",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Clone Stamp uchun bo‘sh qatlam va Current & Below namunasini tanlang; Alt bilan manba belgilang; qisqa zarbalar bilan ishlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Clone Stamp va obyekt olib tashlash: Clone Stamp uchun bo‘sh qatlam va Current & Below namunasini tanlang; Alt bilan manba belgilang; qisqa zarbalar bilan ishlang."
+  },
+  {
+    "lesson_id": "GD-PS-020",
+    "title": "Professional portret retushi",
+    "objective": "Professional portret retushi mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Professional portret retushi mavzusida asosiy tushunchalar: Dodge — mahalliy yoritish. Burn — mahalliy qoraytirish. Texture — mayda sirt tafsiloti.",
+      "Ishlash ketma-ketligi: 1) Asl qatlamni saqlang. 2) Healing bilan vaqtinchalik nuqsonlarni tuzating. 3) maskalangan Curves qatlamlari bilan mahalliy tonlarni muvozanatlang.",
+      "Windows tezkor tugmalari: J Healing guruhi; B maska cho‘tkasi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Yuz shakli va tabiiy belgilarni asossiz o‘zgartirmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dodge",
+        "meaning": "mahalliy yoritish"
+      },
+      {
+        "term": "Burn",
+        "meaning": "mahalliy qoraytirish"
+      },
+      {
+        "term": "Texture",
+        "meaning": "mayda sirt tafsiloti"
+      }
+    ],
+    "examples": [
+      "Biznes portretidagi keskin soyani yumshatish",
+      "kosmetika suratida tabiiy terini saqlash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Yuz shakli va tabiiy belgilarni asossiz o‘zgartirmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Asl qatlamni saqlang; Healing bilan vaqtinchalik nuqsonlarni tuzating; maskalangan Curves qatlamlari bilan mahalliy tonlarni muvozanatlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Professional portret retushi: Asl qatlamni saqlang; Healing bilan vaqtinchalik nuqsonlarni tuzating; maskalangan Curves qatlamlari bilan mahalliy tonlarni muvozanatlang."
+  },
+  {
+    "lesson_id": "GD-PS-021",
+    "title": "Pen Tool va konturlar",
+    "objective": "Pen Tool va konturlar mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Pen Tool va konturlar mavzusida asosiy tushunchalar: Anchor point — tayanch nuqta. Bézier — egri chiziq modeli. Path — kontur.",
+      "Ishlash ketma-ketligi: 1) Pen Tool ni Path rejimida tanlang. 2) tayanch nuqtalarni joylang va egri segment uchun tutqichlarni torting. 3) Paths panelidan tanlov yoki maska yarating.",
+      "Windows tezkor tugmalari: P Pen; A Path Selection guruhi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Keraksiz ko‘p tayanch nuqta qo‘ymang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Anchor point",
+        "meaning": "tayanch nuqta"
+      },
+      {
+        "term": "Bézier",
+        "meaning": "egri chiziq modeli"
+      },
+      {
+        "term": "Path",
+        "meaning": "kontur"
+      }
+    ],
+    "examples": [
+      "Shisha idishni aniq ajratish",
+      "qadoq konturini chizish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Keraksiz ko‘p tayanch nuqta qo‘ymang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Pen Tool ni Path rejimida tanlang; tayanch nuqtalarni joylang va egri segment uchun tutqichlarni torting; Paths panelidan tanlov yoki maska yarating."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Pen Tool va konturlar: Pen Tool ni Path rejimida tanlang; tayanch nuqtalarni joylang va egri segment uchun tutqichlarni torting; Paths panelidan tanlov yoki maska yarating."
+  },
+  {
+    "lesson_id": "GD-PS-022",
+    "title": "Shape va vektor maskalar",
+    "objective": "Shape va vektor maskalar mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Shape va vektor maskalar mavzusida asosiy tushunchalar: Shape — vektor shakl. Fill — ichki rang. Stroke — kontur chizig‘i.",
+      "Ishlash ketma-ketligi: 1) Shape Tool ni Shape rejimida tanlang. 2) Fill va Stroke ni sozlang. 3) Properties panelida o‘lchamlarni tekshiring.",
+      "Windows tezkor tugmalari: U Shape guruhi; A kontur tanlash. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Shaklni zaruratsiz rasterizatsiya qilmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shape",
+        "meaning": "vektor shakl"
+      },
+      {
+        "term": "Fill",
+        "meaning": "ichki rang"
+      },
+      {
+        "term": "Stroke",
+        "meaning": "kontur chizig‘i"
+      }
+    ],
+    "examples": [
+      "Reklama tugmasini yaratish",
+      "geometrik ramka tayyorlash"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Shaklni zaruratsiz rasterizatsiya qilmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Shape Tool ni Shape rejimida tanlang; Fill va Stroke ni sozlang; Properties panelida o‘lchamlarni tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Shape va vektor maskalar: Shape Tool ni Shape rejimida tanlang; Fill va Stroke ni sozlang; Properties panelida o‘lchamlarni tekshiring."
+  },
+  {
+    "lesson_id": "GD-PS-023",
+    "title": "Matn va tipografika",
+    "objective": "Matn va tipografika mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Matn va tipografika mavzusida asosiy tushunchalar: Kerning — ikki harf oralig‘i. Tracking — harflar umumiy oralig‘i. Leading — satrlar oralig‘i.",
+      "Ishlash ketma-ketligi: 1) Type Tool bilan matn qatlamini yarating. 2) Character panelida shrift va intervalni, Paragraph panelida tekislanishni sozlang.",
+      "Windows tezkor tugmalari: T Type; Ctrl+Enter matnni tasdiqlash. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Uzun matnda dekorativ shrift ishlatmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kerning",
+        "meaning": "ikki harf oralig‘i"
+      },
+      {
+        "term": "Tracking",
+        "meaning": "harflar umumiy oralig‘i"
+      },
+      {
+        "term": "Leading",
+        "meaning": "satrlar oralig‘i"
+      }
+    ],
+    "examples": [
+      "Poster sarlavhasi",
+      "mahsulot narxi va tavsifi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Uzun matnda dekorativ shrift ishlatmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Type Tool bilan matn qatlamini yarating; Character panelida shrift va intervalni, Paragraph panelida tekislanishni sozlang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Matn va tipografika: Type Tool bilan matn qatlamini yarating; Character panelida shrift va intervalni, Paragraph panelida tekislanishni sozlang."
+  },
+  {
+    "lesson_id": "GD-PS-024",
+    "title": "Layer Styles va soyalar",
+    "objective": "Layer Styles va soyalar mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Layer Styles va soyalar mavzusida asosiy tushunchalar: Layer Style — qatlam effekti. Drop Shadow — tashqi soya. Stroke — chegara chizig‘i.",
+      "Ishlash ketma-ketligi: 1) Qatlamning fx menyusidan Drop Shadow yoki Stroke tanlang. 2) masofa, o‘lcham va shaffoflikni sozlang. 3) effektni fon bilan baholang.",
+      "Windows tezkor tugmalari: V qatlam joylashuvi; Ctrl+J qatlam nusxasi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Haddan tashqari kuchli soya va bevel ishlatmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Layer Style",
+        "meaning": "qatlam effekti"
+      },
+      {
+        "term": "Drop Shadow",
+        "meaning": "tashqi soya"
+      },
+      {
+        "term": "Stroke",
+        "meaning": "chegara chizig‘i"
+      }
+    ],
+    "examples": [
+      "Mahsulot kartasida tabiiy soya",
+      "matnni murakkab fondan ajratish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Haddan tashqari kuchli soya va bevel ishlatmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Qatlamning fx menyusidan Drop Shadow yoki Stroke tanlang; masofa, o‘lcham va shaffoflikni sozlang; effektni fon bilan baholang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Layer Styles va soyalar: Qatlamning fx menyusidan Drop Shadow yoki Stroke tanlang; masofa, o‘lcham va shaffoflikni sozlang; effektni fon bilan baholang."
+  },
+  {
+    "lesson_id": "GD-PS-025",
+    "title": "Fotomontaj va perspektiva",
+    "objective": "Fotomontaj va perspektiva mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Fotomontaj va perspektiva mavzusida asosiy tushunchalar: Perspective — fazoviy qisqarish. Composite — birlashtirilgan tasvir. Light direction — yorug‘lik yo‘nalishi.",
+      "Ishlash ketma-ketligi: 1) Manbalarni Place Embedded orqali joylang. 2) Free Transform ichidagi Distort yoki Perspective bilan moslang. 3) maska va Curves bilan birlashtiring.",
+      "Windows tezkor tugmalari: Ctrl+T transformatsiya; B maska cho‘tkasi. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Soyalar va ufq yo‘nalishi bir-biriga mos bo‘lsin. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Perspective",
+        "meaning": "fazoviy qisqarish"
+      },
+      {
+        "term": "Composite",
+        "meaning": "birlashtirilgan tasvir"
+      },
+      {
+        "term": "Light direction",
+        "meaning": "yorug‘lik yo‘nalishi"
+      }
+    ],
+    "examples": [
+      "Mahsulotni stol suratiga joylash",
+      "ikki landshaftni birlashtirish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Soyalar va ufq yo‘nalishi bir-biriga mos bo‘lsin",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Manbalarni Place Embedded orqali joylang; Free Transform ichidagi Distort yoki Perspective bilan moslang; maska va Curves bilan birlashtiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Fotomontaj va perspektiva: Manbalarni Place Embedded orqali joylang; Free Transform ichidagi Distort yoki Perspective bilan moslang; maska va Curves bilan birlashtiring."
+  },
+  {
+    "lesson_id": "GD-PS-026",
+    "title": "Reklama banneri dizayni",
+    "objective": "Reklama banneri dizayni mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Reklama banneri dizayni mavzusida asosiy tushunchalar: CTA — harakatga chaqiriq. Hierarchy — vizual ustuvorlik. Safe area — xavfsiz joylashuv maydoni.",
+      "Ishlash ketma-ketligi: 1) File > New da kanalga mos o‘lcham tanlang. 2) View > New Guide Layout bilan to‘r yarating. 3) mahsulot, sarlavha va chaqiriqni alohida qatlamlarda joylang.",
+      "Windows tezkor tugmalari: Ctrl+R chizg‘ichlar; V Move. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Bir bannerga bir nechta teng kuchli chaqiriq joylamang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "CTA",
+        "meaning": "harakatga chaqiriq"
+      },
+      {
+        "term": "Hierarchy",
+        "meaning": "vizual ustuvorlik"
+      },
+      {
+        "term": "Safe area",
+        "meaning": "xavfsiz joylashuv maydoni"
+      }
+    ],
+    "examples": [
+      "Chegirma banneri",
+      "yangi kurs reklamasi"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bir bannerga bir nechta teng kuchli chaqiriq joylamang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; File > New da kanalga mos o‘lcham tanlang; View > New Guide Layout bilan to‘r yarating; mahsulot, sarlavha va chaqiriqni alohida qatlamlarda joylang."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Reklama banneri dizayni: File > New da kanalga mos o‘lcham tanlang; View > New Guide Layout bilan to‘r yarating; mahsulot, sarlavha va chaqiriqni alohida qatlamlarda joylang."
+  },
+  {
+    "lesson_id": "GD-PS-027",
+    "title": "Ijtimoiy tarmoq dizayni",
+    "objective": "Ijtimoiy tarmoq dizayni mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Ijtimoiy tarmoq dizayni mavzusida asosiy tushunchalar: Template — qayta ishlatiladigan maket. Brand consistency — brend izchilligi. Safe margin — xavfsiz chekka.",
+      "Ishlash ketma-ketligi: 1) Kanalning amaldagi o‘lchamiga mos hujjat yarating. 2) takroriy elementlarni Smart Object va guruhlarda saqlang. 3) mobil ko‘rinishda tekshiring.",
+      "Windows tezkor tugmalari: Ctrl+J nusxalash; Ctrl+G guruhlash. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Platforma interfeysi yopib qo‘yadigan joyga muhim matn qo‘ymang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Template",
+        "meaning": "qayta ishlatiladigan maket"
+      },
+      {
+        "term": "Brand consistency",
+        "meaning": "brend izchilligi"
+      },
+      {
+        "term": "Safe margin",
+        "meaning": "xavfsiz chekka"
+      }
+    ],
+    "examples": [
+      "Ta’lim karuseli muqovasi",
+      "tadbir e’loni"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Platforma interfeysi yopib qo‘yadigan joyga muhim matn qo‘ymang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Kanalning amaldagi o‘lchamiga mos hujjat yarating; takroriy elementlarni Smart Object va guruhlarda saqlang; mobil ko‘rinishda tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Ijtimoiy tarmoq dizayni: Kanalning amaldagi o‘lchamiga mos hujjat yarating; takroriy elementlarni Smart Object va guruhlarda saqlang; mobil ko‘rinishda tekshiring."
+  },
+  {
+    "lesson_id": "GD-PS-028",
+    "title": "Mockup bilan ishlash",
+    "objective": "Mockup bilan ishlash mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Mockup bilan ishlash mavzusida asosiy tushunchalar: Mockup — real muhitdagi dizayn namoyishi. Smart Object — almashtiriladigan manba. Texture — sirt xususiyati.",
+      "Ishlash ketma-ketligi: 1) PSD mockup ichidagi Smart Object eskizini ikki marta bosing. 2) dizaynni joylang va Ctrl+S bilan saqlang. 3) asosiy hujjatda perspektiva va soyani tekshiring.",
+      "Windows tezkor tugmalari: Ctrl+S ichki hujjatni saqlash; Ctrl+T moslashtirish. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Mockup litsenziyasini va haqiqiy bosma o‘lchamni tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mockup",
+        "meaning": "real muhitdagi dizayn namoyishi"
+      },
+      {
+        "term": "Smart Object",
+        "meaning": "almashtiriladigan manba"
+      },
+      {
+        "term": "Texture",
+        "meaning": "sirt xususiyati"
+      }
+    ],
+    "examples": [
+      "Vizitkani stol ustida ko‘rsatish",
+      "qadoq dizaynini idishda namoyish qilish"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Mockup litsenziyasini va haqiqiy bosma o‘lchamni tekshiring",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; PSD mockup ichidagi Smart Object eskizini ikki marta bosing; dizaynni joylang va Ctrl+S bilan saqlang; asosiy hujjatda perspektiva va soyani tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Mockup bilan ishlash: PSD mockup ichidagi Smart Object eskizini ikki marta bosing; dizaynni joylang va Ctrl+S bilan saqlang; asosiy hujjatda perspektiva va soyani tekshiring."
+  },
+  {
+    "lesson_id": "GD-PS-029",
+    "title": "Bosma va raqamli rang boshqaruvi",
+    "objective": "Bosma va raqamli rang boshqaruvi mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Bosma va raqamli rang boshqaruvi mavzusida asosiy tushunchalar: ICC profile — rang talqini tavsifi. Soft proof — bosma natijani ekranda taxminlash. CMYK — bosma rang modeli.",
+      "Ishlash ketma-ketligi: 1) Edit > Color Settings orqali profil siyosatini tekshiring. 2) View > Proof Setup orqali bosma profilni sinang. 3) zarur bo‘lsa Edit > Convert to Profile ishlating.",
+      "Windows tezkor tugmalari: Ctrl+Y Proof Colors; Ctrl+Shift+Y Gamut Warning. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Assign Profile va Convert to Profile vazifalarini adashtirmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "ICC profile",
+        "meaning": "rang talqini tavsifi"
+      },
+      {
+        "term": "Soft proof",
+        "meaning": "bosma natijani ekranda taxminlash"
+      },
+      {
+        "term": "CMYK",
+        "meaning": "bosma rang modeli"
+      }
+    ],
+    "examples": [
+      "Veb banner uchun sRGB",
+      "bosmaxona bergan ICC profilida katalog"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Assign Profile va Convert to Profile vazifalarini adashtirmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; Edit > Color Settings orqali profil siyosatini tekshiring; View > Proof Setup orqali bosma profilni sinang; zarur bo‘lsa Edit > Convert to Profile ishlating."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Bosma va raqamli rang boshqaruvi: Edit > Color Settings orqali profil siyosatini tekshiring; View > Proof Setup orqali bosma profilni sinang; zarur bo‘lsa Edit > Convert to Profile ishlating."
+  },
+  {
+    "lesson_id": "GD-PS-030",
+    "title": "Saqlash eksport va sifat nazorati",
+    "objective": "Saqlash eksport va sifat nazorati mavzusidagi vositalarni tushunish va dizayn jarayonida to‘g‘ri qo‘llash.",
+    "theory": [
+      "Saqlash eksport va sifat nazorati mavzusida asosiy tushunchalar: PSD — qatlamli ish fayli. PNG — yo‘qotishsiz format. JPEG — yo‘qotishli siqilgan format.",
+      "Ishlash ketma-ketligi: 1) File > Save As orqali qatlamli PSD saqlang. 2) File > Export > Export As orqali kerakli formatni tanlang. 3) eksport faylini qayta ochib tekshiring.",
+      "Windows tezkor tugmalari: Ctrl+S saqlash; Ctrl+Alt+Shift+W Export As. Asbob faol bo‘lganida uning Options panelidagi parametrlarini tekshiring; ayrim tugmalar versiya va faol panelga bog‘liq.",
+      "Professional sifat nazorati: Faqat eksport nusxasini saqlab tahrirlanadigan manbani yo‘qotmang. Natijani yakuniy foydalanish o‘lchamida ko‘ring va tahrirlanadigan PSD manbasini alohida saqlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "PSD",
+        "meaning": "qatlamli ish fayli"
+      },
+      {
+        "term": "PNG",
+        "meaning": "yo‘qotishsiz format"
+      },
+      {
+        "term": "JPEG",
+        "meaning": "yo‘qotishli siqilgan format"
+      }
+    ],
+    "examples": [
+      "Shaffof mahsulot rasmi PNG",
+      "fotosuratli veb banner JPEG"
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat eksport nusxasini saqlab tahrirlanadigan manbani yo‘qotmang",
+        "solution": "Tahrirdan oldin manba va parametrlarni tekshiring; File > Save As orqali qatlamli PSD saqlang; File > Export > Export As orqali kerakli formatni tanlang; eksport faylini qayta ochib tekshiring."
+      },
+      {
+        "mistake": "Natijani faqat kattalashtirilgan ish oynasida baholash.",
+        "solution": "Yakuniy foydalanish o‘lchamida va asl tasvir bilan solishtirib tekshiring."
+      }
+    ],
+    "summary": "Saqlash eksport va sifat nazorati: File > Save As orqali qatlamli PSD saqlang; File > Export > Export As orqali kerakli formatni tanlang; eksport faylini qayta ochib tekshiring."
+  }
+]

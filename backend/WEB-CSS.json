@@ -1,0 +1,2257 @@
+[
+  {
+    "lesson_id": "WEB-CSS-001",
+    "title": "CSS nima va nima uchun kerak?",
+    "objective": "CSS nima va nima uchun kerak mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "CSS mazmunni emas, uning taqdimotini boshqaradi. HTML sarlavha va paragrafni belgilasa, CSS rang, masofa va joylashuvni belgilaydi. Bir xil HTML turli uslublar bilan turlicha ko‘rinadi.",
+      "Namuna tahlili: Paragraf yashil-ko‘k rangda va 20 piksel o‘lchamda chiqadi.",
+      "Muhim tushunchalar: CSS — uslublar tili; Property — xususiyat; Value — qiymat."
+    ],
+    "key_concepts": [
+      {
+        "term": "CSS",
+        "meaning": "uslublar tili"
+      },
+      {
+        "term": "Property",
+        "meaning": "xususiyat"
+      },
+      {
+        "term": "Value",
+        "meaning": "qiymat"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css nima va nima uchun kerak mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Paragraf yashil-ko‘k rangda va 20 piksel o‘lchamda chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS nima va nima uchun kerak?</title>\n<style>\np { color: teal; font-size: 20px; }\n\n</style>\n</head>\n<body>\n<p>HTML va CSS</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: p { color: teal; font-size: 20px; }\nCSS mazmunni emas, uning taqdimotini boshqaradi. HTML sarlavha va paragrafni belgilasa, CSS rang, masofa va joylashuvni belgilaydi. Bir xil HTML turli uslublar bilan turlicha ko‘rinadi.",
+        "result": "Paragraf yashil-ko‘k rangda va 20 piksel o‘lchamda chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "HTML orqali rang berishga urinish",
+        "solution": "ko‘rinishni CSSga ajrating."
+      }
+    ],
+    "summary": "CSS mazmunni emas, uning taqdimotini boshqaradi. Paragraf yashil-ko‘k rangda va 20 piksel o‘lchamda chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-002",
+    "title": "Inline, Internal va External CSS.",
+    "objective": "Inline, Internal va External CSS mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Inline uslub style atributida, internal uslub style elementida, external uslub alohida faylda yoziladi. External CSS bir nechta sahifada qayta ishlatiladi. Inline uslub odatiy muallif qoidalaridan ustun bo‘lishi mumkin, lekin cascade boshqa omillarni ham hisobga oladi.",
+      "Namuna tahlili: Birinchi matn to‘q ko‘k, ikkinchisi yashil. External usulda shu qoidani style.css fayliga ko‘chirib head ichida link rel=\"stylesheet\" href=\"style.css\" bilan ulang.",
+      "Muhim tushunchalar: Inline — atributdagi uslub; Internal — hujjat ichidagi uslub; External — alohida CSS fayli."
+    ],
+    "key_concepts": [
+      {
+        "term": "Inline",
+        "meaning": "atributdagi uslub"
+      },
+      {
+        "term": "Internal",
+        "meaning": "hujjat ichidagi uslub"
+      },
+      {
+        "term": "External",
+        "meaning": "alohida CSS fayli"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida inline, internal va external css mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi matn to‘q ko‘k, ikkinchisi yashil. External usulda shu qoidani style.css fayliga ko‘chirib head ichida link rel=\"stylesheet\" href=\"style.css\" bilan ulang."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Inline, Internal va External CSS.</title>\n<style>\np { color: navy; }\n\n</style>\n</head>\n<body>\n<p>Internal uslub</p><p style=\"color: green\">Inline uslub</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: p { color: navy; }\nInline uslub style atributida, internal uslub style elementida, external uslub alohida faylda yoziladi. External CSS bir nechta sahifada qayta ishlatiladi. Inline uslub odatiy muallif qoidalaridan ustun bo‘lishi mumkin, lekin cascade boshqa omillarni ham hisobga oladi.",
+        "result": "Birinchi matn to‘q ko‘k, ikkinchisi yashil. External usulda shu qoidani style.css fayliga ko‘chirib head ichida link rel=\"stylesheet\" href=\"style.css\" bilan ulang."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CSS fayl yo‘lini xato yozish",
+        "solution": "link manzilini tekshiring."
+      }
+    ],
+    "summary": "Inline uslub style atributida, internal uslub style elementida, external uslub alohida faylda yoziladi. Birinchi matn to‘q ko‘k, ikkinchisi yashil. External usulda shu qoidani style.css fayliga ko‘chirib head ichida link rel=\"stylesheet\" href=\"style.css\" bilan ulang."
+  },
+  {
+    "lesson_id": "WEB-CSS-003",
+    "title": "CSS sintaksisi va deklaratsiyalar.",
+    "objective": "CSS sintaksisi va deklaratsiyalar mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Qoida selektor va figurali qavs ichidagi deklaratsiyalardan iborat. Deklaratsiya xususiyat, ikki nuqta va qiymatni o‘z ichiga oladi. Nuqtali vergul deklaratsiyalarni ajratadi. Noto‘g‘ri deklaratsiya odatda e’tiborsiz qoldiriladi.",
+      "Namuna tahlili: Binafsha matn och kulrang fonda ichki masofa bilan chiqadi.",
+      "Muhim tushunchalar: Selector — element tanlovchisi; Declaration — xususiyat va qiymat jufti; Rule — selektor va deklaratsiyalar."
+    ],
+    "key_concepts": [
+      {
+        "term": "Selector",
+        "meaning": "element tanlovchisi"
+      },
+      {
+        "term": "Declaration",
+        "meaning": "xususiyat va qiymat jufti"
+      },
+      {
+        "term": "Rule",
+        "meaning": "selektor va deklaratsiyalar"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css sintaksisi va deklaratsiyalar mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Binafsha matn och kulrang fonda ichki masofa bilan chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS sintaksisi va deklaratsiyalar.</title>\n<style>\np { color: purple; padding: 12px; background: #eee; }\n\n</style>\n</head>\n<body>\n<p>CSS qoidasi</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: p { color: purple; padding: 12px; background: #eee; }\nQoida selektor va figurali qavs ichidagi deklaratsiyalardan iborat. Deklaratsiya xususiyat, ikki nuqta va qiymatni o‘z ichiga oladi. Nuqtali vergul deklaratsiyalarni ajratadi. Noto‘g‘ri deklaratsiya odatda e’tiborsiz qoldiriladi.",
+        "result": "Binafsha matn och kulrang fonda ichki masofa bilan chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ikki nuqtani unutish",
+        "solution": "property: value shaklini saqlang."
+      }
+    ],
+    "summary": "Qoida selektor va figurali qavs ichidagi deklaratsiyalardan iborat. Binafsha matn och kulrang fonda ichki masofa bilan chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-004",
+    "title": "Element, class va ID selektorlari.",
+    "objective": "Element, class va ID selektorlari mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Element selektori teg nomi orqali, class nuqta orqali, ID panjara belgisi orqali tanlaydi. Class takrorlanishi mumkin, ID hujjatda noyob bo‘lishi kerak. ID selektori odatda classdan yuqori specificityga ega.",
+      "Namuna tahlili: Ikkinchi paragraf sariq fonli va qalin bo‘ladi.",
+      "Muhim tushunchalar: Class — qayta ishlatiladigan nom; ID — noyob identifikator; Element — teg bo‘yicha tanlov."
+    ],
+    "key_concepts": [
+      {
+        "term": "Class",
+        "meaning": "qayta ishlatiladigan nom"
+      },
+      {
+        "term": "ID",
+        "meaning": "noyob identifikator"
+      },
+      {
+        "term": "Element",
+        "meaning": "teg bo‘yicha tanlov"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida element, class va id selektorlari mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Ikkinchi paragraf sariq fonli va qalin bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Element, class va ID selektorlari.</title>\n<style>\np { color: navy; }\n .note { background: gold; }\n #main { font-weight: bold; }\n\n</style>\n</head>\n<body>\n<p>Oddiy</p><p class=\"note\" id=\"main\">Muhim</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: p { color: navy; } .note { background: gold; } #main { font-weight: bold; }\nElement selektori teg nomi orqali, class nuqta orqali, ID panjara belgisi orqali tanlaydi. Class takrorlanishi mumkin, ID hujjatda noyob bo‘lishi kerak. ID selektori odatda classdan yuqori specificityga ega.",
+        "result": "Ikkinchi paragraf sariq fonli va qalin bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Class oldida # ishlatish",
+        "solution": "class uchun nuqta yozing."
+      }
+    ],
+    "summary": "Element selektori teg nomi orqali, class nuqta orqali, ID panjara belgisi orqali tanlaydi. Ikkinchi paragraf sariq fonli va qalin bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-005",
+    "title": "Atribut selektorlari.",
+    "objective": "Atribut selektorlari mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Kvadrat qavs atribut mavjudligi yoki qiymatini tekshiradi. [type=\"email\"] aniq qiymatni, [href^=\"https\"] boshlanishni, [href$=\".pdf\"] tugashni tanlaydi. Bu tanlov HTMLga qo‘shimcha class bermasdan uslub qo‘llashga yordam beradi.",
+      "Namuna tahlili: Email maydoni ko‘k-yashil chegarali, PDF havolasi binafsha bo‘ladi; faylning o‘zi namuna bilan berilmagan.",
+      "Muhim tushunchalar: Attribute — element xususiyati; ^= — boshlanish mosligi; $= — tugash mosligi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Attribute",
+        "meaning": "element xususiyati"
+      },
+      {
+        "term": "^=",
+        "meaning": "boshlanish mosligi"
+      },
+      {
+        "term": "$=",
+        "meaning": "tugash mosligi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida atribut selektorlari mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Email maydoni ko‘k-yashil chegarali, PDF havolasi binafsha bo‘ladi; faylning o‘zi namuna bilan berilmagan."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Atribut selektorlari.</title>\n<style>\ninput[type=\"email\"] { border: 2px solid teal; }\n a[href$=\".pdf\"] { color: purple; }\n\n</style>\n</head>\n<body>\n<input type=\"email\" placeholder=\"Email\"><input type=\"text\" placeholder=\"Ism\"><a href=\"guide.pdf\">PDF</a>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: input[type=\"email\"] { border: 2px solid teal; } a[href$=\".pdf\"] { color: purple; }\nKvadrat qavs atribut mavjudligi yoki qiymatini tekshiradi. [type=\"email\"] aniq qiymatni, [href^=\"https\"] boshlanishni, [href$=\".pdf\"] tugashni tanlaydi. Bu tanlov HTMLga qo‘shimcha class bermasdan uslub qo‘llashga yordam beradi.",
+        "result": "Email maydoni ko‘k-yashil chegarali, PDF havolasi binafsha bo‘ladi; faylning o‘zi namuna bilan berilmagan."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Atribut nomini class kabi yozish",
+        "solution": "kvadrat qavsdan foydalaning."
+      }
+    ],
+    "summary": "Kvadrat qavs atribut mavjudligi yoki qiymatini tekshiradi. Email maydoni ko‘k-yashil chegarali, PDF havolasi binafsha bo‘ladi; faylning o‘zi namuna bilan berilmagan."
+  },
+  {
+    "lesson_id": "WEB-CSS-006",
+    "title": "Kombinatorlar va murakkab selektorlar.",
+    "objective": "Kombinatorlar va murakkab selektorlar mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Bo‘sh joy avlodni, > bevosita bolani, + darhol keyingi qo‘shnini, ~ keyingi bir xil ota ichidagi qo‘shnilarni tanlaydi. Selektorlarni birlashtirish qoidaning qayerda ishlashini aniqlashtiradi.",
+      "Namuna tahlili: Kirish matni rangli va qalin, ichki matn odatiy bo‘ladi.",
+      "Muhim tushunchalar: Descendant — ichki avlod; Child — bevosita bola; Sibling — bir ota elementdagi qo‘shni."
+    ],
+    "key_concepts": [
+      {
+        "term": "Descendant",
+        "meaning": "ichki avlod"
+      },
+      {
+        "term": "Child",
+        "meaning": "bevosita bola"
+      },
+      {
+        "term": "Sibling",
+        "meaning": "bir ota elementdagi qo‘shni"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida kombinatorlar va murakkab selektorlar mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Kirish matni rangli va qalin, ichki matn odatiy bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Kombinatorlar va murakkab selektorlar.</title>\n<style>\nsection > p { color: teal; }\n h2 + p { font-weight: bold; }\n\n</style>\n</head>\n<body>\n<section><h2>Kurs</h2><p>Kirish</p><div><p>Ichki matn</p></div></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section > p { color: teal; } h2 + p { font-weight: bold; }\nBo‘sh joy avlodni, > bevosita bolani, + darhol keyingi qo‘shnini, ~ keyingi bir xil ota ichidagi qo‘shnilarni tanlaydi. Selektorlarni birlashtirish qoidaning qayerda ishlashini aniqlashtiradi.",
+        "result": "Kirish matni rangli va qalin, ichki matn odatiy bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh joy va > ni bir xil deb bilish",
+        "solution": "> faqat bevosita bolani tanlaydi."
+      }
+    ],
+    "summary": "Bo‘sh joy avlodni, > bevosita bolani, + darhol keyingi qo‘shnini, ~ keyingi bir xil ota ichidagi qo‘shnilarni tanlaydi. Kirish matni rangli va qalin, ichki matn odatiy bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-007",
+    "title": "Cascade va Inheritance.",
+    "objective": "Cascade va Inheritance mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Cascade bir xususiyatga da’vogar deklaratsiyalardan g‘olibni aniqlaydi: kelib chiqish, muhimlik, qatlam, specificity va tartib kabi omillar hisobga olinadi. Inheritance esa ayrim xususiyatlarning ota elementdan bolaga o‘tishidir. Rang meros bo‘ladi, margin odatda bo‘lmaydi.",
+      "Namuna tahlili: Sarlavha ota rangini oladi, paragraf oxirgi teng ustuvor qoida sabab binafsha bo‘ladi.",
+      "Muhim tushunchalar: Cascade — qoidalarni saralash; Inheritance — meros olish; Computed value — hisoblangan qiymat."
+    ],
+    "key_concepts": [
+      {
+        "term": "Cascade",
+        "meaning": "qoidalarni saralash"
+      },
+      {
+        "term": "Inheritance",
+        "meaning": "meros olish"
+      },
+      {
+        "term": "Computed value",
+        "meaning": "hisoblangan qiymat"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida cascade va inheritance mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Sarlavha ota rangini oladi, paragraf oxirgi teng ustuvor qoida sabab binafsha bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Cascade va Inheritance.</title>\n<style>\nsection { color: teal; }\n p { color: navy; }\n p { color: purple; }\n\n</style>\n</head>\n<body>\n<section><h2>Kurs</h2><p>Dars</p></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { color: teal; } p { color: navy; } p { color: purple; }\nCascade bir xususiyatga da’vogar deklaratsiyalardan g‘olibni aniqlaydi: kelib chiqish, muhimlik, qatlam, specificity va tartib kabi omillar hisobga olinadi. Inheritance esa ayrim xususiyatlarning ota elementdan bolaga o‘tishidir. Rang meros bo‘ladi, margin odatda bo‘lmaydi.",
+        "result": "Sarlavha ota rangini oladi, paragraf oxirgi teng ustuvor qoida sabab binafsha bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha xususiyatlar meros bo‘ladi deb o‘ylash",
+        "solution": "har bir xususiyatning meros xususiyatini tekshiring."
+      }
+    ],
+    "summary": "Cascade bir xususiyatga da’vogar deklaratsiyalardan g‘olibni aniqlaydi: kelib chiqish, muhimlik, qatlam, specificity va tartib kabi omillar hisobga olinadi. Sarlavha ota rangini oladi, paragraf oxirgi teng ustuvor qoida sabab binafsha bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-008",
+    "title": "Specificity va CSS ustuvorligi.",
+    "objective": "Specificity va CSS ustuvorligi mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Bir xil cascade darajasidagi selektorlar ID, class yoki atribut yoki pseudo-class, element yoki pseudo-element soni bo‘yicha taqqoslanadi. Teng bo‘lsa keyingi qoida yutadi. !important specificityning o‘zi emas, cascade muhimlik darajasidir.",
+      "Namuna tahlili: ID selektori sabab matn binafsha bo‘ladi.",
+      "Muhim tushunchalar: Specificity — selektor og‘irligi; Important — muhim deklaratsiya; Source order — manba tartibi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Specificity",
+        "meaning": "selektor og‘irligi"
+      },
+      {
+        "term": "Important",
+        "meaning": "muhim deklaratsiya"
+      },
+      {
+        "term": "Source order",
+        "meaning": "manba tartibi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida specificity va css ustuvorligi mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: ID selektori sabab matn binafsha bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Specificity va CSS ustuvorligi.</title>\n<style>\n#lesson { color: purple; }\n .card { color: green; }\n p { color: red; }\n\n</style>\n</head>\n<body>\n<p id=\"lesson\" class=\"card\">Ustuvorlik</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: #lesson { color: purple; } .card { color: green; } p { color: red; }\nBir xil cascade darajasidagi selektorlar ID, class yoki atribut yoki pseudo-class, element yoki pseudo-element soni bo‘yicha taqqoslanadi. Teng bo‘lsa keyingi qoida yutadi. !important specificityning o‘zi emas, cascade muhimlik darajasidir.",
+        "result": "ID selektori sabab matn binafsha bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har doim oxirgi qoida yutadi deb bilish",
+        "solution": "avval cascade va specificityni tekshiring."
+      }
+    ],
+    "summary": "Bir xil cascade darajasidagi selektorlar ID, class yoki atribut yoki pseudo-class, element yoki pseudo-element soni bo‘yicha taqqoslanadi. ID selektori sabab matn binafsha bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-009",
+    "title": "Ranglar: HEX, RGB, RGBA va HSL.",
+    "objective": "Ranglar: HEX, RGB, RGBA va HSL mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "HEX qizil, yashil va ko‘k kanallarni o‘n oltilik shaklda beradi. RGB kanallarni son yoki foiz bilan, RGBA shaffoflik bilan ifodalaydi. HSL rang tusi, to‘yinganlik va yorug‘likni ajratadi. Alfa 0 shaffof, 1 to‘liq ko‘rinadigan rangdir.",
+      "Namuna tahlili: Och ko‘k fon, to‘q matn va yarim shaffof qizil belgi chiqadi.",
+      "Muhim tushunchalar: HEX — o‘n oltilik rang; Alpha — shaffoflik; HSL — tus va to‘yinganlik modeli."
+    ],
+    "key_concepts": [
+      {
+        "term": "HEX",
+        "meaning": "o‘n oltilik rang"
+      },
+      {
+        "term": "Alpha",
+        "meaning": "shaffoflik"
+      },
+      {
+        "term": "HSL",
+        "meaning": "tus va to‘yinganlik modeli"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida ranglar: hex, rgb, rgba va hsl mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Och ko‘k fon, to‘q matn va yarim shaffof qizil belgi chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Ranglar: HEX, RGB, RGBA va HSL.</title>\n<style>\ndiv { background: #e0f2fe; color: rgb(15, 23, 42); border: 4px solid hsl(190, 80%, 35%); }\n span { background: rgba(255, 0, 0, .2); }\n\n</style>\n</head>\n<body>\n<div><span>Rang namunasi</span></div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { background: #e0f2fe; color: rgb(15, 23, 42); border: 4px solid hsl(190, 80%, 35%); } span { background: rgba(255, 0, 0, .2); }\nHEX qizil, yashil va ko‘k kanallarni o‘n oltilik shaklda beradi. RGB kanallarni son yoki foiz bilan, RGBA shaffoflik bilan ifodalaydi. HSL rang tusi, to‘yinganlik va yorug‘likni ajratadi. Alfa 0 shaffof, 1 to‘liq ko‘rinadigan rangdir.",
+        "result": "Och ko‘k fon, to‘q matn va yarim shaffof qizil belgi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Alfani 0–255 deb yozish",
+        "solution": "0–1 yoki foiz ishlating."
+      }
+    ],
+    "summary": "HEX qizil, yashil va ko‘k kanallarni o‘n oltilik shaklda beradi. Och ko‘k fon, to‘q matn va yarim shaffof qizil belgi chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-010",
+    "title": "CSS o‘lchov birliklari: px, %, em, rem, vw va vh.",
+    "objective": "CSS o‘lchov birliklari: px, %, em, rem, vw va vh mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "px CSS pikselidir. Foiz xususiyatga bog‘liq tayanchga nisbatan hisoblanadi. em odatda element shriftiga, font-size uchun ota shriftiga; rem ildiz shriftiga bog‘liq. vw va vh viewport kengligi va balandligining yuzdan bir qismidir.",
+      "Namuna tahlili: Matn 20px bo‘ladi, blok ekran kengligining 30 foizini egallaydi.",
+      "Muhim tushunchalar: rem — ildiz shrift birligi; vw — viewport kengligi birligi; em — shriftga nisbiy birlik."
+    ],
+    "key_concepts": [
+      {
+        "term": "rem",
+        "meaning": "ildiz shrift birligi"
+      },
+      {
+        "term": "vw",
+        "meaning": "viewport kengligi birligi"
+      },
+      {
+        "term": "em",
+        "meaning": "shriftga nisbiy birlik"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css o‘lchov birliklari: px, %, em, rem, vw va vh mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Matn 20px bo‘ladi, blok ekran kengligining 30 foizini egallaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS o‘lchov birliklari: px, %, em, rem, vw va vh.</title>\n<style>\nhtml { font-size: 16px; }\n section { width: 80%; padding: 1rem; }\n p { font-size: 1.25em; }\n div { width: 30vw; min-height: 10vh; background: teal; }\n\n</style>\n</head>\n<body>\n<section><p>O‘lcham</p><div></div></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: html { font-size: 16px; } section { width: 80%; padding: 1rem; } p { font-size: 1.25em; } div { width: 30vw; min-height: 10vh; background: teal; }\npx CSS pikselidir. Foiz xususiyatga bog‘liq tayanchga nisbatan hisoblanadi. em odatda element shriftiga, font-size uchun ota shriftiga; rem ildiz shriftiga bog‘liq. vw va vh viewport kengligi va balandligining yuzdan bir qismidir.",
+        "result": "Matn 20px bo‘ladi, blok ekran kengligining 30 foizini egallaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha o‘lchamni px qilish",
+        "solution": "moslashuv uchun nisbiy birliklarni tanlang."
+      }
+    ],
+    "summary": "px CSS pikselidir. Matn 20px bo‘ladi, blok ekran kengligining 30 foizini egallaydi."
+  },
+  {
+    "lesson_id": "WEB-CSS-011",
+    "title": "Background-color va background-image.",
+    "objective": "Background-color va background-image mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Fon rangi element orqasini bo‘yaydi, background-image esa rasm yoki gradient qatlamini qo‘yadi. Rasm yuklanmasa fon rangi zaxira bo‘ladi. Mazmuniy rasmlar uchun alt atributli img afzal.",
+      "Namuna tahlili: Och ko‘k gradientli banner ko‘rinadi.",
+      "Muhim tushunchalar: Background — element foni; Gradient — rang o‘tishi; Fallback — zaxira qiymat."
+    ],
+    "key_concepts": [
+      {
+        "term": "Background",
+        "meaning": "element foni"
+      },
+      {
+        "term": "Gradient",
+        "meaning": "rang o‘tishi"
+      },
+      {
+        "term": "Fallback",
+        "meaning": "zaxira qiymat"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida background-color va background-image mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Och ko‘k gradientli banner ko‘rinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Background-color va background-image.</title>\n<style>\nsection { background-color: #dbeafe; background-image: linear-gradient(120deg, transparent, #93c5fd); padding: 32px; }\n\n</style>\n</head>\n<body>\n<section>SAIKO EDU</section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { background-color: #dbeafe; background-image: linear-gradient(120deg, transparent, #93c5fd); padding: 32px; }\nFon rangi element orqasini bo‘yaydi, background-image esa rasm yoki gradient qatlamini qo‘yadi. Rasm yuklanmasa fon rangi zaxira bo‘ladi. Mazmuniy rasmlar uchun alt atributli img afzal.",
+        "result": "Och ko‘k gradientli banner ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Fon rasmini mazmuniy rasm sifatida ishlatish",
+        "solution": "kerakli axborot uchun img va alt ishlating."
+      }
+    ],
+    "summary": "Fon rangi element orqasini bo‘yaydi, background-image esa rasm yoki gradient qatlamini qo‘yadi. Och ko‘k gradientli banner ko‘rinadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-012",
+    "title": "Background-size, position va repeat.",
+    "objective": "Background-size, position va repeat mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "cover fon maydonini to‘ldiradi va qirqilishi mumkin; contain butun rasmni sig‘diradi. position rasm joyini, repeat takrorlanishni boshqaradi. Fon rasm element o‘lchamini o‘zi belgilamaydi.",
+      "Namuna tahlili: Markazga moslangan takroriy doiralar naqshi chiqadi.",
+      "Muhim tushunchalar: Cover — maydonni to‘ldirish; Contain — butun rasmni sig‘dirish; Repeat — takrorlash."
+    ],
+    "key_concepts": [
+      {
+        "term": "Cover",
+        "meaning": "maydonni to‘ldirish"
+      },
+      {
+        "term": "Contain",
+        "meaning": "butun rasmni sig‘dirish"
+      },
+      {
+        "term": "Repeat",
+        "meaning": "takrorlash"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida background-size, position va repeat mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Markazga moslangan takroriy doiralar naqshi chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Background-size, position va repeat.</title>\n<style>\ndiv { height: 150px; background-image: radial-gradient(circle, teal 40%, transparent 42%); background-size: 40px 40px; background-position: center; background-repeat: repeat; }\n\n</style>\n</head>\n<body>\n<div></div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { height: 150px; background-image: radial-gradient(circle, teal 40%, transparent 42%); background-size: 40px 40px; background-position: center; background-repeat: repeat; }\ncover fon maydonini to‘ldiradi va qirqilishi mumkin; contain butun rasmni sig‘diradi. position rasm joyini, repeat takrorlanishni boshqaradi. Fon rasm element o‘lchamini o‘zi belgilamaydi.",
+        "result": "Markazga moslangan takroriy doiralar naqshi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Balandliksiz bo‘sh blokka fon berish",
+        "solution": "blok o‘lchamini belgilang."
+      }
+    ],
+    "summary": "cover fon maydonini to‘ldiradi va qirqilishi mumkin; contain butun rasmni sig‘diradi. Markazga moslangan takroriy doiralar naqshi chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-013",
+    "title": "Linear va radial gradientlar.",
+    "objective": "Linear va radial gradientlar mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Linear gradient ranglarni chiziq yo‘nalishida, radial gradient markazdan tashqariga o‘tkazadi. Rang to‘xtash nuqtalari foiz yoki uzunlik bilan belgilanadi. Gradient CSS tasviridir, alohida rasm fayli shart emas.",
+      "Namuna tahlili: Birinchi fon chapdan o‘ngga, ikkinchisi markazdan chetga o‘zgaradi.",
+      "Muhim tushunchalar: Linear — chiziqli o‘tish; Radial — markaziy o‘tish; Color stop — rang nuqtasi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Linear",
+        "meaning": "chiziqli o‘tish"
+      },
+      {
+        "term": "Radial",
+        "meaning": "markaziy o‘tish"
+      },
+      {
+        "term": "Color stop",
+        "meaning": "rang nuqtasi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida linear va radial gradientlar mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi fon chapdan o‘ngga, ikkinchisi markazdan chetga o‘zgaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Linear va radial gradientlar.</title>\n<style>\ndiv { padding: 25px; margin: 8px; }\n .a { background: linear-gradient(90deg, #bfdbfe, #60a5fa); }\n .b { background: radial-gradient(circle, white, #60a5fa); }\n\n</style>\n</head>\n<body>\n<div class=\"a\">Chiziqli</div><div class=\"b\">Markaziy</div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { padding: 25px; margin: 8px; } .a { background: linear-gradient(90deg, #bfdbfe, #60a5fa); } .b { background: radial-gradient(circle, white, #60a5fa); }\nLinear gradient ranglarni chiziq yo‘nalishida, radial gradient markazdan tashqariga o‘tkazadi. Rang to‘xtash nuqtalari foiz yoki uzunlik bilan belgilanadi. Gradient CSS tasviridir, alohida rasm fayli shart emas.",
+        "result": "Birinchi fon chapdan o‘ngga, ikkinchisi markazdan chetga o‘zgaradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Gradientni background-color bilan berish",
+        "solution": "background-image yoki background ishlating."
+      }
+    ],
+    "summary": "Linear gradient ranglarni chiziq yo‘nalishida, radial gradient markazdan tashqariga o‘tkazadi. Birinchi fon chapdan o‘ngga, ikkinchisi markazdan chetga o‘zgaradi."
+  },
+  {
+    "lesson_id": "WEB-CSS-014",
+    "title": "Shriftlar va font-family.",
+    "objective": "Shriftlar va font-family mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "font-family shriftlar ustuvor ro‘yxatini belgilaydi. Brauzer mavjud shriftni tanlaydi, oxirida sans-serif kabi umumiy oila zaxira bo‘ladi. Ko‘p so‘zli shrift nomini qo‘shtirnoqqa olish qulay. Web shrift yuklanishi tezlikka ta’sir qiladi.",
+      "Namuna tahlili: Sarlavha serif, matn sans-serif oilasida chiqadi.",
+      "Muhim tushunchalar: Serif — uchlari bezakli shrift; Sans-serif — bezaksiz shrift; Fallback — zaxira shrift."
+    ],
+    "key_concepts": [
+      {
+        "term": "Serif",
+        "meaning": "uchlari bezakli shrift"
+      },
+      {
+        "term": "Sans-serif",
+        "meaning": "bezaksiz shrift"
+      },
+      {
+        "term": "Fallback",
+        "meaning": "zaxira shrift"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida shriftlar va font-family mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Sarlavha serif, matn sans-serif oilasida chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Shriftlar va font-family.</title>\n<style>\nh1 { font-family: Georgia, serif; }\n p { font-family: Arial, sans-serif; }\n\n</style>\n</head>\n<body>\n<h1>SAIKO EDU</h1><p>O‘quv platformasi</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: h1 { font-family: Georgia, serif; } p { font-family: Arial, sans-serif; }\nfont-family shriftlar ustuvor ro‘yxatini belgilaydi. Brauzer mavjud shriftni tanlaydi, oxirida sans-serif kabi umumiy oila zaxira bo‘ladi. Ko‘p so‘zli shrift nomini qo‘shtirnoqqa olish qulay. Web shrift yuklanishi tezlikka ta’sir qiladi.",
+        "result": "Sarlavha serif, matn sans-serif oilasida chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat bitta noyob shrift yozish",
+        "solution": "umumiy shrift oilasini ham kiriting."
+      }
+    ],
+    "summary": "font-family shriftlar ustuvor ro‘yxatini belgilaydi. Sarlavha serif, matn sans-serif oilasida chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-015",
+    "title": "Font-size, font-weight va font-style.",
+    "objective": "Font-size, font-weight va font-style mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "font-size matn o‘lchamini, font-weight qalinlikni, font-style qiya ko‘rinishni belgilaydi. 400 odatiy, 700 qalin qiymatdir; mavjud shrift variantlari natijaga ta’sir qiladi. Semantik urg‘u uchun strong va em ham muhim.",
+      "Namuna tahlili: Katta qalin sarlavha va qiya izoh chiqadi.",
+      "Muhim tushunchalar: Weight — shrift qalinligi; Italic — qiya uslub; Font size — shrift o‘lchami."
+    ],
+    "key_concepts": [
+      {
+        "term": "Weight",
+        "meaning": "shrift qalinligi"
+      },
+      {
+        "term": "Italic",
+        "meaning": "qiya uslub"
+      },
+      {
+        "term": "Font size",
+        "meaning": "shrift o‘lchami"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida font-size, font-weight va font-style mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Katta qalin sarlavha va qiya izoh chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Font-size, font-weight va font-style.</title>\n<style>\nh1 { font-size: 2rem; font-weight: 700; }\n p { font-size: 1rem; font-style: italic; }\n\n</style>\n</head>\n<body>\n<h1>Kurs</h1><p>Izoh</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: h1 { font-size: 2rem; font-weight: 700; } p { font-size: 1rem; font-style: italic; }\nfont-size matn o‘lchamini, font-weight qalinlikni, font-style qiya ko‘rinishni belgilaydi. 400 odatiy, 700 qalin qiymatdir; mavjud shrift variantlari natijaga ta’sir qiladi. Semantik urg‘u uchun strong va em ham muhim.",
+        "result": "Katta qalin sarlavha va qiya izoh chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Font-weightga px qo‘shish",
+        "solution": "700 kabi birliksiz qiymat yozing."
+      }
+    ],
+    "summary": "font-size matn o‘lchamini, font-weight qalinlikni, font-style qiya ko‘rinishni belgilaydi. Katta qalin sarlavha va qiya izoh chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-016",
+    "title": "Matnni tekislash va bezash.",
+    "objective": "Matnni tekislash va bezash mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "text-align blok ichidagi inline mazmunni tekislaydi, text-decoration chiziq bezagini, text-transform harf ko‘rinishini o‘zgartiradi. Matnni markazlash blokning o‘zini markazlamaydi. Havolalar tanib olinadigan bo‘lishi kerak.",
+      "Namuna tahlili: Sarlavha markazda katta harflarda, havola tagi chizilgan bo‘ladi.",
+      "Muhim tushunchalar: Text-align — matn tekisligi; Decoration — chiziq bezagi; Transform — harf ko‘rinishi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Text-align",
+        "meaning": "matn tekisligi"
+      },
+      {
+        "term": "Decoration",
+        "meaning": "chiziq bezagi"
+      },
+      {
+        "term": "Transform",
+        "meaning": "harf ko‘rinishi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida matnni tekislash va bezash mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Sarlavha markazda katta harflarda, havola tagi chizilgan bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Matnni tekislash va bezash.</title>\n<style>\nh1 { text-align: center; text-transform: uppercase; }\n a { text-decoration: underline; }\n\n</style>\n</head>\n<body>\n<h1>Kurslar</h1><a href=\"#\">Batafsil</a>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: h1 { text-align: center; text-transform: uppercase; } a { text-decoration: underline; }\ntext-align blok ichidagi inline mazmunni tekislaydi, text-decoration chiziq bezagini, text-transform harf ko‘rinishini o‘zgartiradi. Matnni markazlash blokning o‘zini markazlamaydi. Havolalar tanib olinadigan bo‘lishi kerak.",
+        "result": "Sarlavha markazda katta harflarda, havola tagi chizilgan bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "text-align bilan blokni markazlash",
+        "solution": "blok uchun margin yoki layout ishlating."
+      }
+    ],
+    "summary": "text-align blok ichidagi inline mazmunni tekislaydi, text-decoration chiziq bezagini, text-transform harf ko‘rinishini o‘zgartiradi. Sarlavha markazda katta harflarda, havola tagi chizilgan bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-017",
+    "title": "Line-height, letter-spacing va word-spacing.",
+    "objective": "Line-height, letter-spacing va word-spacing mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "line-height satr qutisi balandligini boshqaradi; birliksiz 1.6 shrift o‘lchamiga ko‘paytiriladi. letter-spacing harflar, word-spacing so‘zlar orasidagi masofani o‘zgartiradi. Haddan tashqari zich matn o‘qishni qiyinlashtiradi.",
+      "Namuna tahlili: Satrlar va so‘zlar orasida qulay masofa hosil bo‘ladi.",
+      "Muhim tushunchalar: Line-height — satr balandligi; Letter-spacing — harf oralig‘i; Word-spacing — so‘z oralig‘i."
+    ],
+    "key_concepts": [
+      {
+        "term": "Line-height",
+        "meaning": "satr balandligi"
+      },
+      {
+        "term": "Letter-spacing",
+        "meaning": "harf oralig‘i"
+      },
+      {
+        "term": "Word-spacing",
+        "meaning": "so‘z oralig‘i"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida line-height, letter-spacing va word-spacing mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Satrlar va so‘zlar orasida qulay masofa hosil bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Line-height, letter-spacing va word-spacing.</title>\n<style>\np { max-width: 35ch; line-height: 1.7; letter-spacing: .02em; word-spacing: .1em; }\n\n</style>\n</head>\n<body>\n<p>Web dasturlashni o‘rganish uchun muntazam o‘qish va tushunish muhim. Matn bir nechta satrga bo‘linadi.</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: p { max-width: 35ch; line-height: 1.7; letter-spacing: .02em; word-spacing: .1em; }\nline-height satr qutisi balandligini boshqaradi; birliksiz 1.6 shrift o‘lchamiga ko‘paytiriladi. letter-spacing harflar, word-spacing so‘zlar orasidagi masofani o‘zgartiradi. Haddan tashqari zich matn o‘qishni qiyinlashtiradi.",
+        "result": "Satrlar va so‘zlar orasida qulay masofa hosil bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Satr balandligini juda kichik qilish",
+        "solution": "matn uchun qulay birliksiz qiymat tanlang."
+      }
+    ],
+    "summary": "line-height satr qutisi balandligini boshqaradi; birliksiz 1.6 shrift o‘lchamiga ko‘paytiriladi. Satrlar va so‘zlar orasida qulay masofa hosil bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-018",
+    "title": "CSS Box Model.",
+    "objective": "CSS Box Model mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Har bir element qutisi content, padding, border va margin qatlamlaridan iborat. content-boxda width faqat mazmun kengligi; border-boxda padding va border ham width ichiga kiradi. Margin har ikki holatda tashqarida qoladi.",
+      "Namuna tahlili: Qutining chegaragacha kengligi 200px, tashqi margin bilan 220px bo‘ladi.",
+      "Muhim tushunchalar: Content — mazmun; Padding — ichki masofa; Border-box — chegarani o‘lchamga kiritish."
+    ],
+    "key_concepts": [
+      {
+        "term": "Content",
+        "meaning": "mazmun"
+      },
+      {
+        "term": "Padding",
+        "meaning": "ichki masofa"
+      },
+      {
+        "term": "Border-box",
+        "meaning": "chegarani o‘lchamga kiritish"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css box model mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Qutining chegaragacha kengligi 200px, tashqi margin bilan 220px bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS Box Model.</title>\n<style>\ndiv { width: 200px; padding: 20px; border: 5px solid teal; margin: 10px; box-sizing: border-box; }\n\n</style>\n</head>\n<body>\n<div>Karta</div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { width: 200px; padding: 20px; border: 5px solid teal; margin: 10px; box-sizing: border-box; }\nHar bir element qutisi content, padding, border va margin qatlamlaridan iborat. content-boxda width faqat mazmun kengligi; border-boxda padding va border ham width ichiga kiradi. Margin har ikki holatda tashqarida qoladi.",
+        "result": "Qutining chegaragacha kengligi 200px, tashqi margin bilan 220px bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Padding kenglikka ta’sirini unutish",
+        "solution": "box-sizingni tekshiring."
+      }
+    ],
+    "summary": "Har bir element qutisi content, padding, border va margin qatlamlaridan iborat. Qutining chegaragacha kengligi 200px, tashqi margin bilan 220px bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-019",
+    "title": "Width, height, min va max o‘lchamlar.",
+    "objective": "Width, height, min va max o‘lchamlar mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "width va height asosiy o‘lchamni, min va max esa chegaralarni belgilaydi. max-width tor ekranda blokning sig‘ishiga yordam beradi. Mazmuni o‘zgaradigan blokka qat’iy height berish matn chiqib ketishiga sabab bo‘lishi mumkin.",
+      "Namuna tahlili: Karta 500px dan oshmaydi va kamida 100px baland bo‘ladi.",
+      "Muhim tushunchalar: Width — kenglik; Min-height — minimal balandlik; Max-width — maksimal kenglik."
+    ],
+    "key_concepts": [
+      {
+        "term": "Width",
+        "meaning": "kenglik"
+      },
+      {
+        "term": "Min-height",
+        "meaning": "minimal balandlik"
+      },
+      {
+        "term": "Max-width",
+        "meaning": "maksimal kenglik"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida width, height, min va max o‘lchamlar mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Karta 500px dan oshmaydi va kamida 100px baland bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Width, height, min va max o‘lchamlar.</title>\n<style>\narticle { width: 100%; max-width: 500px; min-height: 100px; box-sizing: border-box; padding: 16px; background: #ddd; }\n\n</style>\n</head>\n<body>\n<article>Kurs tavsifi</article>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: article { width: 100%; max-width: 500px; min-height: 100px; box-sizing: border-box; padding: 16px; background: #ddd; }\nwidth va height asosiy o‘lchamni, min va max esa chegaralarni belgilaydi. max-width tor ekranda blokning sig‘ishiga yordam beradi. Mazmuni o‘zgaradigan blokka qat’iy height berish matn chiqib ketishiga sabab bo‘lishi mumkin.",
+        "result": "Karta 500px dan oshmaydi va kamida 100px baland bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Matnli kartaga kichik qat’iy height berish",
+        "solution": "min-height ishlating."
+      }
+    ],
+    "summary": "width va height asosiy o‘lchamni, min va max esa chegaralarni belgilaydi. Karta 500px dan oshmaydi va kamida 100px baland bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-020",
+    "title": "Padding bilan ishlash.",
+    "objective": "Padding bilan ishlash mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Padding mazmun va border orasidagi ichki bo‘shliqdir. Bir qiymat barcha tomonlarga, ikki qiymat vertikal va gorizontalga, to‘rt qiymat yuqori, o‘ng, past, chapga qo‘llanadi. Padding manfiy bo‘la olmaydi.",
+      "Namuna tahlili: Tugma matni atrofida vertikal 12px va gorizontal 24px joy bo‘ladi.",
+      "Muhim tushunchalar: Padding — ichki masofa; Shorthand — qisqa yozuv; Padding-inline — mantiqiy yon masofa."
+    ],
+    "key_concepts": [
+      {
+        "term": "Padding",
+        "meaning": "ichki masofa"
+      },
+      {
+        "term": "Shorthand",
+        "meaning": "qisqa yozuv"
+      },
+      {
+        "term": "Padding-inline",
+        "meaning": "mantiqiy yon masofa"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida padding bilan ishlash mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Tugma matni atrofida vertikal 12px va gorizontal 24px joy bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Padding bilan ishlash.</title>\n<style>\nbutton { padding: 12px 24px; background: teal; color: white; border: 0; }\n\n</style>\n</head>\n<body>\n<button>Darsni ochish</button>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: button { padding: 12px 24px; background: teal; color: white; border: 0; }\nPadding mazmun va border orasidagi ichki bo‘shliqdir. Bir qiymat barcha tomonlarga, ikki qiymat vertikal va gorizontalga, to‘rt qiymat yuqori, o‘ng, past, chapga qo‘llanadi. Padding manfiy bo‘la olmaydi.",
+        "result": "Tugma matni atrofida vertikal 12px va gorizontal 24px joy bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Padding bilan tashqi masofa yaratish",
+        "solution": "elementlar orasida margin yoki gap ishlating."
+      }
+    ],
+    "summary": "Padding mazmun va border orasidagi ichki bo‘shliqdir. Tugma matni atrofida vertikal 12px va gorizontal 24px joy bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-021",
+    "title": "Margin va margin collapsing.",
+    "objective": "Margin va margin collapsing mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Margin quti tashqarisidagi masofadir. Oddiy blok oqimida ayrim vertikal marginlar birlashadi: ikkita musbat qo‘shni margin odatda kattasiga teng bo‘ladi. Flex va grid elementlari orasida bunday birlashish bo‘lmaydi.",
+      "Namuna tahlili: Oddiy oqimdagi ikki paragraf orasida 50px emas, 30px masofa hosil bo‘ladi.",
+      "Muhim tushunchalar: Margin — tashqi masofa; Collapsing — margin birlashishi; Auto — avtomatik qiymat."
+    ],
+    "key_concepts": [
+      {
+        "term": "Margin",
+        "meaning": "tashqi masofa"
+      },
+      {
+        "term": "Collapsing",
+        "meaning": "margin birlashishi"
+      },
+      {
+        "term": "Auto",
+        "meaning": "avtomatik qiymat"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida margin va margin collapsing mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Oddiy oqimdagi ikki paragraf orasida 50px emas, 30px masofa hosil bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Margin va margin collapsing.</title>\n<style>\np { margin: 20px 0 30px; background: #ddd; }\n\n</style>\n</head>\n<body>\n<p>Birinchi</p><p>Ikkinchi</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: p { margin: 20px 0 30px; background: #ddd; }\nMargin quti tashqarisidagi masofadir. Oddiy blok oqimida ayrim vertikal marginlar birlashadi: ikkita musbat qo‘shni margin odatda kattasiga teng bo‘ladi. Flex va grid elementlari orasida bunday birlashish bo‘lmaydi.",
+        "result": "Oddiy oqimdagi ikki paragraf orasida 50px emas, 30px masofa hosil bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Vertikal marginlarni doim qo‘shish",
+        "solution": "oqim va collapsing shartlarini tekshiring."
+      }
+    ],
+    "summary": "Margin quti tashqarisidagi masofadir. Oddiy oqimdagi ikki paragraf orasida 50px emas, 30px masofa hosil bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-022",
+    "title": "Border va outline.",
+    "objective": "Border va outline mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Border quti chegarasini chizadi va box modelga kiradi. Outline odatda joy egallamaydi va fokusni ko‘rsatish uchun foydali. Outline-offset chiziqni chegaradan uzoqlashtiradi.",
+      "Namuna tahlili: Tugma chegarali, klaviatura fokusi kelganda tashqi binafsha chiziq chiqadi.",
+      "Muhim tushunchalar: Border — chegara; Outline — tashqi chiziq; Focus — faol boshqaruv holati."
+    ],
+    "key_concepts": [
+      {
+        "term": "Border",
+        "meaning": "chegara"
+      },
+      {
+        "term": "Outline",
+        "meaning": "tashqi chiziq"
+      },
+      {
+        "term": "Focus",
+        "meaning": "faol boshqaruv holati"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida border va outline mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Tugma chegarali, klaviatura fokusi kelganda tashqi binafsha chiziq chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Border va outline.</title>\n<style>\nbutton { border: 2px solid teal; padding: 10px; }\n button:focus-visible { outline: 3px solid purple; outline-offset: 3px; }\n\n</style>\n</head>\n<body>\n<button>Tab bilan tanlang</button>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: button { border: 2px solid teal; padding: 10px; } button:focus-visible { outline: 3px solid purple; outline-offset: 3px; }\nBorder quti chegarasini chizadi va box modelga kiradi. Outline odatda joy egallamaydi va fokusni ko‘rsatish uchun foydali. Outline-offset chiziqni chegaradan uzoqlashtiradi.",
+        "result": "Tugma chegarali, klaviatura fokusi kelganda tashqi binafsha chiziq chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Outline ni zaxirasiz o‘chirish",
+        "solution": "ko‘rinadigan fokus uslubini saqlang."
+      }
+    ],
+    "summary": "Border quti chegarasini chizadi va box modelga kiradi. Tugma chegarali, klaviatura fokusi kelganda tashqi binafsha chiziq chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-023",
+    "title": "Border-radius.",
+    "objective": "Border-radius mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Border-radius quti burchaklarini yumaloqlaydi. Foizlar quti o‘lchamiga nisbatan hisoblanadi; kvadratga 50% berilsa doira hosil bo‘ladi. Yumaloqlik ichki mazmunni avtomatik qirqmaydi.",
+      "Namuna tahlili: 90px diametrli doira chiqadi.",
+      "Muhim tushunchalar: Radius — burchak egriligi; Ellipse — ellips shakli; Clipping — qirqish."
+    ],
+    "key_concepts": [
+      {
+        "term": "Radius",
+        "meaning": "burchak egriligi"
+      },
+      {
+        "term": "Ellipse",
+        "meaning": "ellips shakli"
+      },
+      {
+        "term": "Clipping",
+        "meaning": "qirqish"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida border-radius mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: 90px diametrli doira chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Border-radius.</title>\n<style>\ndiv { width: 90px; height: 90px; background: teal; border-radius: 50%; }\n\n</style>\n</head>\n<body>\n<div></div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { width: 90px; height: 90px; background: teal; border-radius: 50%; }\nBorder-radius quti burchaklarini yumaloqlaydi. Foizlar quti o‘lchamiga nisbatan hisoblanadi; kvadratga 50% berilsa doira hosil bo‘ladi. Yumaloqlik ichki mazmunni avtomatik qirqmaydi.",
+        "result": "90px diametrli doira chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "To‘g‘ri to‘rtburchakka 50% berib doira kutish",
+        "solution": "kenglik va balandlikni teng qiling."
+      }
+    ],
+    "summary": "Border-radius quti burchaklarini yumaloqlaydi. 90px diametrli doira chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-024",
+    "title": "Box-shadow va text-shadow.",
+    "objective": "Box-shadow va text-shadow mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Box-shadow quti soyasini, text-shadow matn soyasini yaratadi. Qiymatlar gorizontal va vertikal siljish, blur va rangdan iborat; box-shadow spread va insetni ham qabul qiladi. Soya odatda layout o‘lchamini o‘zgartirmaydi.",
+      "Namuna tahlili: Karta yumshoq soyali, sarlavha yengil matn soyali bo‘ladi.",
+      "Muhim tushunchalar: Blur — xiralik; Spread — soya yoyilishi; Inset — ichki soya."
+    ],
+    "key_concepts": [
+      {
+        "term": "Blur",
+        "meaning": "xiralik"
+      },
+      {
+        "term": "Spread",
+        "meaning": "soya yoyilishi"
+      },
+      {
+        "term": "Inset",
+        "meaning": "ichki soya"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida box-shadow va text-shadow mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Karta yumshoq soyali, sarlavha yengil matn soyali bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Box-shadow va text-shadow.</title>\n<style>\narticle { padding: 20px; box-shadow: 0 4px 12px #0003; }\n h2 { text-shadow: 1px 1px 2px #aaa; }\n\n</style>\n</head>\n<body>\n<article><h2>Kurs kartasi</h2></article>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: article { padding: 20px; box-shadow: 0 4px 12px #0003; } h2 { text-shadow: 1px 1px 2px #aaa; }\nBox-shadow quti soyasini, text-shadow matn soyasini yaratadi. Qiymatlar gorizontal va vertikal siljish, blur va rangdan iborat; box-shadow spread va insetni ham qabul qiladi. Soya odatda layout o‘lchamini o‘zgartirmaydi.",
+        "result": "Karta yumshoq soyali, sarlavha yengil matn soyali bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Juda kuchli soya bilan matnni xiralashtirish",
+        "solution": "kontrastni saqlang."
+      }
+    ],
+    "summary": "Box-shadow quti soyasini, text-shadow matn soyasini yaratadi. Karta yumshoq soyali, sarlavha yengil matn soyali bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-025",
+    "title": "Overflow va object-fit.",
+    "objective": "Overflow va object-fit mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Overflow sig‘magan mazmunni boshqaradi: visible, hidden, auto yoki scroll. Object-fit img kabi almashtiriluvchi element tasvirining qutiga qanday sig‘ishini belgilaydi. cover qirqishi, contain bo‘sh joy qoldirishi mumkin.",
+      "Namuna tahlili: Matn qutisi aylantiriladi, tasvir qutini to‘ldiradi.",
+      "Muhim tushunchalar: Overflow — sig‘magan mazmun; Object-fit — tasvir sig‘ishi; Scroll — aylantirish."
+    ],
+    "key_concepts": [
+      {
+        "term": "Overflow",
+        "meaning": "sig‘magan mazmun"
+      },
+      {
+        "term": "Object-fit",
+        "meaning": "tasvir sig‘ishi"
+      },
+      {
+        "term": "Scroll",
+        "meaning": "aylantirish"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida overflow va object-fit mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Matn qutisi aylantiriladi, tasvir qutini to‘ldiradi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Overflow va object-fit.</title>\n<style>\ndiv { width: 150px; height: 60px; overflow: auto; }\n img { width: 100px; height: 70px; object-fit: cover; }\n\n</style>\n</head>\n<body>\n<div>Uzun matn. Uzun matn. Uzun matn. Uzun matn. Uzun matn. Uzun matn.</div><img alt=\"Rangli shakl\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Crect width='200' height='80' fill='teal'/%3E%3C/svg%3E\">\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { width: 150px; height: 60px; overflow: auto; } img { width: 100px; height: 70px; object-fit: cover; }\nOverflow sig‘magan mazmunni boshqaradi: visible, hidden, auto yoki scroll. Object-fit img kabi almashtiriluvchi element tasvirining qutiga qanday sig‘ishini belgilaydi. cover qirqishi, contain bo‘sh joy qoldirishi mumkin.",
+        "result": "Matn qutisi aylantiriladi, tasvir qutini to‘ldiradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Object-fitni oddiy divga qo‘llash",
+        "solution": "img yoki video kabi elementda ishlating."
+      }
+    ],
+    "summary": "Overflow sig‘magan mazmunni boshqaradi: visible, hidden, auto yoki scroll. Matn qutisi aylantiriladi, tasvir qutini to‘ldiradi."
+  },
+  {
+    "lesson_id": "WEB-CSS-026",
+    "title": "Display: block, inline va inline-block.",
+    "objective": "Display: block, inline va inline-block mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Block odatda yangi satrdan boshlanadi va mavjud kenglikni egallaydi. Inline matn oqimida qoladi, oddiy inline elementda width va height ishlamaydi. Inline-block satr ichida qolib o‘lcham qabul qiladi.",
+      "Namuna tahlili: Ikki belgi yonma-yon va belgilangan kenglikda chiqadi.",
+      "Muhim tushunchalar: Block — blok quti; Inline — satr ichidagi quti; Inline-block — o‘lchamli satr qutisi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Block",
+        "meaning": "blok quti"
+      },
+      {
+        "term": "Inline",
+        "meaning": "satr ichidagi quti"
+      },
+      {
+        "term": "Inline-block",
+        "meaning": "o‘lchamli satr qutisi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida display: block, inline va inline-block mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Ikki belgi yonma-yon va belgilangan kenglikda chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Display: block, inline va inline-block.</title>\n<style>\nspan { display: inline-block; width: 100px; padding: 8px; background: #ddd; }\n\n</style>\n</head>\n<body>\n<p><span>HTML</span> <span>CSS</span></p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: span { display: inline-block; width: 100px; padding: 8px; background: #ddd; }\nBlock odatda yangi satrdan boshlanadi va mavjud kenglikni egallaydi. Inline matn oqimida qoladi, oddiy inline elementda width va height ishlamaydi. Inline-block satr ichida qolib o‘lcham qabul qiladi.",
+        "result": "Ikki belgi yonma-yon va belgilangan kenglikda chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Inline elementga width berish",
+        "solution": "inline-block yoki boshqa layout tanlang."
+      }
+    ],
+    "summary": "Block odatda yangi satrdan boshlanadi va mavjud kenglikni egallaydi. Ikki belgi yonma-yon va belgilangan kenglikda chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-027",
+    "title": "Display none, visibility va opacity.",
+    "objective": "Display none, visibility va opacity mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "display:none elementni layoutdan chiqaradi. visibility:hidden joyni saqlab ko‘rinishni yashiradi. opacity:0 elementni shaffof qiladi, ammo u fokus yoki bosish hodisalarini qabul qilishi mumkin. Yashirish usuli maqsadga mos tanlanadi.",
+      "Namuna tahlili: A joy egallamaydi, B va C joyi saqlanadi, D ko‘rinadi.",
+      "Muhim tushunchalar: Display — layout turi; Visibility — ko‘rinish; Opacity — shaffoflik."
+    ],
+    "key_concepts": [
+      {
+        "term": "Display",
+        "meaning": "layout turi"
+      },
+      {
+        "term": "Visibility",
+        "meaning": "ko‘rinish"
+      },
+      {
+        "term": "Opacity",
+        "meaning": "shaffoflik"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida display none, visibility va opacity mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: A joy egallamaydi, B va C joyi saqlanadi, D ko‘rinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Display none, visibility va opacity.</title>\n<style>\n.a { display: none; }\n .b { visibility: hidden; }\n .c { opacity: 0; }\n span { display: inline-block; width: 70px; }\n\n</style>\n</head>\n<body>\n<span class=\"a\">A</span><span class=\"b\">B</span><span class=\"c\">C</span><span>D</span>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: .a { display: none; } .b { visibility: hidden; } .c { opacity: 0; } span { display: inline-block; width: 70px; }\ndisplay:none elementni layoutdan chiqaradi. visibility:hidden joyni saqlab ko‘rinishni yashiradi. opacity:0 elementni shaffof qiladi, ammo u fokus yoki bosish hodisalarini qabul qilishi mumkin. Yashirish usuli maqsadga mos tanlanadi.",
+        "result": "A joy egallamaydi, B va C joyi saqlanadi, D ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Opacity 0 ni xavfsiz yashirish deb bilish",
+        "solution": "fokus va interaktivlikni ham boshqaring."
+      }
+    ],
+    "summary": "display:none elementni layoutdan chiqaradi. A joy egallamaydi, B va C joyi saqlanadi, D ko‘rinadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-028",
+    "title": "Position: static va relative.",
+    "objective": "Position: static va relative mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Static standart oqimdagi joylashuvdir; inset qiymatlari unga odatda ta’sir qilmaydi. Relative elementning dastlabki joyini saqlab, uni vizual siljitadi. U absolute avlod uchun tayanch ham bo‘la oladi.",
+      "Namuna tahlili: B o‘ngga va pastga siljiydi, C ning oqimdagi joyi o‘zgarmaydi.",
+      "Muhim tushunchalar: Static — standart joylashuv; Relative — asl joyga nisbiy siljish; Inset — joylashuv masofasi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Static",
+        "meaning": "standart joylashuv"
+      },
+      {
+        "term": "Relative",
+        "meaning": "asl joyga nisbiy siljish"
+      },
+      {
+        "term": "Inset",
+        "meaning": "joylashuv masofasi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida position: static va relative mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: B o‘ngga va pastga siljiydi, C ning oqimdagi joyi o‘zgarmaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Position: static va relative.</title>\n<style>\n.b { position: relative; left: 20px; top: 8px; background: gold; }\n\n</style>\n</head>\n<body>\n<p>A</p><p class=\"b\">B</p><p>C</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: .b { position: relative; left: 20px; top: 8px; background: gold; }\nStatic standart oqimdagi joylashuvdir; inset qiymatlari unga odatda ta’sir qilmaydi. Relative elementning dastlabki joyini saqlab, uni vizual siljitadi. U absolute avlod uchun tayanch ham bo‘la oladi.",
+        "result": "B o‘ngga va pastga siljiydi, C ning oqimdagi joyi o‘zgarmaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Relative siljish qo‘shnilarni suradi deb kutish",
+        "solution": "asl joy saqlanishini hisobga oling."
+      }
+    ],
+    "summary": "Static standart oqimdagi joylashuvdir; inset qiymatlari unga odatda ta’sir qilmaydi. B o‘ngga va pastga siljiydi, C ning oqimdagi joyi o‘zgarmaydi."
+  },
+  {
+    "lesson_id": "WEB-CSS-029",
+    "title": "Position: absolute.",
+    "objective": "Position: absolute mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Absolute element odatiy oqimdan chiqadi. Ko‘pincha eng yaqin position qiymati static bo‘lmagan ajdodga nisbatan joylashadi; transform kabi xususiyatlar ham tayanch yaratishi mumkin. Ota element uning balandligini avtomatik hisoblamaydi.",
+      "Namuna tahlili: Yangi belgisi kartaning yuqori o‘ng burchagida chiqadi.",
+      "Muhim tushunchalar: Absolute — oqimdan tashqari joylashuv; Containing block — tayanch quti; Inset — chet masofasi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Absolute",
+        "meaning": "oqimdan tashqari joylashuv"
+      },
+      {
+        "term": "Containing block",
+        "meaning": "tayanch quti"
+      },
+      {
+        "term": "Inset",
+        "meaning": "chet masofasi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida position: absolute mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Yangi belgisi kartaning yuqori o‘ng burchagida chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Position: absolute.</title>\n<style>\narticle { position: relative; padding: 30px; background: #ddd; }\n span { position: absolute; top: 5px; right: 5px; background: gold; }\n\n</style>\n</head>\n<body>\n<article>Kurs<span>Yangi</span></article>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: article { position: relative; padding: 30px; background: #ddd; } span { position: absolute; top: 5px; right: 5px; background: gold; }\nAbsolute element odatiy oqimdan chiqadi. Ko‘pincha eng yaqin position qiymati static bo‘lmagan ajdodga nisbatan joylashadi; transform kabi xususiyatlar ham tayanch yaratishi mumkin. Ota element uning balandligini avtomatik hisoblamaydi.",
+        "result": "Yangi belgisi kartaning yuqori o‘ng burchagida chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ota elementga tayanch bermaslik",
+        "solution": "position:relative qo‘llang."
+      }
+    ],
+    "summary": "Absolute element odatiy oqimdan chiqadi. Yangi belgisi kartaning yuqori o‘ng burchagida chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-030",
+    "title": "Position: fixed va sticky.",
+    "objective": "Position: fixed va sticky mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Fixed odatda viewportga bog‘lanadi va oqimdan chiqadi. Sticky oqimda qoladi, aylantirish davomida belgilangan chegarada yopishadi. Sticky uchun top kabi inset va yetarli aylantirish maydoni kerak.",
+      "Namuna tahlili: Aylantirganda menyu yuqorida, yordam belgisi pastda qoladi.",
+      "Muhim tushunchalar: Fixed — viewportga mahkamlangan; Sticky — chegarada yopishuvchi; Scroll container — aylantirish qutisi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fixed",
+        "meaning": "viewportga mahkamlangan"
+      },
+      {
+        "term": "Sticky",
+        "meaning": "chegarada yopishuvchi"
+      },
+      {
+        "term": "Scroll container",
+        "meaning": "aylantirish qutisi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida position: fixed va sticky mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Aylantirganda menyu yuqorida, yordam belgisi pastda qoladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Position: fixed va sticky.</title>\n<style>\nheader { position: sticky; top: 0; background: teal; color: white; padding: 12px; }\n main { min-height: 150vh; }\n footer { position: fixed; bottom: 0; right: 0; background: gold; }\n\n</style>\n</head>\n<body>\n<header>Menyu</header><main>Pastga aylantiring</main><footer>Yordam</footer>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: header { position: sticky; top: 0; background: teal; color: white; padding: 12px; } main { min-height: 150vh; } footer { position: fixed; bottom: 0; right: 0; background: gold; }\nFixed odatda viewportga bog‘lanadi va oqimdan chiqadi. Sticky oqimda qoladi, aylantirish davomida belgilangan chegarada yopishadi. Sticky uchun top kabi inset va yetarli aylantirish maydoni kerak.",
+        "result": "Aylantirganda menyu yuqorida, yordam belgisi pastda qoladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Sticky uchun top bermaslik",
+        "solution": "kerakli insetni belgilang."
+      }
+    ],
+    "summary": "Fixed odatda viewportga bog‘lanadi va oqimdan chiqadi. Aylantirganda menyu yuqorida, yordam belgisi pastda qoladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-031",
+    "title": "Z-index va stacking context.",
+    "objective": "Z-index va stacking context mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Z-index qatlam tartibini stacking context ichida boshqaradi. Position va z-index kombinatsiyasi, transform yoki opacity 1 dan kichik qiymat yangi kontekst yaratishi mumkin. Bola katta z-index bilan ota kontekstidan chiqib keta olmaydi.",
+      "Namuna tahlili: Kesishgan joyda ko‘k-yashil quti sariq qutining ustida turadi.",
+      "Muhim tushunchalar: Z-index — qatlam darajasi; Stacking context — mustaqil qatlam muhiti; Paint order — chizish tartibi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Z-index",
+        "meaning": "qatlam darajasi"
+      },
+      {
+        "term": "Stacking context",
+        "meaning": "mustaqil qatlam muhiti"
+      },
+      {
+        "term": "Paint order",
+        "meaning": "chizish tartibi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida z-index va stacking context mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Kesishgan joyda ko‘k-yashil quti sariq qutining ustida turadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Z-index va stacking context.</title>\n<style>\ndiv { position: absolute; width: 100px; height: 100px; }\n .a { background: teal; z-index: 2; }\n .b { background: gold; left: 50px; top: 50px; z-index: 1; }\n\n</style>\n</head>\n<body>\n<div class=\"a\"></div><div class=\"b\"></div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { position: absolute; width: 100px; height: 100px; } .a { background: teal; z-index: 2; } .b { background: gold; left: 50px; top: 50px; z-index: 1; }\nZ-index qatlam tartibini stacking context ichida boshqaradi. Position va z-index kombinatsiyasi, transform yoki opacity 1 dan kichik qiymat yangi kontekst yaratishi mumkin. Bola katta z-index bilan ota kontekstidan chiqib keta olmaydi.",
+        "result": "Kesishgan joyda ko‘k-yashil quti sariq qutining ustida turadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Z-indexni cheksiz oshirish",
+        "solution": "ota kontekstlarini tekshiring."
+      }
+    ],
+    "summary": "Z-index qatlam tartibini stacking context ichida boshqaradi. Kesishgan joyda ko‘k-yashil quti sariq qutining ustida turadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-032",
+    "title": "Flexbox asoslari.",
+    "objective": "Flexbox asoslari mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Flexbox bir o‘lchamli layout bo‘lib, elementlarni asosiy va ko‘ndalang o‘qlar bo‘yicha joylashtiradi. display:flex ota elementga beriladi, bevosita bolalar flex item bo‘ladi. Gap elementlar orasidagi masofani belgilaydi.",
+      "Namuna tahlili: Kartalar yonma-yon 12px oraliqda chiqadi.",
+      "Muhim tushunchalar: Flex container — flex ota; Flex item — flex bola; Main axis — asosiy o‘q."
+    ],
+    "key_concepts": [
+      {
+        "term": "Flex container",
+        "meaning": "flex ota"
+      },
+      {
+        "term": "Flex item",
+        "meaning": "flex bola"
+      },
+      {
+        "term": "Main axis",
+        "meaning": "asosiy o‘q"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida flexbox asoslari mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Kartalar yonma-yon 12px oraliqda chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Flexbox asoslari.</title>\n<style>\nsection { display: flex; gap: 12px; }\n article { padding: 16px; background: #ddd; }\n\n</style>\n</head>\n<body>\n<section><article>HTML</article><article>CSS</article></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: flex; gap: 12px; } article { padding: 16px; background: #ddd; }\nFlexbox bir o‘lchamli layout bo‘lib, elementlarni asosiy va ko‘ndalang o‘qlar bo‘yicha joylashtiradi. display:flex ota elementga beriladi, bevosita bolalar flex item bo‘ladi. Gap elementlar orasidagi masofani belgilaydi.",
+        "result": "Kartalar yonma-yon 12px oraliqda chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Flexni har bir bolaga berish",
+        "solution": "joylashuv uchun ota elementga bering."
+      }
+    ],
+    "summary": "Flexbox bir o‘lchamli layout bo‘lib, elementlarni asosiy va ko‘ndalang o‘qlar bo‘yicha joylashtiradi. Kartalar yonma-yon 12px oraliqda chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-033",
+    "title": "Flex-direction va flex-wrap.",
+    "objective": "Flex-direction va flex-wrap mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Flex-direction asosiy o‘q yo‘nalishini row yoki column va teskari variantlarda belgilaydi. Flex-wrap elementlar sig‘maganda yangi qatorga o‘tishiga ruxsat beradi. Vizual teskari tartib DOM va klaviatura tartibini o‘zgartirmaydi.",
+      "Namuna tahlili: Ikki element birinchi qatorda, uchinchisi keyingi qatorda chiqadi.",
+      "Muhim tushunchalar: Direction — o‘q yo‘nalishi; Wrap — qatorga o‘tish; Row — gorizontal asosiy o‘q."
+    ],
+    "key_concepts": [
+      {
+        "term": "Direction",
+        "meaning": "o‘q yo‘nalishi"
+      },
+      {
+        "term": "Wrap",
+        "meaning": "qatorga o‘tish"
+      },
+      {
+        "term": "Row",
+        "meaning": "gorizontal asosiy o‘q"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida flex-direction va flex-wrap mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Ikki element birinchi qatorda, uchinchisi keyingi qatorda chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Flex-direction va flex-wrap.</title>\n<style>\nsection { display: flex; flex-direction: row; flex-wrap: wrap; width: 220px; gap: 8px; }\n span { flex: 0 0 100px; background: #ddd; }\n\n</style>\n</head>\n<body>\n<section><span>HTML</span><span>CSS</span><span>JS</span></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: flex; flex-direction: row; flex-wrap: wrap; width: 220px; gap: 8px; } span { flex: 0 0 100px; background: #ddd; }\nFlex-direction asosiy o‘q yo‘nalishini row yoki column va teskari variantlarda belgilaydi. Flex-wrap elementlar sig‘maganda yangi qatorga o‘tishiga ruxsat beradi. Vizual teskari tartib DOM va klaviatura tartibini o‘zgartirmaydi.",
+        "result": "Ikki element birinchi qatorda, uchinchisi keyingi qatorda chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Wrapsiz tor konteynerga ko‘p karta qo‘yish",
+        "solution": "flex-wrap:wrap ishlating."
+      }
+    ],
+    "summary": "Flex-direction asosiy o‘q yo‘nalishini row yoki column va teskari variantlarda belgilaydi. Ikki element birinchi qatorda, uchinchisi keyingi qatorda chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-034",
+    "title": "Justify-content.",
+    "objective": "Justify-content mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Justify-content asosiy o‘qdagi qolgan bo‘sh joyni taqsimlaydi. center markazlaydi, space-between chetlarni ajratadi, space-around va space-evenly turli oraliq hosil qiladi. Flex-grow bo‘sh joyni egallasa taqsimlanadigan joy qolmasligi mumkin.",
+      "Namuna tahlili: Birinchi va oxirgi yozuv chetlarda, o‘rtadagi ular orasida turadi.",
+      "Muhim tushunchalar: Justify-content — asosiy o‘q tekisligi; Space-between — oraliq taqsimoti; Free space — bo‘sh joy."
+    ],
+    "key_concepts": [
+      {
+        "term": "Justify-content",
+        "meaning": "asosiy o‘q tekisligi"
+      },
+      {
+        "term": "Space-between",
+        "meaning": "oraliq taqsimoti"
+      },
+      {
+        "term": "Free space",
+        "meaning": "bo‘sh joy"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida justify-content mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi va oxirgi yozuv chetlarda, o‘rtadagi ular orasida turadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Justify-content.</title>\n<style>\nsection { display: flex; justify-content: space-between; background: #ddd; padding: 12px; }\n\n</style>\n</head>\n<body>\n<section><span>SAIKO</span><span>Kurslar</span><span>Kirish</span></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: flex; justify-content: space-between; background: #ddd; padding: 12px; }\nJustify-content asosiy o‘qdagi qolgan bo‘sh joyni taqsimlaydi. center markazlaydi, space-between chetlarni ajratadi, space-around va space-evenly turli oraliq hosil qiladi. Flex-grow bo‘sh joyni egallasa taqsimlanadigan joy qolmasligi mumkin.",
+        "result": "Birinchi va oxirgi yozuv chetlarda, o‘rtadagi ular orasida turadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Uni doim gorizontal deb bilish",
+        "solution": "flex-directionni tekshiring."
+      }
+    ],
+    "summary": "Justify-content asosiy o‘qdagi qolgan bo‘sh joyni taqsimlaydi. Birinchi va oxirgi yozuv chetlarda, o‘rtadagi ular orasida turadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-035",
+    "title": "Align-items va align-content.",
+    "objective": "Align-items va align-content mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Align-items har bir flex qatoridagi elementlarni ko‘ndalang o‘qda tekislaydi. Align-content ko‘p qatorli flex konteynerdagi qatorlarni bo‘sh joy bo‘ylab taqsimlaydi. Bitta qatorli flexda align-content ta’sir qilmaydi.",
+      "Namuna tahlili: Birinchi qator elementlari markaziy tekislanadi, qatorlar yuqori va pastga ajraladi.",
+      "Muhim tushunchalar: Cross axis — ko‘ndalang o‘q; Align-items — element tekisligi; Align-content — qatorlar taqsimoti."
+    ],
+    "key_concepts": [
+      {
+        "term": "Cross axis",
+        "meaning": "ko‘ndalang o‘q"
+      },
+      {
+        "term": "Align-items",
+        "meaning": "element tekisligi"
+      },
+      {
+        "term": "Align-content",
+        "meaning": "qatorlar taqsimoti"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida align-items va align-content mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi qator elementlari markaziy tekislanadi, qatorlar yuqori va pastga ajraladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Align-items va align-content.</title>\n<style>\nsection { display: flex; flex-wrap: wrap; width: 220px; height: 180px; align-items: center; align-content: space-between; background: #ddd; }\n span { width: 100px; background: gold; }\n\n</style>\n</head>\n<body>\n<section><span>A</span><span>B<br>B</span><span>C</span></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: flex; flex-wrap: wrap; width: 220px; height: 180px; align-items: center; align-content: space-between; background: #ddd; } span { width: 100px; background: gold; }\nAlign-items har bir flex qatoridagi elementlarni ko‘ndalang o‘qda tekislaydi. Align-content ko‘p qatorli flex konteynerdagi qatorlarni bo‘sh joy bo‘ylab taqsimlaydi. Bitta qatorli flexda align-content ta’sir qilmaydi.",
+        "result": "Birinchi qator elementlari markaziy tekislanadi, qatorlar yuqori va pastga ajraladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bitta qatorda align-content ishlatish",
+        "solution": "align-itemsni tanlang."
+      }
+    ],
+    "summary": "Align-items har bir flex qatoridagi elementlarni ko‘ndalang o‘qda tekislaydi. Birinchi qator elementlari markaziy tekislanadi, qatorlar yuqori va pastga ajraladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-036",
+    "title": "Flex-grow, flex-shrink va flex-basis.",
+    "objective": "Flex-grow, flex-shrink va flex-basis mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Basis asosiy o‘qdagi boshlang‘ich o‘lchamni beradi. Grow musbat bo‘sh joyni nisbatlarda taqsimlaydi; shrink yetishmagan joyni basisga ham bog‘liq holda qisqartiradi. Min-width:auto ba’zan qisqarishga to‘sqinlik qiladi.",
+      "Namuna tahlili: 180px bo‘sh joy 1:2 nisbatda bo‘linadi; kengliklar 120 va 180px bo‘ladi.",
+      "Muhim tushunchalar: Grow — kengayish ulushi; Shrink — qisqarish koeffitsiyenti; Basis — boshlang‘ich o‘lcham."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grow",
+        "meaning": "kengayish ulushi"
+      },
+      {
+        "term": "Shrink",
+        "meaning": "qisqarish koeffitsiyenti"
+      },
+      {
+        "term": "Basis",
+        "meaning": "boshlang‘ich o‘lcham"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida flex-grow, flex-shrink va flex-basis mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: 180px bo‘sh joy 1:2 nisbatda bo‘linadi; kengliklar 120 va 180px bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Flex-grow, flex-shrink va flex-basis.</title>\n<style>\nsection { display: flex; width: 300px; }\n .a { flex: 1 1 60px; background: teal; }\n .b { flex: 2 1 60px; background: gold; }\n\n</style>\n</head>\n<body>\n<section><div class=\"a\">A</div><div class=\"b\">B</div></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: flex; width: 300px; } .a { flex: 1 1 60px; background: teal; } .b { flex: 2 1 60px; background: gold; }\nBasis asosiy o‘qdagi boshlang‘ich o‘lchamni beradi. Grow musbat bo‘sh joyni nisbatlarda taqsimlaydi; shrink yetishmagan joyni basisga ham bog‘liq holda qisqartiradi. Min-width:auto ba’zan qisqarishga to‘sqinlik qiladi.",
+        "result": "180px bo‘sh joy 1:2 nisbatda bo‘linadi; kengliklar 120 va 180px bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Grow 2 doim ikki baravar kenglik deb bilish",
+        "solution": "u faqat bo‘sh joy ulushidir."
+      }
+    ],
+    "summary": "Basis asosiy o‘qdagi boshlang‘ich o‘lchamni beradi. 180px bo‘sh joy 1:2 nisbatda bo‘linadi; kengliklar 120 va 180px bo‘ladi."
+  },
+  {
+    "lesson_id": "WEB-CSS-037",
+    "title": "CSS Grid asoslari.",
+    "objective": "CSS Grid asoslari mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Grid ikki o‘lchamli layout bo‘lib, ustun va qatorlarni birgalikda boshqaradi. display:grid ota elementga beriladi. Bevosita bolalar grid item bo‘ladi, avtomatik joylashuv ularni kataklarga qo‘yadi.",
+      "Namuna tahlili: Ikki teng ustun va ikkinchi qatorda uchinchi karta chiqadi.",
+      "Muhim tushunchalar: Grid — ikki o‘lchamli layout; Track — qator yoki ustun; Cell — katak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grid",
+        "meaning": "ikki o‘lchamli layout"
+      },
+      {
+        "term": "Track",
+        "meaning": "qator yoki ustun"
+      },
+      {
+        "term": "Cell",
+        "meaning": "katak"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css grid asoslari mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Ikki teng ustun va ikkinchi qatorda uchinchi karta chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS Grid asoslari.</title>\n<style>\nsection { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n article { background: #ddd; padding: 15px; }\n\n</style>\n</head>\n<body>\n<section><article>HTML</article><article>CSS</article><article>JS</article></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } article { background: #ddd; padding: 15px; }\nGrid ikki o‘lchamli layout bo‘lib, ustun va qatorlarni birgalikda boshqaradi. display:grid ota elementga beriladi. Bevosita bolalar grid item bo‘ladi, avtomatik joylashuv ularni kataklarga qo‘yadi.",
+        "result": "Ikki teng ustun va ikkinchi qatorda uchinchi karta chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Gridni bolaga berib ota joylashuvini kutish",
+        "solution": "ota elementni grid qiling."
+      }
+    ],
+    "summary": "Grid ikki o‘lchamli layout bo‘lib, ustun va qatorlarni birgalikda boshqaradi. Ikki teng ustun va ikkinchi qatorda uchinchi karta chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-038",
+    "title": "Grid-template-columns va grid-template-rows.",
+    "objective": "Grid-template-columns va grid-template-rows mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Bu xususiyatlar aniq ustun va qator treklarini belgilaydi. fr qolgan joy ulushini ifodalaydi; px qat’iy o‘lcham, auto mazmunga bog‘liq o‘lcham beradi. Ortiqcha elementlar implicit treklar yaratishi mumkin.",
+      "Namuna tahlili: Birinchi ustun 100px, ikkinchisi qolgan joy; qatorlar 60 va 90px.",
+      "Muhim tushunchalar: Template — aniq treklar; fr — bo‘sh joy ulushi; Implicit grid — avtomatik treklar."
+    ],
+    "key_concepts": [
+      {
+        "term": "Template",
+        "meaning": "aniq treklar"
+      },
+      {
+        "term": "fr",
+        "meaning": "bo‘sh joy ulushi"
+      },
+      {
+        "term": "Implicit grid",
+        "meaning": "avtomatik treklar"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida grid-template-columns va grid-template-rows mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi ustun 100px, ikkinchisi qolgan joy; qatorlar 60 va 90px."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Grid-template-columns va grid-template-rows.</title>\n<style>\nsection { display: grid; grid-template-columns: 100px 1fr; grid-template-rows: 60px 90px; gap: 8px; }\n span { background: #ddd; }\n\n</style>\n</head>\n<body>\n<section><span>A</span><span>B</span><span>C</span><span>D</span></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: grid; grid-template-columns: 100px 1fr; grid-template-rows: 60px 90px; gap: 8px; } span { background: #ddd; }\nBu xususiyatlar aniq ustun va qator treklarini belgilaydi. fr qolgan joy ulushini ifodalaydi; px qat’iy o‘lcham, auto mazmunga bog‘liq o‘lcham beradi. Ortiqcha elementlar implicit treklar yaratishi mumkin.",
+        "result": "Birinchi ustun 100px, ikkinchisi qolgan joy; qatorlar 60 va 90px."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "fr ni foiz deb bilish",
+        "solution": "gap va boshqa treklar ajratilgach hisoblanadi."
+      }
+    ],
+    "summary": "Bu xususiyatlar aniq ustun va qator treklarini belgilaydi. Birinchi ustun 100px, ikkinchisi qolgan joy; qatorlar 60 va 90px."
+  },
+  {
+    "lesson_id": "WEB-CSS-039",
+    "title": "Grid gap, grid lines va elementlarni joylashtirish.",
+    "objective": "Grid gap, grid lines va elementlarni joylashtirish mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Gap treklar orasidagi masofani belgilaydi. Grid chiziqlari 1 dan boshlanadi, element grid-column va grid-row orqali boshlanish va tugash chiziqlarini tanlaydi. span nechta trekni egallashini bildiradi.",
+      "Namuna tahlili: Katta element dastlabki ikki ustunni egallaydi.",
+      "Muhim tushunchalar: Gap — treklar oralig‘i; Grid line — trek chegarasi; Span — egallanadigan treklar soni."
+    ],
+    "key_concepts": [
+      {
+        "term": "Gap",
+        "meaning": "treklar oralig‘i"
+      },
+      {
+        "term": "Grid line",
+        "meaning": "trek chegarasi"
+      },
+      {
+        "term": "Span",
+        "meaning": "egallanadigan treklar soni"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida grid gap, grid lines va elementlarni joylashtirish mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Katta element dastlabki ikki ustunni egallaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Grid gap, grid lines va elementlarni joylashtirish.</title>\n<style>\nsection { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }\n span { background: #ddd; }\n .wide { grid-column: 1 / 3; }\n\n</style>\n</head>\n<body>\n<section><span class=\"wide\">Katta</span><span>Yon</span><span>Past</span></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } span { background: #ddd; } .wide { grid-column: 1 / 3; }\nGap treklar orasidagi masofani belgilaydi. Grid chiziqlari 1 dan boshlanadi, element grid-column va grid-row orqali boshlanish va tugash chiziqlarini tanlaydi. span nechta trekni egallashini bildiradi.",
+        "result": "Katta element dastlabki ikki ustunni egallaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "1 / 3 uchta ustun deb o‘ylash",
+        "solution": "ikki trek egallanadi."
+      }
+    ],
+    "summary": "Gap treklar orasidagi masofani belgilaydi. Katta element dastlabki ikki ustunni egallaydi."
+  },
+  {
+    "lesson_id": "WEB-CSS-040",
+    "title": "Grid-template-areas, minmax va repeat.",
+    "objective": "Grid-template-areas, minmax va repeat mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Areas nomlangan to‘rtburchak hududlar bilan layoutni ifodalaydi. minmax trekning minimal va maksimal o‘lchamini, repeat takroriy treklarni belgilaydi. auto-fit bo‘sh treklarni yig‘ib, mavjud kartalarni kengaytirishi mumkin.",
+      "Namuna tahlili: Menyu ikki ustun ustida, yon panel va dars pastda chiqadi. Takroriy teng ustunlar uchun repeat(2, 1fr) yozish mumkin.",
+      "Muhim tushunchalar: Area — nomlangan hudud; Minmax — o‘lcham oralig‘i; Repeat — trek takrori."
+    ],
+    "key_concepts": [
+      {
+        "term": "Area",
+        "meaning": "nomlangan hudud"
+      },
+      {
+        "term": "Minmax",
+        "meaning": "o‘lcham oralig‘i"
+      },
+      {
+        "term": "Repeat",
+        "meaning": "trek takrori"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida grid-template-areas, minmax va repeat mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Menyu ikki ustun ustida, yon panel va dars pastda chiqadi. Takroriy teng ustunlar uchun repeat(2, 1fr) yozish mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Grid-template-areas, minmax va repeat.</title>\n<style>\nsection { display: grid; grid-template-areas: \"head head\" \"side main\"; grid-template-columns: minmax(80px, 1fr) 2fr; gap: 8px; }\n header { grid-area: head; }\n aside { grid-area: side; }\n main { grid-area: main; }\n section > * { background: #ddd; padding: 8px; }\n\n</style>\n</head>\n<body>\n<section><header>Menyu</header><aside>Bo‘limlar</aside><main>Dars</main></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: grid; grid-template-areas: \"head head\" \"side main\"; grid-template-columns: minmax(80px, 1fr) 2fr; gap: 8px; } header { grid-area: head; } aside { grid-area: side; } main { grid-area: main; } section > * { background: #ddd; padding: 8px; }\nAreas nomlangan to‘rtburchak hududlar bilan layoutni ifodalaydi. minmax trekning minimal va maksimal o‘lchamini, repeat takroriy treklarni belgilaydi. auto-fit bo‘sh treklarni yig‘ib, mavjud kartalarni kengaytirishi mumkin.",
+        "result": "Menyu ikki ustun ustida, yon panel va dars pastda chiqadi. Takroriy teng ustunlar uchun repeat(2, 1fr) yozish mumkin."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Areasda L shakl yaratish",
+        "solution": "har bir nom to‘rtburchak bo‘lishi kerak."
+      }
+    ],
+    "summary": "Areas nomlangan to‘rtburchak hududlar bilan layoutni ifodalaydi. Menyu ikki ustun ustida, yon panel va dars pastda chiqadi. Takroriy teng ustunlar uchun repeat(2, 1fr) yozish mumkin."
+  },
+  {
+    "lesson_id": "WEB-CSS-041",
+    "title": "Pseudo-class: hover, focus va active.",
+    "objective": "Pseudo-class: hover, focus va active mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Pseudo-class element holatini tanlaydi. Hover ko‘rsatkich ustida, focus fokus olinganda, active faollashtirish vaqtida ishlaydi. Sensorli qurilmada hover doim mavjud emas; klaviatura uchun fokusni saqlash kerak.",
+      "Namuna tahlili: Sichqoncha ustida sariq, bosishda to‘q sariq, klaviatura fokusida chiziq chiqadi.",
+      "Muhim tushunchalar: Hover — ko‘rsatkich holati; Focus — fokus holati; Active — faollashtirish holati."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hover",
+        "meaning": "ko‘rsatkich holati"
+      },
+      {
+        "term": "Focus",
+        "meaning": "fokus holati"
+      },
+      {
+        "term": "Active",
+        "meaning": "faollashtirish holati"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida pseudo-class: hover, focus va active mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Sichqoncha ustida sariq, bosishda to‘q sariq, klaviatura fokusida chiziq chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pseudo-class: hover, focus va active.</title>\n<style>\nbutton { padding: 12px; }\n button:hover { background: gold; }\n button:focus-visible { outline: 3px solid teal; }\n button:active { background: orange; }\n\n</style>\n</head>\n<body>\n<button>Kursni ochish</button>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: button { padding: 12px; } button:hover { background: gold; } button:focus-visible { outline: 3px solid teal; } button:active { background: orange; }\nPseudo-class element holatini tanlaydi. Hover ko‘rsatkich ustida, focus fokus olinganda, active faollashtirish vaqtida ishlaydi. Sensorli qurilmada hover doim mavjud emas; klaviatura uchun fokusni saqlash kerak.",
+        "result": "Sichqoncha ustida sariq, bosishda to‘q sariq, klaviatura fokusida chiziq chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat hover orqali axborot berish",
+        "solution": "klaviatura va sensorli boshqaruvni ham qo‘llang."
+      }
+    ],
+    "summary": "Pseudo-class element holatini tanlaydi. Sichqoncha ustida sariq, bosishda to‘q sariq, klaviatura fokusida chiziq chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-042",
+    "title": "Nth-child va boshqa strukturaviy pseudo-classlar.",
+    "objective": "Nth-child va boshqa strukturaviy pseudo-classlar mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      ":nth-child(n) elementning ota ichidagi barcha element bolalari orasidagi o‘rnini tekshiradi. odd va even toq va juft o‘rinlarni tanlaydi. :first-child, :last-child va :nth-of-type turli strukturaviy shartlarni ifodalaydi.",
+      "Namuna tahlili: Birinchi band qalin, ikkinchi va to‘rtinchi kulrang fonda.",
+      "Muhim tushunchalar: Nth-child — o‘rin bo‘yicha tanlov; Even — juft; Nth-of-type — teg turi bo‘yicha o‘rin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Nth-child",
+        "meaning": "o‘rin bo‘yicha tanlov"
+      },
+      {
+        "term": "Even",
+        "meaning": "juft"
+      },
+      {
+        "term": "Nth-of-type",
+        "meaning": "teg turi bo‘yicha o‘rin"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida nth-child va boshqa strukturaviy pseudo-classlar mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi band qalin, ikkinchi va to‘rtinchi kulrang fonda."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Nth-child va boshqa strukturaviy pseudo-classlar.</title>\n<style>\nli:nth-child(even) { background: #ddd; }\n li:first-child { font-weight: bold; }\n\n</style>\n</head>\n<body>\n<ul><li>HTML</li><li>CSS</li><li>JS</li><li>Git</li></ul>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: li:nth-child(even) { background: #ddd; } li:first-child { font-weight: bold; }\n:nth-child(n) elementning ota ichidagi barcha element bolalari orasidagi o‘rnini tekshiradi. odd va even toq va juft o‘rinlarni tanlaydi. :first-child, :last-child va :nth-of-type turli strukturaviy shartlarni ifodalaydi.",
+        "result": "Birinchi band qalin, ikkinchi va to‘rtinchi kulrang fonda."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hisob 0 dan boshlanadi deb bilish",
+        "solution": "CSSda birinchi bola 1."
+      }
+    ],
+    "summary": ":nth-child(n) elementning ota ichidagi barcha element bolalari orasidagi o‘rnini tekshiradi. Birinchi band qalin, ikkinchi va to‘rtinchi kulrang fonda."
+  },
+  {
+    "lesson_id": "WEB-CSS-043",
+    "title": "Pseudo-element: before va after.",
+    "objective": "Pseudo-element: before va after mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "::before va ::after element ichida yaratiladigan dekorativ qutilardir. Odatda content qiymati kerak. Ular haqiqiy HTML bolalari emas va muhim mazmunni faqat ular orqali berish accessibility muammosini keltirishi mumkin.",
+      "Namuna tahlili: Sarlavha oldida rangli kvadrat, oxirida chiziq chiqadi.",
+      "Muhim tushunchalar: Pseudo-element — virtual uslub qutisi; Content — yaratilgan mazmun; Before — oldingi quti."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pseudo-element",
+        "meaning": "virtual uslub qutisi"
+      },
+      {
+        "term": "Content",
+        "meaning": "yaratilgan mazmun"
+      },
+      {
+        "term": "Before",
+        "meaning": "oldingi quti"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida pseudo-element: before va after mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Sarlavha oldida rangli kvadrat, oxirida chiziq chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Pseudo-element: before va after.</title>\n<style>\nh2::before { content: \"\"; display: inline-block; width: 10px; height: 10px; background: teal; margin-right: 8px; }\n h2::after { content: \" —\"; }\n\n</style>\n</head>\n<body>\n<h2>Kurslar</h2>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: h2::before { content: \"\"; display: inline-block; width: 10px; height: 10px; background: teal; margin-right: 8px; } h2::after { content: \" —\"; }\n::before va ::after element ichida yaratiladigan dekorativ qutilardir. Odatda content qiymati kerak. Ular haqiqiy HTML bolalari emas va muhim mazmunni faqat ular orqali berish accessibility muammosini keltirishi mumkin.",
+        "result": "Sarlavha oldida rangli kvadrat, oxirida chiziq chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Contentni unutish",
+        "solution": "dekorativ quti uchun content:\"\" yozing."
+      }
+    ],
+    "summary": "::before va ::after element ichida yaratiladigan dekorativ qutilardir. Sarlavha oldida rangli kvadrat, oxirida chiziq chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-044",
+    "title": "Transform: translate va scale.",
+    "objective": "Transform: translate va scale mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Translate elementni vizual siljitadi, scale kattalashtiradi yoki kichraytiradi. Transform odatiy layoutdagi joyni qayta hisoblamaydi. Transform-origin o‘zgarish tayanchini belgilaydi; funksiyalar tartibi natijaga ta’sir qiladi.",
+      "Namuna tahlili: Karta o‘ngga va pastga siljib 10 foiz kattalashadi.",
+      "Muhim tushunchalar: Translate — siljish; Scale — masshtab; Origin — tayanch nuqta."
+    ],
+    "key_concepts": [
+      {
+        "term": "Translate",
+        "meaning": "siljish"
+      },
+      {
+        "term": "Scale",
+        "meaning": "masshtab"
+      },
+      {
+        "term": "Origin",
+        "meaning": "tayanch nuqta"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida transform: translate va scale mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Karta o‘ngga va pastga siljib 10 foiz kattalashadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Transform: translate va scale.</title>\n<style>\ndiv { width: 100px; padding: 12px; background: teal; color: white; transform: translate(20px, 10px) scale(1.1); }\n\n</style>\n</head>\n<body>\n<div>Karta</div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { width: 100px; padding: 12px; background: teal; color: white; transform: translate(20px, 10px) scale(1.1); }\nTranslate elementni vizual siljitadi, scale kattalashtiradi yoki kichraytiradi. Transform odatiy layoutdagi joyni qayta hisoblamaydi. Transform-origin o‘zgarish tayanchini belgilaydi; funksiyalar tartibi natijaga ta’sir qiladi.",
+        "result": "Karta o‘ngga va pastga siljib 10 foiz kattalashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Scale bilan qo‘shnilar suriladi deb kutish",
+        "solution": "transform layout joyini o‘zgartirmaydi."
+      }
+    ],
+    "summary": "Translate elementni vizual siljitadi, scale kattalashtiradi yoki kichraytiradi. Karta o‘ngga va pastga siljib 10 foiz kattalashadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-045",
+    "title": "Transform: rotate va skew.",
+    "objective": "Transform: rotate va skew mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Rotate elementni burchak bo‘yicha aylantiradi, skew o‘qlar bo‘yicha qiyshaytiradi. deg gradus birligi, transform-origin aylanish markazini belgilaydi. Kuchli qiyshayish matnni o‘qishni qiyinlashtiradi.",
+      "Namuna tahlili: Birinchi belgi chapga aylanadi, ikkinchisi gorizontal qiyshayadi.",
+      "Muhim tushunchalar: Rotate — aylantirish; Skew — qiyshaytirish; Deg — gradus."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rotate",
+        "meaning": "aylantirish"
+      },
+      {
+        "term": "Skew",
+        "meaning": "qiyshaytirish"
+      },
+      {
+        "term": "Deg",
+        "meaning": "gradus"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida transform: rotate va skew mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Birinchi belgi chapga aylanadi, ikkinchisi gorizontal qiyshayadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Transform: rotate va skew.</title>\n<style>\ndiv { display: inline-block; margin: 30px; padding: 12px; background: gold; }\n .a { transform: rotate(-10deg); }\n .b { transform: skewX(15deg); }\n\n</style>\n</head>\n<body>\n<div class=\"a\">Yangi</div><div class=\"b\">CSS</div>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: div { display: inline-block; margin: 30px; padding: 12px; background: gold; } .a { transform: rotate(-10deg); } .b { transform: skewX(15deg); }\nRotate elementni burchak bo‘yicha aylantiradi, skew o‘qlar bo‘yicha qiyshaytiradi. deg gradus birligi, transform-origin aylanish markazini belgilaydi. Kuchli qiyshayish matnni o‘qishni qiyinlashtiradi.",
+        "result": "Birinchi belgi chapga aylanadi, ikkinchisi gorizontal qiyshayadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Burchakka birlik bermaslik",
+        "solution": "10deg kabi yozing."
+      }
+    ],
+    "summary": "Rotate elementni burchak bo‘yicha aylantiradi, skew o‘qlar bo‘yicha qiyshaytiradi. Birinchi belgi chapga aylanadi, ikkinchisi gorizontal qiyshayadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-046",
+    "title": "Transition va timing-function.",
+    "objective": "Transition va timing-function mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Transition xususiyat qiymati o‘zgarganda oraliq holatlarni yaratadi. Property, duration, timing-function va delay boshqariladi. ease tezlikni egri chiziq bilan, linear bir tekis taqsimlaydi. Har bir CSS xususiyati silliq interpolatsiya qilinmaydi.",
+      "Namuna tahlili: Holat o‘zgarganda rang va masshtab 0.3 soniyada silliq o‘zgaradi.",
+      "Muhim tushunchalar: Duration — davomiylik; Timing-function — tezlik egri chizig‘i; Delay — kechikish."
+    ],
+    "key_concepts": [
+      {
+        "term": "Duration",
+        "meaning": "davomiylik"
+      },
+      {
+        "term": "Timing-function",
+        "meaning": "tezlik egri chizig‘i"
+      },
+      {
+        "term": "Delay",
+        "meaning": "kechikish"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida transition va timing-function mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Holat o‘zgarganda rang va masshtab 0.3 soniyada silliq o‘zgaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Transition va timing-function.</title>\n<style>\nbutton { background: teal; color: white; padding: 12px; transition: background-color .3s ease, transform .3s ease; }\n button:hover, button:focus-visible { background: navy; transform: scale(1.05); }\n\n</style>\n</head>\n<body>\n<button>Kurs</button>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: button { background: teal; color: white; padding: 12px; transition: background-color .3s ease, transform .3s ease; } button:hover, button:focus-visible { background: navy; transform: scale(1.05); }\nTransition xususiyat qiymati o‘zgarganda oraliq holatlarni yaratadi. Property, duration, timing-function va delay boshqariladi. ease tezlikni egri chiziq bilan, linear bir tekis taqsimlaydi. Har bir CSS xususiyati silliq interpolatsiya qilinmaydi.",
+        "result": "Holat o‘zgarganda rang va masshtab 0.3 soniyada silliq o‘zgaradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Transitionni faqat hoverga yozish",
+        "solution": "asosiy holatga yozib qaytishni ham silliqlang."
+      }
+    ],
+    "summary": "Transition xususiyat qiymati o‘zgarganda oraliq holatlarni yaratadi. Holat o‘zgarganda rang va masshtab 0.3 soniyada silliq o‘zgaradi."
+  },
+  {
+    "lesson_id": "WEB-CSS-047",
+    "title": "Keyframes va CSS Animation.",
+    "objective": "Keyframes va CSS Animation mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "@keyframes animatsiyaning bosqichlarini foiz yoki from/to bilan belgilaydi. animation-name va duration animatsiyani elementga ulaydi. Transform va opacity ko‘pincha layoutni qayta hisoblatmasdan animatsiya qilishga mos.",
+      "Namuna tahlili: Karta yarim soniyadan sal ko‘proq vaqtda paydo bo‘ladi; harakatni kamaytirish sozlamasida darhol chiqadi.",
+      "Muhim tushunchalar: Keyframes — asosiy kadrlar; Animation — vaqtli uslub o‘zgarishi; Fill-mode — chegaradagi holat."
+    ],
+    "key_concepts": [
+      {
+        "term": "Keyframes",
+        "meaning": "asosiy kadrlar"
+      },
+      {
+        "term": "Animation",
+        "meaning": "vaqtli uslub o‘zgarishi"
+      },
+      {
+        "term": "Fill-mode",
+        "meaning": "chegaradagi holat"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida keyframes va css animation mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Karta yarim soniyadan sal ko‘proq vaqtda paydo bo‘ladi; harakatni kamaytirish sozlamasida darhol chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Keyframes va CSS Animation.</title>\n<style>\n@keyframes appear { from { opacity: 0; transform: translateY(12px); }\n to { opacity: 1; transform: translateY(0); }\n }\n article { animation: appear .6s ease both; }\n @media (prefers-reduced-motion: reduce) { article { animation: none; }\n }\n\n</style>\n</head>\n<body>\n<article>Kursga xush kelibsiz</article>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } } article { animation: appear .6s ease both; } @media (prefers-reduced-motion: reduce) { article { animation: none; } }\n@keyframes animatsiyaning bosqichlarini foiz yoki from/to bilan belgilaydi. animation-name va duration animatsiyani elementga ulaydi. Transform va opacity ko‘pincha layoutni qayta hisoblatmasdan animatsiya qilishga mos.",
+        "result": "Karta yarim soniyadan sal ko‘proq vaqtda paydo bo‘ladi; harakatni kamaytirish sozlamasida darhol chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Keyframes nomini xato yozish",
+        "solution": "animation-name bilan moslang."
+      }
+    ],
+    "summary": "@keyframes animatsiyaning bosqichlarini foiz yoki from/to bilan belgilaydi. Karta yarim soniyadan sal ko‘proq vaqtda paydo bo‘ladi; harakatni kamaytirish sozlamasida darhol chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-048",
+    "title": "Animatsiya parametrlari va reduced-motion.",
+    "objective": "Animatsiya parametrlari va reduced-motion mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Iteration-count takror sonini, direction yo‘nalishni, fill-mode animatsiyadan tashqari holatni, play-state ijroni boshqaradi. prefers-reduced-motion foydalanuvchining kamroq harakat istagini bildiradi. Muhim axborot animatsiyaga bog‘liq bo‘lmasligi kerak.",
+      "Namuna tahlili: Tugma ikki yarim soniyalik bosqichda kattalashib qaytadi; reduced-motionda harakat yo‘q.",
+      "Muhim tushunchalar: Iteration — takror; Direction — yo‘nalish; Reduced motion — kam harakat afzalligi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Iteration",
+        "meaning": "takror"
+      },
+      {
+        "term": "Direction",
+        "meaning": "yo‘nalish"
+      },
+      {
+        "term": "Reduced motion",
+        "meaning": "kam harakat afzalligi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida animatsiya parametrlari va reduced-motion mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Tugma ikki yarim soniyalik bosqichda kattalashib qaytadi; reduced-motionda harakat yo‘q."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Animatsiya parametrlari va reduced-motion.</title>\n<style>\n@keyframes pulse { to { transform: scale(1.08); }\n }\n button { animation: pulse .5s ease-in-out 2 alternate; }\n @media (prefers-reduced-motion: reduce) { button { animation: none; }\n }\n\n</style>\n</head>\n<body>\n<button>Yangilik</button>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: @keyframes pulse { to { transform: scale(1.08); } } button { animation: pulse .5s ease-in-out 2 alternate; } @media (prefers-reduced-motion: reduce) { button { animation: none; } }\nIteration-count takror sonini, direction yo‘nalishni, fill-mode animatsiyadan tashqari holatni, play-state ijroni boshqaradi. prefers-reduced-motion foydalanuvchining kamroq harakat istagini bildiradi. Muhim axborot animatsiyaga bog‘liq bo‘lmasligi kerak.",
+        "result": "Tugma ikki yarim soniyalik bosqichda kattalashib qaytadi; reduced-motionda harakat yo‘q."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Cheksiz bezak animatsiyasi ishlatish",
+        "solution": "takrorni cheklang va kamaytirilgan harakatni hurmat qiling."
+      }
+    ],
+    "summary": "Iteration-count takror sonini, direction yo‘nalishni, fill-mode animatsiyadan tashqari holatni, play-state ijroni boshqaradi. Tugma ikki yarim soniyalik bosqichda kattalashib qaytadi; reduced-motionda harakat yo‘q."
+  },
+  {
+    "lesson_id": "WEB-CSS-049",
+    "title": "Responsive Web Design asoslari.",
+    "objective": "Responsive Web Design asoslari mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Responsive dizayn ekran va mazmunga moslashadi. Moslashuvchan o‘lchamlar, flex yoki grid, media queries va viewport meta tegi asosiy vositalardir. Qurilma nomidan ko‘ra mazmun qachon sig‘may qolishini kuzatish foydali.",
+      "Namuna tahlili: Keng ekranda bir necha ustun, tor ekranda bitta ustun chiqadi.",
+      "Muhim tushunchalar: Responsive — moslashuvchan dizayn; Viewport — ko‘rinish maydoni; Breakpoint — layout o‘zgarish chegarasi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Responsive",
+        "meaning": "moslashuvchan dizayn"
+      },
+      {
+        "term": "Viewport",
+        "meaning": "ko‘rinish maydoni"
+      },
+      {
+        "term": "Breakpoint",
+        "meaning": "layout o‘zgarish chegarasi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida responsive web design asoslari mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Keng ekranda bir necha ustun, tor ekranda bitta ustun chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Responsive Web Design asoslari.</title>\n<style>\nsection { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }\n article { padding: 15px; background: #ddd; }\n\n</style>\n</head>\n<body>\n<section><article>HTML</article><article>CSS</article><article>JS</article></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; } article { padding: 15px; background: #ddd; }\nResponsive dizayn ekran va mazmunga moslashadi. Moslashuvchan o‘lchamlar, flex yoki grid, media queries va viewport meta tegi asosiy vositalardir. Qurilma nomidan ko‘ra mazmun qachon sig‘may qolishini kuzatish foydali.",
+        "result": "Keng ekranda bir necha ustun, tor ekranda bitta ustun chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat desktop kengligini belgilash",
+        "solution": "tor ekranlarda ham sinang."
+      }
+    ],
+    "summary": "Responsive dizayn ekran va mazmunga moslashadi. Keng ekranda bir necha ustun, tor ekranda bitta ustun chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-050",
+    "title": "Media Queries bilan ishlash.",
+    "objective": "Media Queries bilan ishlash mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "@media shart bajarilganda ichki CSS qoidalarini qo‘llaydi. min-width minimal, max-width maksimal viewport kengligini tekshiradi. Media qoidalar ham cascadega bo‘ysunadi. Brauzer oynasi o‘zgarganda shart qayta baholanadi.",
+      "Namuna tahlili: 600px dan boshlab ikki ustun, undan tor ekranda bitta ustun.",
+      "Muhim tushunchalar: Media query — shartli uslub; Min-width — minimal kenglik; Breakpoint — o‘tish nuqtasi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Media query",
+        "meaning": "shartli uslub"
+      },
+      {
+        "term": "Min-width",
+        "meaning": "minimal kenglik"
+      },
+      {
+        "term": "Breakpoint",
+        "meaning": "o‘tish nuqtasi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida media queries bilan ishlash mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: 600px dan boshlab ikki ustun, undan tor ekranda bitta ustun."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Media Queries bilan ishlash.</title>\n<style>\nsection { display: grid; gap: 10px; }\n @media (min-width: 600px) { section { grid-template-columns: 1fr 1fr; }\n }\n article { background: #ddd; padding: 12px; }\n\n</style>\n</head>\n<body>\n<section><article>HTML</article><article>CSS</article></section>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: section { display: grid; gap: 10px; } @media (min-width: 600px) { section { grid-template-columns: 1fr 1fr; } } article { background: #ddd; padding: 12px; }\n@media shart bajarilganda ichki CSS qoidalarini qo‘llaydi. min-width minimal, max-width maksimal viewport kengligini tekshiradi. Media qoidalar ham cascadega bo‘ysunadi. Brauzer oynasi o‘zgarganda shart qayta baholanadi.",
+        "result": "600px dan boshlab ikki ustun, undan tor ekranda bitta ustun."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Media qoidasini noto‘g‘ri qavs bilan yozish",
+        "solution": "shartni oddiy qavsga, qoidalarni figurali qavsga oling."
+      }
+    ],
+    "summary": "@media shart bajarilganda ichki CSS qoidalarini qo‘llaydi. 600px dan boshlab ikki ustun, undan tor ekranda bitta ustun."
+  },
+  {
+    "lesson_id": "WEB-CSS-051",
+    "title": "Mobile First yondashuvi.",
+    "objective": "Mobile First yondashuvi mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Mobile First avval tor ekran uchun asosiy uslub yozib, keyin min-width orqali keng ekran imkoniyatlarini qo‘shadi. Mazmun ustuvorligi va sodda navigatsiya kichik ekranda muhim. Bu yondashuv desktopni e’tiborsiz qoldirish degani emas.",
+      "Namuna tahlili: Telefon kengligida vertikal, 700px dan boshlab gorizontal menyu chiqadi.",
+      "Muhim tushunchalar: Mobile first — tor ekrandan boshlash; Progressive enhancement — bosqichli yaxshilash; Breakpoint — o‘tish nuqtasi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mobile first",
+        "meaning": "tor ekrandan boshlash"
+      },
+      {
+        "term": "Progressive enhancement",
+        "meaning": "bosqichli yaxshilash"
+      },
+      {
+        "term": "Breakpoint",
+        "meaning": "o‘tish nuqtasi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida mobile first yondashuvi mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Telefon kengligida vertikal, 700px dan boshlab gorizontal menyu chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Mobile First yondashuvi.</title>\n<style>\nnav { display: flex; flex-direction: column; gap: 12px; }\n @media (min-width: 700px) { nav { flex-direction: row; }\n }\n\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Bosh sahifa</a><a href=\"#\">Kurslar</a><a href=\"#\">Profil</a></nav>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: nav { display: flex; flex-direction: column; gap: 12px; } @media (min-width: 700px) { nav { flex-direction: row; } }\nMobile First avval tor ekran uchun asosiy uslub yozib, keyin min-width orqali keng ekran imkoniyatlarini qo‘shadi. Mazmun ustuvorligi va sodda navigatsiya kichik ekranda muhim. Bu yondashuv desktopni e’tiborsiz qoldirish degani emas.",
+        "result": "Telefon kengligida vertikal, 700px dan boshlab gorizontal menyu chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Asosiy mobil qoidani faqat media ichiga yozish",
+        "solution": "standart uslubni tashqarida bering."
+      }
+    ],
+    "summary": "Mobile First avval tor ekran uchun asosiy uslub yozib, keyin min-width orqali keng ekran imkoniyatlarini qo‘shadi. Telefon kengligida vertikal, 700px dan boshlab gorizontal menyu chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-052",
+    "title": "Moslashuvchan rasmlar va fluid typography.",
+    "objective": "Moslashuvchan rasmlar va fluid typography mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Max-width:100% rasmni konteynerdan oshirmaydi, height:auto nisbatni saqlaydi. srcset va sizes brauzerga mos rasm variantini tanlashga yordam beradi. clamp minimal, moslashuvchan va maksimal shrift qiymatini chegaralaydi.",
+      "Namuna tahlili: Rasm tor ekranda kichrayadi, sarlavha belgilangan chegaralar ichida o‘zgaradi.",
+      "Muhim tushunchalar: Clamp — chegaralangan qiymat; Aspect ratio — tomonlar nisbati; Srcset — rasm variantlari."
+    ],
+    "key_concepts": [
+      {
+        "term": "Clamp",
+        "meaning": "chegaralangan qiymat"
+      },
+      {
+        "term": "Aspect ratio",
+        "meaning": "tomonlar nisbati"
+      },
+      {
+        "term": "Srcset",
+        "meaning": "rasm variantlari"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida moslashuvchan rasmlar va fluid typography mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Rasm tor ekranda kichrayadi, sarlavha belgilangan chegaralar ichida o‘zgaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moslashuvchan rasmlar va fluid typography.</title>\n<style>\nimg { max-width: 100%; height: auto; }\n h1 { font-size: clamp(1.5rem, 1rem + 3vw, 3rem); }\n\n</style>\n</head>\n<body>\n<h1>SAIKO EDU</h1><img alt=\"Ko‘k to‘rtburchak\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='160'%3E%3Crect width='600' height='160' fill='teal'/%3E%3C/svg%3E\">\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: img { max-width: 100%; height: auto; } h1 { font-size: clamp(1.5rem, 1rem + 3vw, 3rem); }\nMax-width:100% rasmni konteynerdan oshirmaydi, height:auto nisbatni saqlaydi. srcset va sizes brauzerga mos rasm variantini tanlashga yordam beradi. clamp minimal, moslashuvchan va maksimal shrift qiymatini chegaralaydi.",
+        "result": "Rasm tor ekranda kichrayadi, sarlavha belgilangan chegaralar ichida o‘zgaradi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat vw bilan shrift berish",
+        "solution": "rem va clamp bilan o‘qiladigan chegaralarni saqlang."
+      }
+    ],
+    "summary": "Max-width:100% rasmni konteynerdan oshirmaydi, height:auto nisbatni saqlaydi. Rasm tor ekranda kichrayadi, sarlavha belgilangan chegaralar ichida o‘zgaradi."
+  },
+  {
+    "lesson_id": "WEB-CSS-053",
+    "title": "CSS Variables va mavzular — Dark Mode.",
+    "objective": "CSS Variables va mavzular — Dark Mode mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Custom property -- bilan boshlanadi va var() orqali ishlatiladi. Ular cascade va inheritancega bo‘ysunadi. :root umumiy tokenlar uchun qulay; prefers-color-scheme tizim rang mavzusini aniqlaydi. Dark Mode uchun matn va fon kontrastini birgalikda o‘zgartiring.",
+      "Namuna tahlili: Tizim och yoki qorong‘i mavzusiga qarab fon va matn almashadi.",
+      "Muhim tushunchalar: Custom property — CSS o‘zgaruvchisi; Var — qiymatni olish; Color scheme — rang mavzusi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Custom property",
+        "meaning": "CSS o‘zgaruvchisi"
+      },
+      {
+        "term": "Var",
+        "meaning": "qiymatni olish"
+      },
+      {
+        "term": "Color scheme",
+        "meaning": "rang mavzusi"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css variables va mavzular — dark mode mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Tizim och yoki qorong‘i mavzusiga qarab fon va matn almashadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS Variables va mavzular — Dark Mode.</title>\n<style>\n:root { --bg: white; --fg: #172033; }\n @media (prefers-color-scheme: dark) { :root { --bg: #172033; --fg: white; }\n }\n body { background: var(--bg); color: var(--fg); }\n\n</style>\n</head>\n<body>\n<h1>SAIKO EDU</h1><p>Tizim mavzusiga mos sahifa</p>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: :root { --bg: white; --fg: #172033; } @media (prefers-color-scheme: dark) { :root { --bg: #172033; --fg: white; } } body { background: var(--bg); color: var(--fg); }\nCustom property -- bilan boshlanadi va var() orqali ishlatiladi. Ular cascade va inheritancega bo‘ysunadi. :root umumiy tokenlar uchun qulay; prefers-color-scheme tizim rang mavzusini aniqlaydi. Dark Mode uchun matn va fon kontrastini birgalikda o‘zgartiring.",
+        "result": "Tizim och yoki qorong‘i mavzusiga qarab fon va matn almashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "O‘zgaruvchi nomini -- siz yozish",
+        "solution": "--bg va var(--bg) shaklidan foydalaning."
+      }
+    ],
+    "summary": "Custom property -- bilan boshlanadi va var() orqali ishlatiladi. Tizim och yoki qorong‘i mavzusiga qarab fon va matn almashadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-054",
+    "title": "CSS arxitekturasi, BEM va kod optimizatsiyasi.",
+    "objective": "CSS arxitekturasi, BEM va kod optimizatsiyasi mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "BEM block, element va modifier orqali class nomlarini izchil tashkil qiladi. Masalan card, card__title, card--featured. Takroriy qiymatlar tokenlarga ajratiladi, keraksiz qoidalar olib tashlanadi. Optimizatsiya o‘qiladigan manba kodini saqlagan holda minifikatsiya va o‘lchashni ham qamraydi.",
+      "Namuna tahlili: Ajratilgan karta ko‘k-yashil chegarali, sarlavha ortiqcha marginsiz chiqadi.",
+      "Muhim tushunchalar: Block — mustaqil komponent; Element — komponent qismi; Modifier — komponent varianti."
+    ],
+    "key_concepts": [
+      {
+        "term": "Block",
+        "meaning": "mustaqil komponent"
+      },
+      {
+        "term": "Element",
+        "meaning": "komponent qismi"
+      },
+      {
+        "term": "Modifier",
+        "meaning": "komponent varianti"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida css arxitekturasi, bem va kod optimizatsiyasi mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: Ajratilgan karta ko‘k-yashil chegarali, sarlavha ortiqcha marginsiz chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS arxitekturasi, BEM va kod optimizatsiyasi.</title>\n<style>\n:root { --space: 16px; }\n .card { padding: var(--space); border: 1px solid #aaa; }\n .card__title { margin: 0; }\n .card--featured { border-color: teal; }\n\n</style>\n</head>\n<body>\n<article class=\"card card--featured\"><h2 class=\"card__title\">HTML</h2></article>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: :root { --space: 16px; } .card { padding: var(--space); border: 1px solid #aaa; } .card__title { margin: 0; } .card--featured { border-color: teal; }\nBEM block, element va modifier orqali class nomlarini izchil tashkil qiladi. Masalan card, card__title, card--featured. Takroriy qiymatlar tokenlarga ajratiladi, keraksiz qoidalar olib tashlanadi. Optimizatsiya o‘qiladigan manba kodini saqlagan holda minifikatsiya va o‘lchashni ham qamraydi.",
+        "result": "Ajratilgan karta ko‘k-yashil chegarali, sarlavha ortiqcha marginsiz chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Modifier bilan asosiy classni almashtirish",
+        "solution": "ikkalasini birga ishlating."
+      }
+    ],
+    "summary": "BEM block, element va modifier orqali class nomlarini izchil tashkil qiladi. Ajratilgan karta ko‘k-yashil chegarali, sarlavha ortiqcha marginsiz chiqadi."
+  },
+  {
+    "lesson_id": "WEB-CSS-055",
+    "title": "Yakuniy responsive web sayt loyihasi.",
+    "objective": "Yakuniy responsive web sayt loyihasi mavzusidagi qoidalarni tushunish, HTML elementlariga qo‘llash va natijani izohlash.",
+    "theory": [
+      "Yakuniy loyiha semantik header, nav, main, section va footer orqali tuziladi. CSS tokenlari rang va masofalarni birlashtiradi; grid kartalarni, flex navigatsiyani joylashtiradi. Mobile First, fokus uslubi, moslashuvchan tipografiya va kontrast birgalikda tekshiriladi. Bu statik frontend prototipi, backend funksiyalari yo‘q.",
+      "Namuna tahlili: To‘liq statik sahifa, tor ekranda bitta, keng ekranda uchta karta ustuni va ishlaydigan ichki havolalar chiqadi.",
+      "Muhim tushunchalar: Semantic HTML — mazmunli teglar; Design token — umumiy dizayn qiymati; Responsive grid — moslashuvchan kataklar."
+    ],
+    "key_concepts": [
+      {
+        "term": "Semantic HTML",
+        "meaning": "mazmunli teglar"
+      },
+      {
+        "term": "Design token",
+        "meaning": "umumiy dizayn qiymati"
+      },
+      {
+        "term": "Responsive grid",
+        "meaning": "moslashuvchan kataklar"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU interfeysida yakuniy responsive web sayt loyihasi mavzusini quyidagi kichik sahifa orqali ko‘rish mumkin: To‘liq statik sahifa, tor ekranda bitta, keng ekranda uchta karta ustuni va ishlaydigan ichki havolalar chiqadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Yakuniy responsive web sayt loyihasi.</title>\n<style>\n:root { --accent: #075985; }\n * { box-sizing: border-box; }\n body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; color: #172033; }\n header, footer { background: var(--accent); color: white; padding: 16px; }\n nav { display: flex; flex-wrap: wrap; gap: 16px; }\n nav a { color: white; }\n main { max-width: 1000px; margin: auto; padding: 20px; }\n h1 { font-size: clamp(1.6rem, 1rem + 3vw, 3rem); }\n .courses { display: grid; gap: 16px; }\n article { border: 1px solid #bbb; border-radius: 12px; padding: 16px; }\n a:focus-visible { outline: 3px solid orange; outline-offset: 3px; }\n @media (min-width: 650px) { .courses { grid-template-columns: repeat(3, 1fr); }\n }\n\n</style>\n</head>\n<body>\n<header><strong>SAIKO EDU</strong><nav aria-label=\"Asosiy\"><a href=\"#courses\">Kurslar</a><a href=\"#about\">Biz haqimizda</a></nav></header><main><h1>Web dasturlashni o‘rganing</h1><section id=\"courses\"><h2>Kurslar</h2><div class=\"courses\"><article><h3>HTML</h3><p>Sahifa tuzilishi</p></article><article><h3>CSS</h3><p>Web dizayn</p></article><article><h3>JavaScript</h3><p>Interaktivlik</p></article></div></section><section id=\"about\"><h2>Biz haqimizda</h2><p>IT ta’lim platformasi.</p></section></main><footer>SAIKO EDU</footer>\n</body>\n</html>",
+        "explanation": "HTML qismi namuna elementlarini yaratadi. CSS qoidalari: :root { --accent: #075985; } * { box-sizing: border-box; } body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; color: #172033; } header, footer { background: var(--accent); color: white; padding: 16px; } nav { display: flex; flex-wrap: wrap; gap: 16px; } nav a { color: white; } main { max-width: 1000px; margin: auto; padding: 20px; } h1 { font-size: clamp(1.6rem, 1rem + 3vw, 3rem); } .courses { display: grid; gap: 16px; } article { border: 1px solid #bbb; border-radius: 12px; padding: 16px; } a:focus-visible { outline: 3px solid orange; outline-offset: 3px; } @media (min-width: 650px) { .courses { grid-template-columns: repeat(3, 1fr); } }\nYakuniy loyiha semantik header, nav, main, section va footer orqali tuziladi. CSS tokenlari rang va masofalarni birlashtiradi; grid kartalarni, flex navigatsiyani joylashtiradi. Mobile First, fokus uslubi, moslashuvchan tipografiya va kontrast birgalikda tekshiriladi. Bu statik frontend prototipi, backend funksiyalari yo‘q.",
+        "result": "To‘liq statik sahifa, tor ekranda bitta, keng ekranda uchta karta ustuni va ishlaydigan ichki havolalar chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Statik prototipni tayyor backend deb hisoblash",
+        "solution": "server funksiyalari alohida ishlab chiqiladi."
+      }
+    ],
+    "summary": "Yakuniy loyiha semantik header, nav, main, section va footer orqali tuziladi. To‘liq statik sahifa, tor ekranda bitta, keng ekranda uchta karta ustuni va ishlaydigan ichki havolalar chiqadi."
+  }
+]

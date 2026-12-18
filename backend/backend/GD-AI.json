@@ -1,0 +1,927 @@
+[
+  {
+    "lesson_id": "GD-AI-001",
+    "title": "Vektorli grafika asoslari",
+    "objective": "Vektorli grafika asoslari mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Vektor kattalashtirilganda kontur qayta hisoblanadi, rastr esa mavjud piksellarga bog‘liq.",
+      "File > New orqali hujjat oching, Rectangle (M) bilan shakl chizing, Selection (V) bilan kattalashtiring.",
+      "Professional qo‘llash: Tasvir turini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul logotipni tashqi reklama uchun kattalashtirish hamda vizitkada tiniq piktogramma kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vektor",
+        "meaning": "matematik egri chiziqlardan tuzilgan tasvir"
+      },
+      {
+        "term": "Rastr",
+        "meaning": "piksellardan tuzilgan tasvir"
+      },
+      {
+        "term": "Path",
+        "meaning": "kontur"
+      }
+    ],
+    "examples": [
+      "Logotipni tashqi reklama uchun kattalashtirish: Vektor kattalashtirilganda kontur qayta hisoblanadi, rastr esa mavjud piksellarga bog‘liq.",
+      "Vizitkada tiniq piktogramma: Vektor kattalashtirilganda kontur qayta hisoblanadi, rastr esa mavjud piksellarga bog‘liq."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Rastr suratni vektor deb hisoblash",
+        "solution": "tasvir turini tekshiring."
+      }
+    ],
+    "summary": "Vektor kattalashtirilganda kontur qayta hisoblanadi, rastr esa mavjud piksellarga bog‘liq."
+  },
+  {
+    "lesson_id": "GD-AI-002",
+    "title": "Interfeys va ish muhiti",
+    "objective": "Interfeys va ish muhiti mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Interfeys tanlangan obyektga qarab sozlamalarni ko‘rsatadi; Window menyusi yashirilgan panellarni ochadi.",
+      "Window > Workspace orqali ish muhitini tanlang, Properties panelini oching, V bilan obyektni tanlang.",
+      "Professional qo‘llash: Window menyusidan panelni oching. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul logotip uchun ixcham ish muhiti hamda bosma maket uchun rang panellari kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Workspace",
+        "meaning": "panel joylashuvi"
+      },
+      {
+        "term": "Toolbar",
+        "meaning": "asboblar paneli"
+      },
+      {
+        "term": "Properties",
+        "meaning": "kontekstli sozlamalar"
+      }
+    ],
+    "examples": [
+      "Logotip uchun ixcham ish muhiti: Interfeys tanlangan obyektga qarab sozlamalarni ko‘rsatadi; Window menyusi yashirilgan panellarni ochadi.",
+      "Bosma maket uchun rang panellari: Interfeys tanlangan obyektga qarab sozlamalarni ko‘rsatadi; Window menyusi yashirilgan panellarni ochadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Panel yo‘qolganda dasturni qayta o‘rnatish",
+        "solution": "Window menyusidan panelni oching."
+      }
+    ],
+    "summary": "Interfeys tanlangan obyektga qarab sozlamalarni ko‘rsatadi; Window menyusi yashirilgan panellarni ochadi."
+  },
+  {
+    "lesson_id": "GD-AI-003",
+    "title": "Hujjat va artboard yaratish",
+    "objective": "Hujjat va artboard yaratish mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Artboard chegarasi eksport hajmini belgilaydi, bleed esa bosmada oq chet qolishining oldini oladi.",
+      "Ctrl+N bilan hujjat oching, o‘lchov va rang rejimini belgilang, Shift+O bilan artboardni sozlang.",
+      "Professional qo‘llash: Bosmaxona talabini oldindan kiriting. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul a4 flayer hamda 1080 piksel kvadrat post kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Artboard",
+        "meaning": "eksport qilinadigan ish maydoni"
+      },
+      {
+        "term": "Bleed",
+        "meaning": "kesimdan tashqari zaxira"
+      },
+      {
+        "term": "Units",
+        "meaning": "o‘lchov birligi"
+      }
+    ],
+    "examples": [
+      "A4 flayer: Artboard chegarasi eksport hajmini belgilaydi, bleed esa bosmada oq chet qolishining oldini oladi.",
+      "1080 piksel kvadrat post: Artboard chegarasi eksport hajmini belgilaydi, bleed esa bosmada oq chet qolishining oldini oladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Bosma maketda bleed unutish",
+        "solution": "bosmaxona talabini oldindan kiriting."
+      }
+    ],
+    "summary": "Artboard chegarasi eksport hajmini belgilaydi, bleed esa bosmada oq chet qolishining oldini oladi."
+  },
+  {
+    "lesson_id": "GD-AI-004",
+    "title": "Tanlash va transformatsiya",
+    "objective": "Tanlash va transformatsiya mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Butun shaklni ko‘chirish va uning alohida nuqtasini tahrirlash turli amallardir.",
+      "V bilan shaklni tanlang, A bilan nuqtani belgilang, Window > Transform orqali aniq o‘lcham kiriting.",
+      "Professional qo‘llash: Tanlovni tekshirib keyin o‘zgartiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul ikonkalarni bir xil o‘lchash hamda belgining burchagini tahrirlash kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Selection",
+        "meaning": "butun obyektni tanlash"
+      },
+      {
+        "term": "Direct Selection",
+        "meaning": "tayanch nuqtani tanlash"
+      },
+      {
+        "term": "Transform",
+        "meaning": "geometrik o‘zgartirish"
+      }
+    ],
+    "examples": [
+      "Ikonkalarni bir xil o‘lchash: Butun shaklni ko‘chirish va uning alohida nuqtasini tahrirlash turli amallardir.",
+      "Belgining burchagini tahrirlash: Butun shaklni ko‘chirish va uning alohida nuqtasini tahrirlash turli amallardir."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri nuqtani siljitish",
+        "solution": "tanlovni tekshirib keyin o‘zgartiring."
+      }
+    ],
+    "summary": "Butun shaklni ko‘chirish va uning alohida nuqtasini tahrirlash turli amallardir."
+  },
+  {
+    "lesson_id": "GD-AI-005",
+    "title": "Geometrik shakllar",
+    "objective": "Geometrik shakllar mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Oddiy geometrik shakllar murakkab belgilar uchun asos bo‘ladi; parametrlar aniqlikni saqlaydi.",
+      "M bilan to‘rtburchak, L bilan ellips chizing, Properties orqali o‘lcham va burchaklarni sozlang.",
+      "Professional qo‘llash: Shift yordamida nisbatni saqlang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul ilova belgisi hamda geometrik naqsh kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rectangle",
+        "meaning": "to‘rtburchak"
+      },
+      {
+        "term": "Ellipse",
+        "meaning": "ellips"
+      },
+      {
+        "term": "Live Shape",
+        "meaning": "tahrirlanadigan parametrli shakl"
+      }
+    ],
+    "examples": [
+      "Ilova belgisi: Oddiy geometrik shakllar murakkab belgilar uchun asos bo‘ladi; parametrlar aniqlikni saqlaydi.",
+      "Geometrik naqsh: Oddiy geometrik shakllar murakkab belgilar uchun asos bo‘ladi; parametrlar aniqlikni saqlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ko‘z bilan teng aylana chizish",
+        "solution": "Shift yordamida nisbatni saqlang."
+      }
+    ],
+    "summary": "Oddiy geometrik shakllar murakkab belgilar uchun asos bo‘ladi; parametrlar aniqlikni saqlaydi."
+  },
+  {
+    "lesson_id": "GD-AI-006",
+    "title": "Fill va Stroke",
+    "objective": "Fill va Stroke mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Kontur qalinligi va ichki rang shaklning vizual og‘irligini belgilaydi.",
+      "Shaklni tanlang, X bilan faol Fill yoki Stroke maydonini almashtiring, Window > Stroke orqali qalinlikni sozlang.",
+      "Professional qo‘llash: Faol rang maydonini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul chiziqli ikonka hamda rangli diagramma belgisi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fill",
+        "meaning": "ichki rang"
+      },
+      {
+        "term": "Stroke",
+        "meaning": "kontur rangi"
+      },
+      {
+        "term": "Stroke Weight",
+        "meaning": "kontur qalinligi"
+      }
+    ],
+    "examples": [
+      "Chiziqli ikonka: Kontur qalinligi va ichki rang shaklning vizual og‘irligini belgilaydi.",
+      "Rangli diagramma belgisi: Kontur qalinligi va ichki rang shaklning vizual og‘irligini belgilaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Kontur va ichki rangni adashtirish",
+        "solution": "faol rang maydonini tekshiring."
+      }
+    ],
+    "summary": "Kontur qalinligi va ichki rang shaklning vizual og‘irligini belgilaydi."
+  },
+  {
+    "lesson_id": "GD-AI-007",
+    "title": "Pen Tool va Bezier egri chiziqlari",
+    "objective": "Pen Tool va Bezier egri chiziqlari mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Kam sonli to‘g‘ri joylashtirilgan nuqtalar silliq kontur yaratadi; dastaklar urinma yo‘nalishini belgilaydi.",
+      "P ni bosing, burchak uchun cherting, egri uchun sudrang, boshlang‘ich nuqtani bosib konturni yoping.",
+      "Professional qo‘llash: Egri ekstremumlarida zarur nuqtalarni ishlating. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul barg silueti hamda maxsus harf belgisi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Anchor",
+        "meaning": "tayanch nuqta"
+      },
+      {
+        "term": "Handle",
+        "meaning": "egri yo‘nalish dastagi"
+      },
+      {
+        "term": "Bezier",
+        "meaning": "boshqariladigan egri chiziq"
+      }
+    ],
+    "examples": [
+      "Barg silueti: Kam sonli to‘g‘ri joylashtirilgan nuqtalar silliq kontur yaratadi; dastaklar urinma yo‘nalishini belgilaydi.",
+      "Maxsus harf belgisi: Kam sonli to‘g‘ri joylashtirilgan nuqtalar silliq kontur yaratadi; dastaklar urinma yo‘nalishini belgilaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ortiqcha nuqtalar qo‘yish",
+        "solution": "egri ekstremumlarida zarur nuqtalarni ishlating."
+      }
+    ],
+    "summary": "Kam sonli to‘g‘ri joylashtirilgan nuqtalar silliq kontur yaratadi; dastaklar urinma yo‘nalishini belgilaydi."
+  },
+  {
+    "lesson_id": "GD-AI-008",
+    "title": "Curvature va Pencil asboblari",
+    "objective": "Curvature va Pencil asboblari mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Erkin chizish organik shakllarga mos, Curvature esa nuqtalar orasidagi egri chiziqni boshqarishni yengillashtiradi.",
+      "Shift+~ yoki toolbar orqali Curvature ni tanlang, nuqtalar qo‘ying; N bilan erkin chizing, Smooth orqali ortiqcha notekislikni kamaytiring.",
+      "Professional qo‘llash: Natijani asl kontur bilan solishtiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul bulut shakli hamda qo‘lda chizilgan bezak kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Curvature",
+        "meaning": "silliq kontur chizish asbobi"
+      },
+      {
+        "term": "Pencil",
+        "meaning": "erkin kontur asbobi"
+      },
+      {
+        "term": "Smooth",
+        "meaning": "konturni silliqlash"
+      }
+    ],
+    "examples": [
+      "Bulut shakli: Erkin chizish organik shakllarga mos, Curvature esa nuqtalar orasidagi egri chiziqni boshqarishni yengillashtiradi.",
+      "Qo‘lda chizilgan bezak: Erkin chizish organik shakllarga mos, Curvature esa nuqtalar orasidagi egri chiziqni boshqarishni yengillashtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Silliqlashda xarakter yo‘qolishi",
+        "solution": "natijani asl kontur bilan solishtiring."
+      }
+    ],
+    "summary": "Erkin chizish organik shakllarga mos, Curvature esa nuqtalar orasidagi egri chiziqni boshqarishni yengillashtiradi."
+  },
+  {
+    "lesson_id": "GD-AI-009",
+    "title": "Pathfinder amallari",
+    "objective": "Pathfinder amallari mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Mantiqiy shakl amallari murakkab siluetni oddiy konturlardan quradi.",
+      "Ikki shaklni ustma-ust qo‘ying, ikkalasini tanlang, Window > Pathfinder orqali kerakli amalni bosing.",
+      "Professional qo‘llash: Amal oldidan nusxa saqlang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul yarim oy belgisi hamda teshikli geometrik logotip kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Unite",
+        "meaning": "shakllarni birlashtirish"
+      },
+      {
+        "term": "Minus Front",
+        "meaning": "old shaklni ayirish"
+      },
+      {
+        "term": "Intersect",
+        "meaning": "kesishmani saqlash"
+      }
+    ],
+    "examples": [
+      "Yarim oy belgisi: Mantiqiy shakl amallari murakkab siluetni oddiy konturlardan quradi.",
+      "Teshikli geometrik logotip: Mantiqiy shakl amallari murakkab siluetni oddiy konturlardan quradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Asl shakllarni yo‘qotish",
+        "solution": "amal oldidan nusxa saqlang."
+      }
+    ],
+    "summary": "Mantiqiy shakl amallari murakkab siluetni oddiy konturlardan quradi."
+  },
+  {
+    "lesson_id": "GD-AI-010",
+    "title": "Shape Builder",
+    "objective": "Shape Builder mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Asbob tanlangan konturlar hosil qilgan hududlarni bevosita boshqaradi.",
+      "Shakllarni tanlang, Shift+M ni bosing, birlashtiriladigan hududlar bo‘ylab sudrang, Alt bilan keraksiz hududni ayiring.",
+      "Professional qo‘llash: Avval barcha kerakli konturlarni belgilang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul monogramma hamda murakkab piktogramma kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shape Builder",
+        "meaning": "kesishgan hududlarni birlashtirish"
+      },
+      {
+        "term": "Region",
+        "meaning": "chegaralangan hudud"
+      },
+      {
+        "term": "Overlap",
+        "meaning": "ustma-ust tushish"
+      }
+    ],
+    "examples": [
+      "Monogramma: Asbob tanlangan konturlar hosil qilgan hududlarni bevosita boshqaradi.",
+      "Murakkab piktogramma: Asbob tanlangan konturlar hosil qilgan hududlarni bevosita boshqaradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Shakllarni tanlamasdan ishlash",
+        "solution": "avval barcha kerakli konturlarni belgilang."
+      }
+    ],
+    "summary": "Asbob tanlangan konturlar hosil qilgan hududlarni bevosita boshqaradi."
+  },
+  {
+    "lesson_id": "GD-AI-011",
+    "title": "Qatlamlar va guruhlar",
+    "objective": "Qatlamlar va guruhlar mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Qatlamlar obyektlarning ustma-ust tartibini va tahrirlanishini boshqaradi; guruh bog‘liq qismlarni birga ko‘chiradi.",
+      "Window > Layers ni oching, qatlamlarni nomlang, Ctrl+G bilan guruhlang, Ctrl+Shift+G bilan ajrating.",
+      "Professional qo‘llash: Vazifaga qarab ajrating. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul ko‘p elementli poster hamda logotip variantlari kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Layer",
+        "meaning": "qatlam"
+      },
+      {
+        "term": "Group",
+        "meaning": "obyektlar guruhi"
+      },
+      {
+        "term": "Lock",
+        "meaning": "tahrirni bloklash"
+      }
+    ],
+    "examples": [
+      "Ko‘p elementli poster: Qatlamlar obyektlarning ustma-ust tartibini va tahrirlanishini boshqaradi; guruh bog‘liq qismlarni birga ko‘chiradi.",
+      "Logotip variantlari: Qatlamlar obyektlarning ustma-ust tartibini va tahrirlanishini boshqaradi; guruh bog‘liq qismlarni birga ko‘chiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha obyektlarni bitta nomsiz qatlamda saqlash",
+        "solution": "vazifaga qarab ajrating."
+      }
+    ],
+    "summary": "Qatlamlar obyektlarning ustma-ust tartibini va tahrirlanishini boshqaradi; guruh bog‘liq qismlarni birga ko‘chiradi."
+  },
+  {
+    "lesson_id": "GD-AI-012",
+    "title": "Tekislash va taqsimlash",
+    "objective": "Tekislash va taqsimlash mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Aniq tekislash vizual tartib yaratadi; taqsimlash obyektlar orasidagi masofani bir xil qiladi.",
+      "Obyektlarni tanlang, Window > Align ni oching, Align To rejimini belgilang va kerakli tekislashni bajaring.",
+      "Professional qo‘llash: Align To parametrini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul ikonkalar qatori hamda narx kartalari kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Align",
+        "meaning": "tekislash"
+      },
+      {
+        "term": "Distribute",
+        "meaning": "oraliqlarni taqsimlash"
+      },
+      {
+        "term": "Key Object",
+        "meaning": "tayanch obyekt"
+      }
+    ],
+    "examples": [
+      "Ikonkalar qatori: Aniq tekislash vizual tartib yaratadi; taqsimlash obyektlar orasidagi masofani bir xil qiladi.",
+      "Narx kartalari: Aniq tekislash vizual tartib yaratadi; taqsimlash obyektlar orasidagi masofani bir xil qiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri tayanchga tekislash",
+        "solution": "Align To parametrini tekshiring."
+      }
+    ],
+    "summary": "Aniq tekislash vizual tartib yaratadi; taqsimlash obyektlar orasidagi masofani bir xil qiladi."
+  },
+  {
+    "lesson_id": "GD-AI-013",
+    "title": "Rang namunalari va global ranglar",
+    "objective": "Rang namunalari va global ranglar mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Global rang o‘zgartirilsa unga bog‘langan obyektlar ham yangilanadi; spot rang maxsus bosma jarayoniga xizmat qiladi.",
+      "Window > Swatches ni oching, New Swatch orqali rang yarating, Global ni belgilang va obyektlarga qo‘llang.",
+      "Professional qo‘llash: Global namunalardan foydalaning. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul brend palitrasi hamda qadoqdagi maxsus siyoh kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Swatch",
+        "meaning": "saqlangan rang"
+      },
+      {
+        "term": "Global Color",
+        "meaning": "bog‘langan rang"
+      },
+      {
+        "term": "Spot Color",
+        "meaning": "alohida bosma siyoh"
+      }
+    ],
+    "examples": [
+      "Brend palitrasi: Global rang o‘zgartirilsa unga bog‘langan obyektlar ham yangilanadi; spot rang maxsus bosma jarayoniga xizmat qiladi.",
+      "Qadoqdagi maxsus siyoh: Global rang o‘zgartirilsa unga bog‘langan obyektlar ham yangilanadi; spot rang maxsus bosma jarayoniga xizmat qiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har obyektga rangni qo‘lda kiritish",
+        "solution": "global namunalardan foydalaning."
+      }
+    ],
+    "summary": "Global rang o‘zgartirilsa unga bog‘langan obyektlar ham yangilanadi; spot rang maxsus bosma jarayoniga xizmat qiladi."
+  },
+  {
+    "lesson_id": "GD-AI-014",
+    "title": "Gradient va rang o‘tishlari",
+    "objective": "Gradient va rang o‘tishlari mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Gradient shaklga chuqurlik beradi, ammo keraksiz o‘tishlar belgining o‘qilishini susaytirishi mumkin.",
+      "Window > Gradient ni oching, Linear yoki Radial turini tanlang, G bilan yo‘nalishni sozlang.",
+      "Professional qo‘llash: O‘tishni cheklangan palitrada saqlang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul metall effektli belgi hamda yumshoq fon kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Gradient",
+        "meaning": "ranglarning uzluksiz o‘tishi"
+      },
+      {
+        "term": "Color Stop",
+        "meaning": "rang tayanch nuqtasi"
+      },
+      {
+        "term": "Opacity",
+        "meaning": "shaffoflik darajasi"
+      }
+    ],
+    "examples": [
+      "Metall effektli belgi: Gradient shaklga chuqurlik beradi, ammo keraksiz o‘tishlar belgining o‘qilishini susaytirishi mumkin.",
+      "Yumshoq fon: Gradient shaklga chuqurlik beradi, ammo keraksiz o‘tishlar belgining o‘qilishini susaytirishi mumkin."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Haddan tashqari ko‘p rang qo‘shish",
+        "solution": "o‘tishni cheklangan palitrada saqlang."
+      }
+    ],
+    "summary": "Gradient shaklga chuqurlik beradi, ammo keraksiz o‘tishlar belgining o‘qilishini susaytirishi mumkin."
+  },
+  {
+    "lesson_id": "GD-AI-015",
+    "title": "Matn va tipografika",
+    "objective": "Matn va tipografika mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Matn turi maket vazifasiga mos bo‘lishi kerak; sarlavha va asosiy matn turli o‘qish masofalariga ega.",
+      "T bilan chertib sarlavha yozing yoki maydon sudrang, Window > Type > Character orqali shrift va oraliqni sozlang.",
+      "Professional qo‘llash: Mos shrift yoki vazn tanlang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul flayer sarlavhasi hamda qadoq tavsifi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Point Type",
+        "meaning": "nuqtadan boshlanuvchi matn"
+      },
+      {
+        "term": "Area Type",
+        "meaning": "maydon ichidagi matn"
+      },
+      {
+        "term": "Tracking",
+        "meaning": "umumiy harf oralig‘i"
+      }
+    ],
+    "examples": [
+      "Flayer sarlavhasi: Matn turi maket vazifasiga mos bo‘lishi kerak; sarlavha va asosiy matn turli o‘qish masofalariga ega.",
+      "Qadoq tavsifi: Matn turi maket vazifasiga mos bo‘lishi kerak; sarlavha va asosiy matn turli o‘qish masofalariga ega."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Matnni gorizontal cho‘zish",
+        "solution": "mos shrift yoki vazn tanlang."
+      }
+    ],
+    "summary": "Matn turi maket vazifasiga mos bo‘lishi kerak; sarlavha va asosiy matn turli o‘qish masofalariga ega."
+  },
+  {
+    "lesson_id": "GD-AI-016",
+    "title": "Matnni konturga aylantirish",
+    "objective": "Matnni konturga aylantirish mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Konturga aylantirilgan matn shrift fayliga bog‘liq bo‘lmaydi, lekin oddiy matn sifatida tahrirlanmaydi.",
+      "Matn nusxasini saqlang, tanlang, Type > Create Outlines yoki Ctrl+Shift+O ni bosing, A bilan nuqtalarni tahrirlang.",
+      "Professional qo‘llash: Tahrirlanadigan aslini saqlang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul maxsus logotip yozuvi hamda bosmaxonaga yuboriladigan nusxa kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Outline",
+        "meaning": "harfning vektor konturi"
+      },
+      {
+        "term": "Editable Text",
+        "meaning": "tahrirlanadigan matn"
+      },
+      {
+        "term": "Glyph",
+        "meaning": "harfning grafik shakli"
+      }
+    ],
+    "examples": [
+      "Maxsus logotip yozuvi: Konturga aylantirilgan matn shrift fayliga bog‘liq bo‘lmaydi, lekin oddiy matn sifatida tahrirlanmaydi.",
+      "Bosmaxonaga yuboriladigan nusxa: Konturga aylantirilgan matn shrift fayliga bog‘liq bo‘lmaydi, lekin oddiy matn sifatida tahrirlanmaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Yagona matn nusxasini konturga aylantirish",
+        "solution": "tahrirlanadigan aslini saqlang."
+      }
+    ],
+    "summary": "Konturga aylantirilgan matn shrift fayliga bog‘liq bo‘lmaydi, lekin oddiy matn sifatida tahrirlanmaydi."
+  },
+  {
+    "lesson_id": "GD-AI-017",
+    "title": "Clipping Mask",
+    "objective": "Clipping Mask mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Niqob tashqaridagi qismlarni o‘chirmasdan yashiradi, shu sababli kompozitsiya qayta sozlanadi.",
+      "Kontur shaklini kontent ustiga qo‘ying, ikkalasini tanlang, Ctrl+7 ni bosing, Object > Clipping Mask > Release orqali ajrating.",
+      "Professional qo‘llash: Chegaralovchi konturni ustiga olib chiqing. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul doira ichidagi portret hamda qadoq maketidagi naqsh kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Clipping Mask",
+        "meaning": "ko‘rinadigan hududni chegaralash"
+      },
+      {
+        "term": "Mask Path",
+        "meaning": "niqob konturi"
+      },
+      {
+        "term": "Content",
+        "meaning": "niqob ichidagi obyekt"
+      }
+    ],
+    "examples": [
+      "Doira ichidagi portret: Niqob tashqaridagi qismlarni o‘chirmasdan yashiradi, shu sababli kompozitsiya qayta sozlanadi.",
+      "Qadoq maketidagi naqsh: Niqob tashqaridagi qismlarni o‘chirmasdan yashiradi, shu sababli kompozitsiya qayta sozlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Niqobni pastga joylash",
+        "solution": "chegaralovchi konturni ustiga olib chiqing."
+      }
+    ],
+    "summary": "Niqob tashqaridagi qismlarni o‘chirmasdan yashiradi, shu sababli kompozitsiya qayta sozlanadi."
+  },
+  {
+    "lesson_id": "GD-AI-018",
+    "title": "Appearance va effektlar",
+    "objective": "Appearance va effektlar mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Bitta obyekt bir nechta kontur va effektga ega bo‘lishi mumkin; jonli effekt asl geometriyani saqlaydi.",
+      "Window > Appearance ni oching, yangi Stroke qo‘shing, Effect menyusidan effekt tanlang va panel orqali tahrirlang.",
+      "Professional qo‘llash: Tahrirlanadigan nusxani saqlang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul ikki konturli yozuv hamda soyali reklama belgisi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Appearance",
+        "meaning": "obyekt ko‘rinishi atributlari"
+      },
+      {
+        "term": "Effect",
+        "meaning": "qayta sozlanadigan effekt"
+      },
+      {
+        "term": "Expand Appearance",
+        "meaning": "ko‘rinishni obyektlarga aylantirish"
+      }
+    ],
+    "examples": [
+      "Ikki konturli yozuv: Bitta obyekt bir nechta kontur va effektga ega bo‘lishi mumkin; jonli effekt asl geometriyani saqlaydi.",
+      "Soyali reklama belgisi: Bitta obyekt bir nechta kontur va effektga ega bo‘lishi mumkin; jonli effekt asl geometriyani saqlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Effektni erta kengaytirish",
+        "solution": "tahrirlanadigan nusxani saqlang."
+      }
+    ],
+    "summary": "Bitta obyekt bir nechta kontur va effektga ega bo‘lishi mumkin; jonli effekt asl geometriyani saqlaydi."
+  },
+  {
+    "lesson_id": "GD-AI-019",
+    "title": "Brushes va dekorativ chiziqlar",
+    "objective": "Brushes va dekorativ chiziqlar mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Cho‘tka turi chiziqning yo‘nalishi, takrorlanishi va qalinligiga ta’sir qiladi.",
+      "Window > Brushes ni oching, B bilan chiziq chizing, cho‘tka tanlang va uning parametrlarini sozlang.",
+      "Professional qo‘llash: Pattern Brush burchak elementlarini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul dekorativ ramka hamda kalligrafik bezak kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Art Brush",
+        "meaning": "kontur bo‘ylab cho‘ziladigan cho‘tka"
+      },
+      {
+        "term": "Pattern Brush",
+        "meaning": "takrorlanuvchi cho‘tka"
+      },
+      {
+        "term": "Calligraphic Brush",
+        "meaning": "kalligrafik cho‘tka"
+      }
+    ],
+    "examples": [
+      "Dekorativ ramka: Cho‘tka turi chiziqning yo‘nalishi, takrorlanishi va qalinligiga ta’sir qiladi.",
+      "Kalligrafik bezak: Cho‘tka turi chiziqning yo‘nalishi, takrorlanishi va qalinligiga ta’sir qiladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Burchaklarda naqsh buzilishi",
+        "solution": "Pattern Brush burchak elementlarini tekshiring."
+      }
+    ],
+    "summary": "Cho‘tka turi chiziqning yo‘nalishi, takrorlanishi va qalinligiga ta’sir qiladi."
+  },
+  {
+    "lesson_id": "GD-AI-020",
+    "title": "Pattern va takrorlanuvchi naqshlar",
+    "objective": "Pattern va takrorlanuvchi naqshlar mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Naqshning katak chegaralari bir-biriga mos kelishi uzluksiz takrorlanishni ta’minlaydi.",
+      "Elementlarni tanlang, Object > Pattern > Make ni oching, Tile Type va oraliqni sozlang, Done ni bosing.",
+      "Professional qo‘llash: Takrorlanish ko‘rinishini tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul mato printi hamda sovg‘a qog‘ozi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tile",
+        "meaning": "takrorlanuvchi katak"
+      },
+      {
+        "term": "Pattern",
+        "meaning": "uzluksiz naqsh"
+      },
+      {
+        "term": "Seam",
+        "meaning": "katak tutashuvi"
+      }
+    ],
+    "examples": [
+      "Mato printi: Naqshning katak chegaralari bir-biriga mos kelishi uzluksiz takrorlanishni ta’minlaydi.",
+      "Sovg‘a qog‘ozi: Naqshning katak chegaralari bir-biriga mos kelishi uzluksiz takrorlanishni ta’minlaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Katak chetida uzilish",
+        "solution": "takrorlanish ko‘rinishini tekshiring."
+      }
+    ],
+    "summary": "Naqshning katak chegaralari bir-biriga mos kelishi uzluksiz takrorlanishni ta’minlaydi."
+  },
+  {
+    "lesson_id": "GD-AI-021",
+    "title": "Image Trace va vektorlashtirish",
+    "objective": "Image Trace va vektorlashtirish mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Avtomatik vektorlashtirish tasvirni taxminiy konturlarga ajratadi; murakkab fotosuratda ortiqcha nuqtalar hosil bo‘ladi.",
+      "File > Place orqali rasm joylang, Window > Image Trace ni oching, preset va parametrlarni sozlang, Expand ni bosing.",
+      "Professional qo‘llash: Konturlarni qo‘lda tozalang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul skanerlangan eskiz hamda bir rangli eski belgi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Image Trace",
+        "meaning": "rastrni konturlarga aylantirish"
+      },
+      {
+        "term": "Threshold",
+        "meaning": "ajratish chegarasi"
+      },
+      {
+        "term": "Expand",
+        "meaning": "natijani tahrirlanadigan shakllarga aylantirish"
+      }
+    ],
+    "examples": [
+      "Skanerlangan eskiz: Avtomatik vektorlashtirish tasvirni taxminiy konturlarga ajratadi; murakkab fotosuratda ortiqcha nuqtalar hosil bo‘ladi.",
+      "Bir rangli eski belgi: Avtomatik vektorlashtirish tasvirni taxminiy konturlarga ajratadi; murakkab fotosuratda ortiqcha nuqtalar hosil bo‘ladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Past sifatli rasmni mukammal vektor kutish",
+        "solution": "konturlarni qo‘lda tozalang."
+      }
+    ],
+    "summary": "Avtomatik vektorlashtirish tasvirni taxminiy konturlarga ajratadi; murakkab fotosuratda ortiqcha nuqtalar hosil bo‘ladi."
+  },
+  {
+    "lesson_id": "GD-AI-022",
+    "title": "Professional ikonka tizimi",
+    "objective": "Professional ikonka tizimi mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Bir tizimdagi ikonkalarda vizual og‘irlik va burchak uslubi mos bo‘lishi kerak.",
+      "Artboard yarating, View > Show Grid orqali to‘rni yoqing, M va L bilan asosiy shakllarni chizing, Align orqali tekshiring.",
+      "Professional qo‘llash: Optik muvozanatni ham tekshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul mobil navigatsiya hamda xizmatlar katalogi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grid",
+        "meaning": "o‘lchov to‘ri"
+      },
+      {
+        "term": "Optical Alignment",
+        "meaning": "ko‘rinishga asoslangan tekislash"
+      },
+      {
+        "term": "Stroke Consistency",
+        "meaning": "kontur qalinligi izchilligi"
+      }
+    ],
+    "examples": [
+      "Mobil navigatsiya: Bir tizimdagi ikonkalarda vizual og‘irlik va burchak uslubi mos bo‘lishi kerak.",
+      "Xizmatlar katalogi: Bir tizimdagi ikonkalarda vizual og‘irlik va burchak uslubi mos bo‘lishi kerak."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat matematik markazga tayanish",
+        "solution": "optik muvozanatni ham tekshiring."
+      }
+    ],
+    "summary": "Bir tizimdagi ikonkalarda vizual og‘irlik va burchak uslubi mos bo‘lishi kerak."
+  },
+  {
+    "lesson_id": "GD-AI-023",
+    "title": "Logotip yaratish jarayoni",
+    "objective": "Logotip yaratish jarayoni mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Logotip kichik o‘lchamda ham tanilishi va bir rangda ishlashi kerak; shakl brend vazifasiga mos tanlanadi.",
+      "Eskizni joylang, P va Shape Builder bilan kontur quring, Align orqali tekislang, alohida artboardlarda rangli va monoxrom variant yarating.",
+      "Professional qo‘llash: Kichik o‘lchamda sinang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul kafe belgisi hamda texnologiya kompaniyasi logotipi kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Wordmark",
+        "meaning": "nomga asoslangan belgi"
+      },
+      {
+        "term": "Symbol",
+        "meaning": "grafik ramz"
+      },
+      {
+        "term": "Clear Space",
+        "meaning": "himoya maydoni"
+      }
+    ],
+    "examples": [
+      "Kafe belgisi: Logotip kichik o‘lchamda ham tanilishi va bir rangda ishlashi kerak; shakl brend vazifasiga mos tanlanadi.",
+      "Texnologiya kompaniyasi logotipi: Logotip kichik o‘lchamda ham tanilishi va bir rangda ishlashi kerak; shakl brend vazifasiga mos tanlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Mayda detallarga haddan tashqari tayanish",
+        "solution": "kichik o‘lchamda sinang."
+      }
+    ],
+    "summary": "Logotip kichik o‘lchamda ham tanilishi va bir rangda ishlashi kerak; shakl brend vazifasiga mos tanlanadi."
+  },
+  {
+    "lesson_id": "GD-AI-024",
+    "title": "Bosma dizayn va prepress",
+    "objective": "Bosma dizayn va prepress mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Bosma natija qog‘oz, siyoh va rang profiliga bog‘liq; rastr effektlarining aniqligi ham tekshiriladi.",
+      "File > Document Color Mode > CMYK Color ni tanlang, Document Setup orqali bleed ni belgilang, Effect > Document Raster Effects Settings ni tekshiring, PDF saqlang.",
+      "Professional qo‘llash: Texnik talablarni so‘rang. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul vizitka hamda mahsulot yorlig‘i kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "CMYK",
+        "meaning": "bosma rang modeli"
+      },
+      {
+        "term": "Bleed",
+        "meaning": "kesim zaxirasi"
+      },
+      {
+        "term": "Preflight",
+        "meaning": "ishlab chiqarish oldi tekshiruvi"
+      }
+    ],
+    "examples": [
+      "Vizitka: Bosma natija qog‘oz, siyoh va rang profiliga bog‘liq; rastr effektlarining aniqligi ham tekshiriladi.",
+      "Mahsulot yorlig‘i: Bosma natija qog‘oz, siyoh va rang profiliga bog‘liq; rastr effektlarining aniqligi ham tekshiriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha bosmaxonalar bir xil profil ishlatadi deb o‘ylash",
+        "solution": "texnik talablarni so‘rang."
+      }
+    ],
+    "summary": "Bosma natija qog‘oz, siyoh va rang profiliga bog‘liq; rastr effektlarining aniqligi ham tekshiriladi."
+  },
+  {
+    "lesson_id": "GD-AI-025",
+    "title": "Eksport va yakuniy sifat nazorati",
+    "objective": "Eksport va yakuniy sifat nazorati mavzusini tushunish va Illustrator dasturida tegishli usulni ongli ravishda qo‘llash.",
+    "theory": [
+      "Format vazifaga qarab tanlanadi; AI asl tahrirlanadigan fayl sifatida saqlanadi, eksport nusxasi esa foydalanish uchun tayyorlanadi.",
+      "File > Save As orqali AI saqlang, File > Export > Export for Screens orqali SVG yoki PNG chiqaring, PDF nusxasini Save As orqali tayyorlang.",
+      "Professional qo‘llash: Asl AI va kerakli vektor formatlarni ham topshiring. Natijani yakuniy foydalanish o‘lchamida ko‘rib, kontur va matnlarning aniqligini baholang.",
+      "Ushbu usul veb logotip hamda bosma brend to‘plami kabi dizayn ishlarida qo‘llanadi. Tahrirlanadigan asl faylni saqlash keyingi tuzatishlarni yengillashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "SVG",
+        "meaning": "vektorli veb format"
+      },
+      {
+        "term": "PDF",
+        "meaning": "hujjat almashish formati"
+      },
+      {
+        "term": "PNG",
+        "meaning": "rastr format"
+      }
+    ],
+    "examples": [
+      "Veb logotip: Format vazifaga qarab tanlanadi; AI asl tahrirlanadigan fayl sifatida saqlanadi, eksport nusxasi esa foydalanish uchun tayyorlanadi.",
+      "Bosma brend to‘plami: Format vazifaga qarab tanlanadi; AI asl tahrirlanadigan fayl sifatida saqlanadi, eksport nusxasi esa foydalanish uchun tayyorlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat PNG saqlash",
+        "solution": "asl AI va kerakli vektor formatlarni ham topshiring."
+      }
+    ],
+    "summary": "Format vazifaga qarab tanlanadi; AI asl tahrirlanadigan fayl sifatida saqlanadi, eksport nusxasi esa foydalanish uchun tayyorlanadi."
+  }
+]

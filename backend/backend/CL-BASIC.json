@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-BASIC-001",
+    "title": "Kompyuter nima?",
+    "objective": "Kompyuter nima? mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Kompyuter ma’lumotni qabul qiladigan, qayta ishlaydigan va saqlaydigan elektron qurilma..",
+      "Amalni bajarish tartibi: 1) Monitor va tizim blokini aniqlang. 2) quvvat tugmasini bosing. 3) ish stoli ochilishini kuting..",
+      "Natijani tekshirish: ish stoli ochilishini kuting. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kompyuter nima?",
+        "meaning": "Kompyuter ma’lumotni qabul qiladigan, qayta ishlaydigan va saqlaydigan elektron qurilma."
+      },
+      {
+        "term": "Monitor va tizim blokini aniqlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Do‘konda mahsulot narxini hisoblash.",
+      "O‘quv markazida kompyuter nima? mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Monitor va tizim blokini aniqlang; quvvat tugmasini bosing; ish stoli ochilishini kuting.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Kompyuterni faqat o‘yin qurilmasi deb hisoblash",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Kompyuter ma’lumotni qabul qiladigan, qayta ishlaydigan va saqlaydigan elektron qurilma.. Asosiy tartib: Monitor va tizim blokini aniqlang; quvvat tugmasini bosing; ish stoli ochilishini kuting.."
+  },
+  {
+    "lesson_id": "CL-BASIC-002",
+    "title": "Kompyuter turlari",
+    "objective": "Kompyuter turlari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Stol kompyuteri, noutbuk va planshet turli foydalanish sharoitlariga mos qurilmalardir..",
+      "Amalni bajarish tartibi: 1) Qurilmaning ekrani, quvvat manbai va kiritish vositalarini solishtiring..",
+      "Natijani tekshirish: Qurilmaning ekrani, quvvat manbai va kiritish vositalarini solishtiring. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kompyuter turlari",
+        "meaning": "Stol kompyuteri, noutbuk va planshet turli foydalanish sharoitlariga mos qurilmalardir."
+      },
+      {
+        "term": "Qurilmaning ekrani, quvvat manbai va kiritish vositalarini solishtiring.",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Safarda noutbukdan foydalanish.",
+      "O‘quv markazida kompyuter turlari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Qurilmaning ekrani, quvvat manbai va kiritish vositalarini solishtiring.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Planshet barcha professional dasturlarni ishlatadi deb o‘ylash",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Stol kompyuteri, noutbuk va planshet turli foydalanish sharoitlariga mos qurilmalardir.. Asosiy tartib: Qurilmaning ekrani, quvvat manbai va kiritish vositalarini solishtiring.."
+  },
+  {
+    "lesson_id": "CL-BASIC-003",
+    "title": "Protsessor",
+    "objective": "Protsessor mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "CPU dastur buyruqlarini bajaradi va hisob-kitoblarni amalga oshiradi..",
+      "Amalni bajarish tartibi: 1) Ctrl+Shift+Esc orqali Task Manager oynasini oching. 2) Performance bo‘limida CPU ni tanlang..",
+      "Natijani tekshirish: Performance bo‘limida CPU ni tanlang. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Protsessor",
+        "meaning": "CPU dastur buyruqlarini bajaradi va hisob-kitoblarni amalga oshiradi."
+      },
+      {
+        "term": "Ctrl+Shift+Esc orqali Task Manager oynasini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Video montajda protsessor yuklanishi.",
+      "O‘quv markazida protsessor mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+Shift+Esc orqali Task Manager oynasini oching; Performance bo‘limida CPU ni tanlang.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Protsessor tezligini faqat gigagers bilan baholash",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "CPU dastur buyruqlarini bajaradi va hisob-kitoblarni amalga oshiradi.. Asosiy tartib: Ctrl+Shift+Esc orqali Task Manager oynasini oching; Performance bo‘limida CPU ni tanlang.."
+  },
+  {
+    "lesson_id": "CL-BASIC-004",
+    "title": "Operativ xotira",
+    "objective": "Operativ xotira mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "RAM ishlayotgan dasturlarning vaqtinchalik ma’lumotlarini saqlaydi..",
+      "Amalni bajarish tartibi: 1) Task Manager > Performance > Memory bo‘limini oching. 2) band va mavjud xotirani ko‘ring..",
+      "Natijani tekshirish: band va mavjud xotirani ko‘ring. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Operativ xotira",
+        "meaning": "RAM ishlayotgan dasturlarning vaqtinchalik ma’lumotlarini saqlaydi."
+      },
+      {
+        "term": "Task Manager > Performance > Memory bo‘limini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Bir nechta brauzer oynasini ochish.",
+      "O‘quv markazida operativ xotira mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Task Manager > Performance > Memory bo‘limini oching; band va mavjud xotirani ko‘ring.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "RAM ni doimiy disk xotirasi bilan adashtirish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "RAM ishlayotgan dasturlarning vaqtinchalik ma’lumotlarini saqlaydi.. Asosiy tartib: Task Manager > Performance > Memory bo‘limini oching; band va mavjud xotirani ko‘ring.."
+  },
+  {
+    "lesson_id": "CL-BASIC-005",
+    "title": "HDD va SSD",
+    "objective": "HDD va SSD mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "HDD magnit diskda, SSD elektron xotirada ma’lumotni doimiy saqlaydi..",
+      "Amalni bajarish tartibi: 1) File Explorer > This PC orqali disk hajmini tekshiring. 2) muhim fayllarni zaxiralang..",
+      "Natijani tekshirish: muhim fayllarni zaxiralang. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "HDD va SSD",
+        "meaning": "HDD magnit diskda, SSD elektron xotirada ma’lumotni doimiy saqlaydi."
+      },
+      {
+        "term": "File Explorer > This PC orqali disk hajmini tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "SSD yordamida tizimning tezroq yuklanishi.",
+      "O‘quv markazida hdd va ssd mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: File Explorer > This PC orqali disk hajmini tekshiring; muhim fayllarni zaxiralang.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Diskni to‘ldirib yuborish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "HDD magnit diskda, SSD elektron xotirada ma’lumotni doimiy saqlaydi.. Asosiy tartib: File Explorer > This PC orqali disk hajmini tekshiring; muhim fayllarni zaxiralang.."
+  },
+  {
+    "lesson_id": "CL-BASIC-006",
+    "title": "Monitor",
+    "objective": "Monitor mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Monitor kompyuter natijalarini tasvir ko‘rinishida chiqaradi..",
+      "Amalni bajarish tartibi: 1) Settings > System > Display bo‘limida tavsiya etilgan ekran aniqligini tanlang..",
+      "Natijani tekshirish: Settings > System > Display bo‘limida tavsiya etilgan ekran aniqligini tanlang. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Monitor",
+        "meaning": "Monitor kompyuter natijalarini tasvir ko‘rinishida chiqaradi."
+      },
+      {
+        "term": "Settings > System > Display bo‘limida tavsiya etilgan ekran aniqligini tanlang.",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn o‘qishda ekran masshtabini oshirish.",
+      "O‘quv markazida monitor mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Settings > System > Display bo‘limida tavsiya etilgan ekran aniqligini tanlang.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ekran aniqligi va masshtabni adashtirish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Monitor kompyuter natijalarini tasvir ko‘rinishida chiqaradi.. Asosiy tartib: Settings > System > Display bo‘limida tavsiya etilgan ekran aniqligini tanlang.."
+  },
+  {
+    "lesson_id": "CL-BASIC-007",
+    "title": "Sichqoncha",
+    "objective": "Sichqoncha mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Sichqoncha ekrandagi ko‘rsatkichni boshqaruvchi kiritish qurilmasidir..",
+      "Amalni bajarish tartibi: 1) Chap tugma bilan tanlang. 2) ikki marta bosib oching. 3) o‘ng tugma bilan kontekst menyusini oching..",
+      "Natijani tekshirish: o‘ng tugma bilan kontekst menyusini oching. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sichqoncha",
+        "meaning": "Sichqoncha ekrandagi ko‘rsatkichni boshqaruvchi kiritish qurilmasidir."
+      },
+      {
+        "term": "Chap tugma bilan tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Papkani ochish.",
+      "O‘quv markazida sichqoncha mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Chap tugma bilan tanlang; ikki marta bosib oching; o‘ng tugma bilan kontekst menyusini oching.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir tugmani ikki marta bosish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Sichqoncha ekrandagi ko‘rsatkichni boshqaruvchi kiritish qurilmasidir.. Asosiy tartib: Chap tugma bilan tanlang; ikki marta bosib oching; o‘ng tugma bilan kontekst menyusini oching.."
+  },
+  {
+    "lesson_id": "CL-BASIC-008",
+    "title": "Klaviatura",
+    "objective": "Klaviatura mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Klaviatura matn va buyruqlarni kiritish vositasidir..",
+      "Amalni bajarish tartibi: 1) Matn muharririni oching. 2) harflarni yozing. 3) Backspace bilan o‘chiring. 4) Enter bilan yangi qatorga o‘ting..",
+      "Natijani tekshirish: Enter bilan yangi qatorga o‘ting. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Klaviatura",
+        "meaning": "Klaviatura matn va buyruqlarni kiritish vositasidir."
+      },
+      {
+        "term": "Matn muharririni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ariza yozish.",
+      "O‘quv markazida klaviatura mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Matn muharririni oching; harflarni yozing; Backspace bilan o‘chiring; Enter bilan yangi qatorga o‘ting.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Caps Lock yoqilganini sezmaslik",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Klaviatura matn va buyruqlarni kiritish vositasidir.. Asosiy tartib: Matn muharririni oching; harflarni yozing; Backspace bilan o‘chiring; Enter bilan yangi qatorga o‘ting.."
+  },
+  {
+    "lesson_id": "CL-BASIC-009",
+    "title": "Dasturiy ta’minot",
+    "objective": "Dasturiy ta’minot mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Dasturiy ta’minot qurilmaga vazifalarni bajarish uchun buyruqlar beradi..",
+      "Amalni bajarish tartibi: 1) Start menyusidan Calculator dasturini toping. 2) oching. 3) hisoblang. 4) yoping..",
+      "Natijani tekshirish: yoping. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dasturiy ta’minot",
+        "meaning": "Dasturiy ta’minot qurilmaga vazifalarni bajarish uchun buyruqlar beradi."
+      },
+      {
+        "term": "Start menyusidan Calculator dasturini toping",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Kalkulyatorda xarajat hisoblash.",
+      "O‘quv markazida dasturiy ta’minot mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Start menyusidan Calculator dasturini toping; oching; hisoblang; yoping.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noma’lum manbadan dastur o‘rnatish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Dasturiy ta’minot qurilmaga vazifalarni bajarish uchun buyruqlar beradi.. Asosiy tartib: Start menyusidan Calculator dasturini toping; oching; hisoblang; yoping.."
+  },
+  {
+    "lesson_id": "CL-BASIC-010",
+    "title": "Kompyuterdan to‘g‘ri foydalanish",
+    "objective": "Kompyuterdan to‘g‘ri foydalanish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "To‘g‘ri foydalanish qurilma, ma’lumot va foydalanuvchi salomatligini asrashni anglatadi..",
+      "Amalni bajarish tartibi: 1) Fayllarni saqlang. 2) Start > Power > Shut down orqali o‘chiring. 3) shamollatish teshiklarini ochiq tuting..",
+      "Natijani tekshirish: shamollatish teshiklarini ochiq tuting. bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kompyuterdan to‘g‘ri foydalanish",
+        "meaning": "To‘g‘ri foydalanish qurilma, ma’lumot va foydalanuvchi salomatligini asrashni anglatadi."
+      },
+      {
+        "term": "Fayllarni saqlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ish tugagach hujjatni saqlash.",
+      "O‘quv markazida kompyuterdan to‘g‘ri foydalanish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Fayllarni saqlang; Start > Power > Shut down orqali o‘chiring; shamollatish teshiklarini ochiq tuting.."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Elektr kabelini sug‘urib o‘chirish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "To‘g‘ri foydalanish qurilma, ma’lumot va foydalanuvchi salomatligini asrashni anglatadi.. Asosiy tartib: Fayllarni saqlang; Start > Power > Shut down orqali o‘chiring; shamollatish teshiklarini ochiq tuting.."
+  }
+]

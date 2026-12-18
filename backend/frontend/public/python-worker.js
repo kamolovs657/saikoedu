@@ -1,0 +1,1 @@
+self.onmessage=async e=>{try{importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');const py=await loadPyodide({stdout:text=>postMessage({text}),stderr:text=>postMessage({text})});await py.runPythonAsync(e.data);postMessage({text:'Jarayon yakunlandi.',done:true})}catch(e){postMessage({text:String(e),done:true})}};

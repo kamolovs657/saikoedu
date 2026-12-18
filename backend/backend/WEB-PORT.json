@@ -1,0 +1,215 @@
+[
+  {
+    "lesson_id": "WEB-PORT-001",
+    "title": "Professional portfolio rejasini tuzish.",
+    "objective": "Maqsadli auditoriyaga mos portfolio tarkibi va loyiha tanlash mezonlarini belgilash.",
+    "theory": [
+      "Portfolio dasturchining bilimini amalda namoyish etadigan dalillar to‘plamidir. U oddiy CVdan farqli ravishda ishlaydigan ilovalar, kod va qarorlar izohini birlashtiradi. Junior frontend dasturchi uchun uchta puxta loyiha ko‘plab tugallanmagan ishlardan foydaliroq.",
+      "Avval maqsadli lavozim talablarini tahlil qiling: responsive dizayn, JavaScript, React, API va Git kabi ko‘nikmalarni qaysi loyiha ko‘rsatishini belgilang. Masalan, kompaniya sayti dizayn mahoratini, vazifalar ilovasi holat boshqaruvini, katalog esa API bilan ishlashni namoyish etadi.",
+      "Har bir loyiha uchun muammo, auditoriya, funksiyalar, texnologiyalar, qabul mezonlari va muddat yoziladi. Portfolio bosh sahifasi qisqa tanishtiruv, loyihalar, ko‘nikmalar va aloqa bo‘limlaridan iborat bo‘lishi mumkin.",
+      "Loyiha kartasida jonli demo, repository, ekran tasviri va texnik qarorlar tavsifi bo‘lsin. Faqat o‘zingiz bajargan ishni o‘zingizniki sifatida ko‘rsating; jamoaviy ishda hissangizni ajrating. Maxfiy mijoz ma’lumotlarini e’lon qilmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Case study",
+        "meaning": "Muammo, yechim va natijani izohlovchi loyiha tavsifi."
+      },
+      {
+        "term": "MVP",
+        "meaning": "Asosiy ehtiyojni qondiradigan minimal ishlaydigan mahsulot."
+      },
+      {
+        "term": "Qabul mezoni",
+        "meaning": "Funksiya tayyorligini tekshirish mumkin bo‘lgan shart."
+      }
+    ],
+    "examples": [
+      "Mahsulot katalogi uchun qabul mezoni: foydalanuvchi nom bo‘yicha qidiradi, kategoriya tanlaydi va natija bo‘lmasa tushunarli xabar ko‘radi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat texnologiyalar logotiplarini ko‘rsatish.",
+        "solution": "Har bir ko‘nikmani ishlaydigan loyiha va kod bilan isbotlash."
+      },
+      {
+        "mistake": "Haddan tashqari katta loyiha tanlash.",
+        "solution": "Avval MVP chegarasini belgilash, keyin qo‘shimcha funksiyalarni rejalash."
+      }
+    ],
+    "summary": "Portfolio rejasida auditoriya, dalillar, loyiha chegarasi va taqdimot shakli bir-biriga mos bo‘lishi kerak."
+  },
+  {
+    "lesson_id": "WEB-PORT-002",
+    "title": "Figma dizaynini web sahifaga aylantirish.",
+    "objective": "Dizayn maketini semantik, moslashuvchan va foydalanish uchun qulay interfeysga aylantirish.",
+    "theory": [
+      "Figma maketi interfeysning vizual spetsifikatsiyasidir. Ishni frame o‘lchamlari, ranglar, shriftlar, oraliqlar, komponent variantlari va Auto Layout xususiyatlarini o‘rganishdan boshlang. Maketdagi har bir koordinatani CSSga ko‘chirish shart emas.",
+      "Sahifani header, main, section va footer kabi semantik qismlarga ajrating. Takrorlanuvchi kartalar va tugmalarni komponent sifatida loyihalang. Rang va oraliqlarni CSS custom properties orqali markazlashtirish keyingi o‘zgarishlarni yengillashtiradi.",
+      "Auto Layout odatda Flexbox yoki Grid bilan ifodalanadi. Keng ekran maketini kichik ekranga moslashtirishda ustunlar soni, matn o‘ralishi va navigatsiya holatlarini hisobga oling. Rasmlarni mos formatda eksport qiling, dekorativ va mazmunli tasvirlarni farqlang.",
+      "Natijani turli viewportlarda maket bilan solishtiring. Klaviatura orqali boshqarish, fokus ko‘rinishi, kontrast va matn kattalashtirilishini tekshiring. Dizayn maketida ko‘rsatilmagan loading, error va empty holatlarini ham aniqlashtiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Design token",
+        "meaning": "Rang, shrift yoki oraliq kabi qayta ishlatiladigan dizayn qiymati."
+      },
+      {
+        "term": "Auto Layout",
+        "meaning": "Figma elementlarini tartib va oraliqlar asosida joylashtirish mexanizmi."
+      },
+      {
+        "term": "Responsive layout",
+        "meaning": "Ekran kengligiga moslashadigan joylashuv."
+      }
+    ],
+    "examples": [
+      "Uch ustunli loyiha kartalari kichik ekranda bitta ustunga o‘tadi; kartalar balandligi matn miqdoriga moslashadi."
+    ],
+    "code_examples": [
+      {
+        "code": "<section class=\"projects\" aria-label=\"Loyihalar\">\n  <article>Vazifalar ilovasi</article>\n  <article>Mahsulot katalogi</article>\n</section>\n<style>\n:root { --gap: 1rem; }\n.projects { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }\n.projects article { padding: var(--gap); border: 1px solid #aaa; }\n</style>",
+        "explanation": "Grid mavjud kenglikka qarab ustunlar sonini tanlaydi; min funksiyasi tor ekranda kartaning sig‘ishini ta’minlaydi.",
+        "result": "Ikki karta keng ekranda yonma-yon, tor ekranda ketma-ket joylashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha elementlarga position: absolute berish.",
+        "solution": "Oqimga asoslangan Grid va Flexbox ishlatish."
+      },
+      {
+        "mistake": "Faqat desktop maketini tekshirish.",
+        "solution": "Mobil ekran, klaviatura va matn kattalashtirish holatlarini ham tekshirish."
+      }
+    ],
+    "summary": "Maketni kodga aylantirish vizual aniqlik bilan birga semantika, moslashuvchanlik va qulaylikni talab qiladi."
+  },
+  {
+    "lesson_id": "WEB-PORT-003",
+    "title": "Real loyiha talablari va texnik topshiriq bilan ishlash.",
+    "objective": "Biznes ehtiyojlarini tekshiriladigan texnik talablarga aylantirish.",
+    "theory": [
+      "Texnik topshiriq loyiha maqsadi, chegarasi, foydalanuvchilari, funksiyalari va cheklovlarini belgilaydi. Ishni mijoz muammosini aniqlashdan boshlang: kim foydalanadi, qanday natija kutiladi va muvaffaqiyat qanday o‘lchanadi?",
+      "Funksional talab tizim nima qilishini belgilaydi, masalan, katalogda mahsulot qidirish. Nofunksional talab esa tezlik, xavfsizlik, foydalanish qulayligi yoki moslikni ifodalaydi. Talablar aniq va tekshiriladigan bo‘lishi kerak.",
+      "User story foydalanuvchi roli, istagi va foydasini ifodalaydi. Har bir story uchun normal, bo‘sh va xatolik holatlarini qamrab oladigan qabul mezonlari yoziladi. API shartnomasida endpoint, HTTP metod, so‘rov va javob formati hamda xatolar belgilanadi.",
+      "Talablarni ustuvorlik bo‘yicha ajrating, kichik vazifalarga bo‘ling va Git branch orqali amalga oshiring. Yangi talab paydo bo‘lsa, uning muddat, narx va arxitekturaga ta’sirini kelishib oling. Autentifikatsiya va ruxsatlarni faqat frontendga ishonib topshirmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Scope",
+        "meaning": "Loyihaga kiradigan va kirmaydigan ishlar chegarasi."
+      },
+      {
+        "term": "User story",
+        "meaning": "Foydalanuvchi ehtiyojining qisqa ifodasi."
+      },
+      {
+        "term": "API contract",
+        "meaning": "Frontend va backend o‘rtasidagi ma’lumot almashish kelishuvi."
+      }
+    ],
+    "examples": [
+      "Talab: talaba kurslarni qidirishi mumkin. Qabul mezoni: mos kurslar chiqadi, natija bo‘lmasa xabar ko‘rinadi, server xatosida qayta urinish imkoniyati beriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Noaniq “sayt tez bo‘lsin” talabini qoldirish.",
+        "solution": "O‘lchash sharoiti va maqsadli ko‘rsatkichni kelishish."
+      },
+      {
+        "mistake": "Kelishilmagan funksiyalarni qo‘shish.",
+        "solution": "O‘zgarishni yozma tasdiqlash va scope ni yangilash."
+      }
+    ],
+    "summary": "Texnik topshiriq ishlab chiqish, sinov va qabul qilish uchun umumiy kelishuv vazifasini bajaradi."
+  },
+  {
+    "lesson_id": "WEB-PORT-004",
+    "title": "Portfolio loyihasini testlash va optimizatsiya qilish.",
+    "objective": "Loyihaning funksional sifati, tezligi, qulayligi va xavfsizligini tekshirish.",
+    "theory": [
+      "Testlash talablarning bajarilganini aniqlaydi. Unit test alohida funksiyani, integratsion test qismlar hamkorligini, end-to-end test esa foydalanuvchining to‘liq yo‘lini tekshiradi. Qidiruv, forma, navigatsiya va xatolik holatlarini alohida sinang.",
+      "Chrome DevTools Network va Performance vositalari resurs hajmi, yuklanish va bajarilish muammolarini topishga yordam beradi. Lighthouse laboratoriya auditi foydali, lekin real foydalanuvchi tajribasining to‘liq o‘rnini bosmaydi. LCP, INP va CLS ko‘rsatkichlari yuklanish, javob berish va vizual barqarorlikni ifodalaydi.",
+      "Rasmlarni siqing, kerakli o‘lchamda yetkazing, ekrandan tashqaridagi rasmlarga lazy loading qo‘llang. Katta JavaScript paketlarini tahlil qiling va zarur joylarda code splitting ishlating. Optimallashtirishdan oldin va keyin bir xil sharoitda o‘lchang.",
+      "Klaviatura navigatsiyasi, fokus, label va kontrastni tekshiring. Ishlab chiqarish buildida maxfiy kalitlar bo‘lmasin; foydalanuvchi matnini xavfsiz chiqaring va server ruxsatlarini tekshiring. Topilgan xatolarni takrorlash qadamlari bilan qayd eting."
+    ],
+    "key_concepts": [
+      {
+        "term": "Regression test",
+        "meaning": "O‘zgarishdan keyin avvalgi funksiyalar buzilmaganini tekshirish."
+      },
+      {
+        "term": "LCP",
+        "meaning": "Asosiy yirik kontentning ko‘rinish tezligi ko‘rsatkichi."
+      },
+      {
+        "term": "CLS",
+        "meaning": "Kutilmagan vizual siljishlar ko‘rsatkichi."
+      }
+    ],
+    "examples": [
+      "Katalog sahifasida katta rasmlar sekin yuklansa, avval Network orqali hajmni aniqlang, keyin optimallashtirilgan rasmlar bilan qayta o‘lchang."
+    ],
+    "code_examples": [
+      {
+        "code": "function searchProjects(items, query) {\n  return items.filter(item => item.toLowerCase().includes(query.trim().toLowerCase()));\n}\nconsole.assert(searchProjects([\"React\", \"HTML\"], \" react \").length === 1);\nconsole.assert(searchProjects([\"React\"], \"CSS\").length === 0);",
+        "explanation": "Ikki oddiy tekshiruv qidiruvning registr va bo‘sh joylarga munosabatini hamda natija topilmagan holatni tekshiradi.",
+        "result": "Shartlar bajarilsa console.assert xato chiqarmaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat muvaffaqiyatli holatni sinash.",
+        "solution": "Bo‘sh, noto‘g‘ri va tarmoq xatosi holatlarini ham qamrab olish."
+      },
+      {
+        "mistake": "O‘lchamasdan optimallashtirish.",
+        "solution": "Boshlang‘ich va yakuniy natijalarni bir xil sharoitda taqqoslash."
+      }
+    ],
+    "summary": "Sifatli portfolio sinovdan o‘tgan, o‘lchangan va foydalanuvchiga qulay bo‘lgan loyihalarni namoyish etadi."
+  },
+  {
+    "lesson_id": "WEB-PORT-005",
+    "title": "Portfolio taqdimoti, CV va texnik suhbatga tayyorgarlik.",
+    "objective": "Professional portfolio, CV va texnik suhbat uchun loyiha dalillarini tayyorlash.",
+    "theory": [
+      "Portfolio taqdimotida avval muammo va auditoriyani, keyin yechimni va ishlaydigan demoni ko‘rsating. Texnologiya tanlovi, murakkab muammo, muqobil yechim va cheklovlarni izohlang. O‘lchanmagan natijalarni raqamlar bilan bezamang.",
+      "CVda aloqa, maqsadli lavozim, tegishli ko‘nikmalar, loyihalar, tajriba va ta’limni aniq yozing. Loyiha tavsifida nima qilganingiz va qanday natijaga erishganingizni ko‘rsating. GitHub va jonli demo havolalari ishlashini tekshiring.",
+      "Texnik suhbat uchun JavaScript, DOM, HTTP, React state, Git va xavfsizlik asoslarini takrorlang. Kod masalasida talabni aniqlang, yechimni tushuntiring, chegaraviy holatlarni tekshiring va murakkablikni muhokama qiling. Bilmagan narsangizni ochiq aytib, qanday tekshirishingizni tushuntiring.",
+      "Yakuniy portfolio arxitekturasi bosh sahifa, loyihalar ro‘yxati, loyiha tafsilotlari va aloqa bo‘limidan tashkil topadi. React ishlatilsa, umumiy Layout, ProjectCard va ProjectDetail komponentlari hamda loyiha ma’lumotlari moduli ajratiladi. Statik portfolio uchun backend shart emas; aloqa formasi haqiqiy yuborish xizmatiga ulangan bo‘lishi kerak.",
+      "Production buildni hostingga joylashtiring, HTTPS va mobil ko‘rinishni tekshiring. README faylida ishga tushirish, texnologiyalar, arxitektura va cheklovlarni yozing. Yakuniy natija internetda ochiladigan, yangilash mumkin bo‘lgan va shaxsiy hissangizni aniq ko‘rsatadigan portfolio bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "CV",
+        "meaning": "Kasbiy tajriba va ko‘nikmalarni jamlovchi hujjat."
+      },
+      {
+        "term": "STAR",
+        "meaning": "Vaziyat, vazifa, harakat va natija asosida tajribani bayon qilish usuli."
+      },
+      {
+        "term": "Live demo",
+        "meaning": "Internet orqali foydalanish mumkin bo‘lgan ishlaydigan loyiha."
+      }
+    ],
+    "examples": [
+      "Suhbatda vazifalar ilovasining LocalStorage tanlovini tushuntiring: u oddiy lokal saqlash uchun qulay, ammo qurilmalararo sinxronlash va haqiqiy autentifikatsiya uchun backend kerak."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "CVda bilmagan texnologiyalarni ko‘rsatish.",
+        "solution": "Faqat tushuntira oladigan va dalil bilan ko‘rsata oladigan ko‘nikmalarni yozish."
+      },
+      {
+        "mistake": "Ishlamaydigan demo havolasini yuborish.",
+        "solution": "Havolalarni maxfiy brauzer oynasida tekshirish."
+      }
+    ],
+    "summary": "Professional portfolio, aniq CV va asoslangan texnik tushuntirish ishga kirish jarayonida bir-birini to‘ldiradi."
+  }
+]

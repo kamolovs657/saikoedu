@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-NET-001",
+    "title": "Internet nima?",
+    "objective": "Internet nima? mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Internet o‘zaro bog‘langan tarmoqlar tizimi.",
+      "Amalni bajarish tartibi: 1) Wi-Fi belgisini oching. 2) ishonchli tarmoqqa ulaning.",
+      "Natijani tekshirish: ishonchli tarmoqqa ulaning bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Internet nima?",
+        "meaning": "Internet o‘zaro bog‘langan tarmoqlar tizimi"
+      },
+      {
+        "term": "Wi-Fi belgisini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Internet nima? bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida internet nima? mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Wi-Fi belgisini oching; ishonchli tarmoqqa ulaning."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Internet o‘zaro bog‘langan tarmoqlar tizimi. Asosiy tartib: Wi-Fi belgisini oching; ishonchli tarmoqqa ulaning."
+  },
+  {
+    "lesson_id": "CL-NET-002",
+    "title": "Brauzerlar",
+    "objective": "Brauzerlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Brauzer veb sahifalarni ochadi.",
+      "Amalni bajarish tartibi: 1) Edge yoki Chrome ni oching. 2) manzil kiriting.",
+      "Natijani tekshirish: manzil kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Brauzerlar",
+        "meaning": "Brauzer veb sahifalarni ochadi"
+      },
+      {
+        "term": "Edge yoki Chrome ni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Brauzerlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida brauzerlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Edge yoki Chrome ni oching; manzil kiriting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Brauzer veb sahifalarni ochadi. Asosiy tartib: Edge yoki Chrome ni oching; manzil kiriting."
+  },
+  {
+    "lesson_id": "CL-NET-003",
+    "title": "Veb manzillar",
+    "objective": "Veb manzillar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "URL resurs manzilini bildiradi.",
+      "Amalni bajarish tartibi: 1) Manzil satrida domenni tekshiring. 2) HTTPS ga e’tibor bering.",
+      "Natijani tekshirish: HTTPS ga e’tibor bering bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Veb manzillar",
+        "meaning": "URL resurs manzilini bildiradi"
+      },
+      {
+        "term": "Manzil satrida domenni tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Veb manzillar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida veb manzillar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Manzil satrida domenni tekshiring; HTTPS ga e’tibor bering."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "URL resurs manzilini bildiradi. Asosiy tartib: Manzil satrida domenni tekshiring; HTTPS ga e’tibor bering."
+  },
+  {
+    "lesson_id": "CL-NET-004",
+    "title": "Qidiruv tizimlari",
+    "objective": "Qidiruv tizimlari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Qidiruv tizimi indekslangan sahifalarni topadi.",
+      "Amalni bajarish tartibi: 1) Aniq kalit so‘z yozing. 2) natija manbasini tekshiring.",
+      "Natijani tekshirish: natija manbasini tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Qidiruv tizimlari",
+        "meaning": "Qidiruv tizimi indekslangan sahifalarni topadi"
+      },
+      {
+        "term": "Aniq kalit so‘z yozing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Qidiruv tizimlari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida qidiruv tizimlari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Aniq kalit so‘z yozing; natija manbasini tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Qidiruv tizimi indekslangan sahifalarni topadi. Asosiy tartib: Aniq kalit so‘z yozing; natija manbasini tekshiring."
+  },
+  {
+    "lesson_id": "CL-NET-005",
+    "title": "Brauzer varaqlari",
+    "objective": "Brauzer varaqlari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Tab bir oynada bir nechta sahifa ochadi.",
+      "Amalni bajarish tartibi: 1) Ctrl+T. 2) yangi manzil yozing. 3) Ctrl+W.",
+      "Natijani tekshirish: Ctrl+W bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Brauzer varaqlari",
+        "meaning": "Tab bir oynada bir nechta sahifa ochadi"
+      },
+      {
+        "term": "Ctrl+T",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Brauzer varaqlari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida brauzer varaqlari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+T; yangi manzil yozing; Ctrl+W."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Tab bir oynada bir nechta sahifa ochadi. Asosiy tartib: Ctrl+T; yangi manzil yozing; Ctrl+W."
+  },
+  {
+    "lesson_id": "CL-NET-006",
+    "title": "Xatcho‘plar",
+    "objective": "Xatcho‘plar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Bookmark sahifa manzilini saqlaydi.",
+      "Amalni bajarish tartibi: 1) Ctrl+D. 2) nom va papka tanlang.",
+      "Natijani tekshirish: nom va papka tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Xatcho‘plar",
+        "meaning": "Bookmark sahifa manzilini saqlaydi"
+      },
+      {
+        "term": "Ctrl+D",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Xatcho‘plar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida xatcho‘plar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+D; nom va papka tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Bookmark sahifa manzilini saqlaydi. Asosiy tartib: Ctrl+D; nom va papka tanlang."
+  },
+  {
+    "lesson_id": "CL-NET-007",
+    "title": "Fayl yuklash",
+    "objective": "Fayl yuklash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Download internetdan qurilmaga fayl oladi.",
+      "Amalni bajarish tartibi: 1) Ishonchli saytni oching. 2) Download. 3) Ctrl+J orqali tekshiring.",
+      "Natijani tekshirish: Ctrl+J orqali tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fayl yuklash",
+        "meaning": "Download internetdan qurilmaga fayl oladi"
+      },
+      {
+        "term": "Ishonchli saytni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fayl yuklash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fayl yuklash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ishonchli saytni oching; Download; Ctrl+J orqali tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Download internetdan qurilmaga fayl oladi. Asosiy tartib: Ishonchli saytni oching; Download; Ctrl+J orqali tekshiring."
+  },
+  {
+    "lesson_id": "CL-NET-008",
+    "title": "Onlayn xizmatlar",
+    "objective": "Onlayn xizmatlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Veb xizmatlar masofadan vazifa bajaradi.",
+      "Amalni bajarish tartibi: 1) Rasmiy xizmat domenini tekshiring. 2) kerakli bo‘limni oching.",
+      "Natijani tekshirish: kerakli bo‘limni oching bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Onlayn xizmatlar",
+        "meaning": "Veb xizmatlar masofadan vazifa bajaradi"
+      },
+      {
+        "term": "Rasmiy xizmat domenini tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Onlayn xizmatlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida onlayn xizmatlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Rasmiy xizmat domenini tekshiring; kerakli bo‘limni oching."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Veb xizmatlar masofadan vazifa bajaradi. Asosiy tartib: Rasmiy xizmat domenini tekshiring; kerakli bo‘limni oching."
+  },
+  {
+    "lesson_id": "CL-NET-009",
+    "title": "Axborotni tekshirish",
+    "objective": "Axborotni tekshirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Manba, sana va dalillar ishonchlilikni baholashga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Xabar muallifini toping. 2) mustaqil manba bilan solishtiring.",
+      "Natijani tekshirish: mustaqil manba bilan solishtiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Axborotni tekshirish",
+        "meaning": "Manba, sana va dalillar ishonchlilikni baholashga yordam beradi"
+      },
+      {
+        "term": "Xabar muallifini toping",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Axborotni tekshirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida axborotni tekshirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Xabar muallifini toping; mustaqil manba bilan solishtiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Manba, sana va dalillar ishonchlilikni baholashga yordam beradi. Asosiy tartib: Xabar muallifini toping; mustaqil manba bilan solishtiring."
+  },
+  {
+    "lesson_id": "CL-NET-010",
+    "title": "Internet odobi",
+    "objective": "Internet odobi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Netiket onlayn hurmat va maxfiylik qoidalaridir.",
+      "Amalni bajarish tartibi: 1) Xabarni yuborishdan oldin o‘qing. 2) shaxsiy ma’lumotni olib tashlang.",
+      "Natijani tekshirish: shaxsiy ma’lumotni olib tashlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Internet odobi",
+        "meaning": "Netiket onlayn hurmat va maxfiylik qoidalaridir"
+      },
+      {
+        "term": "Xabarni yuborishdan oldin o‘qing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Internet odobi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida internet odobi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Xabarni yuborishdan oldin o‘qing; shaxsiy ma’lumotni olib tashlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Netiket onlayn hurmat va maxfiylik qoidalaridir. Asosiy tartib: Xabarni yuborishdan oldin o‘qing; shaxsiy ma’lumotni olib tashlang."
+  }
+]

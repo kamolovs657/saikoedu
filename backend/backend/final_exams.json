@@ -1,0 +1,3698 @@
+{
+  "WEB-BS": {
+    "course_id": "WEB-BS",
+    "exam_id": "WEB-BS-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-BS-FINAL-Q01",
+        "question": "Bootstrap 5 qanday vosita?",
+        "options": [
+          "CSS va JavaScript interfeys komponentlari to‘plami",
+          "Server operatsion tizimi",
+          "Ma’lumotlar bazasi",
+          "Rasm muharriri"
+        ],
+        "correct_index": 0,
+        "explanation": "Bootstrap tayyor uslublar va komponentlarni beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q02",
+        "question": "CDN orqali CSS ulash uchun qaysi teg mos?",
+        "options": [
+          "canvas",
+          "iframe",
+          "script",
+          "link"
+        ],
+        "correct_index": 3,
+        "explanation": "link rel=\"stylesheet\" tashqi CSSni yuklaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q03",
+        "question": "Qaysi klass barcha ekranlarda to‘liq kenglikdagi konteyner beradi?",
+        "options": [
+          "container",
+          "container-fluid",
+          "col-auto",
+          "row"
+        ],
+        "correct_index": 1,
+        "explanation": "container-fluid kengligi 100% bo‘ladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q04",
+        "question": "Grid tizimi odatda nechta ustun asosida ishlaydi?",
+        "options": [
+          "24",
+          "16",
+          "12",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "Bootstrap grid 12 ulushga asoslanadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q05",
+        "question": "Qaysi klass tugmaning asosiy uslubini beradi?",
+        "options": [
+          "form-control",
+          "button",
+          "badge",
+          "btn"
+        ],
+        "correct_index": 3,
+        "explanation": "btn tugma uchun bazaviy klassdir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q06",
+        "question": "Matnni markazlash klassi qaysi?",
+        "options": [
+          "align-middle",
+          "center-text",
+          "justify-center",
+          "text-center"
+        ],
+        "correct_index": 3,
+        "explanation": "text-center matn tekislanishini boshqaradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q07",
+        "question": "Qaysi klass matn maydonini Bootstrap uslubida ko‘rsatadi?",
+        "options": [
+          "form-label",
+          "form-control",
+          "form-check",
+          "input-group"
+        ],
+        "correct_index": 1,
+        "explanation": "form-control matnli inputlar uchun ishlatiladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q08",
+        "question": "Qaysi komponent qisqa holat belgisini ko‘rsatadi?",
+        "options": [
+          "Carousel",
+          "Badge",
+          "Accordion",
+          "Offcanvas"
+        ],
+        "correct_index": 1,
+        "explanation": "Badge son yoki holatni ixcham ko‘rsatadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q09",
+        "question": "Qaysi komponent jadvalga bazaviy uslub beradi?",
+        "options": [
+          "list-group",
+          "row",
+          "grid",
+          "table"
+        ],
+        "correct_index": 3,
+        "explanation": "table klassi jadval uslublarini qo‘llaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q10",
+        "question": "Bootstrap 5 da md chegarasi necha piksel?",
+        "options": [
+          "576",
+          "768",
+          "992",
+          "1200"
+        ],
+        "correct_index": 1,
+        "explanation": "md 768px dan boshlanadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q11",
+        "question": "col-12 col-md-6 klassli karta 800px ekranda qancha joy oladi?",
+        "options": [
+          "Yarim qator",
+          "Chorak qator",
+          "Butun qator",
+          "Uchdan bir qator"
+        ],
+        "correct_index": 0,
+        "explanation": "800px md chegarasidan katta, 6/12 ulush ishlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q12",
+        "question": "row ichidagi ikki col-6 element qanday joylashadi?",
+        "options": [
+          "Bir qatorda teng ikki ustun",
+          "Har biri alohida to‘liq qator",
+          "Biri yashirinadi",
+          "Biri ikkinchisini qoplaydi"
+        ],
+        "correct_index": 0,
+        "explanation": "6+6=12 grid ulushini to‘ldiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q13",
+        "question": "col-md-4 offset-md-2 elementi md da chapdan qancha siljiydi?",
+        "options": [
+          "4 grid ulushi",
+          "2 rem",
+          "2 grid ulushi",
+          "4 piksel"
+        ],
+        "correct_index": 2,
+        "explanation": "offset-md-2 ikki ustun ulushicha bo‘sh joy beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q14",
+        "question": "mt-3 va px-2 nimani boshqaradi?",
+        "options": [
+          "Faqat kenglik",
+          "Pastki margin va vertikal padding",
+          "Yuqori padding va vertikal margin",
+          "Yuqori margin va gorizontal padding"
+        ],
+        "correct_index": 3,
+        "explanation": "m margin, p padding, t top, x gorizontal yo‘nalishdir.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q15",
+        "question": "Qaysi klasslar fon va matn rangini alohida belgilaydi?",
+        "options": [
+          "border-dark text-dark",
+          "text-dark bg-white",
+          "bg-dark border-white",
+          "bg-dark text-white"
+        ],
+        "correct_index": 3,
+        "explanation": "bg-dark fonni, text-white matnni oq qiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q16",
+        "question": "Telefon ekranida yashirin, md dan boshlab ko‘rinadigan blok uchun nima kerak?",
+        "options": [
+          "d-md-none",
+          "d-flex d-md-none",
+          "d-none d-md-block",
+          "d-block d-md-none"
+        ],
+        "correct_index": 2,
+        "explanation": "Responsive display klassi md dan boshlab block qiymatini beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q17",
+        "question": "Flex konteynerda elementlarni asosiy o‘q bo‘ylab ikki chetga surish uchun nima kerak?",
+        "options": [
+          "d-flex justify-content-between",
+          "d-block text-center",
+          "d-flex align-items-center",
+          "d-flex justify-content-center"
+        ],
+        "correct_index": 0,
+        "explanation": "between bo‘sh joyni elementlar orasiga taqsimlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q18",
+        "question": "Bir-biriga bog‘liq uchta tugmani birlashtirish uchun qaysi klass mos?",
+        "options": [
+          "btn-group",
+          "nav-link",
+          "input-group",
+          "card-group"
+        ],
+        "correct_index": 0,
+        "explanation": "btn-group tugmalarni yagona guruhga birlashtiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q19",
+        "question": "Karta ichida sarlavha va tavsif uchun qaysi tuzilma mos?",
+        "options": [
+          "row > modal > badge",
+          "card > navbar > input",
+          "card > card-body > card-title va card-text",
+          "table > toast > title"
+        ],
+        "correct_index": 2,
+        "explanation": "card-body karta mazmunini joylashtiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q20",
+        "question": "Navbar lg dan boshlab kengayishi uchun qaysi klass ishlatiladi?",
+        "options": [
+          "navbar-collapse-lg",
+          "navbar-lg-only",
+          "navbar-expand-lg",
+          "d-lg-none"
+        ],
+        "correct_index": 2,
+        "explanation": "navbar-expand-lg 992px dan kengayadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q21",
+        "question": "Tab tugmasi panelni almashtirishi uchun qaysi atribut mos?",
+        "options": [
+          "data-toggle=\"modal\"",
+          "data-bs-dismiss=\"tab\"",
+          "href=\"tab\" xolos",
+          "data-bs-toggle=\"tab\""
+        ],
+        "correct_index": 3,
+        "explanation": "Bootstrap tab plagini data-bs-toggle orqali ishga tushadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q22",
+        "question": "Input oldiga valyuta belgisi qo‘shish uchun nima mos?",
+        "options": [
+          "navbar va nav-link",
+          "btn-group va card",
+          "input-group va input-group-text",
+          "form-check va badge"
+        ],
+        "correct_index": 2,
+        "explanation": "input-group qo‘shimcha matnni maydon bilan birlashtiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q23",
+        "question": "Jadval tor ekranda gorizontal aylanishi uchun nima qilish kerak?",
+        "options": [
+          "table ni d-none qilish",
+          "table-responsive o‘ramiga joylash",
+          "Har bir td ga fixed berish",
+          "table ga modal klassini berish"
+        ],
+        "correct_index": 1,
+        "explanation": "O‘ram gorizontal overflow imkonini beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q24",
+        "question": "Yuborilgan xabar haqida vaqtinchalik bildirishnoma uchun nima mos?",
+        "options": [
+          "Input group",
+          "Toast",
+          "Navbar",
+          "Grid"
+        ],
+        "correct_index": 1,
+        "explanation": "Toast qisqa muddatli bildirishnoma uchun mo‘ljallangan.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q25",
+        "question": "Modal ochuvchi tugma qaysi atributlarga ega bo‘lishi kerak?",
+        "options": [
+          "data-toggle=\"modal\" xolos",
+          "data-bs-dismiss=\"modal\" va id=\"info\"",
+          "data-bs-toggle=\"modal\" va data-bs-target=\"#info\"",
+          "data-bs-toggle=\"tab\" va href=\"#info\""
+        ],
+        "correct_index": 2,
+        "explanation": "Target modalning ID siga mos kelishi kerak.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q26",
+        "question": "Accordion ichida faqat bitta panel ochiq qolishi uchun nima ishlatiladi?",
+        "options": [
+          "Collapse panelida data-bs-parent",
+          "Har tugmada disabled",
+          "Har panelda d-none",
+          "Barcha panellarda show"
+        ],
+        "correct_index": 0,
+        "explanation": "data-bs-parent bir guruhdagi boshqa panelni yopadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q27",
+        "question": "Carousel boshlang‘ich slaydi qanday belgilanadi?",
+        "options": [
+          "carousel-item disabled",
+          "carousel-inner show",
+          "carousel-control active",
+          "carousel-item active"
+        ],
+        "correct_index": 3,
+        "explanation": "active qaysi slayd dastlab ko‘rinishini belgilaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q28",
+        "question": "Yon tomondan chiqadigan menyu uchun qaysi komponent mos?",
+        "options": [
+          "Tooltip",
+          "Offcanvas",
+          "Table",
+          "Badge"
+        ],
+        "correct_index": 1,
+        "explanation": "Offcanvas ekranning chetidan ochiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q29",
+        "question": "Bootstrap Icons haqida qaysi fikr to‘g‘ri?",
+        "options": [
+          "Faqat React bilan ishlaydi",
+          "Alohida ikonka kutubxonasi sifatida ulanishi mumkin",
+          "Har doim Bootstrap CSS ichida mavjud",
+          "Faqat serverda ishlaydi"
+        ],
+        "correct_index": 1,
+        "explanation": "Bootstrap Icons mustaqil paket yoki resurs sifatida ulanadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q30",
+        "question": "Sass orqali Bootstrap ranglarini moslashtirishda nima qilinadi?",
+        "options": [
+          "Grid o‘chirib tashlanadi",
+          "HTML fayli PNGga aylantiriladi",
+          "CDN manzili tasodifiy o‘zgartiriladi",
+          "Kerakli o‘zgaruvchilar kompilyatsiyadan oldin sozlanadi"
+        ],
+        "correct_index": 3,
+        "explanation": "Sass o‘zgaruvchilari yakuniy CSS generatsiyasiga ta’sir qiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q31",
+        "question": "col-12 col-sm-6 col-lg-3 klassli to‘rtta karta 900px da qanday joylashadi?",
+        "options": [
+          "Uchta va bitta",
+          "To‘rt qatorda bittadan",
+          "Ikki qatorda ikkitadan",
+          "Bir qatorda to‘rttadan"
+        ],
+        "correct_index": 2,
+        "explanation": "900px sm dan katta, lg dan kichik; har karta 6 ulush.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q32",
+        "question": "row ichida col-8 va col-6 bo‘lsa, odatiy gridda nima yuz beradi?",
+        "options": [
+          "Birinchi ustun yo‘qoladi",
+          "Ikkalasi majburan tenglashadi",
+          "Ustunlar bir-birini qoplaydi",
+          "Ikkinchi ustun keyingi qatorga o‘tadi"
+        ],
+        "correct_index": 3,
+        "explanation": "8+6 12 dan oshadi va flex-wrap ishlaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q33",
+        "question": "Ichki grid yaratishda to‘g‘ri tuzilma qaysi?",
+        "options": [
+          "row > col > row > col",
+          "row > row > col > col",
+          "row > card > col",
+          "col > col > row"
+        ],
+        "correct_index": 0,
+        "explanation": "Ichki row tashqi col ichida joylashadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q34",
+        "question": "Dropdown ko‘rinadi, lekin bosilganda ochilmaydi. CSS ulangan. Avval nimani tekshirish kerak?",
+        "options": [
+          "Container kengligini",
+          "Faqat matn rangini",
+          "Bootstrap JS bundle va data-bs-toggle atributini",
+          "Jadval ustunlari sonini"
+        ],
+        "correct_index": 2,
+        "explanation": "Dropdown interaktiv plagini JS va to‘g‘ri atributlarga bog‘liq.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q35",
+        "question": "Forma was-validated klassiga ega, ammo serverga noto‘g‘ri ma’lumot yuborilishi mumkin. Nima zarur?",
+        "options": [
+          "Serverda mustaqil validatsiya",
+          "Faqat is-valid klassi",
+          "Barcha inputlarni yashirish",
+          "Formani card ichiga olish"
+        ],
+        "correct_index": 0,
+        "explanation": "Brauzer tekshiruvi server xavfsizligini almashtirmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q36",
+        "question": "Modal tugmasi #edit ni nishonlaydi, modal ID si editModal. Yechim nima?",
+        "options": [
+          "Targetni #editModal qilish",
+          "Tugmani badge qilish",
+          "Modalga text-center berish",
+          "Modal ID sini olib tashlash"
+        ],
+        "correct_index": 0,
+        "explanation": "Selektor mavjud modal ID siga mos bo‘lishi shart.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q37",
+        "question": "order-2 order-md-1 klassli element md da qaysi order qiymatini oladi?",
+        "options": [
+          "0",
+          "2",
+          "1",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "md responsive qoidasi asosiy order qiymatini almashtiradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q38",
+        "question": "Navbar mobil rejimda ochilmaydi, bundle mavjud. Toggler target #menu, collapse ID navMenu. Nima qilish kerak?",
+        "options": [
+          "Target va ID ni moslashtirish",
+          "Togglerni disabled qilish",
+          "navbar-expand-lg ni ikki marta yozish",
+          "Collapse ga table berish"
+        ],
+        "correct_index": 0,
+        "explanation": "Collapse plagini target orqali kerakli elementni topadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q39",
+        "question": "Modal yopilganda klaviatura foydalanuvchisi yo‘nalishni yo‘qotmasligi uchun nima tekshiriladi?",
+        "options": [
+          "Modalning doim ochiq qolishi",
+          "Fokus ochuvchi tugmaga qaytishi",
+          "Fon rangining tasodifiy o‘zgarishi",
+          "Tab tugmasining o‘chirilishi"
+        ],
+        "correct_index": 1,
+        "explanation": "Fokusni qaytarish klaviatura navigatsiyasini saqlaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BS-FINAL-Q40",
+        "question": "Responsive kompaniya saytida grid va navbarni yakuniy tekshirishning eng yaxshi usuli qaysi?",
+        "options": [
+          "Faqat ranglarni tekshirish",
+          "Turli breakpointlar, klaviatura va interaktiv komponentlarni sinash",
+          "Faqat CSS fayl hajmini o‘lchash",
+          "Faqat katta ekranda skrinshot olish"
+        ],
+        "correct_index": 1,
+        "explanation": "Yakuniy sinov joylashuv, qulaylik va funksionallikni qamrab oladi.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "WEB-CSS": {
+    "course_id": "WEB-CSS",
+    "exam_id": "WEB-CSS-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-CSS-FINAL-Q01",
+        "question": "HTML hujjatiga tashqi CSS faylini ulash uchun qaysi kod to‘g‘ri?",
+        "options": [
+          "<style src=\"style.css\">",
+          "<meta href=\"style.css\">",
+          "<script src=\"style.css\"></script>",
+          "<link rel=\"stylesheet\" href=\"style.css\">"
+        ],
+        "correct_index": 3,
+        "explanation": "link elementi tashqi uslublar jadvalini yuklaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q02",
+        "question": ".card selektori nimani tanlaydi?",
+        "options": [
+          "card nomli IDni",
+          "Barcha div elementlarini",
+          "card atributli elementlarni",
+          "card klassiga ega elementlarni"
+        ],
+        "correct_index": 3,
+        "explanation": "Nuqta klass selektorini bildiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q03",
+        "question": "Qaysi deklaratsiya matn rangini o‘zgartiradi?",
+        "options": [
+          "font-style: red;",
+          "color: red;",
+          "background-color: red;",
+          "border-color: red;"
+        ],
+        "correct_index": 1,
+        "explanation": "color matnning old fon rangini belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q04",
+        "question": "rgba(0,0,0,0.5) qanday rang?",
+        "options": [
+          "To‘liq oq",
+          "Yarim shaffof qora",
+          "Xira ko‘k",
+          "To‘liq shaffof qizil"
+        ],
+        "correct_index": 1,
+        "explanation": "Oxirgi qiymat alfa kanalidir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q05",
+        "question": "Qaysi xususiyat matn qatorlari balandligini boshqaradi?",
+        "options": [
+          "line-height",
+          "text-align",
+          "font-weight",
+          "letter-spacing"
+        ],
+        "correct_index": 0,
+        "explanation": "line-height qator qutisi balandligini belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q06",
+        "question": "Element burchaklarini yumaloqlash uchun nima ishlatiladi?",
+        "options": [
+          "outline-style",
+          "box-shadow",
+          "border-width",
+          "border-radius"
+        ],
+        "correct_index": 3,
+        "explanation": "border-radius burchak radiusini belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q07",
+        "question": "Qaysi deklaratsiya flex konteyner yaratadi?",
+        "options": [
+          "flex: block;",
+          "align-items: flex;",
+          "position: flex;",
+          "display: flex;"
+        ],
+        "correct_index": 3,
+        "explanation": "display: flex ichki elementlarni flex tartibida joylashtiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q08",
+        "question": "Sichqoncha element ustiga kelgan holat qaysi selektor bilan ifodalanadi?",
+        "options": [
+          ":checked",
+          "::after",
+          ":active",
+          ":hover"
+        ],
+        "correct_index": 3,
+        "explanation": "hover ko‘rsatkich element ustida turgan holatni tanlaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q09",
+        "question": "CSS o‘zgaruvchisi qanday e’lon qilinadi?",
+        "options": [
+          "accent := blue;",
+          "--accent: blue;",
+          "var accent = blue;",
+          "$accent: blue;"
+        ],
+        "correct_index": 1,
+        "explanation": "Maxsus CSS xususiyati ikki tire bilan boshlanadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q10",
+        "question": "Media queryning asosiy vazifasi nima?",
+        "options": [
+          "HTML faylini yuklash",
+          "Rasm formatini almashtirish",
+          "Muhit shartiga qarab uslub qo‘llash",
+          "Serverda ma’lumot saqlash"
+        ],
+        "correct_index": 2,
+        "explanation": "Media query ekran kengligi kabi shartlarni tekshiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q11",
+        "question": "input[type=\"email\"] qaysi elementlarni tanlaydi?",
+        "options": [
+          "Barcha inputlarni",
+          "email klassli elementlarni",
+          "type qiymati email bo‘lgan inputlarni",
+          "email IDli elementni"
+        ],
+        "correct_index": 2,
+        "explanation": "Atribut selektori aniq qiymatni tekshiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q12",
+        "question": "nav > a selektori qaysi havolalarni tanlaydi?",
+        "options": [
+          "Faqat birinchi havolani",
+          "nav ichidagi barcha chuqurlikdagi havolalarni",
+          "nav dan keyingi barcha havolalarni",
+          "nav ning bevosita farzand a elementlarini"
+        ],
+        "correct_index": 3,
+        "explanation": "> kombinatori bevosita farzandni tanlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q13",
+        "question": "Ota elementda color: green berilgan, farzandda rang belgilanmagan. Matn rangi qanday?",
+        "options": [
+          "Oq",
+          "Shaffof",
+          "Har doim qora",
+          "Yashil"
+        ],
+        "correct_index": 3,
+        "explanation": "color odatda meros bo‘lib o‘tadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q14",
+        "question": "Ildiz shrift o‘lchami 16px bo‘lsa, 1.5rem necha piksel?",
+        "options": [
+          "18px",
+          "16px",
+          "24px",
+          "32px"
+        ],
+        "correct_index": 2,
+        "explanation": "rem ildiz shrift o‘lchamiga bog‘liq: 16 × 1.5 = 24.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q15",
+        "question": "Fon rasmi konteynerni to‘liq qoplashi, zarur bo‘lsa kesilishi kerak. Qaysi qiymat mos?",
+        "options": [
+          "background-size: auto",
+          "background-repeat: repeat",
+          "background-size: contain",
+          "background-size: cover"
+        ],
+        "correct_index": 3,
+        "explanation": "cover nisbatni saqlab konteynerni qoplaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q16",
+        "question": "Shrift topilmasa muqobil shrift ishlatilishi uchun qaysi yozuv mos?",
+        "options": [
+          "font-size: Arial;",
+          "font-family: Arial, sans-serif;",
+          "font-style: sans-serif;",
+          "font-family: Arial + sans-serif;"
+        ],
+        "correct_index": 1,
+        "explanation": "Vergul bilan ajratilgan shriftlar ustuvorlik tartibida sinab ko‘riladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q17",
+        "question": "Karta width: 200px; padding: 10px; border: 2px solid; box-sizing: content-box bo‘lsa, tashqi eni qancha?",
+        "options": [
+          "224px",
+          "220px",
+          "200px",
+          "212px"
+        ],
+        "correct_index": 0,
+        "explanation": "Kontent eniga ikki tomondagi padding va border qo‘shiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q18",
+        "question": "Element eni 100%, max-width: 600px. Ota konteyner 900px bo‘lsa, boshqa cheklovlarsiz kontent eni qancha?",
+        "options": [
+          "900px",
+          "600px",
+          "1500px",
+          "300px"
+        ],
+        "correct_index": 1,
+        "explanation": "max-width hisoblangan enni cheklaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q19",
+        "question": "Klaviatura fokusini ko‘rsatib, element joylashuvini o‘zgartirmaslik uchun nima mos?",
+        "options": [
+          "margin",
+          "padding",
+          "outline",
+          "border-width"
+        ],
+        "correct_index": 2,
+        "explanation": "Outline odatda box model o‘lchamiga ta’sir qilmaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q20",
+        "question": "Rasmni belgilangan o‘lchamli img qutisiga nisbatni saqlab to‘liq sig‘dirish uchun nima kerak?",
+        "options": [
+          "object-fit: contain",
+          "object-fit: cover",
+          "overflow: hidden",
+          "object-fit: fill"
+        ],
+        "correct_index": 0,
+        "explanation": "contain rasmni kesmasdan qutiga sig‘diradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q21",
+        "question": "Matn qatorida turadigan, lekin width va height qabul qiladigan element uchun nima mos?",
+        "options": [
+          "display: inline-block",
+          "display: block",
+          "display: none",
+          "display: inline"
+        ],
+        "correct_index": 0,
+        "explanation": "inline-block qator ichida turadi va quti o‘lchamlarini qabul qiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q22",
+        "question": "Element ko‘rinmasin, ammo joyi saqlansin va odatda bosilmasin. Qaysi usul mos?",
+        "options": [
+          "display: none",
+          "position: static",
+          "visibility: hidden",
+          "opacity: 0"
+        ],
+        "correct_index": 2,
+        "explanation": "visibility: hidden joyni saqlaydi va elementni odatda interaktiv qilmaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q23",
+        "question": "Absolute elementni karta chegarasiga nisbatan joylashtirish uchun kartaga nima berish kerak?",
+        "options": [
+          "overflow: visible",
+          "opacity: 1",
+          "display: inline",
+          "position: relative"
+        ],
+        "correct_index": 3,
+        "explanation": "Relative karta absolute farzand uchun containing block yaratadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q24",
+        "question": "Vertikal flex konteynerda justify-content: center qaysi yo‘nalishda markazlaydi?",
+        "options": [
+          "Faqat diagonal",
+          "Har doim ikkala o‘qda",
+          "Vertikal",
+          "Gorizontal"
+        ],
+        "correct_index": 2,
+        "explanation": "column yo‘nalishida asosiy o‘q vertikal bo‘ladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q25",
+        "question": "Gridda uchta teng ulushli ustun qanday yoziladi?",
+        "options": [
+          "grid-template-rows: repeat(3, 1fr);",
+          "grid-column: 3;",
+          "grid-template-columns: repeat(3, 1fr);",
+          "grid-template-columns: 3fr;"
+        ],
+        "correct_index": 2,
+        "explanation": "repeat uchta alohida teng ulushli trek yaratadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q26",
+        "question": "Ro‘yxatdagi juft tartib raqamli elementlar qanday tanlanadi?",
+        "options": [
+          "li::even",
+          "li:nth-child(even)",
+          "li:second",
+          "li:nth-child(odd)"
+        ],
+        "correct_index": 1,
+        "explanation": "even 2, 4, 6 kabi pozitsiyalarni tanlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q27",
+        "question": "::before orqali bezak chiqarish uchun odatda qaysi deklaratsiya kerak?",
+        "options": [
+          "value: \"★\";",
+          "text: \"★\";",
+          "content: \"★\";",
+          "display-text: \"★\";"
+        ],
+        "correct_index": 2,
+        "explanation": "content pseudo-element mazmunini belgilaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q28",
+        "question": "transform: rotate(15deg) elementning oddiy hujjat oqimidagi ajratilgan joyiga qanday ta’sir qiladi?",
+        "options": [
+          "Marginni nolga tushiradi",
+          "Elementni oqimdan chiqaradi",
+          "Ajratilgan joyni qayta hisoblamaydi",
+          "Enini ikki baravar oshiradi"
+        ],
+        "correct_index": 2,
+        "explanation": "Transform vizual tasvirni o‘zgartiradi, odatiy layout joyini emas.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q29",
+        "question": "Faqat rang o‘zgarishini 300ms davomida silliqlash uchun qaysi kod mos?",
+        "options": [
+          "animation: color 300ms;",
+          "transform: color 300ms;",
+          "transition: width 300ms;",
+          "transition: color 300ms ease;"
+        ],
+        "correct_index": 3,
+        "explanation": "transition xususiyat, davomiylik va vaqt funksiyasini belgilaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q30",
+        "question": "Mobile First uslubida 768px dan boshlab keng ekran qoidasi qanday yoziladi?",
+        "options": [
+          "@media (max-width: 768px)",
+          "@media (min-width: 768px)",
+          "@media (orientation: portrait)",
+          "@media (height: 768px)"
+        ],
+        "correct_index": 1,
+        "explanation": "min-width belgilangan chegaradan boshlab ishlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q31",
+        "question": "Bir element id=\"hero\" class=\"card\". Bir xil origin va layerda #hero {color:red} .card {color:blue} yozilgan. Muhimlik bir xil. Natija?",
+        "options": [
+          "Ko‘k",
+          "Qizil",
+          "Ikkala rang",
+          "Qora"
+        ],
+        "correct_index": 1,
+        "explanation": "ID selektori klass selektoridan yuqori specificityga ega.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q32",
+        "question": "Ketma-ket ikki oddiy block elementning vertikal marginlari 24px va 16px. Ular collapse qilsa, oraliq qancha?",
+        "options": [
+          "40px",
+          "16px",
+          "24px",
+          "8px"
+        ],
+        "correct_index": 2,
+        "explanation": "Musbat tutash marginlar birlashganda kattasi qoladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q33",
+        "question": "Karta width: 240px; padding: 20px; border: 2px solid; box-sizing: border-box. Kontent eni qancha?",
+        "options": [
+          "240px",
+          "196px",
+          "284px",
+          "220px"
+        ],
+        "correct_index": 1,
+        "explanation": "240 dan ikki tomondagi 20px padding va 2px border ayiriladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q34",
+        "question": "A stacking context z-index: 1, uning farzandi z-index: 999; B sibling stacking context z-index: 2. Bir xil ota kontekstda ustma-ust tushsa, qaysi ustun?",
+        "options": [
+          "B konteksti",
+          "A farzandi",
+          "Har doim DOMda birinchi element",
+          "Ikkalasi bir xil"
+        ],
+        "correct_index": 0,
+        "explanation": "Farzand o‘z ota stacking contextidan tashqariga z-index bilan chiqa olmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q35",
+        "question": "600px flex konteynerda gap yo‘q, ikki element flex-basis: 100px, flex-grow mos ravishda 1 va 3. Cheklovlar yo‘q. Enlari qancha?",
+        "options": [
+          "200px va 400px",
+          "100px va 500px",
+          "300px va 300px",
+          "150px va 450px"
+        ],
+        "correct_index": 0,
+        "explanation": "400px bo‘sh joy 1:3 nisbatda taqsimlanib, asosiy 100px ga qo‘shiladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q36",
+        "question": "Gridda grid-template-columns: 1fr 2fr; gap: 30px; konteyner 630px. Minimal kontent cheklovi yo‘q. Ustunlar eni?",
+        "options": [
+          "190px va 410px",
+          "200px va 400px",
+          "300px va 300px",
+          "210px va 420px"
+        ],
+        "correct_index": 1,
+        "explanation": "Gap ayrilgach 600px qoladi va 1:2 nisbatda bo‘linadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q37",
+        "question": "@keyframes fade {from {opacity:0} to {opacity:1}} animatsiyasi 1s linear, bir marta, normal yo‘nalishda. 0.5s da opacity qancha?",
+        "options": [
+          "0.5",
+          "0",
+          "0.25",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "Linear vaqt funksiyasi yarim vaqtda qiymatning yarmini beradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q38",
+        "question": "Harakatga sezgir foydalanuvchilar uchun dekorativ animatsiyani o‘chirishning mos usuli?",
+        "options": [
+          "@media (prefers-reduced-motion: reduce) ichida animation: none",
+          "Barcha fokuslarni yashirish",
+          "@media (max-width: 400px) ichida animation: none",
+          "Animatsiya tezligini ikki baravar oshirish"
+        ],
+        "correct_index": 0,
+        "explanation": "prefers-reduced-motion foydalanuvchining harakatni kamaytirish istagini bildiradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q39",
+        "question": ":root {--accent: blue} .dark {--accent: white} .card {color:var(--accent)}. Karta .dark ichida bo‘lsa va boshqa qoida bo‘lmasa, rang qanday?",
+        "options": [
+          "Oq",
+          "Shaffof",
+          "Qora",
+          "Ko‘k"
+        ],
+        "correct_index": 0,
+        "explanation": "Maxsus xususiyat eng yaqin ajdoddan meros olinadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-CSS-FINAL-Q40",
+        "question": "BEM uslubida ajratilgan karta uchun asosiy va modifier klasslarini qanday birga ishlatish to‘g‘ri?",
+        "options": [
+          "class=\"card card--featured\"",
+          "class=\"featured__card\"",
+          "class=\"card--featured\"",
+          "class=\"card__featured\""
+        ],
+        "correct_index": 0,
+        "explanation": "Modifier asosiy blok klassini almashtirmaydi, uni to‘ldiradi.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "WEB-HTML": {
+    "course_id": "WEB-HTML",
+    "exam_id": "WEB-HTML-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-HTML-FINAL-Q01",
+        "question": "HTML hujjatining asosiy vazifasi qaysi?",
+        "options": [
+          "Tarmoq paketlarini shifrlash",
+          "Mazmun va uning semantik tuzilishini ifodalash",
+          "Serverda hisob-kitob qilish",
+          "Ranglar palitrasini avtomatik tanlash"
+        ],
+        "correct_index": 1,
+        "explanation": "HTML belgilash tili bo‘lib, mazmunning tuzilishini ifodalaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q02",
+        "question": "Brauzer yorlig‘ida ko‘rinadigan nom qayerda yoziladi?",
+        "options": [
+          "<title>",
+          "<footer>",
+          "<h1>",
+          "<label>"
+        ],
+        "correct_index": 0,
+        "explanation": "title hujjat nomini belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q03",
+        "question": "Qaysi deklaratsiya zamonaviy HTML hujjatini standart rejimda ochishga yordam beradi?",
+        "options": [
+          "<meta html>",
+          "<html5>",
+          "<doctype version='5'>",
+          "<!DOCTYPE html>"
+        ],
+        "correct_index": 3,
+        "explanation": "DOCTYPE brauzerga standart rejimdan foydalanishni bildiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q04",
+        "question": "Matnning alohida paragrafi uchun qaysi element mos?",
+        "options": [
+          "<br>",
+          "<hr>",
+          "<p>",
+          "<span>"
+        ],
+        "correct_index": 2,
+        "explanation": "p paragrafni semantik ifodalaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q05",
+        "question": "Muhim ogohlantirishni semantik belgilash uchun nima tanlanadi?",
+        "options": [
+          "<small>",
+          "<strong>",
+          "<sub>",
+          "<b>"
+        ],
+        "correct_index": 1,
+        "explanation": "strong mazmunning muhimligini bildiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q06",
+        "question": "Havolaning manzili qaysi atributda beriladi?",
+        "options": [
+          "alt",
+          "name",
+          "src",
+          "href"
+        ],
+        "correct_index": 3,
+        "explanation": "href havola boradigan resursni belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q07",
+        "question": "Raqamlangan bosqichlar uchun qaysi element mos?",
+        "options": [
+          "<ul>",
+          "<ol>",
+          "<nav>",
+          "<dl>"
+        ],
+        "correct_index": 1,
+        "explanation": "ol tartiblangan ro‘yxat yaratadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q08",
+        "question": "Jadvaldagi sarlavha katagi qaysi teg bilan belgilanadi?",
+        "options": [
+          "<td>",
+          "<tr>",
+          "<caption>",
+          "<th>"
+        ],
+        "correct_index": 3,
+        "explanation": "th sarlavha katagini bildiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q09",
+        "question": "Ko‘p qatorli fikr yozish maydoni qaysi?",
+        "options": [
+          "<textarea>",
+          "<select>",
+          "<label>",
+          "<input type='radio'>"
+        ],
+        "correct_index": 0,
+        "explanation": "textarea ko‘p qatorli matn qabul qiladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q10",
+        "question": "Sahifaning asosiy mazmuni uchun qaysi semantik element mos?",
+        "options": [
+          "<footer>",
+          "<aside>",
+          "<main>",
+          "<nav>"
+        ],
+        "correct_index": 2,
+        "explanation": "main hujjatning asosiy mazmunini ifodalaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q11",
+        "question": "<html lang='uz'> atributi nima uchun foydali?",
+        "options": [
+          "Barcha matnni o‘zbekchaga tarjima qiladi",
+          "Yordamchi texnologiyalarga hujjat tilini bildiradi",
+          "Server manzilini o‘zgartiradi",
+          "UTF-8 kodlashni o‘chiradi"
+        ],
+        "correct_index": 1,
+        "explanation": "lang ekran o‘quvchilari va boshqa vositalarga tilni aniqlashda yordam beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q12",
+        "question": "O‘zbekcha harflar noto‘g‘ri chiqsa, qaysi yechim kodlashga tegishli?",
+        "options": [
+          "Faqat title ni almashtirish",
+          "Har bir harfni strong ichiga olish",
+          "Faylni UTF-8 da saqlash va <meta charset='UTF-8'> yozish",
+          "lang ni en qilish"
+        ],
+        "correct_index": 2,
+        "explanation": "Fayl kodlashi va charset deklaratsiyasi mos bo‘lishi kerak.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q13",
+        "question": "<h1>Kurs</h1><h2>Modul</h2><h3>Dars</h3> tuzilmasi nimani ifodalaydi?",
+        "options": [
+          "Majburiy uch ustunli jadvalni",
+          "Uchta alohida HTML hujjatini",
+          "Uchta navigatsiya havolasini",
+          "Mazmunning uch darajali ierarxiyasini"
+        ],
+        "correct_index": 3,
+        "explanation": "Sarlavha darajalari mazmunning mantiqiy bo‘linishini bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q14",
+        "question": "Manzilning ikki qatorini bitta paragraf ichida ajratish uchun nima mos?",
+        "options": [
+          "<h2>",
+          "<ol>",
+          "<br>",
+          "<hr>"
+        ],
+        "correct_index": 2,
+        "explanation": "br mazmun ichida qator uzilishini beradi; hr mavzuviy ajratishdir.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q15",
+        "question": "X<sup>2</sup> va H<sub>2</sub>O qanday ko‘rinadi?",
+        "options": [
+          "Ikkala 2 yashirin",
+          "Ikkala 2 pastda",
+          "Birinchi 2 yuqorida, ikkinchi 2 pastda",
+          "Ikkala 2 yuqorida"
+        ],
+        "correct_index": 2,
+        "explanation": "sup yuqori indeks, sub pastki indeks yaratadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q16",
+        "question": "<del>100</del> <mark>80</mark> mazmuni qanday talqin qilinadi?",
+        "options": [
+          "100 o‘chirilgan mazmun, 80 ajratib ko‘rsatilgan mazmun",
+          "Ikkalasi ham yashirin matn",
+          "100 sarlavha, 80 izoh",
+          "100 havola, 80 rasm"
+        ],
+        "correct_index": 0,
+        "explanation": "del olib tashlangan mazmunni, mark dolzarb ajratmani bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q17",
+        "question": "HTML izohiga maxfiy API kalitini yozish nega noto‘g‘ri?",
+        "options": [
+          "Izoh kalitni bazaga saqlaydi",
+          "Izoh sahifa manbasida ko‘rinishi mumkin",
+          "Izoh avtomatik shifrlanadi",
+          "Izoh faqat serverda mavjud"
+        ],
+        "correct_index": 1,
+        "explanation": "HTML izohi ekranda chiqmasa ham mijozga yuborilgan manbada mavjud.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q18",
+        "question": "pages/about.html faylidan images/logo.png fayliga qanday nisbiy yo‘l yoziladi? Ikkala papka loyiha ildizida.",
+        "options": [
+          "../images/logo.png",
+          "../pages/logo.png",
+          "./logo.png",
+          "images/logo.png"
+        ],
+        "correct_index": 0,
+        "explanation": ".. ota papkaga chiqadi, keyin images papkasiga kiriladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q19",
+        "question": "Mahsulot rasmi yuklanmasa ham uning mazmuni tushunarli bo‘lishi uchun nima kerak?",
+        "options": [
+          "Mazmunli alt atributi",
+          "Bo‘sh title atributi",
+          "Faqat width atributi",
+          "Rasmni h1 ichiga olish"
+        ],
+        "correct_index": 0,
+        "explanation": "alt mazmunli rasm uchun matnli muqobil beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q20",
+        "question": "Atamalar va ularning ta’riflari uchun qaysi tuzilma mos?",
+        "options": [
+          "<ol><dd>HTML</dd></ol>",
+          "<p><li>HTML</li></p>",
+          "<dl><dt>HTML</dt><dd>Belgilash tili</dd></dl>",
+          "<ul><dt>HTML</dt></ul>"
+        ],
+        "correct_index": 2,
+        "explanation": "dl tavsif ro‘yxati, dt atama va dd tavsifni bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q21",
+        "question": "Uch ustunli jadvalda bitta katak barcha ustunlarni egallashi uchun nima yoziladi?",
+        "options": [
+          "rowspan='3'",
+          "span='2'",
+          "colspan='3'",
+          "columns='3'"
+        ],
+        "correct_index": 2,
+        "explanation": "colspan katakning nechta ustunni egallashini belgilaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q22",
+        "question": "Audio ijro boshqaruvlarini brauzerning o‘zi ko‘rsatishi uchun nima kerak?",
+        "options": [
+          "<audio controls src='lesson.mp3'></audio>",
+          "<audio autoplay='false'></audio>",
+          "<audio href='lesson.mp3'></audio>",
+          "<img src='lesson.mp3'>"
+        ],
+        "correct_index": 0,
+        "explanation": "controls standart ijro boshqaruvlarini chiqaradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q23",
+        "question": "Video yuklanishidan oldin muqova rasmini ko‘rsatish uchun qaysi atribut mos?",
+        "options": [
+          "placeholder",
+          "alt",
+          "poster",
+          "href"
+        ],
+        "correct_index": 2,
+        "explanation": "poster video uchun dastlabki tasvirni belgilaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q24",
+        "question": "Tashqi xarita iframe orqali joylashtirilsa, uning vazifasini yordamchi texnologiyaga qanday bildirish mumkin?",
+        "options": [
+          "src ni alt bilan almashtirish",
+          "iframe ga mazmunli title berish",
+          "iframe ga required berish",
+          "iframe ni strong ichiga olish"
+        ],
+        "correct_index": 1,
+        "explanation": "title iframe mazmunini nomlashga yordam beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q25",
+        "question": "<label for='email'>Email</label> qaysi maydon bilan bog‘lanadi?",
+        "options": [
+          "<input id='contact' name='email'>",
+          "<input class='email'>",
+          "<input placeholder='email'>",
+          "<input id='email' name='contact'>"
+        ],
+        "correct_index": 3,
+        "explanation": "label for qiymati input id qiymatiga mos kelishi kerak.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q26",
+        "question": "Bir nechta mustaqil qiziqishlarni tanlash uchun qaysi boshqaruv mos?",
+        "options": [
+          "Checkbox",
+          "Bitta tanlovli select",
+          "Bir xil name li radio tugmalar",
+          "Oddiy submit tugmasi"
+        ],
+        "correct_index": 0,
+        "explanation": "Checkboxlar mustaqil ravishda belgilanishi mumkin.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q27",
+        "question": "<select name='level'><option value='2'>O‘rta</option></select> tanlansa, yuboriladigan qiymat nima?",
+        "options": [
+          "level=2",
+          "level=O‘rta",
+          "2=level",
+          "option=O‘rta"
+        ],
+        "correct_index": 0,
+        "explanation": "name maydon nomi, option value yuboriladigan qiymatdir.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q28",
+        "question": "Forma ichidagi yordam tugmasi formani yubormasligi uchun nima yoziladi?",
+        "options": [
+          "<button type='submit'>Yordam</button>",
+          "<button type='button'>Yordam</button>",
+          "<input type='submit' value='Yordam'>",
+          "<button>Yordam</button>"
+        ],
+        "correct_index": 1,
+        "explanation": "type='button' avtomatik forma yuborilishini oldini oladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q29",
+        "question": "Mustaqil yangilik maqolasi va unga aloqador qo‘shimcha havolalar uchun qaysi juftlik mos?",
+        "options": [
+          "nav va title",
+          "article va aside",
+          "head va body",
+          "span va br"
+        ],
+        "correct_index": 1,
+        "explanation": "article mustaqil mazmun, aside unga bilvosita aloqador mazmun uchun ishlatiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q30",
+        "question": "Telefon ekranida sahifa kengligini qurilma kengligiga moslashga yordam beradigan metadata qaysi?",
+        "options": [
+          "<meta name='description' content='Telefon'>",
+          "<title>Mobile</title>",
+          "<meta name='viewport' content='width=device-width, initial-scale=1'>",
+          "<meta charset='UTF-8'>"
+        ],
+        "correct_index": 2,
+        "explanation": "Viewport deklaratsiyasi mobil brauzerning dastlabki joylashuv kengligini boshqaradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q31",
+        "question": "<form><input name='a' value='1' disabled><input name='b' value='2' readonly><input value='3'></form> yuborilganda qaysi juftlik mavjud bo‘ladi?",
+        "options": [
+          "a=1 va b=2",
+          "a=1 va b=2 va 3",
+          "Faqat a=1",
+          "Faqat b=2"
+        ],
+        "correct_index": 3,
+        "explanation": "Disabled maydon va name siz maydon yuborilmaydi; readonly maydon yuboriladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q32",
+        "question": "<input type='radio' name='plan' value='a' checked><input type='radio' name='plan' value='b'>. Ikkinchisi tanlansa nima yuz beradi?",
+        "options": [
+          "Ikkinchisi name siz qoladi",
+          "Ikkalasi tanlanib plan=a,b yuboriladi",
+          "Birinchisi bekor qilinadi va plan=b yuboriladi",
+          "Birinchisi o‘zgarmaydi"
+        ],
+        "correct_index": 2,
+        "explanation": "Bir formadagi bir xil name li radio tugmalar bitta tanlov guruhini tashkil etadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q33",
+        "question": "<input type='number' min='2' max='10' step='2' value='5'> maydoni nega standart tekshiruvdan o‘tmaydi?",
+        "options": [
+          "number turi faqat manfiy qiymat qabul qiladi",
+          "5 qiymati 2 dan boshlanadigan qadamlar ketma-ketligiga mos emas",
+          "5 minimal qiymatdan kichik",
+          "5 maksimal qiymatdan katta"
+        ],
+        "correct_index": 1,
+        "explanation": "Ruxsat etilgan qadamlar 2, 4, 6, 8, 10; 5 step chekloviga mos kelmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q34",
+        "question": "Uch ustunli jadvalning birinchi qatorida rowspan='2' li bitta katak va ikkita oddiy katak bor. Ikkinchi qatorni to‘ldirish uchun nechta oddiy katak kerak?",
+        "options": [
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        "correct_index": 3,
+        "explanation": "Birinchi ustun oldingi qator katagi bilan band bo‘ladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q35",
+        "question": "<a href='#ariza'>Ariza</a> bosilganda sahifa kerakli joyga o‘tmayapti. <section id='Ariza'> mavjud. Eng aniq tuzatish qaysi?",
+        "options": [
+          "href ni src ga almashtirish",
+          "Havolaga target='_blank' qo‘shish",
+          "section ga name='form' berish",
+          "id='ariza' qilib fragment bilan aynan moslashtirish"
+        ],
+        "correct_index": 3,
+        "explanation": "Fragment identifikatori id qiymatiga katta-kichik harflargacha mos kelishi kerak.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q36",
+        "question": "<div onclick='save()'>Saqlash</div> sichqonchada ishlaydi, ammo klaviaturada fokuslanmaydi. Eng yaxshi HTML yechim qaysi?",
+        "options": [
+          "div ga id='button' berish",
+          "<button type='button' onclick='save()'>Saqlash</button>",
+          "div ni strong bilan o‘rash",
+          "div ga title qo‘shish"
+        ],
+        "correct_index": 1,
+        "explanation": "button tabiiy fokus va klaviatura faollashtirish xususiyatlariga ega.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q37",
+        "question": "Forma required va type='email' bilan tekshiriladi. Nega serverda ham tekshiruv zarur?",
+        "options": [
+          "Mijoz tekshiruvi chetlab o‘tilishi mumkin",
+          "required ma’lumotni shifrlaydi",
+          "HTML tekshiruvi serverga avtomatik xavfsizlik beradi",
+          "Email turi foydalanuvchi shaxsini tasdiqlaydi"
+        ],
+        "correct_index": 0,
+        "explanation": "Brauzer tekshiruvi qulaylik uchun, ishonchli tekshiruv esa serverda bajariladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q38",
+        "question": "Validator xato topmadi, lekin sahifa klaviatura orqali ishlatilmaydi. Qanday xulosa to‘g‘ri?",
+        "options": [
+          "HTML standartiga moslik klaviaturani o‘chiradi",
+          "Validator natijasi barcha foydalanuvchilar uchun qulaylikni kafolatlaydi",
+          "Faqat description yozish muammoni hal qiladi",
+          "Sintaksis tekshiruvi accessibility sinovini almashtirmaydi"
+        ],
+        "correct_index": 3,
+        "explanation": "Validator barcha amaliy qulaylik muammolarini aniqlamaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q39",
+        "question": "Kurs sahifalarining barchasida bir xil title va noaniq havola matni bor. Qaysi o‘zgarish SEO va qulaylikka birgalikda yordam beradi?",
+        "options": [
+          "Har sahifaga noyob title va mazmunli havola matni berish",
+          "Har havolani 'Bu yer' deb nomlash",
+          "Barcha sarlavhalarni div ga almashtirish",
+          "Kalit so‘zlarni yashirin matnda takrorlash"
+        ],
+        "correct_index": 0,
+        "explanation": "Aniq nom va havola matni mazmunni tushunishni osonlashtiradi, reytingni esa kafolatlamaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-HTML-FINAL-Q40",
+        "question": "Statik kurs katalogida forma to‘ldiriladi, ammo hech qanday server xizmati yo‘q. Arizalarni doimiy saqlash uchun nima kerak?",
+        "options": [
+          "HTML faylga yana bir meta yozish",
+          "Faqat formaga required qo‘shish",
+          "Jadvalga caption qo‘shish",
+          "Formani qabul qiladigan backend yoki mos tashqi xizmat"
+        ],
+        "correct_index": 3,
+        "explanation": "HTML forma interfeysini yaratadi, doimiy server saqlovi uchun qabul qiluvchi xizmat zarur.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "WEB-INTRO": {
+    "course_id": "WEB-INTRO",
+    "exam_id": "WEB-INTRO-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-INTRO-FINAL-Q01",
+        "question": "Web ilovani oddiy axborot sahifasidan ajratib turadigan xususiyat qaysi?",
+        "options": [
+          "Foydalanuvchi amallariga javob beruvchi funksiyalar",
+          "Faqat bitta rang ishlatilishi",
+          "Domen nomining uzunligi",
+          "Rasm formatining turi"
+        ],
+        "correct_index": 0,
+        "explanation": "Web ilova foydalanuvchi bilan faol muloqot qiladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q02",
+        "question": "Elektron pochta va WWW qanday bog‘langan?",
+        "options": [
+          "Elektron pochta WWWning majburiy qismi",
+          "WWW internetning fizik kabeli",
+          "Ikkalasi internetdan foydalanadigan xizmatlar",
+          "Ikkalasi faqat brauzerda ishlaydi"
+        ],
+        "correct_index": 2,
+        "explanation": "Internet turli xizmatlar uchun umumiy tarmoq infratuzilmasidir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q03",
+        "question": "Brauzer serverdan olgan HTML bilan nima qiladi?",
+        "options": [
+          "Server operatsion tizimini almashtiradi",
+          "Hujjatni tahlil qilib DOM hosil qiladi",
+          "Domenni ro‘yxatdan o‘tkazadi",
+          "Uni SQL jadvaliga aylantiradi"
+        ],
+        "correct_index": 1,
+        "explanation": "DOM sahifa elementlarining daraxtsimon ifodasidir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q04",
+        "question": "Kurs kartalarining ekranda joylashishini kim ishlab chiqadi?",
+        "options": [
+          "Domen registratori",
+          "Frontend dasturchi",
+          "DNS administratori",
+          "Ma’lumotlar bazasi operatori"
+        ],
+        "correct_index": 1,
+        "explanation": "Kartalarning ko‘rinishi interfeysga tegishli.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q05",
+        "question": "O‘quvchilarning natijalarini uzoq muddat saqlash uchun nima mos?",
+        "options": [
+          "Brauzer sarlavhasi",
+          "CSS fayli",
+          "HTML izohi",
+          "Ma’lumotlar bazasi"
+        ],
+        "correct_index": 3,
+        "explanation": "Baza yozuvlarni tartibli saqlash va izlashga xizmat qiladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q06",
+        "question": "Birinchi HTML sahifani yozish va ko‘rish uchun qanday dasturlar yetarli?",
+        "options": [
+          "Faqat arxivator",
+          "SQL server va grafik muharrir",
+          "Kod muharriri va brauzer",
+          "FTP server va antivirus"
+        ],
+        "correct_index": 2,
+        "explanation": "Oddiy HTML uchun muharrir va brauzer kifoya.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q07",
+        "question": "VS Code dasturidagi Explorer nimani ko‘rsatadi?",
+        "options": [
+          "Loyiha fayllari va papkalarini",
+          "Server foydalanuvchilarini",
+          "Brauzer keshini",
+          "Internetdagi barcha domenlarni"
+        ],
+        "correct_index": 0,
+        "explanation": "Explorer loyiha tuzilmasini boshqarishga yordam beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q08",
+        "question": "Saytning bosh sahifasi uchun keng tarqalgan fayl nomi qaysi?",
+        "options": [
+          "index.html",
+          "logo.png",
+          "style.css",
+          "main.js"
+        ],
+        "correct_index": 0,
+        "explanation": "index.html odatda boshlang‘ich hujjat sifatida ishlatiladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q09",
+        "question": "JavaScript xatolarini ko‘rish uchun qaysi DevTools paneli mos?",
+        "options": [
+          "Console",
+          "Computed",
+          "Elements",
+          "Device toolbar"
+        ],
+        "correct_index": 0,
+        "explanation": "Console dastur xatolari va xabarlarini ko‘rsatadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q10",
+        "question": "HTML hujjatida brauzer varag‘i sarlavhasini qaysi teg belgilaydi?",
+        "options": [
+          "<body>",
+          "<p>",
+          "<title>",
+          "<img>"
+        ],
+        "correct_index": 2,
+        "explanation": "title brauzer varag‘ida hujjat nomini ifodalaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q11",
+        "question": "Saytga yangi sarlavha, rang va bosish hodisasi qo‘shiladi. Texnologiyalar qanday taqsimlanadi?",
+        "options": [
+          "SQL — sarlavha, HTML — hodisa, DNS — rang",
+          "HTML — sarlavha, CSS — rang, JavaScript — hodisa",
+          "JavaScript — rang, DNS — sarlavha, CSS — hodisa",
+          "CSS — sarlavha, HTML — rang, SQL — hodisa"
+        ],
+        "correct_index": 1,
+        "explanation": "Uch texnologiya tuzilma, uslub va mantiqni ajratadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q12",
+        "question": "Mahalliy HTML fayli internet o‘chirilganda ham ochildi. Nega?",
+        "options": [
+          "DNS internetni avtomatik tikladi",
+          "Brauzer mahalliy faylni tarmoqsiz o‘qiy oladi",
+          "HTML mobil tarmoq yaratdi",
+          "Server har doim kompyuter ichida ishlaydi"
+        ],
+        "correct_index": 1,
+        "explanation": "Mahalliy resurs uchun internet shart emas.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q13",
+        "question": "https://example.com/courses manzilidagi /courses nimani bildiradi?",
+        "options": [
+          "Resurs yo‘lini",
+          "IP manzilni",
+          "Aloqa protokolini",
+          "Domen nomini"
+        ],
+        "correct_index": 0,
+        "explanation": "URL yo‘li serverdagi so‘ralayotgan resursni bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q14",
+        "question": "HTTPS ishlatilgan sayt haqida qaysi xulosa asosli?",
+        "options": [
+          "Sayt faqat mahalliy tarmoqda ishlaydi",
+          "Ulanishdagi ma’lumot shifrlanadi, lekin sayt mazmuni avtomatik ishonchli bo‘lmaydi",
+          "Saytda hech qanday xato bo‘lmaydi",
+          "Sayt ma’lumotlar bazasidan foydalanmaydi"
+        ],
+        "correct_index": 1,
+        "explanation": "HTTPS transportni himoyalaydi, mazmunning halolligini kafolatlamaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q15",
+        "question": "Brauzer birinchi tashrifda domenni aniqlashi kerak. Qaysi xizmat yordam beradi?",
+        "options": [
+          "DOM",
+          "CSS",
+          "SQL",
+          "DNS"
+        ],
+        "correct_index": 3,
+        "explanation": "DNS domen nomiga mos tarmoq manzilini aniqlashga yordam beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q16",
+        "question": "Sahifa qayta ochilganda ayrim rasmlar tezroq yuklandi. Ehtimoliy sabab nima?",
+        "options": [
+          "HTML sarlavhasi",
+          "Fayl nomining uzunligi",
+          "SQL sintaksisi",
+          "Brauzer keshi"
+        ],
+        "correct_index": 3,
+        "explanation": "Kesh oldin olingan resurslarni qayta ishlatishi mumkin.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q17",
+        "question": "Menyu sichqoncha bilan ishlaydi, ammo klaviatura bilan boshqarilmaydi. Qaysi talab buzilgan?",
+        "options": [
+          "Accessibility",
+          "Fayl kodlash",
+          "Domen ro‘yxati",
+          "SQL normalizatsiyasi"
+        ],
+        "correct_index": 0,
+        "explanation": "Klaviatura orqali foydalanish interfeysning ochiqligi uchun muhim.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q18",
+        "question": "Telefon ekranida kartalar chetdan chiqib ketmoqda. Qaysi yechim mos?",
+        "options": [
+          "HTML faylini arxivlash",
+          "Baza parolini yangilash",
+          "Domenni almashtirish",
+          "Moslashuvchan joylashuv va ekran o‘lchamlarida sinash"
+        ],
+        "correct_index": 3,
+        "explanation": "Responsive dizayn turli ekranlarga moslashadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q19",
+        "question": "Kurslar ro‘yxati serverdan olinadi. Frontend va backend qanday hamkorlik qiladi?",
+        "options": [
+          "Frontend DNSga kurs yozadi",
+          "Frontend API orqali so‘raydi, backend ma’lumot qaytaradi",
+          "CSS bazani bevosita tahrirlaydi",
+          "Brauzer server parolini foydalanuvchidan oladi"
+        ],
+        "correct_index": 1,
+        "explanation": "API qatlamlar orasidagi ma’lumot almashinuvini tashkil etadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q20",
+        "question": "Parolni bazada saqlash uchun qaysi usul to‘g‘ri?",
+        "options": [
+          "Ochiq matn",
+          "HTML izohi",
+          "Mos xavfsiz parol xeshlash algoritmi",
+          "CSS o‘zgaruvchisi"
+        ],
+        "correct_index": 2,
+        "explanation": "Parol xeshi ochiq parolni saqlash zaruratini yo‘qotadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q21",
+        "question": "Windowsda index.html.txt fayli yaratilib qolgan. Qanday tuzatiladi?",
+        "options": [
+          "DNSni yangilash",
+          "Kengaytmalarni ko‘rsatib, faylni index.html deb qayta nomlash",
+          "Faylni CSS papkasiga ko‘chirish",
+          "Brauzerni o‘chirish"
+        ],
+        "correct_index": 1,
+        "explanation": "Haqiqiy kengaytma HTML hujjat sifatida tanilishiga ta’sir qiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q22",
+        "question": "Muharrirni noma’lum saytdan yuklash o‘rniga nima qilish kerak?",
+        "options": [
+          "Antivirusni doimiy o‘chirish",
+          "Fayl kengaytmasini yashirish",
+          "Istalgan reklama havolasini bosish",
+          "Rasmiy manbadan tizimga mos versiyani olish"
+        ],
+        "correct_index": 3,
+        "explanation": "Rasmiy manba zararli yoki o‘zgartirilgan paket xavfini kamaytiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q23",
+        "question": "VS Code’da kod o‘zgartirildi, lekin Auto Save o‘chiq. Brauzer eski mazmunni ko‘rsatmoqda. Birinchi amal nima?",
+        "options": [
+          "Faylni saqlash va sahifani yangilash",
+          "Domen sotib olish",
+          "Papka nomini tasodifiy almashtirish",
+          "SQL o‘rnatish"
+        ],
+        "correct_index": 0,
+        "explanation": "Saqlanmagan tahrir diskdagi hujjatga yozilmaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q24",
+        "question": "VS Code’da bir nechta faylli loyiha bilan ishlashning qulay usuli qaysi?",
+        "options": [
+          "Har faylni boshqa tasodifiy papkaga ko‘chirish",
+          "Loyihaning ildiz papkasini ochish",
+          "Faqat brauzer tarixini ochish",
+          "Barcha fayllarni bitta rasmga aylantirish"
+        ],
+        "correct_index": 1,
+        "explanation": "Ildiz papkani ochish fayllar o‘rtasida ishlashni osonlashtiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q25",
+        "question": "index.html bilan bir papkada css/style.css mavjud. Qaysi havola to‘g‘ri?",
+        "options": [
+          "<link rel=\"stylesheet\" href=\"css.html\">",
+          "<link rel=\"stylesheet\" href=\"style.css\">",
+          "<link rel=\"stylesheet\" href=\"index.html\">",
+          "<link rel=\"stylesheet\" href=\"css/style.css\">"
+        ],
+        "correct_index": 3,
+        "explanation": "Nisbiy yo‘l css papkasidagi faylga olib boradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q26",
+        "question": "images/logo.png mavjud, HTMLda images/Logo.png yozilgan. Registrga sezgir serverda nima bo‘ladi?",
+        "options": [
+          "Rasm avtomatik kattalashadi",
+          "HTML SQLga aylanadi",
+          "Rasm topilmasligi mumkin",
+          "CSS avtomatik o‘chadi"
+        ],
+        "correct_index": 2,
+        "explanation": "Katta va kichik harflar fayl manzilida aynan mos kelishi kerak.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q27",
+        "question": "Rasm yuklanmaganida HTTP javob kodini qayerdan tekshirish kerak?",
+        "options": [
+          "Device toolbar",
+          "Computed",
+          "Explorer",
+          "Network"
+        ],
+        "correct_index": 3,
+        "explanation": "Network resurs so‘rovlari va javob kodlarini ko‘rsatadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q28",
+        "question": "Elementning amalda qo‘llangan yakuniy rang qiymatini qaysi paneldan topish mumkin?",
+        "options": [
+          "Console",
+          "Network",
+          "Computed",
+          "Brauzer tarixi"
+        ],
+        "correct_index": 2,
+        "explanation": "Computed hisoblangan CSS qiymatlarini ko‘rsatadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q29",
+        "question": "HTMLda <meta charset=\"UTF-8\"> yozishning foydasi nima?",
+        "options": [
+          "O‘zbekcha va boshqa Unicode belgilarini to‘g‘ri talqin qilish",
+          "Domenni shifrlash",
+          "Rasmni siqish",
+          "Serverga parol yuborish"
+        ],
+        "correct_index": 0,
+        "explanation": "UTF-8 hujjat belgilarini to‘g‘ri dekodlashga yordam beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q30",
+        "question": "Birinchi sahifani yaratishda eng samarali ish tartibi qaysi?",
+        "options": [
+          "Avval hosting sotib olish, keyin maqsadni o‘ylash",
+          "Faqat dizayn rasmini tayyorlash",
+          "Barcha kodni sinovsiz yozib tugatish",
+          "Maqsadni belgilash, kod yozish, saqlash, sinash va tuzatish"
+        ],
+        "correct_index": 3,
+        "explanation": "Takroriy kichik sinovlar xatolarni erta aniqlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q31",
+        "question": "Mahsulot narxi brauzerda o‘zgartirilsa ham buyurtma asl narxda hisoblanishi kerak. Qaysi arxitektura mos?",
+        "options": [
+          "CSS narxni yashiradi",
+          "Backend narxni ishonchli manbadan olib hisoblaydi",
+          "HTML izohi narxni himoyalaydi",
+          "Frontend yuborgan narx har doim qabul qilinadi"
+        ],
+        "correct_index": 1,
+        "explanation": "Muhim biznes qoidalari serverda bajarilishi kerak.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q32",
+        "question": "Domen IP manzilga yechildi, lekin HTTP so‘rovi 404 qaytardi. Qaysi xulosa asosli?",
+        "options": [
+          "DNS albatta ishlamayapti",
+          "Brauzer HTMLni o‘qiy olmaydi",
+          "Server javob berdi, so‘ralgan resurs topilmadi",
+          "Internet butunlay uzilgan"
+        ],
+        "correct_index": 2,
+        "explanation": "404 resurs topilmaganini bildiradi, DNS muvaffaqiyatsizligini emas.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q33",
+        "question": "HTML muvaffaqiyatli yuklandi, CSS so‘rovi 404, JavaScript so‘rovi 200. Qaysi natija ehtimoliy?",
+        "options": [
+          "DNS avtomatik o‘chadi",
+          "Barcha resurslar majburiy bloklanadi",
+          "Mazmun ko‘rinadi, tashqi uslub yetishmaydi, JavaScript bajarilishi mumkin",
+          "HTML faqat SQL sifatida ishlaydi"
+        ],
+        "correct_index": 2,
+        "explanation": "Alohida CSS resursining xatosi HTML va JavaScriptni majburiy to‘xtatmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q34",
+        "question": "Admin tugmasi oddiy foydalanuvchidan CSS bilan yashirilgan. Nega bu yetarli emas?",
+        "options": [
+          "Server har bir himoyalangan amal uchun ruxsatni tekshirishi kerak",
+          "CSS server ruxsatini avtomatik belgilaydi",
+          "Yashirilgan tugma tarmoqni uzadi",
+          "HTML foydalanuvchi rolini ishonchli tasdiqlaydi"
+        ],
+        "correct_index": 0,
+        "explanation": "Interfeysni yashirish avtorizatsiya o‘rnini bosmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q35",
+        "question": "O‘quvchi darsni tugatdi va boshqa qurilmada ham natijani ko‘rishi kerak. Qaysi oqim mos?",
+        "options": [
+          "Natija fayl nomiga yoziladi",
+          "Natija faqat CSS rangida saqlanadi",
+          "Frontend natijani APIga yuboradi, backend tekshiradi va bazaga saqlaydi",
+          "Natija faqat brauzer DOMida qoladi"
+        ],
+        "correct_index": 2,
+        "explanation": "Serverdagi doimiy saqlash natijani boshqa qurilmada olishga imkon beradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q36",
+        "question": "HTML fayli UTF-8 da saqlangan, ammo server uni boshqa kodlashda e’lon qilmoqda. Belgilar buzilsa nima tekshiriladi?",
+        "options": [
+          "Faqat papka belgisi",
+          "Faqat domen uzunligi",
+          "Faqat monitor yorqinligi",
+          "Fayl kodlashi va HTTP Content-Type charset qiymatining mosligi"
+        ],
+        "correct_index": 3,
+        "explanation": "Server e’lon qilgan kodlash brauzer talqiniga ta’sir qilishi mumkin.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q37",
+        "question": "VS Code’da ikkita bir xil nomli index.html ochilgan. Saqlashdan keyin brauzerda o‘zgarish yo‘q. Qanday aniqlash kerak?",
+        "options": [
+          "Brauzer tilini almashtirish",
+          "Ikkala faylni darhol o‘chirish",
+          "Muharrirdagi to‘liq fayl yo‘lini brauzer ochgan manzil bilan solishtirish",
+          "Barcha CSSni qayta yozish"
+        ],
+        "correct_index": 2,
+        "explanation": "Bir xil nomli turli fayllar tahrir va ko‘rish manzillarini chalkashtirishi mumkin.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q38",
+        "question": "pages/about.html faylidan ildizdagi images/logo.png rasmiga qanday nisbiy yo‘l yoziladi?",
+        "options": [
+          "../images/logo.png",
+          "images/logo.png",
+          "./pages/images/logo.png",
+          "../pages/logo.png"
+        ],
+        "correct_index": 0,
+        "explanation": "Ikki nuqta joriy papkaning ota papkasiga chiqadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q39",
+        "question": "Elements panelida matn o‘zgartirildi, yangilanganda eski matn qaytdi. Barqaror tuzatish qanday qilinadi?",
+        "options": [
+          "Network tarixini tozalash",
+          "Ekran o‘lchamini o‘zgartirish",
+          "Computed panelini yopish",
+          "Tegishli manba faylini tahrirlab saqlash"
+        ],
+        "correct_index": 3,
+        "explanation": "Oddiy DevTools tahriri manba fayliga avtomatik yozilmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-INTRO-FINAL-Q40",
+        "question": "Sahifa kodi <html lang=\"uz\"><head><title>SAIKO</title></head><body><h1>Kurslar</h1></body></html>. Brauzer varag‘i va sahifa mazmunida nima ko‘rinadi?",
+        "options": [
+          "Ikkala joyda faqat uz",
+          "Varaqda SAIKO, sahifada Kurslar",
+          "Ikkala joyda faqat head",
+          "Varaqda Kurslar, sahifada SAIKO"
+        ],
+        "correct_index": 1,
+        "explanation": "title varaq nomini, h1 esa sahifadagi sarlavhani belgilaydi.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "WEB-JS": {
+    "course_id": "WEB-JS",
+    "exam_id": "WEB-JS-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-JS-FINAL-Q01",
+        "question": "Brauzerda JavaScript xatolarini dastlab qayerdan ko‘rish mumkin?",
+        "options": [
+          "Network",
+          "Elements",
+          "Styles",
+          "Console"
+        ],
+        "correct_index": 3,
+        "explanation": "Console bajarilish xatolari va dastur xabarlarini ko‘rsatadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q02",
+        "question": "Qayta qiymat beriladigan blok doirasidagi o‘zgaruvchi uchun qaysi kalit so‘z mos?",
+        "options": [
+          "const",
+          "let",
+          "import",
+          "return"
+        ],
+        "correct_index": 1,
+        "explanation": "let blok doirasida amal qiladi va qayta qiymat berishga ruxsat beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q03",
+        "question": "`typeof true` natijasi nima?",
+        "options": [
+          "boolean",
+          "string",
+          "number",
+          "object"
+        ],
+        "correct_index": 0,
+        "explanation": "true mantiqiy qiymatdir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q04",
+        "question": "Tashqi app.js faylini HTMLga qanday ulash mumkin?",
+        "options": [
+          "<style src=\"app.js\"></style>",
+          "<script href=\"app.js\"></script>",
+          "<script src=\"app.js\"></script>",
+          "<link href=\"app.js\">"
+        ],
+        "correct_index": 2,
+        "explanation": "script elementining src atributi tashqi skript manzilini belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q05",
+        "question": "Qaysi operator tur va qiymatni birgalikda taqqoslaydi?",
+        "options": [
+          "==",
+          "===",
+          "!=",
+          "="
+        ],
+        "correct_index": 1,
+        "explanation": "=== yashirin tur almashtirishsiz taqqoslaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q06",
+        "question": "Massivning elementlari sonini qaysi xususiyat bildiradi?",
+        "options": [
+          "length",
+          "index",
+          "count",
+          "size"
+        ],
+        "correct_index": 0,
+        "explanation": "length massiv uzunligini bildiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q07",
+        "question": "Funksiyadan natijani qaytarish uchun nima ishlatiladi?",
+        "options": [
+          "throw",
+          "break",
+          "continue",
+          "return"
+        ],
+        "correct_index": 3,
+        "explanation": "return funksiya bajarilishini yakunlab qiymat qaytaradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q08",
+        "question": "DOM nima?",
+        "options": [
+          "Ma’lumotlar bazasi",
+          "Hujjatning obyektlar daraxti",
+          "HTTP so‘rov protokoli",
+          "Paketlar ombori"
+        ],
+        "correct_index": 1,
+        "explanation": "DOM hujjat elementlarini dastur orqali boshqarish imkonini beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q09",
+        "question": "JSON matnini JavaScript qiymatiga aylantiruvchi metod qaysi?",
+        "options": [
+          "Object.keys()",
+          "String()",
+          "JSON.stringify()",
+          "JSON.parse()"
+        ],
+        "correct_index": 3,
+        "explanation": "JSON.parse to‘g‘ri JSON matnini JavaScript qiymatiga aylantiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q10",
+        "question": "NPMning asosiy vazifasi nima?",
+        "options": [
+          "CSS selektorlarini tekshirish",
+          "Paketlarni boshqarish",
+          "DOM hodisalarini uzatish",
+          "HTMLni ekranga chizish"
+        ],
+        "correct_index": 1,
+        "explanation": "NPM bog‘liqliklarni o‘rnatish va loyiha skriptlarini boshqarishga yordam beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q11",
+        "question": "`Number('5') + 2` natijasi nima?",
+        "options": [
+          "NaN",
+          "7",
+          "'52'",
+          "'7'"
+        ],
+        "correct_index": 1,
+        "explanation": "Number matnni songa aylantiradi va sonlar qo‘shiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q12",
+        "question": "`Boolean('0')` qanday qiymat beradi?",
+        "options": [
+          "false",
+          "true",
+          "0",
+          "undefined"
+        ],
+        "correct_index": 1,
+        "explanation": "Bo‘sh bo‘lmagan satr truthy hisoblanadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q13",
+        "question": "`let x=7; x %= 4;` dan keyin x nechaga teng?",
+        "options": [
+          "3",
+          "1",
+          "4",
+          "7"
+        ],
+        "correct_index": 0,
+        "explanation": "Qoldiq operatori 7 ni 4 ga bo‘lishdan qolgan 3 ni beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q14",
+        "question": "`let s=0; for(let i=1;i<=4;i++){if(i===2) continue; s+=i;}` natijasida s nechaga teng?",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "continue ikkinchi iteratsiyadagi qo‘shishni o‘tkazib yuboradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q15",
+        "question": "`const a=[1,2]; a.push(3);` nima sodir bo‘ladi?",
+        "options": [
+          "a undefined bo‘ladi",
+          "Massiv [1,2,3] bo‘ladi",
+          "TypeError yuz beradi",
+          "Massiv [3,1,2] bo‘ladi"
+        ],
+        "correct_index": 1,
+        "explanation": "const bog‘lanishni qayta tayinlashni cheklaydi, massiv mazmunini emas.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q16",
+        "question": "`[2,5,8].filter(n=>n>4).map(n=>n*2)` natijasi nima?",
+        "options": [
+          "[4,10,16]",
+          "[10,16]",
+          "[16]",
+          "[5,8]"
+        ],
+        "correct_index": 1,
+        "explanation": "filter mos elementlarni tanlaydi, map ularni ikki baravar qiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q17",
+        "question": "`[3,4,5].reduce((s,n)=>s+n,10)` natijasi nima?",
+        "options": [
+          "12",
+          "60",
+          "22",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "Boshlang‘ich 10 ga uchala son qo‘shiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q18",
+        "question": "`const {name='Mehmon'} = {};` da name qiymati nima?",
+        "options": [
+          "Mehmon",
+          "null",
+          "Bo‘sh obyekt",
+          "undefined"
+        ],
+        "correct_index": 0,
+        "explanation": "Destructuring mavjud bo‘lmagan qiymat uchun standart qiymatni ishlatadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q19",
+        "question": "`const a=[1,2]; const b=[...a,3];` dan keyin a qanday?",
+        "options": [
+          "[1,2,3]",
+          "[]",
+          "[3]",
+          "[1,2]"
+        ],
+        "correct_index": 3,
+        "explanation": "Spread yangi massiv yaratadi va asl massivni o‘zgartirmaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q20",
+        "question": "`'  Salom  '.trim().toLowerCase()` natijasi nima?",
+        "options": [
+          "'  salom  '",
+          "'salom'",
+          "'Salom'",
+          "'SALOM'"
+        ],
+        "correct_index": 1,
+        "explanation": "trim chetdagi bo‘shliqlarni olib tashlaydi, toLowerCase harflarni kichraytiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q21",
+        "question": "`function f(a=4){return a*2} f(0)` natijasi nima?",
+        "options": [
+          "undefined",
+          "NaN",
+          "0",
+          "8"
+        ],
+        "correct_index": 2,
+        "explanation": "Standart parametr faqat undefined yoki uzatilmagan argument uchun ishlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q22",
+        "question": "`Math.floor(4.9)` natijasi nima?",
+        "options": [
+          "5",
+          "4.9",
+          "0",
+          "4"
+        ],
+        "correct_index": 3,
+        "explanation": "floor qiymatni pastdagi eng yaqin butun songa yaxlitlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q23",
+        "question": "`document.querySelectorAll('.card')` nimani qaytaradi?",
+        "options": [
+          "HTML matnini",
+          "Jonli HTMLCollection to‘plamini",
+          "Mos elementlarning statik NodeList to‘plamini",
+          "Faqat birinchi elementni"
+        ],
+        "correct_index": 2,
+        "explanation": "querySelectorAll barcha mos elementlarni statik NodeList sifatida qaytaradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q24",
+        "question": "Forma yuborilganda standart navigatsiyani to‘xtatish uchun qaysi metod ishlatiladi?",
+        "options": [
+          "event.target.remove()",
+          "event.stopPropagation()",
+          "event.preventDefault()",
+          "form.reset()"
+        ],
+        "correct_index": 2,
+        "explanation": "preventDefault bekor qilinadigan hodisaning standart amalini to‘xtatadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q25",
+        "question": "Takroriy setInterval ishini to‘xtatish uchun nima kerak?",
+        "options": [
+          "removeEventListener",
+          "return false",
+          "clearInterval va interval identifikatori",
+          "clearTimeout va funksiya nomi"
+        ],
+        "correct_index": 2,
+        "explanation": "clearInterval qaytarilgan identifikator orqali intervalni bekor qiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q26",
+        "question": "localStorage ga obyektni mazmunini saqlagan holda yozish usuli qaysi?",
+        "options": [
+          "localStorage.setItem('u', JSON.stringify(user))",
+          "localStorage.getItem(user)",
+          "JSON.parse(user)",
+          "localStorage.setItem('u', user)"
+        ],
+        "correct_index": 0,
+        "explanation": "Storage satr saqlaydi, stringify obyektni JSON satriga aylantiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q27",
+        "question": "`try { throw new Error('X') } catch(e) { console.log(e.message) }` nima chiqaradi?",
+        "options": [
+          "X",
+          "Hech narsa",
+          "undefined",
+          "Error: undefined"
+        ],
+        "correct_index": 0,
+        "explanation": "Error obyektining message xususiyati X satridir.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q28",
+        "question": "REST API orqali mavjud resursni o‘chirish uchun odatda qaysi HTTP metod tanlanadi?",
+        "options": [
+          "DELETE",
+          "HEAD",
+          "GET",
+          "OPTIONS"
+        ],
+        "correct_index": 0,
+        "explanation": "DELETE resursni o‘chirish so‘rovini ifodalaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q29",
+        "question": "`export const tax=0.12` yozilgan moduldan tax qanday import qilinadi?",
+        "options": [
+          "export tax from './tax.js'",
+          "require {tax} from './tax.js'",
+          "import tax from './tax.js'",
+          "import {tax} from './tax.js'"
+        ],
+        "correct_index": 3,
+        "explanation": "Nomlangan eksport jingalak qavs bilan import qilinadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q30",
+        "question": "Class ichida yangi obyekt yaratilganda boshlang‘ich qiymatlarni belgilovchi metod qaysi?",
+        "options": [
+          "constructor",
+          "finally",
+          "render",
+          "prototype"
+        ],
+        "correct_index": 0,
+        "explanation": "constructor new orqali obyekt yaratilganda chaqiriladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q31",
+        "question": "`const a={x:{n:1}}; const b={...a}; b.x.n=9;` dan keyin a.x.n nima?",
+        "options": [
+          "TypeError",
+          "1",
+          "undefined",
+          "9"
+        ],
+        "correct_index": 3,
+        "explanation": "Spread sayoz nusxa yaratadi, ichki obyekt havolasi umumiy qoladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q32",
+        "question": "`console.log('A'); setTimeout(()=>console.log('B'),0); Promise.resolve().then(()=>console.log('C')); console.log('D');` chiqish tartibi qanday?",
+        "options": [
+          "A C D B",
+          "A D C B",
+          "A D B C",
+          "A B C D"
+        ],
+        "correct_index": 1,
+        "explanation": "Sinxron koddan keyin Promise mikro-vazifasi, so‘ng taymer vazifasi bajariladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q33",
+        "question": "`function make(){let n=0; return ()=>++n} const f=make(); const g=make();` da `f(), f(), g()` natijalari qanday?",
+        "options": [
+          "1, 2, 1",
+          "1, 1, 1",
+          "0, 1, 0",
+          "1, 2, 3"
+        ],
+        "correct_index": 0,
+        "explanation": "Har make chaqiruvi mustaqil closure va n o‘zgaruvchisini yaratadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q34",
+        "question": "Fetch so‘rovi HTTP 404 javobini oldi. Uni ishonchli aniqlash usuli qaysi?",
+        "options": [
+          "setTimeout bilan javobni kutish",
+          "response.json() ni ikki marta chaqirish",
+          "Faqat catch blokiga ishonish",
+          "response.ok ni tekshirib xato chiqarish"
+        ],
+        "correct_index": 3,
+        "explanation": "Fetch HTTP xato statuslarida odatda resolve bo‘ladi; ok muvaffaqiyat statusini bildiradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q35",
+        "question": "`async function f(){return 5}` uchun `f()` qanday qiymat qaytaradi?",
+        "options": [
+          "Oddiy 5 soni",
+          "undefined",
+          "JSON satri",
+          "5 bilan bajariladigan Promise"
+        ],
+        "correct_index": 3,
+        "explanation": "Async funksiya har doim Promise qaytaradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q36",
+        "question": "Dinamik ro‘yxatdagi yangi tugmalarni ham bitta listener bilan boshqarish uchun qaysi yondashuv mos?",
+        "options": [
+          "Ota elementda preventDefault chaqirish",
+          "Faqat dastlabki tugmalarga listener qo‘shish",
+          "Ota elementda click tinglab event.target.closest orqali tugmani aniqlash",
+          "Har bosishda butun sahifani yangilash"
+        ],
+        "correct_index": 2,
+        "explanation": "Delegatsiya bubbling orqali keyin qo‘shilgan elementlar hodisalarini ham tutadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q37",
+        "question": "Foydalanuvchi kiritgan matnni kartaga HTML sifatida talqin qilmasdan chiqarish uchun nima tanlanadi?",
+        "options": [
+          "element.outerHTML = input.value",
+          "element.innerHTML = input.value",
+          "element.textContent = input.value",
+          "eval(input.value)"
+        ],
+        "correct_index": 2,
+        "explanation": "textContent matnni HTML kod sifatida bajarmasdan joylashtiradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q38",
+        "question": "`class A { f(){return 2} } class B extends A { f(){return super.f()+3} }` da `new B().f()` natijasi nima?",
+        "options": [
+          "2",
+          "3",
+          "TypeError",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "super.f ota klass metodini chaqiradi va natijaga 3 qo‘shiladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q39",
+        "question": "Vazifalar ilovasida faqat bajarilgan vazifalar filtri faol. Yangi vazifa qo‘shilganda qanday saqlash to‘g‘ri?",
+        "options": [
+          "Barcha bajarilmagan vazifalarni o‘chirish",
+          "Filtrni ma’lumotlar bazasi sifatida ishlatish",
+          "Asl massivni yangilab saqlash, filtrlangan ko‘rinishni qayta hisoblash",
+          "Faqat filtrlangan massivni saqlash"
+        ],
+        "correct_index": 2,
+        "explanation": "Asl holat yagona ma’lumot manbai bo‘lishi kerak, filtr esa hosila ko‘rinishdir.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-JS-FINAL-Q40",
+        "question": "Saqlangan JSON buzilgan bo‘lsa, ilova ishga tushishini ta’minlash uchun qaysi usul mos?",
+        "options": [
+          "JSON.parse ni try/catch ichida bajarib, xatoda xavfsiz boshlang‘ich holatga o‘tish",
+          "Xatoni e’tiborsiz qoldirib undefined ni massiv sifatida ishlatish",
+          "JSON.parse o‘rniga eval ishlatish",
+          "Har safar barcha storage ma’lumotlarini o‘chirish"
+        ],
+        "correct_index": 0,
+        "explanation": "Xatoni boshqarish va yaroqli boshlang‘ich holat ilovaning to‘xtab qolishini oldini oladi.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "WEB-REACT": {
+    "course_id": "WEB-REACT",
+    "exam_id": "WEB-REACT-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-REACT-FINAL-Q01",
+        "question": "Reactning asosiy vazifasi nima?",
+        "options": [
+          "Komponentlardan foydalanuvchi interfeysini qurish",
+          "DNS boshqarish",
+          "SQL jadvallarini yaratish",
+          "Operatsion tizim o‘rnatish"
+        ],
+        "correct_index": 0,
+        "explanation": "React interfeys yaratish kutubxonasidir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q02",
+        "question": "JSX ichida JavaScript ifodasi qanday yoziladi?",
+        "options": [
+          "HTML izohi ichida",
+          "Faqat qo‘shtirnoqda",
+          "CSS selektorida",
+          "Jingalak qavs ichida"
+        ],
+        "correct_index": 3,
+        "explanation": "JSX ifodalari {} ichida yoziladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q03",
+        "question": "Props qanday maqsadda ishlatiladi?",
+        "options": [
+          "Ma’lumotlar bazasini o‘chirish",
+          "Ota komponentdan ma’lumot uzatish",
+          "Server portini ochish",
+          "CSS faylini siqish"
+        ],
+        "correct_index": 1,
+        "explanation": "Props komponent kirish ma’lumotlaridir.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q04",
+        "question": "useState nima qaytaradi?",
+        "options": [
+          "Faqat CSS klassi",
+          "HTTP javobi",
+          "Holat va uni yangilovchi funksiya",
+          "Faqat DOM elementi"
+        ],
+        "correct_index": 2,
+        "explanation": "useState ikki elementli massiv qaytaradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q05",
+        "question": "Vite loyihasida odatiy npm run dev buyrug‘i nima qiladi?",
+        "options": [
+          "SQL serverini yaratadi",
+          "Git tarixini o‘chiradi",
+          "Brauzerni yangilaydi",
+          "Mahalliy ishlab chiqish serverini ishga tushiradi"
+        ],
+        "correct_index": 3,
+        "explanation": "Vite dev skripti mahalliy serverni ishga tushiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q06",
+        "question": "React komponent nomi qanday boshlanishi kerak?",
+        "options": [
+          "Katta harf bilan",
+          "Nuqta bilan",
+          "Kichik harf bilan majburiy",
+          "Raqam bilan"
+        ],
+        "correct_index": 0,
+        "explanation": "Katta harf JSXda komponentni HTML tegidan ajratadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q07",
+        "question": "React Routerda ichki navigatsiya uchun qaysi komponent mos?",
+        "options": [
+          "input",
+          "Link",
+          "style",
+          "img"
+        ],
+        "correct_index": 1,
+        "explanation": "Link mijoz tomonidagi navigatsiyani ta’minlaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q08",
+        "question": "useRef qiymati o‘zgarsa odatda nima bo‘ladi?",
+        "options": [
+          "Har doim sahifa qayta yuklanadi",
+          "O‘z-o‘zidan qayta render bo‘lmaydi",
+          "State avtomatik o‘chadi",
+          "Router o‘zgaradi"
+        ],
+        "correct_index": 1,
+        "explanation": "Ref mutatsiyasi renderni rejalashtirmaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q09",
+        "question": "Reactda children nimani bildiradi?",
+        "options": [
+          "Router porti",
+          "Komponent teglari orasidagi mazmun",
+          "Faqat CSS fayllari",
+          "Server javob kodi"
+        ],
+        "correct_index": 1,
+        "explanation": "children kompozitsiya uchun ichki mazmunni uzatadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q10",
+        "question": "Redux Toolkit nimani yengillashtiradi?",
+        "options": [
+          "Rasm formatini almashtirishni",
+          "Global holatni boshqarishni",
+          "HTML validatorni",
+          "DNS sozlashni"
+        ],
+        "correct_index": 1,
+        "explanation": "Redux Toolkit Redux holatini boshqarish vositalarini beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q11",
+        "question": "<button onClick={save}> kodida save qachon chaqiriladi?",
+        "options": [
+          "CSS yuklanganda",
+          "Komponent import qilinganda",
+          "Har renderda darhol",
+          "Tugma bosilganda"
+        ],
+        "correct_index": 3,
+        "explanation": "Funksiya hodisa ishlovchisi sifatida uzatilgan.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q12",
+        "question": "setUser({...user, name: 'Ali'}) nima qiladi?",
+        "options": [
+          "Faqat name ni saqlab qolgan maydonlarni yo‘qotadi",
+          "DOMni bevosita tahrirlaydi",
+          "Asl obyektni majburan o‘chiradi",
+          "Yangi obyekt yaratib name ni yangilaydi"
+        ],
+        "correct_index": 3,
+        "explanation": "Spread mavjud maydonlarni nusxalaydi va name ni almashtiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q13",
+        "question": "Massivga yangi vazifa qo‘shishning to‘g‘ri state usuli qaysi?",
+        "options": [
+          "setTasks(prev => [...prev, task])",
+          "tasks.push(task) xolos",
+          "setTasks(task.length)",
+          "tasks = task"
+        ],
+        "correct_index": 0,
+        "explanation": "Yangi massiv Reactga holat o‘zgarishini bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q14",
+        "question": "{loggedIn ? <Panel/> : <Login/>} ifodasida loggedIn false bo‘lsa nima chiqadi?",
+        "options": [
+          "Login",
+          "Panel",
+          "Ikkalasi",
+          "Hech qaysisi"
+        ],
+        "correct_index": 0,
+        "explanation": "Ternary operator false tarmog‘ini tanlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q15",
+        "question": "Tartibi o‘zgaradigan ro‘yxatda eng yaxshi key qaysi?",
+        "options": [
+          "Har renderda Math.random()",
+          "Har doim indeks",
+          "Barcha elementlarda bir xil qiymat",
+          "Elementning barqaror noyob ID si"
+        ],
+        "correct_index": 3,
+        "explanation": "Barqaror ID element identifikatsiyasini saqlaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q16",
+        "question": "Controlled input uchun qaysi juftlik kerak?",
+        "options": [
+          "key va ref xolos",
+          "href va target",
+          "src va alt",
+          "value va onChange"
+        ],
+        "correct_index": 3,
+        "explanation": "Qiymat state orqali boshqarilib hodisada yangilanadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q17",
+        "question": "Ikki aka-uka komponent bir xil holatga muhtoj. Nima qilish kerak?",
+        "options": [
+          "Propsni bevosita o‘zgartirish",
+          "Holatni umumiy ota komponentga ko‘tarish",
+          "Har birida mustaqil nusxa yaratish",
+          "DOM orqali ma’lumot ko‘chirish"
+        ],
+        "correct_index": 1,
+        "explanation": "Lifting state up yagona haqiqat manbaini beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q18",
+        "question": "useEffect ichida interval yaratilsa cleanup nima qiladi?",
+        "options": [
+          "State ni majburan null qiladi",
+          "Router tarixini tozalaydi",
+          "Yangi interval qo‘shadi",
+          "clearInterval bilan intervalni to‘xtatadi"
+        ],
+        "correct_index": 3,
+        "explanation": "Cleanup resurs sizib chiqishini oldini oladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q19",
+        "question": "useEffect(fn, [id]) qachon ishlaydi?",
+        "options": [
+          "Mountdan keyin va id o‘zgarganda",
+          "Faqat tugma bosilganda",
+          "Faqat unmountda",
+          "Har doim renderdan oldin"
+        ],
+        "correct_index": 0,
+        "explanation": "Dependency id o‘zgarishi effectni qayta ishga tushiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q20",
+        "question": "useContext uchun provider qiymati o‘zgarsa iste’molchi nima qiladi?",
+        "options": [
+          "Propsni o‘chiradi",
+          "Brauzerni qayta yuklaydi",
+          "Doim eski qiymatda qoladi",
+          "Yangi context qiymati bilan renderlanadi"
+        ],
+        "correct_index": 3,
+        "explanation": "Context iste’molchilari qiymat o‘zgarishiga javob beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q21",
+        "question": "Murakkab state o‘tishlarini action orqali boshqarish uchun qaysi hook mos?",
+        "options": [
+          "useReducer",
+          "useRef",
+          "useMemo",
+          "useId"
+        ],
+        "correct_index": 0,
+        "explanation": "Reducer state va action asosida yangi holatni hisoblaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q22",
+        "question": "Custom hook nomi qanday boshlanishi kerak?",
+        "options": [
+          "use",
+          "render",
+          "set",
+          "class"
+        ],
+        "correct_index": 0,
+        "explanation": "use prefiksi hook qoidalarini aniqlashga yordam beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q23",
+        "question": "useMemo nimani keshlashga mo‘ljallangan?",
+        "options": [
+          "Git commitni",
+          "HTTP parolini",
+          "Hisoblangan qiymatni",
+          "DOMning barcha nusxalarini"
+        ],
+        "correct_index": 2,
+        "explanation": "useMemo dependencylar o‘zgarmaguncha hisob natijasini qayta ishlatishi mumkin.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q24",
+        "question": "/users/:id yo‘nalishida id ni olish uchun qaysi hook mos?",
+        "options": [
+          "useMemo",
+          "useState",
+          "useParams",
+          "useReducer"
+        ],
+        "correct_index": 2,
+        "explanation": "useParams dinamik URL parametrlarini beradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q25",
+        "question": "Nested route ichki sahifasini layoutda ko‘rsatish uchun nima ishlatiladi?",
+        "options": [
+          "Outlet",
+          "Fragment xolos",
+          "Navigate xolos",
+          "StrictMode"
+        ],
+        "correct_index": 0,
+        "explanation": "Outlet mos ichki route mazmunini chiqaradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q26",
+        "question": "API muvaffaqiyatli javob berdi, lekin massiv bo‘sh. Qaysi UI holati mos?",
+        "options": [
+          "Doimiy loading",
+          "Login majburiy",
+          "Empty state",
+          "Error state"
+        ],
+        "correct_index": 2,
+        "explanation": "Bo‘sh natija muvaffaqiyatli so‘rovdan farqlanadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q27",
+        "question": "API orqali mavjud yozuvning bir qismini yangilash uchun odatda qaysi HTTP metod mos?",
+        "options": [
+          "OPTIONS",
+          "GET",
+          "HEAD",
+          "PATCH"
+        ],
+        "correct_index": 3,
+        "explanation": "PATCH qisman yangilash uchun ishlatiladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q28",
+        "question": "TanStack Queryda queryKey nima uchun kerak?",
+        "options": [
+          "JSX sintaksisini tekshirish",
+          "Parolni shifrlash",
+          "HTML element rangini belgilash",
+          "Server ma’lumotlari keshini identifikatsiya qilish"
+        ],
+        "correct_index": 3,
+        "explanation": "Query key so‘rov va kesh yozuvini ajratadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q29",
+        "question": "CSS Modulesdan import qilingan styles.card nimani beradi?",
+        "options": [
+          "Mahalliy scope uchun generatsiya qilingan klass nomini",
+          "DOM elementini",
+          "HTTP javobini",
+          "React state qiymatini"
+        ],
+        "correct_index": 0,
+        "explanation": "CSS Modules klass nomlari to‘qnashuvini kamaytiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q30",
+        "question": "React Testing Libraryda tugmani foydalanuvchi kabi topish uchun nima mos?",
+        "options": [
+          "getByRole('button', {name: 'Saqlash'})",
+          "Faqat ichki state ni o‘qish",
+          "CSS faylini o‘chirish",
+          "Komponent funksiyasini qo‘lda chaqirish"
+        ],
+        "correct_index": 0,
+        "explanation": "getByRole semantik va foydalanuvchiga ko‘rinadigan interfeysni tekshiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q31",
+        "question": "count 0 bo‘lsa, bir hodisada setCount(count+1) ikki marta chaqirilsa odatiy natija nima?",
+        "options": [
+          "3",
+          "0",
+          "1",
+          "2"
+        ],
+        "correct_index": 2,
+        "explanation": "Ikkala chaqiriq bir xil renderdagi count qiymatidan foydalanadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q32",
+        "question": "Bir hodisada countni ikki marta oshirish uchun nima qilish kerak?",
+        "options": [
+          "setCount(1) ni ikki marta chaqirish",
+          "setCount(c=>c+1) ni ikki marta chaqirish",
+          "useRefni o‘chirish",
+          "count++ ni ikki marta yozish"
+        ],
+        "correct_index": 1,
+        "explanation": "Funksional updater navbatdagi holatga asoslanadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q33",
+        "question": "Ro‘yxatdan element o‘chirilganda input qiymatlari boshqa elementga ko‘chib qolmoqda. Ehtimoliy sabab nima?",
+        "options": [
+          "CSS Modules ishlatilgan",
+          "Props nomi katta harfli",
+          "Indeks key sifatida ishlatilgan",
+          "Link ishlatilgan"
+        ],
+        "correct_index": 2,
+        "explanation": "Indeks o‘zgarishi React identifikatsiyasini noto‘g‘ri bog‘lashi mumkin.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q34",
+        "question": "Qidiruv so‘rovlarida eski javob yangi natijani bosib ketmasligi uchun nima qilish kerak?",
+        "options": [
+          "Har so‘rovni bir xil ID bilan saqlash",
+          "Loadingni olib tashlash",
+          "Cleanupda eski so‘rovni bekor qilish yoki javobini inkor etish",
+          "Barcha javoblarni ketma-ket DOMga yozish"
+        ],
+        "correct_index": 2,
+        "explanation": "Race condition eski javobni nazorat qilish bilan bartaraf etiladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q35",
+        "question": "React.memo bilan o‘ralgan bolaga har renderda yangi callback uzatilsa nima bo‘lishi mumkin?",
+        "options": [
+          "Router avtomatik o‘zgaradi",
+          "Callback serverda bajariladi",
+          "Props referensi o‘zgargani uchun qayta render",
+          "Bola hech qachon renderlanmaydi"
+        ],
+        "correct_index": 2,
+        "explanation": "Yangi funksiya referensi memo solishtiruvida farqli hisoblanadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q36",
+        "question": "Protected Route mavjud, ammo API ruxsatsiz so‘rovga javob beradi. Asosiy tuzatish nima?",
+        "options": [
+          "URLni uzunroq qilish",
+          "Serverda autentifikatsiya va avtorizatsiyani tekshirish",
+          "Linkni yashirish",
+          "CSS orqali panelni yopish"
+        ],
+        "correct_index": 1,
+        "explanation": "Mijozdagi route himoyasi server ruxsatini almashtirmaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q37",
+        "question": "Vite loyihasidagi VITE_SECRET qiymati frontend kodida ishlatilsa nima xavf bor?",
+        "options": [
+          "Qiymat brauzerda hech qachon mavjud bo‘lmaydi",
+          "Qiymat build orqali foydalanuvchiga oshkor bo‘lishi mumkin",
+          "Qiymat faqat SQLda qoladi",
+          "Qiymat avtomatik shifrlanadi"
+        ],
+        "correct_index": 1,
+        "explanation": "VITE_ prefiksli qiymatlar mijoz kodiga kiritilishi mumkin.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q38",
+        "question": "TypeScriptda type Props = {title: string} bo‘lsa, <Card title={42}/> nimaga olib keladi?",
+        "options": [
+          "CSS xatosi",
+          "HTTP 404",
+          "Tur tekshiruvida xato",
+          "Avtomatik stringga aylanish kafolati"
+        ],
+        "correct_index": 2,
+        "explanation": "number qiymati string talabiga mos emas.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q39",
+        "question": "Katta route komponentini faqat kerak bo‘lganda yuklash uchun qaysi yechim mos?",
+        "options": [
+          "useState va alert",
+          "React.lazy va Suspense",
+          "Barcha modullarni darhol import qilish",
+          "useRef va CSS"
+        ],
+        "correct_index": 1,
+        "explanation": "Lazy import kodni bo‘lib, zarur paytda yuklashga yordam beradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-REACT-FINAL-Q40",
+        "question": "CRUD muvaffaqiyatli bajarilgach TanStack Query ro‘yxati eskicha qolsa nima qilish mos?",
+        "options": [
+          "Barcha komponentlarni yashirish",
+          "Server javobini inkor etish",
+          "Tegishli queryni invalidatsiya qilish yoki keshni yangilash",
+          "Query keyni har renderda tasodifiy qilish"
+        ],
+        "correct_index": 2,
+        "explanation": "Invalidatsiya yangi server holatini qayta olishga imkon beradi.",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "WEB-BACKEND": {
+    "course_id": "WEB-BACKEND",
+    "exam_id": "WEB-BACKEND-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q01",
+        "question": "Kurs narxini hisoblash qaysi qatlamga tegishli?",
+        "options": [
+          "Biznes mantiq",
+          "CSS",
+          "DNS",
+          "HTML"
+        ],
+        "correct_index": 0,
+        "explanation": "Narx qoidalari serverdagi biznes mantiqda bajariladi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q02",
+        "question": "HTTP javobidagi Content-Type: application/json nimani bildiradi?",
+        "options": [
+          "So‘rov metodi",
+          "Token muddati",
+          "Javob tanasining formati",
+          "Server porti"
+        ],
+        "correct_index": 2,
+        "explanation": "Header javob mazmunining media turini bildiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q03",
+        "question": "Node.js loyihasida package-lock.json nimani qayd etadi?",
+        "options": [
+          "HTTP javoblarini",
+          "Foydalanuvchi sessiyalarini",
+          "Bog‘liqliklarning aniq versiyalarini",
+          "SQL satrlarini"
+        ],
+        "correct_index": 2,
+        "explanation": "Lock fayli takrorlanuvchi o‘rnatishga yordam beradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q04",
+        "question": "Express routerining vazifasi nima?",
+        "options": [
+          "Yo‘llarni handlerlarga bog‘lash",
+          "Rasmni siqish",
+          "Parollarni xeshlash",
+          "SQL jadvalini yaratish"
+        ],
+        "correct_index": 0,
+        "explanation": "Router metod va yo‘lga mos handlerni tanlaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q05",
+        "question": "PostgreSQL jadvalidagi BOOLEAN ustuniga qaysi qiymat mos?",
+        "options": [
+          "2026-01-01",
+          "12.5",
+          "hello",
+          "TRUE"
+        ],
+        "correct_index": 3,
+        "explanation": "BOOLEAN mantiqiy qiymatlarni saqlaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q06",
+        "question": "Prisma schema faylida model nimani tasvirlaydi?",
+        "options": [
+          "JWT imzosini",
+          "CSS selektorini",
+          "Ma’lumotlar modelini",
+          "HTTP portini"
+        ],
+        "correct_index": 2,
+        "explanation": "Model obyekt maydonlari va bog‘lanishlarini belgilaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q07",
+        "question": "Login vaqtida bcrypt.compare nima uchun kerak?",
+        "options": [
+          "Parolni saqlangan xesh bilan tekshirish",
+          "Xeshni ochiq parolga aylantirish",
+          "JWT yaratish",
+          "Cookie o‘chirish"
+        ],
+        "correct_index": 0,
+        "explanation": "bcrypt.compare kiritilgan parolning xeshga mosligini tekshiradi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q08",
+        "question": "HTTPS qaysi xavfni kamaytiradi?",
+        "options": [
+          "SQL jadvali to‘lib qolishi",
+          "Tarmoqdagi ma’lumotni o‘qib olish",
+          "Disk to‘lishi",
+          "Noto‘g‘ri biznes qoidasini yozish"
+        ],
+        "correct_index": 1,
+        "explanation": "TLS uzatilayotgan ma’lumotni himoyalaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q09",
+        "question": "OpenAPI hujjatida paths bo‘limi nimani tasvirlaydi?",
+        "options": [
+          "Disk papkalarini",
+          "API yo‘llari va amallarini",
+          "Operatsion tizim versiyasini",
+          "Parol xeshlarini"
+        ],
+        "correct_index": 1,
+        "explanation": "paths endpointlar va HTTP amallarini ifodalaydi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q10",
+        "question": "Server loglari asosan nimaga yordam beradi?",
+        "options": [
+          "Parolni tiklashga",
+          "Hodisalar va xatolarni kuzatishga",
+          "HTML rangini tanlashga",
+          "SQL turini almashtirishga"
+        ],
+        "correct_index": 1,
+        "explanation": "Loglar diagnostika uchun hodisalarni qayd etadi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q11",
+        "question": "fetch('/api/courses') 404 javob olsa, response.ok qanday qiymatga ega?",
+        "options": [
+          "false",
+          "null",
+          "true",
+          "404"
+        ],
+        "correct_index": 0,
+        "explanation": "ok faqat 200–299 statuslarida true bo‘ladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q12",
+        "question": "JSON.parse('{\"count\":3}').count + 2 natijasi nima?",
+        "options": [
+          "3",
+          "undefined",
+          "5",
+          "32"
+        ],
+        "correct_index": 2,
+        "explanation": "Parse son qiymatini tiklaydi va qo‘shish sonli bajariladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q13",
+        "question": "Mavjud kursga yangi dars qo‘shish uchun qaysi endpoint mos?",
+        "options": [
+          "DELETE /courses/7",
+          "POST /courses/7/lessons",
+          "GET /courses/7/lessons",
+          "HEAD /courses/7"
+        ],
+        "correct_index": 1,
+        "explanation": "POST kolleksiyada yangi resurs yaratishga mos.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q14",
+        "question": "Postman orqali JSON yuborishda qaysi header kerak?",
+        "options": [
+          "Accept-Language: uz",
+          "Content-Type: application/json",
+          "Cache-Control: no-cache",
+          "Host: json"
+        ],
+        "correct_index": 1,
+        "explanation": "Content-Type yuborilayotgan body formatini ko‘rsatadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q15",
+        "question": "Node.js da process.env.PORT qiymati '4000' bo‘lsa typeof process.env.PORT nima?",
+        "options": [
+          "object",
+          "number",
+          "boolean",
+          "string"
+        ],
+        "correct_index": 3,
+        "explanation": "Muhit o‘zgaruvchilari matn sifatida olinadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q16",
+        "question": "CommonJS faylida module.exports = {sum} yozilsa require orqali nima olinadi?",
+        "options": [
+          "Promise",
+          "Faqat sum natijasi",
+          "JSON matni",
+          "sum xususiyatli obyekt"
+        ],
+        "correct_index": 3,
+        "explanation": "module.exports qiymati require natijasi bo‘ladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q17",
+        "question": "await Promise.resolve(8) * 2 natijasi nima?",
+        "options": [
+          "16",
+          "Promise",
+          "82",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "await bajarilgan qiymatni oladi, keyin ko‘paytiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q18",
+        "question": "Express da /courses/:id yo‘liga /courses/42 so‘rovi kelsa req.params.id nima?",
+        "options": [
+          "'42' matni",
+          "42 soni",
+          "undefined",
+          "/courses/42"
+        ],
+        "correct_index": 0,
+        "explanation": "Route parametrlari odatda matn sifatida keladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q19",
+        "question": "res.status(201).json({id:9}) qanday javob yuboradi?",
+        "options": [
+          "200 va bo‘sh body",
+          "204 va JSON",
+          "404 va matn",
+          "201 va JSON obyekt"
+        ],
+        "correct_index": 3,
+        "explanation": "status kodni, json esa javob tanasini belgilaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q20",
+        "question": "Middleware ruxsat yo‘qligida 403 yubordi. Keyingi handler ishlamasligi uchun nima qilish kerak?",
+        "options": [
+          "next() ni ikki marta chaqirish",
+          "res.json ni yana chaqirish",
+          "next() chaqirmasdan qaytish",
+          "Statusni 200 qilish"
+        ],
+        "correct_index": 2,
+        "explanation": "Javob yuborilgach zanjirni davom ettirmaslik kerak.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q21",
+        "question": "SELECT COUNT(*) FROM courses so‘rovi 7 satrli jadvalda nima qaytaradi?",
+        "options": [
+          "Barcha 7 satr",
+          "0",
+          "Jadval nomi",
+          "7"
+        ],
+        "correct_index": 3,
+        "explanation": "COUNT(*) satrlar sonini hisoblaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q22",
+        "question": "SELECT price FROM courses ORDER BY price DESC LIMIT 1; narxlar 10, 30, 20 bo‘lsa natija nima?",
+        "options": [
+          "10",
+          "30",
+          "20",
+          "60"
+        ],
+        "correct_index": 1,
+        "explanation": "DESC kamayish tartibida saralaydi va LIMIT bir satr oladi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q23",
+        "question": "UPDATE courses SET active=false WHERE id=8; qaysi satrlarni o‘zgartiradi?",
+        "options": [
+          "Barcha satrlarni",
+          "id=8 bo‘lgan satrlarni",
+          "Hech qaysisini",
+          "Faqat birinchi satrni"
+        ],
+        "correct_index": 1,
+        "explanation": "WHERE yangilanadigan satrlarni cheklaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q24",
+        "question": "UNIQUE email ustuniga mavjud email qayta yozilsa nima yuz beradi?",
+        "options": [
+          "Har doim yangi satr yaratiladi",
+          "Email avtomatik o‘zgaradi",
+          "Noyoblik cheklovi xatosi",
+          "Eski satr avtomatik o‘chadi"
+        ],
+        "correct_index": 2,
+        "explanation": "UNIQUE takroriy qiymatlarni rad etadi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q25",
+        "question": "Prisma findUnique uchun id mavjud bo‘lmasa odatiy natija nima?",
+        "options": [
+          "false",
+          "null",
+          "Bo‘sh massiv",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "findUnique topilmagan yozuv uchun null qaytaradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q26",
+        "question": "Production bazasida tayyor Prisma migratsiyalarini qo‘llash buyrug‘i qaysi?",
+        "options": [
+          "npm init",
+          "npx prisma migrate deploy",
+          "node --version",
+          "npx prisma migrate reset"
+        ],
+        "correct_index": 1,
+        "explanation": "migrate deploy mavjud migratsiyalarni qo‘llaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q27",
+        "question": "JWT muddati tugagan bo‘lsa himoyalangan endpoint odatda qanday javob beradi?",
+        "options": [
+          "201",
+          "304",
+          "204",
+          "401"
+        ],
+        "correct_index": 3,
+        "explanation": "Muddati tugagan token haqiqiy autentifikatsiya hisoblanmaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q28",
+        "question": "Cookie uchun HttpOnly atributi nimani cheklaydi?",
+        "options": [
+          "HTTPS orqali uzatilishini",
+          "Serverga yuborilishini",
+          "JavaScript orqali cookie o‘qilishini",
+          "Cookie muddatini"
+        ],
+        "correct_index": 2,
+        "explanation": "HttpOnly skriptlarning cookie qiymatini o‘qishini cheklaydi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q29",
+        "question": "Rate limit oshib ketganda mos HTTP status qaysi?",
+        "options": [
+          "301",
+          "404",
+          "201",
+          "429"
+        ],
+        "correct_index": 3,
+        "explanation": "429 juda ko‘p so‘rov yuborilganini bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q30",
+        "question": "React boshqa origin APIga murojaat qilsa brauzer ruxsatini server qanday bildiradi?",
+        "options": [
+          "Access-Control-Allow-Origin orqali",
+          "Content-Length orqali",
+          "SQL GRANT orqali",
+          "ETag orqali"
+        ],
+        "correct_index": 0,
+        "explanation": "CORS headeri ruxsat etilgan originni bildiradi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q31",
+        "question": "Node.js da console.log('A'); Promise.resolve().then(()=>console.log('B')); console.log('C'); natijasi qanday?",
+        "options": [
+          "A B C",
+          "C B A",
+          "B A C",
+          "A C B"
+        ],
+        "correct_index": 3,
+        "explanation": "Sinxron kod tugagach Promise mikro vazifasi bajariladi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q32",
+        "question": "Express 5 async handler ichida rad etilgan Promise qaytarilsa nima sodir bo‘ladi?",
+        "options": [
+          "Xato error middlewarega uzatiladi",
+          "Router o‘chiriladi",
+          "Har doim 200 qaytadi",
+          "Promise avtomatik qayta bajariladi"
+        ],
+        "correct_index": 0,
+        "explanation": "Express 5 rad etilgan handler Promise xatosini next orqali uzatadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q33",
+        "question": "A va B hisoblari orasida pul o‘tkazishda ikkinchi UPDATE xato berdi. Qanday yechim izchillikni saqlaydi?",
+        "options": [
+          "Birinchi amalni commit qilish",
+          "Har ikkisini alohida commit qilish",
+          "Xatoni yashirish",
+          "Ikkala amalni bitta transactionda rollback qilish"
+        ],
+        "correct_index": 3,
+        "explanation": "Atomarlik ikkala amal birga bajarilishini yoki bekor bo‘lishini ta’minlaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q34",
+        "question": "LEFT JOIN da chap jadvaldagi kursga mos dars yo‘q. Natijada nima bo‘ladi?",
+        "options": [
+          "So‘rov sintaksis xatosi beradi",
+          "Kurs yo‘qoladi",
+          "Kurs qoladi, dars ustunlari NULL",
+          "Dars avtomatik yaratiladi"
+        ],
+        "correct_index": 2,
+        "explanation": "LEFT JOIN chap tomondagi mos kelmagan satrlarni saqlaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q35",
+        "question": "Ikki parallel ro‘yxatdan o‘tish bir emailni tekshiruvdan o‘tkazdi. Takroriy yozuvni ishonchli nima to‘xtatadi?",
+        "options": [
+          "Faqat frontend tekshiruvi",
+          "Emailni logga yozish",
+          "Bazadagi UNIQUE cheklovi va xatoni boshqarish",
+          "So‘rovga 200 qaytarish"
+        ],
+        "correct_index": 2,
+        "explanation": "Baza cheklovi parallel so‘rovlarda ham noyoblikni ta’minlaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q36",
+        "question": "Talaba boshqa talabaning progress ID sini yubordi. Token haqiqiy. Server nima tekshirishi kerak?",
+        "options": [
+          "Faqat Content-Type ni",
+          "Faqat token formatini",
+          "Progress yozuvi token egasiga tegishliligini",
+          "Faqat ID musbatligini"
+        ],
+        "correct_index": 2,
+        "explanation": "Autentifikatsiya resursga egalik huquqini kafolatlamaydi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q37",
+        "question": "Cookie asosidagi login uchun CORS ruxsati mavjud. Holatni o‘zgartiruvchi so‘rovda CSRF xavfini qanday kamaytirish mumkin?",
+        "options": [
+          "Faqat CORSni yoqish",
+          "CSRF tokenini tekshirish va mos SameSite sozlamasi",
+          "Cookie ni JavaScriptga ochish",
+          "GET bilan barcha o‘zgarishlarni bajarish"
+        ],
+        "correct_index": 1,
+        "explanation": "CSRF himoyasi so‘rovning haqiqiy foydalanuvchi niyatiga mosligini tekshiradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q38",
+        "question": "SQL filtrida foydalanuvchi qiymati ishlatiladi. Qaysi usul qiymatni SQL sintaksisidan ajratadi?",
+        "options": [
+          "pg parametrli so‘rovi: WHERE email=$1",
+          "Qiymatni URLga kodlash",
+          "Faqat bo‘sh joylarni o‘chirish",
+          "Matnlarni + bilan birlashtirish"
+        ],
+        "correct_index": 0,
+        "explanation": "Parametrli so‘rov qiymatni SQL buyruq matnidan ajratadi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q39",
+        "question": "Yuklangan fayl nomi va MIME headeri to‘g‘ri ko‘rinadi. Qo‘shimcha qanday tekshiruv zarur?",
+        "options": [
+          "Haqiqiy fayl turi va hajmini serverda tekshirish",
+          "Faqat kengaytmani tekshirish",
+          "Tekshiruvni brauzerga topshirish",
+          "Faylni darhol public papkaga qo‘yish"
+        ],
+        "correct_index": 0,
+        "explanation": "Mijoz bergan metadata ishonchli emas; server mazmun va chegaralarni tekshiradi.",
+        "difficulty": "hard"
+      },
+      {
+        "question_id": "WEB-BACKEND-FINAL-Q40",
+        "question": "LMS serverining ikki nusxasi ishlaydi. Sessiya faqat bir nusxa xotirasida saqlansa qanday yechim mos?",
+        "options": [
+          "Barcha tokenlarni logga yozish",
+          "Ikkinchi nusxada tekshiruvni o‘chirish",
+          "Har so‘rovda yangi sessiya yaratish",
+          "Umumiy sessiya omboridan foydalanish"
+        ],
+        "correct_index": 3,
+        "explanation": "Umumiy ombor har ikkala serverga bir xil sessiyani tekshirish imkonini beradi.",
+        "difficulty": "hard"
+      }
+    ]
+  }
+}

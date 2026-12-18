@@ -1,0 +1,10 @@
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import { installErrorReporting } from "./api.js";
+import "./styles.css";
+import "./admin.css";
+
+installErrorReporting();
+createRoot(document.getElementById("root")).render(<App />);
+
+import "./glass.css";

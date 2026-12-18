@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-WIN-001",
+    "title": "Windows ish stoli",
+    "objective": "Windows ish stoli mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ish stoli dasturlar va yorliqlar joylashadigan asosiy ekran.",
+      "Amalni bajarish tartibi: 1) Win+D. 2) ish stolini ko‘ring. 3) yorliqni ikki marta bosing.",
+      "Natijani tekshirish: yorliqni ikki marta bosing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Windows ish stoli",
+        "meaning": "Ish stoli dasturlar va yorliqlar joylashadigan asosiy ekran"
+      },
+      {
+        "term": "Win+D",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Windows ish stoli bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida windows ish stoli mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win+D; ish stolini ko‘ring; yorliqni ikki marta bosing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ish stoli dasturlar va yorliqlar joylashadigan asosiy ekran. Asosiy tartib: Win+D; ish stolini ko‘ring; yorliqni ikki marta bosing."
+  },
+  {
+    "lesson_id": "CL-WIN-002",
+    "title": "Start menyusi",
+    "objective": "Start menyusi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Dasturlar va tizim buyruqlarini topish markazi.",
+      "Amalni bajarish tartibi: 1) Win tugmasi. 2) dastur nomini yozing. 3) Enter.",
+      "Natijani tekshirish: Enter bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Start menyusi",
+        "meaning": "Dasturlar va tizim buyruqlarini topish markazi"
+      },
+      {
+        "term": "Win tugmasi",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Start menyusi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida start menyusi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win tugmasi; dastur nomini yozing; Enter."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Dasturlar va tizim buyruqlarini topish markazi. Asosiy tartib: Win tugmasi; dastur nomini yozing; Enter."
+  },
+  {
+    "lesson_id": "CL-WIN-003",
+    "title": "Vazifalar paneli",
+    "objective": "Vazifalar paneli mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ochiq va mahkamlangan dasturlar paneli.",
+      "Amalni bajarish tartibi: 1) Dastur belgisini o‘ng bosing. 2) Pin to taskbar ni tanlang.",
+      "Natijani tekshirish: Pin to taskbar ni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Vazifalar paneli",
+        "meaning": "Ochiq va mahkamlangan dasturlar paneli"
+      },
+      {
+        "term": "Dastur belgisini o‘ng bosing",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Vazifalar paneli bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida vazifalar paneli mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Dastur belgisini o‘ng bosing; Pin to taskbar ni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ochiq va mahkamlangan dasturlar paneli. Asosiy tartib: Dastur belgisini o‘ng bosing; Pin to taskbar ni tanlang."
+  },
+  {
+    "lesson_id": "CL-WIN-004",
+    "title": "Oynalarni boshqarish",
+    "objective": "Oynalarni boshqarish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Oynalar dasturlarni alohida ko‘rsatadi.",
+      "Amalni bajarish tartibi: 1) Win+Left yoki Win+Right. 2) oynani ekranning yarmiga joylang.",
+      "Natijani tekshirish: oynani ekranning yarmiga joylang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Oynalarni boshqarish",
+        "meaning": "Oynalar dasturlarni alohida ko‘rsatadi"
+      },
+      {
+        "term": "Win+Left yoki Win+Right",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Oynalarni boshqarish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida oynalarni boshqarish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win+Left yoki Win+Right; oynani ekranning yarmiga joylang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Oynalar dasturlarni alohida ko‘rsatadi. Asosiy tartib: Win+Left yoki Win+Right; oynani ekranning yarmiga joylang."
+  },
+  {
+    "lesson_id": "CL-WIN-005",
+    "title": "Windows sozlamalari",
+    "objective": "Windows sozlamalari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Settings tizim parametrlarini boshqaradi.",
+      "Amalni bajarish tartibi: 1) Win+I. 2) System bo‘limini oching. 3) kerakli parametrni tanlang.",
+      "Natijani tekshirish: kerakli parametrni tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Windows sozlamalari",
+        "meaning": "Settings tizim parametrlarini boshqaradi"
+      },
+      {
+        "term": "Win+I",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Windows sozlamalari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida windows sozlamalari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Win+I; System bo‘limini oching; kerakli parametrni tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Settings tizim parametrlarini boshqaradi. Asosiy tartib: Win+I; System bo‘limini oching; kerakli parametrni tanlang."
+  },
+  {
+    "lesson_id": "CL-WIN-006",
+    "title": "Til va klaviatura",
+    "objective": "Til va klaviatura mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Kiritish tili yoziladigan belgilarni belgilaydi.",
+      "Amalni bajarish tartibi: 1) Settings > Time & language > Language & region. 2) til qo‘shing. 3) Win+Space.",
+      "Natijani tekshirish: Win+Space bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Til va klaviatura",
+        "meaning": "Kiritish tili yoziladigan belgilarni belgilaydi"
+      },
+      {
+        "term": "Settings > Time & language > Language & region",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Til va klaviatura bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida til va klaviatura mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Settings > Time & language > Language & region; til qo‘shing; Win+Space."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Kiritish tili yoziladigan belgilarni belgilaydi. Asosiy tartib: Settings > Time & language > Language & region; til qo‘shing; Win+Space."
+  },
+  {
+    "lesson_id": "CL-WIN-007",
+    "title": "Dastur o‘rnatish",
+    "objective": "Dastur o‘rnatish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ilovalar tizimga yangi imkoniyat qo‘shadi.",
+      "Amalni bajarish tartibi: 1) Microsoft Store ni oching. 2) ilovani qidiring. 3) Get ni bosing.",
+      "Natijani tekshirish: Get ni bosing bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dastur o‘rnatish",
+        "meaning": "Ilovalar tizimga yangi imkoniyat qo‘shadi"
+      },
+      {
+        "term": "Microsoft Store ni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Dastur o‘rnatish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida dastur o‘rnatish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Microsoft Store ni oching; ilovani qidiring; Get ni bosing."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ilovalar tizimga yangi imkoniyat qo‘shadi. Asosiy tartib: Microsoft Store ni oching; ilovani qidiring; Get ni bosing."
+  },
+  {
+    "lesson_id": "CL-WIN-008",
+    "title": "Dastur o‘chirish",
+    "objective": "Dastur o‘chirish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Keraksiz ilovani olib tashlash disk joyini bo‘shatadi.",
+      "Amalni bajarish tartibi: 1) Settings > Apps > Installed apps. 2) ilovani tanlang. 3) Uninstall.",
+      "Natijani tekshirish: Uninstall bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dastur o‘chirish",
+        "meaning": "Keraksiz ilovani olib tashlash disk joyini bo‘shatadi"
+      },
+      {
+        "term": "Settings > Apps > Installed apps",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Dastur o‘chirish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida dastur o‘chirish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Settings > Apps > Installed apps; ilovani tanlang; Uninstall."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Keraksiz ilovani olib tashlash disk joyini bo‘shatadi. Asosiy tartib: Settings > Apps > Installed apps; ilovani tanlang; Uninstall."
+  },
+  {
+    "lesson_id": "CL-WIN-009",
+    "title": "Windows Update",
+    "objective": "Windows Update mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Yangilanishlar xavfsizlik va tizim tuzatishlarini yetkazadi.",
+      "Amalni bajarish tartibi: 1) Settings > Windows Update. 2) Check for updates. 3) zarur bo‘lsa qayta yuklang.",
+      "Natijani tekshirish: zarur bo‘lsa qayta yuklang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Windows Update",
+        "meaning": "Yangilanishlar xavfsizlik va tizim tuzatishlarini yetkazadi"
+      },
+      {
+        "term": "Settings > Windows Update",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Windows Update bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida windows update mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Settings > Windows Update; Check for updates; zarur bo‘lsa qayta yuklang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Yangilanishlar xavfsizlik va tizim tuzatishlarini yetkazadi. Asosiy tartib: Settings > Windows Update; Check for updates; zarur bo‘lsa qayta yuklang."
+  },
+  {
+    "lesson_id": "CL-WIN-010",
+    "title": "Task Manager",
+    "objective": "Task Manager mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Vazifalar menejeri ishlayotgan jarayonlarni ko‘rsatadi.",
+      "Amalni bajarish tartibi: 1) Ctrl+Shift+Esc. 2) Processes. 3) javob bermayotgan tanish ilovani tanlang. 4) End task.",
+      "Natijani tekshirish: End task bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Task Manager",
+        "meaning": "Vazifalar menejeri ishlayotgan jarayonlarni ko‘rsatadi"
+      },
+      {
+        "term": "Ctrl+Shift+Esc",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Task Manager bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida task manager mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+Shift+Esc; Processes; javob bermayotgan tanish ilovani tanlang; End task."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Vazifalar menejeri ishlayotgan jarayonlarni ko‘rsatadi. Asosiy tartib: Ctrl+Shift+Esc; Processes; javob bermayotgan tanish ilovani tanlang; End task."
+  }
+]

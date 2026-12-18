@@ -1,0 +1,372 @@
+[
+  {
+    "lesson_id": "GD-PORT-001",
+    "title": "Professional portfolio asoslari",
+    "objective": "Portfolioning maqsadi va auditoriyasini aniqlash",
+    "theory": [
+      "Portfolio ishlar arxivi emas, balki dizaynerning muayyan muammolarni yecha olishiga dalil bo‘ladigan tanlangan loyihalar to‘plamidir. Ish beruvchi jarayon va jamoaviy hissani, mijoz esa xizmat natijasini ko‘rishni istaydi.",
+      "Avval maqsadli auditoriyani belgilang, keyin unga mos 4–6 ta kuchli loyihani tanlang. Har bir ishga vazifa, yechim va natija tavsifini qo‘shing.",
+      "Eng kuchli loyihani boshida joylashtiring. Zaif yoki bir xil uslubdagi takroriy ishlar sonni oshirsa ham umumiy taassurotni pasaytiradi.",
+      "Kontakt ma’lumotlari va xizmat yo‘nalishi osongina topilishi kerak. Maxfiy ishlarni faqat ruxsat bilan e’lon qiling."
+    ],
+    "key_concepts": [
+      {
+        "term": "Portfolio",
+        "meaning": "tanlangan professional ishlar to‘plami"
+      },
+      {
+        "term": "Auditoriya",
+        "meaning": "ishlarni ko‘ruvchi maqsadli guruh"
+      },
+      {
+        "term": "Kuratsiya",
+        "meaning": "ishlarni maqsadga muvofiq saralash"
+      }
+    ],
+    "examples": [
+      "Qadoqlash dizayneri oziq-ovqat yorliqlari loyihalarini tanlaydi.",
+      "UI dizayneri mobil ilova oqimlarini va qarorlarini ko‘rsatadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha ishlarni joylash",
+        "solution": "faqat maqsadga mos kuchli ishlarni qoldiring."
+      }
+    ],
+    "summary": "Kontakt ma’lumotlari va xizmat yo‘nalishi osongina topilishi kerak. Maxfiy ishlarni faqat ruxsat bilan e’lon qiling."
+  },
+  {
+    "lesson_id": "GD-PORT-002",
+    "title": "Case study yaratish",
+    "objective": "Loyiha jarayonini dalillar bilan tushuntirish",
+    "theory": [
+      "Case study yakuniy rasm bilan cheklanmaydi: u muammo, cheklov, tadqiqot, qaror va natijani bog‘laydi. O‘quvchi dizayn nega aynan shunday yaratilganini tushunishi kerak.",
+      "Dastlab kontekst va vazifani yozing, so‘ng eskizlar va muqobil yechimlarni tanlang. Yakunda tasdiqlangan dizaynni va uning qo‘llanishini ko‘rsating.",
+      "Jamoaviy loyihada o‘z hissangizni aniq ajrating. Natijalar o‘lchanmagan bo‘lsa, uydirma foizlar o‘rniga mavjud sifatli fikrlarni keltiring.",
+      "Matnni qisqa bo‘limlarga ajrating va rasmlarga izoh bering. Mobil ekranda ham hikoya ketma-ketligi tushunarli bo‘lishini tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Case study",
+        "meaning": "loyiha jarayoni tahlili"
+      },
+      {
+        "term": "Brief",
+        "meaning": "loyiha talablari hujjati"
+      },
+      {
+        "term": "Iteratsiya",
+        "meaning": "yechimni qayta takomillashtirish bosqichi"
+      }
+    ],
+    "examples": [
+      "Kafe identifikatsiyasida eskizdan peshlavhagacha bo‘lgan jarayon ko‘rsatiladi.",
+      "Ilova loyihasida eski va yangi navigatsiya taqqoslanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Soxta natija yozish",
+        "solution": "faqat tasdiqlangan natijalarni keltiring."
+      }
+    ],
+    "summary": "Matnni qisqa bo‘limlarga ajrating va rasmlarga izoh bering. Mobil ekranda ham hikoya ketma-ketligi tushunarli bo‘lishini tekshiring."
+  },
+  {
+    "lesson_id": "GD-PORT-003",
+    "title": "Mockup va loyiha taqdimoti",
+    "objective": "Dizaynni haqiqiy qo‘llanish muhitida namoyish etish",
+    "theory": [
+      "Mockup dizaynning mahsulot yoki muhitdagi ko‘rinishini simulyatsiya qiladi. U chiroyli bezakdan ko‘ra o‘lcham va foydalanish kontekstini tushuntirishi kerak.",
+      "Photoshopda mos PSD mockupni oching, Smart Object miniatyurasini ikki marta bosing, dizaynni joylashtiring va Ctrl+S bilan saqlang. Asosiy hujjatda natijani tekshiring.",
+      "Perspektiva, yorug‘lik va materialga mos tasvir tanlang. Logotipning tekis asl nusxasini ham ko‘rsating, chunki mockup kamchiliklarni yashirishi mumkin.",
+      "Eksportdan oldin tasvir aniqligi, ranglar va mockup litsenziyasini tekshiring. Konseptual tasvirni ishlab chiqarilgan mahsulot sifatida taqdim etmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Mockup",
+        "meaning": "mahsulot ko‘rinishi simulyatsiyasi"
+      },
+      {
+        "term": "Smart Object",
+        "meaning": "manba sifatini saqlovchi Photoshop qatlami"
+      },
+      {
+        "term": "Perspektiva",
+        "meaning": "fazoviy ko‘rinish qoidasi"
+      }
+    ],
+    "examples": [
+      "Vizitka dizayni qog‘oz yuzasida namoyish etiladi.",
+      "Mobil interfeys telefon maketida va alohida tekis ekranlarda beriladi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Haddan tashqari effekt ishlatish",
+        "solution": "neytral mockup va asl dizaynni birga ko‘rsating."
+      }
+    ],
+    "summary": "Eksportdan oldin tasvir aniqligi, ranglar va mockup litsenziyasini tekshiring. Konseptual tasvirni ishlab chiqarilgan mahsulot sifatida taqdim etmang."
+  },
+  {
+    "lesson_id": "GD-PORT-004",
+    "title": "Onlayn portfolio platformalari",
+    "objective": "Portfolio nashr qilish kanalini tanlash",
+    "theory": [
+      "Behance batafsil loyihalar uchun, shaxsiy sayt esa navigatsiya va brend ustidan ko‘proq nazorat uchun qulay. Platformani maqsadli auditoriya odatlariga qarab tanlash kerak.",
+      "Profil nomi, mutaxassislik va aloqa ma’lumotlarini kiriting. Loyihaga muqova, tavsif, rasmlar va tegishli kategoriyalarni qo‘shib nashrdan oldin ko‘rib chiqing.",
+      "Rasmlarni veb uchun siqing, ammo matn va mayda elementlar aniqligini saqlang. Muqovalar bir xil vizual tizimga ega bo‘lsa, profil yaxlit ko‘rinadi.",
+      "Havolalarni boshqa qurilmada va akkauntdan chiqilgan holatda tekshiring. Ishlarni muntazam yangilang va eskirgan kontaktlarni almashtiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Behance",
+        "meaning": "ijodiy loyihalar platformasi"
+      },
+      {
+        "term": "Muqova",
+        "meaning": "loyihaning birinchi tasviri"
+      },
+      {
+        "term": "Responsive",
+        "meaning": "ekran o‘lchamiga moslashuvchi ko‘rinish"
+      }
+    ],
+    "examples": [
+      "Brending dizayneri Behance orqali batafsil loyiha e’lon qiladi.",
+      "Frilanser shaxsiy saytida xizmatlar va aloqa formasini joylashtiradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Yopiq havola yuborish",
+        "solution": "havolani inkognito oynasida sinang."
+      }
+    ],
+    "summary": "Havolalarni boshqa qurilmada va akkauntdan chiqilgan holatda tekshiring. Ishlarni muntazam yangilang va eskirgan kontaktlarni almashtiring."
+  },
+  {
+    "lesson_id": "GD-PORT-005",
+    "title": "Shaxsiy brend va rezyume",
+    "objective": "Dizaynerning professional imijini shakllantirish",
+    "theory": [
+      "Shaxsiy brend mutaxassisning yo‘nalishi, qadriyatlari va ish uslubini izchil ifodalaydi. U faqat logotip emas, balki muloqot va ish sifati orqali ham shakllanadi.",
+      "Mutaxassislikni bir jumlada ifodalang, so‘ng profil rasmi, rang va matn uslubini moslashtiring. Rezyumeda tajriba, ko‘nikma va portfolio havolasini kiriting.",
+      "Rezyume o‘qilishi oson bo‘lsin: aniq sarlavhalar, tanlanadigan matn va mantiqiy tartibdan foydalaning. Murakkab bezak avtomatik saralash tizimlarida muammo tug‘dirishi mumkin.",
+      "Har bir vakansiyaga mos tajribani ajratib ko‘rsating. Bilmagan dasturingizni professional darajada bilaman deb yozmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Pozitsiyalash",
+        "meaning": "bozordagi aniq mutaxassislik o‘rni"
+      },
+      {
+        "term": "CV",
+        "meaning": "kasbiy tajriba hujjati"
+      },
+      {
+        "term": "ATS",
+        "meaning": "nomzodlarni saralash tizimi"
+      }
+    ],
+    "examples": [
+      "Junior dizayner rezyumeda o‘quv loyihalarini aniq belgilaydi.",
+      "Brend dizayneri barcha profillarida bir xil xizmat tavsifini ishlatadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Ko‘nikmalarni foizlarda asossiz baholash",
+        "solution": "aniq tajriba va loyihalar bilan ko‘rsating."
+      }
+    ],
+    "summary": "Har bir vakansiyaga mos tajribani ajratib ko‘rsating. Bilmagan dasturingizni professional darajada bilaman deb yozmang."
+  },
+  {
+    "lesson_id": "GD-PORT-006",
+    "title": "Mijoz bilan ishlash va brief",
+    "objective": "Talablarni aniqlash va kelishuvni hujjatlashtirish",
+    "theory": [
+      "Brief biznes maqsadi, auditoriya, formatlar, muddat va cheklovlarni aniqlaydi. Dizayner yechimga o‘tishdan avval muammoni tushunishi kerak.",
+      "Mijozdan maqsad, raqobatchilar, mavjud materiallar va tasdiqlovchi shaxs haqida so‘rang. Javoblarni yozma ravishda umumlashtirib tasdiqlating.",
+      "Ish hajmi, tahrirlar soni, to‘lov bosqichlari va fayl formatlarini oldindan kelishing. Yangi talab paydo bo‘lsa, narx va muddatga ta’sirini yozma muhokama qiling.",
+      "Taqdimotda shaxsiy did emas, briefdagi maqsadlar asosida qarorlarni izohlang. Fikrlarni bitta kanalda yig‘ish qarama-qarshi tahrirlarni kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Scope",
+        "meaning": "kelishilgan ish hajmi"
+      },
+      {
+        "term": "Revision",
+        "meaning": "tahrir bosqichi"
+      },
+      {
+        "term": "Deliverable",
+        "meaning": "topshiriladigan yakuniy material"
+      }
+    ],
+    "examples": [
+      "Restoran menyusi uchun sahifalar soni va bosma o‘lcham kelishiladi.",
+      "Logotip loyihasida ikki tahrir bosqichi yozma belgilanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Og‘zaki kelishuvga tayanish",
+        "solution": "tasdiqlangan yozma brief va shartlardan foydalaning."
+      }
+    ],
+    "summary": "Taqdimotda shaxsiy did emas, briefdagi maqsadlar asosida qarorlarni izohlang. Fikrlarni bitta kanalda yig‘ish qarama-qarshi tahrirlarni kamaytiradi."
+  },
+  {
+    "lesson_id": "GD-PORT-007",
+    "title": "Frilans va mijoz topish",
+    "objective": "Barqaror buyurtma izlash tizimini tushunish",
+    "theory": [
+      "Frilansda dizayner ish bajarish bilan birga mijoz izlash, muloqot va vaqtni boshqarish uchun ham javobgar. Bitta platformaga to‘liq bog‘lanish daromadni beqaror qilishi mumkin.",
+      "Maqsadli xizmatni tanlang, mos portfolio tayyorlang va vakansiya yoki buyurtmalarni saralang. Har bir taklifda mijoz muammosiga mos yechim va tegishli ish namunasini ko‘rsating.",
+      "Mijozning to‘lov tarixi va loyiha talablarini tekshiring. Platformada himoyalangan to‘lov yoki yozma shartnoma kabi xavfni kamaytiruvchi usullardan foydalaning.",
+      "Buyurtmalar holati, muddatlar va javoblarni jadvalda kuzating. Yakunlangan ish bo‘yicha ruxsat bilan tavsiya yoki fikr so‘rang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Lead",
+        "meaning": "potensial mijoz"
+      },
+      {
+        "term": "Proposal",
+        "meaning": "xizmat taklifi"
+      },
+      {
+        "term": "Escrow",
+        "meaning": "shart bajarilguncha mablag‘ni ushlab turish mexanizmi"
+      }
+    ],
+    "examples": [
+      "Dizayner mahalliy kafelarga menyu dizayni xizmatini taklif qiladi.",
+      "Frilanser platformadagi qadoqlash buyurtmasiga mos ish namunasini yuboradi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma mijozga bir xil xabar yuborish",
+        "solution": "taklifni loyiha ehtiyojiga moslang."
+      }
+    ],
+    "summary": "Buyurtmalar holati, muddatlar va javoblarni jadvalda kuzating. Yakunlangan ish bo‘yicha ruxsat bilan tavsiya yoki fikr so‘rang."
+  },
+  {
+    "lesson_id": "GD-PORT-008",
+    "title": "Dizayn xizmatlarini narxlash",
+    "objective": "Xizmat qiymati va xarajatlarini hisoblash",
+    "theory": [
+      "Narx ish vaqti, murakkablik, tajriba, xarajatlar va foydalanish huquqlariga bog‘liq. Soatbay narx o‘zgaruvchan ishlar uchun, loyiha narxi esa aniq hajm uchun qulay.",
+      "Tadqiqot, dizayn, tahrir va eksport vaqtini alohida baholang. Dastur obunasi, soliqlar va boshqa xarajatlarni hisobga olib, yozma taklif tayyorlang.",
+      "Masalan, 12 soatlik ish soatiga 100 ming so‘mdan 1,2 million so‘m bo‘ladi; qo‘shimcha xarajatlar alohida hisoblanadi. Bu bozor tarifi emas, hisoblash misolidir.",
+      "Narxga nimalar kirishini va qo‘shimcha tahrir qanday baholanishini belgilang. Avans, yakuniy to‘lov va foydalanish huquqlarini kelishuvda ko‘rsating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hourly rate",
+        "meaning": "soatbay xizmat narxi"
+      },
+      {
+        "term": "Fixed price",
+        "meaning": "kelishilgan loyiha narxi"
+      },
+      {
+        "term": "Avans",
+        "meaning": "ish boshlanishidan oldingi qisman to‘lov"
+      }
+    ],
+    "examples": [
+      "Bannerlar to‘plami aniq hajm asosida baholanadi.",
+      "Davomiy dizayn yordami soatbay hisoblanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Tahrir vaqtini hisoblamaslik",
+        "solution": "bahoga kelishilgan tahrirlar vaqtini kiriting."
+      }
+    ],
+    "summary": "Narxga nimalar kirishini va qo‘shimcha tahrir qanday baholanishini belgilang. Avans, yakuniy to‘lov va foydalanish huquqlarini kelishuvda ko‘rsating."
+  },
+  {
+    "lesson_id": "GD-PORT-009",
+    "title": "Mualliflik huquqi va fayllarni topshirish",
+    "objective": "Litsenziya va yakuniy materiallarni boshqarish",
+    "theory": [
+      "Internetdagi rasm yoki shrift erkin tijoriy foydalanishga avtomatik ruxsat bermaydi. Har bir tashqi resursning litsenziyasini tekshirish va kerakli dalillarni saqlash zarur.",
+      "Shartnomada yakuniy dizayn huquqlari, manba fayllari, uchinchi tomon resurslari va portfolioda ko‘rsatish ruxsatini aniqlang. Huquqiy talablar yurisdiksiyaga qarab farqlanadi.",
+      "Fayllarni vazifasiga qarab ajrating: vektor logotip uchun SVG yoki PDF, raqamli tasvir uchun PNG yoki JPEG, tahrirlash uchun kelishilgan manba formatlari. Rang profili va o‘lchamlarni tekshiring.",
+      "Papkalarga tushunarli nom bering, foydalanish bo‘yicha qisqa yo‘riqnoma qo‘shing va arxivni ochib sinang. Litsenziya ruxsat bermasa shrift faylini tarqatmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Litsenziya",
+        "meaning": "resursdan foydalanish shartlari"
+      },
+      {
+        "term": "Manba fayli",
+        "meaning": "tahrirlanadigan asl hujjat"
+      },
+      {
+        "term": "Copyright",
+        "meaning": "mualliflik huquqi"
+      }
+    ],
+    "examples": [
+      "Logotip to‘plami rangli va monoxrom SVG nusxalarida topshiriladi.",
+      "Bosma katalog PDF fayli bosmaxona talablariga muvofiq tayyorlanadi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Litsenziyasiz rasm ishlatish",
+        "solution": "ruxsatli resurs bilan almashtiring."
+      }
+    ],
+    "summary": "Papkalarga tushunarli nom bering, foydalanish bo‘yicha qisqa yo‘riqnoma qo‘shing va arxivni ochib sinang. Litsenziya ruxsat bermasa shrift faylini tarqatmang."
+  },
+  {
+    "lesson_id": "GD-PORT-010",
+    "title": "Dizayner karyerasi va rivojlanish",
+    "objective": "Kasbiy o‘sish yo‘nalishini rejalashtirish",
+    "theory": [
+      "Junior dizayner asosiy qoidalar va ishlab chiqarish jarayonlarini o‘zlashtiradi, middle mustaqil yechimlar beradi, senior esa murakkab qarorlar va jamoaviy sifatga mas’ul bo‘lishi mumkin. Lavozim talablari kompaniyaga qarab farqlanadi.",
+      "Maqsadli vakansiyalarni tahlil qilib, talab etilgan ko‘nikmalarni mavjud tajribangiz bilan solishtiring. Eng muhim bo‘shliqlar uchun o‘rganish va loyiha tajribasi rejasini tuzing.",
+      "Portfolio suhbatida muammoni, tanlangan yechimni va o‘rgangan saboqlarni tushuntiring. Tanqidni shaxsiy baho emas, ishni yaxshilash uchun ma’lumot sifatida qabul qiling.",
+      "Har chorakda ishlar sifatini, mijoz fikrlarini va yangi ko‘nikmalarni qayta baholang. Dasturlarni o‘rganish bilan birga kompozitsiya, tipografika va muloqot asoslarini rivojlantiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Junior",
+        "meaning": "boshlang‘ich darajadagi mutaxassis"
+      },
+      {
+        "term": "Mentor",
+        "meaning": "kasbiy rivojlanishga yo‘l ko‘rsatuvchi mutaxassis"
+      },
+      {
+        "term": "Feedback",
+        "meaning": "ishni yaxshilashga yordam beruvchi fikr"
+      }
+    ],
+    "examples": [
+      "Junior dizayner agentlikka mos uchta loyihasini suhbatda tushuntiradi.",
+      "UI dizayner accessibility bo‘yicha bilimini oshirib portfolio ishlarini yangilaydi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat dastur tugmalarini o‘rganish",
+        "solution": "dizayn qarorlari va muloqot ko‘nikmalarini ham rivojlantiring."
+      }
+    ],
+    "summary": "Har chorakda ishlar sifatini, mijoz fikrlarini va yangi ko‘nikmalarni qayta baholang. Dasturlarni o‘rganish bilan birga kompozitsiya, tipografika va muloqot asoslarini rivojlantiring."
+  }
+]

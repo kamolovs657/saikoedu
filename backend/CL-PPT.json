@@ -1,0 +1,617 @@
+[
+  {
+    "lesson_id": "CL-PPT-001",
+    "title": "PowerPoint interfeysi",
+    "objective": "PowerPoint interfeysi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "PowerPoint slaydli taqdimot yaratadi.",
+      "Amalni bajarish tartibi: 1) Blank presentation oching. 2) slayd panelini ko‘ring.",
+      "Natijani tekshirish: slayd panelini ko‘ring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "PowerPoint interfeysi",
+        "meaning": "PowerPoint slaydli taqdimot yaratadi"
+      },
+      {
+        "term": "Blank presentation oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "PowerPoint interfeysi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida powerpoint interfeysi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Blank presentation oching; slayd panelini ko‘ring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "PowerPoint slaydli taqdimot yaratadi. Asosiy tartib: Blank presentation oching; slayd panelini ko‘ring."
+  },
+  {
+    "lesson_id": "CL-PPT-002",
+    "title": "Taqdimot yaratish",
+    "objective": "Taqdimot yaratish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Taqdimot ketma-ket slaydlardan iborat.",
+      "Amalni bajarish tartibi: 1) File > New. 2) mavzu tanlang. 3) Ctrl+S.",
+      "Natijani tekshirish: Ctrl+S bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Taqdimot yaratish",
+        "meaning": "Taqdimot ketma-ket slaydlardan iborat"
+      },
+      {
+        "term": "File > New",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Taqdimot yaratish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida taqdimot yaratish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: File > New; mavzu tanlang; Ctrl+S."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Taqdimot ketma-ket slaydlardan iborat. Asosiy tartib: File > New; mavzu tanlang; Ctrl+S."
+  },
+  {
+    "lesson_id": "CL-PPT-003",
+    "title": "Slayd qo‘shish",
+    "objective": "Slayd qo‘shish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Har bir slayd alohida fikrni ko‘rsatadi.",
+      "Amalni bajarish tartibi: 1) Ctrl+M. 2) Home > Layout orqali maket tanlang.",
+      "Natijani tekshirish: Home > Layout orqali maket tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Slayd qo‘shish",
+        "meaning": "Har bir slayd alohida fikrni ko‘rsatadi"
+      },
+      {
+        "term": "Ctrl+M",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Slayd qo‘shish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida slayd qo‘shish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ctrl+M; Home > Layout orqali maket tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Har bir slayd alohida fikrni ko‘rsatadi. Asosiy tartib: Ctrl+M; Home > Layout orqali maket tanlang."
+  },
+  {
+    "lesson_id": "CL-PPT-004",
+    "title": "Matn bilan ishlash",
+    "objective": "Matn bilan ishlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Matn qisqa va o‘qiladigan bo‘lishi kerak.",
+      "Amalni bajarish tartibi: 1) Insert > Text Box. 2) matn yozing. 3) Home da shrift sozlang.",
+      "Natijani tekshirish: Home da shrift sozlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Matn bilan ishlash",
+        "meaning": "Matn qisqa va o‘qiladigan bo‘lishi kerak"
+      },
+      {
+        "term": "Insert > Text Box",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Matn bilan ishlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida matn bilan ishlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Text Box; matn yozing; Home da shrift sozlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Matn qisqa va o‘qiladigan bo‘lishi kerak. Asosiy tartib: Insert > Text Box; matn yozing; Home da shrift sozlang."
+  },
+  {
+    "lesson_id": "CL-PPT-005",
+    "title": "Dizayn mavzulari",
+    "objective": "Dizayn mavzulari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Theme rang va shriftlarni uyg‘unlashtiradi.",
+      "Amalni bajarish tartibi: 1) Design > Themes. 2) mavzu tanlang.",
+      "Natijani tekshirish: mavzu tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Dizayn mavzulari",
+        "meaning": "Theme rang va shriftlarni uyg‘unlashtiradi"
+      },
+      {
+        "term": "Design > Themes",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Dizayn mavzulari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida dizayn mavzulari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Design > Themes; mavzu tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Theme rang va shriftlarni uyg‘unlashtiradi. Asosiy tartib: Design > Themes; mavzu tanlang."
+  },
+  {
+    "lesson_id": "CL-PPT-006",
+    "title": "Fon sozlash",
+    "objective": "Fon sozlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Fon slaydning orqa ko‘rinishidir.",
+      "Amalni bajarish tartibi: 1) Design > Format Background. 2) Solid fill tanlang.",
+      "Natijani tekshirish: Solid fill tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fon sozlash",
+        "meaning": "Fon slaydning orqa ko‘rinishidir"
+      },
+      {
+        "term": "Design > Format Background",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fon sozlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fon sozlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Design > Format Background; Solid fill tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Fon slaydning orqa ko‘rinishidir. Asosiy tartib: Design > Format Background; Solid fill tanlang."
+  },
+  {
+    "lesson_id": "CL-PPT-007",
+    "title": "Rasm qo‘shish",
+    "objective": "Rasm qo‘shish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Rasm fikrni ko‘rgazmali qiladi.",
+      "Amalni bajarish tartibi: 1) Insert > Pictures. 2) rasm tanlang. 3) burchagidan o‘lchamini sozlang.",
+      "Natijani tekshirish: burchagidan o‘lchamini sozlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rasm qo‘shish",
+        "meaning": "Rasm fikrni ko‘rgazmali qiladi"
+      },
+      {
+        "term": "Insert > Pictures",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Rasm qo‘shish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida rasm qo‘shish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Pictures; rasm tanlang; burchagidan o‘lchamini sozlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Rasm fikrni ko‘rgazmali qiladi. Asosiy tartib: Insert > Pictures; rasm tanlang; burchagidan o‘lchamini sozlang."
+  },
+  {
+    "lesson_id": "CL-PPT-008",
+    "title": "Shakllar va ikonalar",
+    "objective": "Shakllar va ikonalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Shakllar vizual belgilar va diagrammalar yaratadi.",
+      "Amalni bajarish tartibi: 1) Insert > Shapes. 2) shakl chizing. 3) Shape Format ni oching.",
+      "Natijani tekshirish: Shape Format ni oching bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shakllar va ikonalar",
+        "meaning": "Shakllar vizual belgilar va diagrammalar yaratadi"
+      },
+      {
+        "term": "Insert > Shapes",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Shakllar va ikonalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida shakllar va ikonalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Shapes; shakl chizing; Shape Format ni oching."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Shakllar vizual belgilar va diagrammalar yaratadi. Asosiy tartib: Insert > Shapes; shakl chizing; Shape Format ni oching."
+  },
+  {
+    "lesson_id": "CL-PPT-009",
+    "title": "Jadval qo‘shish",
+    "objective": "Jadval qo‘shish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Jadval qisqa taqqoslashni ko‘rsatadi.",
+      "Amalni bajarish tartibi: 1) Insert > Table. 2) qator va ustun tanlang.",
+      "Natijani tekshirish: qator va ustun tanlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Jadval qo‘shish",
+        "meaning": "Jadval qisqa taqqoslashni ko‘rsatadi"
+      },
+      {
+        "term": "Insert > Table",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Jadval qo‘shish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida jadval qo‘shish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Table; qator va ustun tanlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Jadval qisqa taqqoslashni ko‘rsatadi. Asosiy tartib: Insert > Table; qator va ustun tanlang."
+  },
+  {
+    "lesson_id": "CL-PPT-010",
+    "title": "Diagramma qo‘shish",
+    "objective": "Diagramma qo‘shish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Diagramma sonli ma’lumotni tasvirlaydi.",
+      "Amalni bajarish tartibi: 1) Insert > Chart. 2) tur tanlang. 3) qiymatlarni kiriting.",
+      "Natijani tekshirish: qiymatlarni kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Diagramma qo‘shish",
+        "meaning": "Diagramma sonli ma’lumotni tasvirlaydi"
+      },
+      {
+        "term": "Insert > Chart",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Diagramma qo‘shish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida diagramma qo‘shish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > Chart; tur tanlang; qiymatlarni kiriting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Diagramma sonli ma’lumotni tasvirlaydi. Asosiy tartib: Insert > Chart; tur tanlang; qiymatlarni kiriting."
+  },
+  {
+    "lesson_id": "CL-PPT-011",
+    "title": "SmartArt",
+    "objective": "SmartArt mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "SmartArt jarayon yoki ierarxiyani tasvirlaydi.",
+      "Amalni bajarish tartibi: 1) Insert > SmartArt > Process. 2) matn kiriting.",
+      "Natijani tekshirish: matn kiriting bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "SmartArt",
+        "meaning": "SmartArt jarayon yoki ierarxiyani tasvirlaydi"
+      },
+      {
+        "term": "Insert > SmartArt > Process",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "SmartArt bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida smartart mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Insert > SmartArt > Process; matn kiriting."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "SmartArt jarayon yoki ierarxiyani tasvirlaydi. Asosiy tartib: Insert > SmartArt > Process; matn kiriting."
+  },
+  {
+    "lesson_id": "CL-PPT-012",
+    "title": "Slayd o‘tishlari",
+    "objective": "Slayd o‘tishlari mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Transition slaydlar orasidagi effekt.",
+      "Amalni bajarish tartibi: 1) Transitions > Fade. 2) Preview.",
+      "Natijani tekshirish: Preview bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Slayd o‘tishlari",
+        "meaning": "Transition slaydlar orasidagi effekt"
+      },
+      {
+        "term": "Transitions > Fade",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Slayd o‘tishlari bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida slayd o‘tishlari mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Transitions > Fade; Preview."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Transition slaydlar orasidagi effekt. Asosiy tartib: Transitions > Fade; Preview."
+  },
+  {
+    "lesson_id": "CL-PPT-013",
+    "title": "Animatsiyalar",
+    "objective": "Animatsiyalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Animation slayd ichidagi obyektga effekt beradi.",
+      "Amalni bajarish tartibi: 1) Obyektni tanlang. 2) Animations > Appear.",
+      "Natijani tekshirish: Animations > Appear bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Animatsiyalar",
+        "meaning": "Animation slayd ichidagi obyektga effekt beradi"
+      },
+      {
+        "term": "Obyektni tanlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Animatsiyalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida animatsiyalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Obyektni tanlang; Animations > Appear."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Animation slayd ichidagi obyektga effekt beradi. Asosiy tartib: Obyektni tanlang; Animations > Appear."
+  },
+  {
+    "lesson_id": "CL-PPT-014",
+    "title": "Namoyish rejimi",
+    "objective": "Namoyish rejimi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Slide Show taqdimotni to‘liq ekranda ko‘rsatadi.",
+      "Amalni bajarish tartibi: 1) F5. 2) strelkalar bilan o‘ting. 3) Esc.",
+      "Natijani tekshirish: Esc bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Namoyish rejimi",
+        "meaning": "Slide Show taqdimotni to‘liq ekranda ko‘rsatadi"
+      },
+      {
+        "term": "F5",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Namoyish rejimi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida namoyish rejimi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: F5; strelkalar bilan o‘ting; Esc."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Slide Show taqdimotni to‘liq ekranda ko‘rsatadi. Asosiy tartib: F5; strelkalar bilan o‘ting; Esc."
+  },
+  {
+    "lesson_id": "CL-PPT-015",
+    "title": "Eksport va taqdim etish",
+    "objective": "Eksport va taqdim etish mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "PDF statik slaydlarni saqlaydi.",
+      "Amalni bajarish tartibi: 1) File > Export > Create PDF/XPS. 2) natijani tekshiring.",
+      "Natijani tekshirish: natijani tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Muhim ma’lumot bilan ishlashdan oldin asl nusxani saqlang. Menyu nomlari dastur versiyasi va interfeys tiliga qarab farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Eksport va taqdim etish",
+        "meaning": "PDF statik slaydlarni saqlaydi"
+      },
+      {
+        "term": "File > Export > Create PDF/XPS",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Eksport va taqdim etish bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida eksport va taqdim etish mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: File > Export > Create PDF/XPS; natijani tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "PDF statik slaydlarni saqlaydi. Asosiy tartib: File > Export > Create PDF/XPS; natijani tekshiring."
+  }
+]

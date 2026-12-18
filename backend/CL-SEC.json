@@ -1,0 +1,412 @@
+[
+  {
+    "lesson_id": "CL-SEC-001",
+    "title": "Axborot xavfsizligi",
+    "objective": "Axborot xavfsizligi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Axborot xavfsizligi maxfiylik, yaxlitlik va mavjudlikni himoya qiladi.",
+      "Amalni bajarish tartibi: 1) Muhim fayllarni aniqlang. 2) kirish huquqlarini tekshiring.",
+      "Natijani tekshirish: kirish huquqlarini tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Axborot xavfsizligi",
+        "meaning": "Axborot xavfsizligi maxfiylik, yaxlitlik va mavjudlikni himoya qiladi"
+      },
+      {
+        "term": "Muhim fayllarni aniqlang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Axborot xavfsizligi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida axborot xavfsizligi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Muhim fayllarni aniqlang; kirish huquqlarini tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Axborot xavfsizligi maxfiylik, yaxlitlik va mavjudlikni himoya qiladi. Asosiy tartib: Muhim fayllarni aniqlang; kirish huquqlarini tekshiring."
+  },
+  {
+    "lesson_id": "CL-SEC-002",
+    "title": "Kuchli parollar",
+    "objective": "Kuchli parollar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Uzun va noyob parol hisobni himoya qiladi.",
+      "Amalni bajarish tartibi: 1) Parol menejerida noyob parol yarating. 2) qayta ishlatmang.",
+      "Natijani tekshirish: qayta ishlatmang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Kuchli parollar",
+        "meaning": "Uzun va noyob parol hisobni himoya qiladi"
+      },
+      {
+        "term": "Parol menejerida noyob parol yarating",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Kuchli parollar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida kuchli parollar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Parol menejerida noyob parol yarating; qayta ishlatmang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Uzun va noyob parol hisobni himoya qiladi. Asosiy tartib: Parol menejerida noyob parol yarating; qayta ishlatmang."
+  },
+  {
+    "lesson_id": "CL-SEC-003",
+    "title": "Ikki bosqichli tasdiqlash",
+    "objective": "Ikki bosqichli tasdiqlash mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "MFA paroldan tashqari tasdiqlash talab qiladi.",
+      "Amalni bajarish tartibi: 1) Hisob Security bo‘limini oching. 2) MFA yoqing. 3) tiklash kodlarini xavfsiz saqlang.",
+      "Natijani tekshirish: tiklash kodlarini xavfsiz saqlang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ikki bosqichli tasdiqlash",
+        "meaning": "MFA paroldan tashqari tasdiqlash talab qiladi"
+      },
+      {
+        "term": "Hisob Security bo‘limini oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ikki bosqichli tasdiqlash bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ikki bosqichli tasdiqlash mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Hisob Security bo‘limini oching; MFA yoqing; tiklash kodlarini xavfsiz saqlang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "MFA paroldan tashqari tasdiqlash talab qiladi. Asosiy tartib: Hisob Security bo‘limini oching; MFA yoqing; tiklash kodlarini xavfsiz saqlang."
+  },
+  {
+    "lesson_id": "CL-SEC-004",
+    "title": "Fishing",
+    "objective": "Fishing mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Fishing foydalanuvchini aldab ma’lumot olishga urinadi.",
+      "Amalni bajarish tartibi: 1) Jo‘natuvchi domenini tekshiring. 2) xizmatga mustaqil kiring.",
+      "Natijani tekshirish: xizmatga mustaqil kiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Fishing",
+        "meaning": "Fishing foydalanuvchini aldab ma’lumot olishga urinadi"
+      },
+      {
+        "term": "Jo‘natuvchi domenini tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Fishing bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida fishing mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Jo‘natuvchi domenini tekshiring; xizmatga mustaqil kiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Fishing foydalanuvchini aldab ma’lumot olishga urinadi. Asosiy tartib: Jo‘natuvchi domenini tekshiring; xizmatga mustaqil kiring."
+  },
+  {
+    "lesson_id": "CL-SEC-005",
+    "title": "Zararli dasturlar",
+    "objective": "Zararli dasturlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Malware qurilmaga yoki ma’lumotga zarar yetkazishi mumkin.",
+      "Amalni bajarish tartibi: 1) Windows Security > Virus & threat protection. 2) Quick scan.",
+      "Natijani tekshirish: Quick scan bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Zararli dasturlar",
+        "meaning": "Malware qurilmaga yoki ma’lumotga zarar yetkazishi mumkin"
+      },
+      {
+        "term": "Windows Security > Virus & threat protection",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Zararli dasturlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida zararli dasturlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Windows Security > Virus & threat protection; Quick scan."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Malware qurilmaga yoki ma’lumotga zarar yetkazishi mumkin. Asosiy tartib: Windows Security > Virus & threat protection; Quick scan."
+  },
+  {
+    "lesson_id": "CL-SEC-006",
+    "title": "Xavfsiz yuklamalar",
+    "objective": "Xavfsiz yuklamalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ishonchli manba zararli fayl xavfini kamaytiradi.",
+      "Amalni bajarish tartibi: 1) Rasmiy saytni tekshiring. 2) faylni antivirus bilan tekshiring.",
+      "Natijani tekshirish: faylni antivirus bilan tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Xavfsiz yuklamalar",
+        "meaning": "Ishonchli manba zararli fayl xavfini kamaytiradi"
+      },
+      {
+        "term": "Rasmiy saytni tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Xavfsiz yuklamalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida xavfsiz yuklamalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Rasmiy saytni tekshiring; faylni antivirus bilan tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ishonchli manba zararli fayl xavfini kamaytiradi. Asosiy tartib: Rasmiy saytni tekshiring; faylni antivirus bilan tekshiring."
+  },
+  {
+    "lesson_id": "CL-SEC-007",
+    "title": "Yangilanishlar",
+    "objective": "Yangilanishlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Yangilanishlar ma’lum zaifliklarni tuzatadi.",
+      "Amalni bajarish tartibi: 1) Windows Update ni oching. 2) yangilanishlarni o‘rnating.",
+      "Natijani tekshirish: yangilanishlarni o‘rnating bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Yangilanishlar",
+        "meaning": "Yangilanishlar ma’lum zaifliklarni tuzatadi"
+      },
+      {
+        "term": "Windows Update ni oching",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Yangilanishlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida yangilanishlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Windows Update ni oching; yangilanishlarni o‘rnating."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Yangilanishlar ma’lum zaifliklarni tuzatadi. Asosiy tartib: Windows Update ni oching; yangilanishlarni o‘rnating."
+  },
+  {
+    "lesson_id": "CL-SEC-008",
+    "title": "Zaxira nusxalar",
+    "objective": "Zaxira nusxalar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Backup yo‘qolgan ma’lumotni tiklashga yordam beradi.",
+      "Amalni bajarish tartibi: 1) Muhim faylni alohida diskka nusxalang. 2) tiklanishini tekshiring.",
+      "Natijani tekshirish: tiklanishini tekshiring bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Zaxira nusxalar",
+        "meaning": "Backup yo‘qolgan ma’lumotni tiklashga yordam beradi"
+      },
+      {
+        "term": "Muhim faylni alohida diskka nusxalang",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Zaxira nusxalar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida zaxira nusxalar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Muhim faylni alohida diskka nusxalang; tiklanishini tekshiring."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Backup yo‘qolgan ma’lumotni tiklashga yordam beradi. Asosiy tartib: Muhim faylni alohida diskka nusxalang; tiklanishini tekshiring."
+  },
+  {
+    "lesson_id": "CL-SEC-009",
+    "title": "Ommaviy Wi-Fi",
+    "objective": "Ommaviy Wi-Fi mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Ochiq tarmoq ishonchsiz bo‘lishi mumkin.",
+      "Amalni bajarish tartibi: 1) Avtomatik ulanishni o‘chiring. 2) sezgir ishlar uchun mobil internetdan foydalaning.",
+      "Natijani tekshirish: sezgir ishlar uchun mobil internetdan foydalaning bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Ommaviy Wi-Fi",
+        "meaning": "Ochiq tarmoq ishonchsiz bo‘lishi mumkin"
+      },
+      {
+        "term": "Avtomatik ulanishni o‘chiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Ommaviy Wi-Fi bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida ommaviy wi-fi mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Avtomatik ulanishni o‘chiring; sezgir ishlar uchun mobil internetdan foydalaning."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Ochiq tarmoq ishonchsiz bo‘lishi mumkin. Asosiy tartib: Avtomatik ulanishni o‘chiring; sezgir ishlar uchun mobil internetdan foydalaning."
+  },
+  {
+    "lesson_id": "CL-SEC-010",
+    "title": "Shaxsiy ma’lumotlar",
+    "objective": "Shaxsiy ma’lumotlar mavzusini tushunish va asosiy amallarni mustaqil bajara olish.",
+    "theory": [
+      "Shaxsiy ma’lumot insonni aniqlashi mumkin.",
+      "Amalni bajarish tartibi: 1) Ilova ruxsatlarini tekshiring. 2) keraksiz ulashishni cheklang.",
+      "Natijani tekshirish: keraksiz ulashishni cheklang bosqichidan keyin ekrandagi o‘zgarishni kuzating. Kutilgan natija chiqmasa, avvalgi bosqichdagi tanlov va kiritilgan ma’lumotni tekshiring.",
+      "Parol, tasdiqlash kodi va shaxsiy hujjatlarni begonalarga bermang; shubhali havolalarni ochmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Shaxsiy ma’lumotlar",
+        "meaning": "Shaxsiy ma’lumot insonni aniqlashi mumkin"
+      },
+      {
+        "term": "Ilova ruxsatlarini tekshiring",
+        "meaning": "Amalni boshlash uchun ishlatiladigan birinchi buyruq yoki harakat."
+      },
+      {
+        "term": "Natijani tekshirish",
+        "meaning": "Bajarilgan amal kutilgan o‘zgarishni berganini aniqlash."
+      }
+    ],
+    "examples": [
+      "Shaxsiy ma’lumotlar bo‘yicha uy yoki ish joyidagi vazifani bajarish.",
+      "O‘quv markazida shaxsiy ma’lumotlar mavzusiga oid ishni bajarishda quyidagi tartibdan foydalaniladi: Ilova ruxsatlarini tekshiring; keraksiz ulashishni cheklang."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Natijani tekshirmasdan keyingi amalga o‘tish",
+        "solution": "Amalni ko‘rsatilgan tartibda bajaring va natijani tekshiring."
+      },
+      {
+        "mistake": "Kerakli obyekt yoki ma’lumotni tanlamaslik.",
+        "solution": "Buyruqdan oldin tegishli obyekt yoki maydon faol ekanini tekshiring."
+      }
+    ],
+    "summary": "Shaxsiy ma’lumot insonni aniqlashi mumkin. Asosiy tartib: Ilova ruxsatlarini tekshiring; keraksiz ulashishni cheklang."
+  }
+]

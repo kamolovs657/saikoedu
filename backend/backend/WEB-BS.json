@@ -1,0 +1,933 @@
+[
+  {
+    "lesson_id": "WEB-BS-001",
+    "title": "Bootstrap nima va nima uchun ishlatiladi?",
+    "objective": "Bootstrap 5 ning vazifasi va chegaralarini tushunish.",
+    "theory": [
+      "Bootstrap — tayyor CSS klasslari va JavaScript komponentlarini taqdim etuvchi frontend freymvork. U brauzerda ishlaydi va backend vazifasini bajarmaydi.",
+      "Mobile-first yondashuvda avval kichik ekran uchun uslub belgilanadi, keyin katta ekranlarga moslashtiriladi. Grid, utility va komponentlar birgalikda interfeys yaratishni tezlashtiradi.",
+      "Tayyor dizayn tizimi jamoada izchillikni ta’minlaydi, ammo individual brend uchun ranglar va uslublarni moslashtirish kerak. Oddiy sahifada freymvork ishlatish majburiy emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Framework",
+        "meaning": "Tayyor qoidalar va vositalar majmuasi"
+      },
+      {
+        "term": "Mobile-first",
+        "meaning": "Kichik ekrandan boshlab moslashuvchan dizayn yaratish"
+      }
+    ],
+    "examples": [
+      "Kurs katalogida bir xil ko‘rinishdagi tugmalar va kartalar yaratish."
+    ],
+    "code_examples": [
+      {
+        "code": "<button type=\"button\" class=\"btn btn-primary\">Kursni boshlash</button>",
+        "explanation": "btn asosiy tugma uslubini, btn-primary rang variantini beradi.",
+        "result": "Ko‘k rangli tugma ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bootstrap HTML yoki CSS o‘rnini bosadi deb o‘ylash.",
+        "solution": "HTML semantikasi va CSS asoslarini saqlagan holda Bootstrap klasslaridan foydalaning."
+      }
+    ],
+    "summary": "Bootstrap 5 ning vazifasi va chegaralarini tushunish. Mobile-first yondashuvda avval kichik ekran uchun uslub belgilanadi, keyin katta ekranlarga moslashtiriladi. Grid, utility va komponentlar birgalikda interfeys yaratishni tezlashtiradi."
+  },
+  {
+    "lesson_id": "WEB-BS-002",
+    "title": "Bootstrapni CDN va NPM orqali ulash.",
+    "objective": "Bootstrap 5 ni ikki usulda loyihaga ulash.",
+    "theory": [
+      "CDN orqali CSS fayli head ichida, JavaScript bundle esa body oxirida ulanadi. Bundle Popper kutubxonasini ham o‘z ichiga oladi.",
+      "NPM usulida npm install bootstrap buyrug‘i paketni loyihaga o‘rnatadi. Vite kirish faylida import \"bootstrap/dist/css/bootstrap.min.css\" va import \"bootstrap\" yoziladi.",
+      "CDN kichik tajribalar uchun qulay, NPM esa build jarayoni va versiyalarni boshqarish uchun mos. CSS va JS versiyalari bir xil bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "CDN",
+        "meaning": "Statik fayllarni tarmoq orqali yetkazish xizmati"
+      },
+      {
+        "term": "NPM",
+        "meaning": "JavaScript paketlarini boshqarish vositasi"
+      }
+    ],
+    "examples": [
+      "Oddiy HTML sahifada Bootstrapni CDN orqali sinash."
+    ],
+    "code_examples": [
+      {
+        "code": "<!doctype html>\n<html lang=\"uz\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Bootstrap</title><link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\"></head><body><button class=\"btn btn-success\">Tayyor</button><script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"></script></body></html>",
+        "explanation": "CSS tashqi ko‘rinishni, bundle interaktiv komponentlarni ta’minlaydi.",
+        "result": "Yashil tugma chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Viewport meta tegini unutish.",
+        "solution": "Mobil ekranlar uchun viewport meta tegini qo‘shing."
+      }
+    ],
+    "summary": "Bootstrap 5 ni ikki usulda loyihaga ulash. NPM usulida npm install bootstrap buyrug‘i paketni loyihaga o‘rnatadi. Vite kirish faylida import \"bootstrap/dist/css/bootstrap.min.css\" va import \"bootstrap\" yoziladi."
+  },
+  {
+    "lesson_id": "WEB-BS-003",
+    "title": "Container va Container-fluid.",
+    "objective": "Sahifa kontentining kengligini boshqarish.",
+    "theory": [
+      "container ekran chegaralariga qarab maksimal kenglik oladi va markazlanadi.",
+      "container-fluid barcha ekranlarda mavjud kenglikning 100 foizini egallaydi; ikkala klass ham ichki gorizontal bo‘shliq beradi.",
+      "container-md kabi variantlar belgilangan breakpointgacha suyuq, undan keyin chegaralangan bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Container",
+        "meaning": "Markazlangan kontent qobig‘i"
+      },
+      {
+        "term": "Fluid",
+        "meaning": "To‘liq kenglik"
+      }
+    ],
+    "examples": [
+      "Yangiliklar matni uchun container, keng banner uchun container-fluid."
+    ],
+    "code_examples": [
+      {
+        "code": "<main class=\"container\"><h1>Kurslar</h1></main><section class=\"container-fluid bg-light\">Banner</section>",
+        "explanation": "Namuna: Yangiliklar matni uchun container, keng banner uchun container-fluid.",
+        "result": "Ikki xil kenglikdagi bo‘lim hosil bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "container ichida keraksiz container qo‘shish.",
+        "solution": "Faqat mustaqil kenglik chegarasi kerak bo‘lganda ichki qobiq ishlating."
+      }
+    ],
+    "summary": "Sahifa kontentining kengligini boshqarish. container-fluid barcha ekranlarda mavjud kenglikning 100 foizini egallaydi; ikkala klass ham ichki gorizontal bo‘shliq beradi."
+  },
+  {
+    "lesson_id": "WEB-BS-004",
+    "title": "Bootstrap Grid tizimi.",
+    "objective": "12 ustunli moslashuvchan maket yaratish.",
+    "theory": [
+      "Grid Flexbox asosida ishlaydi: container ichida row, row ichida col klassli elementlar joylashadi.",
+      "Har bir qator shartli 12 birlikka bo‘linadi. col-6 yarim, col-4 uchdan bir kenglikni egallaydi.",
+      "Ustunlar yig‘indisi 12 dan oshsa, odatiy holatda ortiqcha ustun keyingi qatorga o‘tadi. Gutter ustunlar orasidagi masofani belgilaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Grid",
+        "meaning": "Ustunli maket tizimi"
+      },
+      {
+        "term": "Gutter",
+        "meaning": "Ustunlar orasidagi bo‘shliq"
+      }
+    ],
+    "examples": [
+      "Kurs katalogini uch ustunga ajratish."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"container\"><div class=\"row g-3\"><div class=\"col-4\">HTML</div><div class=\"col-4\">CSS</div><div class=\"col-4\">JS</div></div></div>",
+        "explanation": "Namuna: Kurs katalogini uch ustunga ajratish.",
+        "result": "Uchta teng ustun chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Gridni HTML jadvali deb tushunish.",
+        "solution": "Gridni sahifa maketi uchun, table elementini jadval ma’lumotlari uchun ishlating."
+      }
+    ],
+    "summary": "12 ustunli moslashuvchan maket yaratish. Har bir qator shartli 12 birlikka bo‘linadi. col-6 yarim, col-4 uchdan bir kenglikni egallaydi."
+  },
+  {
+    "lesson_id": "WEB-BS-005",
+    "title": "Row va Column.",
+    "objective": "Qator va ustunlarning o‘zaro ishlashini o‘rganish.",
+    "theory": [
+      "row ustunlarni bir Flexbox qatorida guruhlaydi va gutter uchun manfiy tashqi masofalardan foydalanadi.",
+      "col avtomatik teng kenglik oladi, col-auto esa kontentga mos kenglik oladi. col-8 kabi klass aniq ulush beradi.",
+      "row ning bevosita farzandlari ustunlar bo‘lishi kerak. Ustun ichida matn, rasm yoki yangi row joylashtirish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Row",
+        "meaning": "Ustunlar qatori"
+      },
+      {
+        "term": "Column",
+        "meaning": "Qator ichidagi bo‘lim"
+      }
+    ],
+    "examples": [
+      "Asosiy maqola va yon panel."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"container\"><div class=\"row\"><main class=\"col-8\">Maqola</main><aside class=\"col-4\">Menyu</aside></div></div>",
+        "explanation": "Namuna: Asosiy maqola va yon panel.",
+        "result": "Maqola kenglikning uchdan ikki qismini oladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "row ni qobiqsiz ishlatish.",
+        "solution": "Gorizontal chiqib ketishni oldini olish uchun container ichida joylashtiring."
+      }
+    ],
+    "summary": "Qator va ustunlarning o‘zaro ishlashini o‘rganish. col avtomatik teng kenglik oladi, col-auto esa kontentga mos kenglik oladi. col-8 kabi klass aniq ulush beradi."
+  },
+  {
+    "lesson_id": "WEB-BS-006",
+    "title": "Responsive Breakpoints.",
+    "objective": "Ekran kengligiga mos klasslarni tanlash.",
+    "theory": [
+      "Bootstrap 5 chegaralari: xs 576 px dan kichik, sm 576, md 768, lg 992, xl 1200, xxl 1400 px dan boshlanadi.",
+      "Breakpoint klasslari min-width qoidasi asosida ishlaydi: col-md-6 768 px va undan katta ekranlarda amal qiladi.",
+      "Bir elementga bir nechta breakpoint klassini berish mumkin. Qurilma nomiga emas, mavjud viewport kengligiga qarab maket tanlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Breakpoint",
+        "meaning": "Uslub o‘zgaradigan kenglik"
+      },
+      {
+        "term": "Viewport",
+        "meaning": "Brauzerning ko‘rinadigan sohasi"
+      }
+    ],
+    "examples": [
+      "Mobil telefonda bitta, planshetda ikkita, katta ekranda uchta ustun."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"row\"><div class=\"col-12 col-md-6 col-lg-4\">Kurs A</div><div class=\"col-12 col-md-6 col-lg-4\">Kurs B</div><div class=\"col-12 col-md-6 col-lg-4\">Kurs C</div></div>",
+        "explanation": "Namuna: Mobil telefonda bitta, planshetda ikkita, katta ekranda uchta ustun.",
+        "result": "Ustunlar ekran kengligiga qarab qayta joylashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "col-md-6 faqat planshetda ishlaydi deb o‘ylash.",
+        "solution": "Keyingi breakpoint bilan almashtirilmaguncha klass katta ekranlarda ham amal qiladi."
+      }
+    ],
+    "summary": "Ekran kengligiga mos klasslarni tanlash. Breakpoint klasslari min-width qoidasi asosida ishlaydi: col-md-6 768 px va undan katta ekranlarda amal qiladi."
+  },
+  {
+    "lesson_id": "WEB-BS-007",
+    "title": "Grid offset, order va nesting.",
+    "objective": "Ustunlarni siljitish, tartiblash va ichma-ich joylashtirish.",
+    "theory": [
+      "offset-md-2 ustun oldidan ikki birlik bo‘sh joy qoldiradi. Bu markazlash yoki asimmetrik maket uchun foydali.",
+      "order klasslari vizual tartibni o‘zgartiradi, lekin DOM va klaviatura navigatsiyasi tartibini o‘zgartirmaydi.",
+      "Nesting uchun mavjud col ichida yangi row yaratiladi; ichki qator o‘zining 12 birlik tizimiga ega."
+    ],
+    "key_concepts": [
+      {
+        "term": "Offset",
+        "meaning": "Ustun oldidagi bo‘sh ulush"
+      },
+      {
+        "term": "Nesting",
+        "meaning": "Ichki grid yaratish"
+      }
+    ],
+    "examples": [
+      "Markazlangan profil va ichki ikki bo‘lim."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"row\"><div class=\"col-md-8 offset-md-2\"><div class=\"row\"><div class=\"col-6 order-2\">B</div><div class=\"col-6 order-1\">A</div></div></div></div>",
+        "explanation": "Namuna: Markazlangan profil va ichki ikki bo‘lim.",
+        "result": "Markazlangan sohada A va B ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Vizual order bilan o‘qish tartibini buzish.",
+        "solution": "DOM tartibini mazmun va accessibility talablariga mos saqlang."
+      }
+    ],
+    "summary": "Ustunlarni siljitish, tartiblash va ichma-ich joylashtirish. order klasslari vizual tartibni o‘zgartiradi, lekin DOM va klaviatura navigatsiyasi tartibini o‘zgartirmaydi."
+  },
+  {
+    "lesson_id": "WEB-BS-008",
+    "title": "Margin va Padding utility klasslari.",
+    "objective": "Elementlar orasidagi va ichidagi masofani boshqarish.",
+    "theory": [
+      "m tashqi, p ichki masofani bildiradi. t yuqori, b pastki, s boshlanish, e tugash, x gorizontal, y vertikal yo‘nalishdir.",
+      "Standart 0–5 shkalasi 0, .25, .5, 1, 1.5 va 3 rem qiymatlariga mos. mx-auto blokni mavjud sharoitda markazlashi mumkin.",
+      "Responsive variantlar, masalan p-md-4, katta ekranda masofani oshiradi. Gap utility flex va grid farzandlari orasidagi masofaga qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "Margin",
+        "meaning": "Tashqi masofa"
+      },
+      {
+        "term": "Padding",
+        "meaning": "Ichki masofa"
+      }
+    ],
+    "examples": [
+      "Kartaga ichki bo‘shliq va pastki margin berish."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"p-3 p-md-4 mb-3 border\">Kurs tavsifi</div>",
+        "explanation": "Namuna: Kartaga ichki bo‘shliq va pastki margin berish.",
+        "result": "Ekranga mos ichki masofali blok."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "m-3 ni 3 piksel deb qabul qilish.",
+        "solution": "Bootstrap spacing shkalasidan foydalaning."
+      }
+    ],
+    "summary": "Elementlar orasidagi va ichidagi masofani boshqarish. Standart 0–5 shkalasi 0, .25, .5, 1, 1.5 va 3 rem qiymatlariga mos. mx-auto blokni mavjud sharoitda markazlashi mumkin."
+  },
+  {
+    "lesson_id": "WEB-BS-009",
+    "title": "Ranglar va Background utility klasslari.",
+    "objective": "Semantik ranglar va fonlarni ishlatish.",
+    "theory": [
+      "text-primary, text-danger kabi klasslar matn rangini belgilaydi. bg-success va bg-light fon rangini o‘zgartiradi.",
+      "text-bg-primary kabi yordamchi klasslar fon va unga mos matn rangini birgalikda beradi.",
+      "Rang yagona axborot tashuvchisi bo‘lmasligi kerak. Xato yoki muvaffaqiyat holatini matn bilan ham ifodalang; kontrastni tekshiring."
+    ],
+    "key_concepts": [
+      {
+        "term": "Contextual color",
+        "meaning": "Holatga mos rang"
+      },
+      {
+        "term": "Contrast",
+        "meaning": "Matn va fon farqi"
+      }
+    ],
+    "examples": [
+      "Kurs yakunlanganini belgilash."
+    ],
+    "code_examples": [
+      {
+        "code": "<p class=\"text-bg-success p-3\">Kurs yakunlandi</p>",
+        "explanation": "Namuna: Kurs yakunlanganini belgilash.",
+        "result": "Yashil fonda mos rangli matn."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oq fonda juda och matn ishlatish.",
+        "solution": "Kontrastni tekshiring va mos rang tanlang."
+      }
+    ],
+    "summary": "Semantik ranglar va fonlarni ishlatish. text-bg-primary kabi yordamchi klasslar fon va unga mos matn rangini birgalikda beradi."
+  },
+  {
+    "lesson_id": "WEB-BS-010",
+    "title": "Typography va matn bilan ishlash.",
+    "objective": "Matn iyerarxiyasi va tekislanishini yaratish.",
+    "theory": [
+      "Bootstrap sarlavhalar, paragraflar va ro‘yxatlarga asosiy tipografik uslub beradi. display-1 dan display-6 gacha katta sarlavha variantlari mavjud.",
+      "lead kirish paragrafini ajratadi; fw-bold qalinlikni, text-center markazlashni, text-break uzun so‘zlarning bo‘linishini boshqaradi.",
+      "Vizual kattalik semantik sarlavha darajasidan mustaqil. h2 elementiga h4 klassi berish uning hujjatdagi semantik darajasini o‘zgartirmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Typography",
+        "meaning": "Matnning vizual tizimi"
+      },
+      {
+        "term": "Lead",
+        "meaning": "Ajratilgan kirish matni"
+      }
+    ],
+    "examples": [
+      "Kurs sahifasi kirish bo‘limi."
+    ],
+    "code_examples": [
+      {
+        "code": "<h1 class=\"display-5\">JavaScript</h1><p class=\"lead\">Interaktiv web dasturlash</p><p class=\"text-body-secondary\">75 ta dars</p>",
+        "explanation": "Namuna: Kurs sahifasi kirish bo‘limi.",
+        "result": "Sarlavha va tavsif iyerarxiyasi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat kattalik uchun noto‘g‘ri h darajasini tanlash.",
+        "solution": "Semantik darajani saqlab utility klasslardan foydalaning."
+      }
+    ],
+    "summary": "Matn iyerarxiyasi va tekislanishini yaratish. lead kirish paragrafini ajratadi; fw-bold qalinlikni, text-center markazlashni, text-break uzun so‘zlarning bo‘linishini boshqaradi."
+  },
+  {
+    "lesson_id": "WEB-BS-011",
+    "title": "Display va Flex utility klasslari.",
+    "objective": "Elementlarning ko‘rinishi va joylashuvini boshqarish.",
+    "theory": [
+      "d-none elementni maketdan olib tashlaydi, d-block blok ko‘rinishini, d-flex Flexbox qobig‘ini yaratadi.",
+      "justify-content asosiy o‘q bo‘ylab, align-items ko‘ndalang o‘q bo‘ylab tekislaydi. flex-column asosiy o‘qni vertikal qiladi.",
+      "d-none d-md-block kombinatsiyasi kichik ekranda yashiradi. Muhim funksiyani faqat ekran kattaligi sababli olib tashlamang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Display",
+        "meaning": "Elementning maket turi"
+      },
+      {
+        "term": "Flexbox",
+        "meaning": "Bir o‘lchamli joylashuv tizimi"
+      }
+    ],
+    "examples": [
+      "Sarlavha va tugmani moslashuvchan joylashtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2\"><h2>Kurslar</h2><button class=\"btn btn-primary\">Qo‘shish</button></div>",
+        "explanation": "Namuna: Sarlavha va tugmani moslashuvchan joylashtirish.",
+        "result": "Mobil ekranda vertikal, katta ekranda gorizontal joylashadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "justify-content va align-items o‘qlarini adashtirish.",
+        "solution": "Avval flex-direction qiymatini aniqlang."
+      }
+    ],
+    "summary": "Elementlarning ko‘rinishi va joylashuvini boshqarish. justify-content asosiy o‘q bo‘ylab, align-items ko‘ndalang o‘q bo‘ylab tekislaydi. flex-column asosiy o‘qni vertikal qiladi."
+  },
+  {
+    "lesson_id": "WEB-BS-012",
+    "title": "Bootstrap Buttons.",
+    "objective": "Amalga mos tugma variantlarini yaratish.",
+    "theory": [
+      "btn klassi asosiy uslubni beradi, btn-primary yoki btn-outline-secondary variantlari rang va chegarani belgilaydi.",
+      "btn-sm va btn-lg o‘lchamni o‘zgartiradi. disabled atributi haqiqiy button elementida foydalanuvchi faollashtirishini bloklaydi.",
+      "Navigatsiya uchun href li a, amal bajarish uchun button ishlatiladi. Forma ichida yubormaydigan tugmaga type=button yozing."
+    ],
+    "key_concepts": [
+      {
+        "term": "Button",
+        "meaning": "Amal boshqaruvi"
+      },
+      {
+        "term": "Outline",
+        "meaning": "Chegarali rang varianti"
+      }
+    ],
+    "examples": [
+      "Saqlash va bekor qilish tugmalari."
+    ],
+    "code_examples": [
+      {
+        "code": "<button type=\"button\" class=\"btn btn-primary\">Saqlash</button> <button type=\"button\" class=\"btn btn-outline-secondary\">Bekor qilish</button>",
+        "explanation": "Namuna: Saqlash va bekor qilish tugmalari.",
+        "result": "Ikki xil vizual ustuvorlikdagi tugma."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Forma ichida type yozmaslik.",
+        "solution": "Yuborish kerak bo‘lmasa type=button belgilang."
+      }
+    ],
+    "summary": "Amalga mos tugma variantlarini yaratish. btn-sm va btn-lg o‘lchamni o‘zgartiradi. disabled atributi haqiqiy button elementida foydalanuvchi faollashtirishini bloklaydi."
+  },
+  {
+    "lesson_id": "WEB-BS-013",
+    "title": "Button Groups va Badges.",
+    "objective": "Bog‘liq amallar va qisqa holat belgilarini ko‘rsatish.",
+    "theory": [
+      "btn-group bir nechta tugmani yagona vizual guruhga birlashtiradi. role=group va aria-label guruh maqsadini tushuntiradi.",
+      "badge kichik status yoki hisoblagich uchun ishlatiladi. rounded-pill yumaloq shakl beradi.",
+      "Badge tugma o‘rnini bosmaydi. Tanlanadigan guruhda radio yoki checkbox asosidagi boshqaruv holatini to‘g‘ri ifodalash kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Button group",
+        "meaning": "Bog‘liq tugmalar guruhi"
+      },
+      {
+        "term": "Badge",
+        "meaning": "Qisqa status belgisi"
+      }
+    ],
+    "examples": [
+      "Kurslar ko‘rinishini almashtirish va yangi kurs belgisi."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"btn-group\" role=\"group\" aria-label=\"Ko‘rinish\"><button class=\"btn btn-outline-primary\">Ro‘yxat</button><button class=\"btn btn-outline-primary\">Grid</button></div> <span class=\"badge text-bg-success\">Yangi</span>",
+        "explanation": "Namuna: Kurslar ko‘rinishini almashtirish va yangi kurs belgisi.",
+        "result": "Guruhlangan tugmalar va status chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Tugma guruhi avtomatik filtrlaydi deb o‘ylash.",
+        "solution": "Filtrlash uchun alohida JavaScript mantiqini yozing."
+      }
+    ],
+    "summary": "Bog‘liq amallar va qisqa holat belgilarini ko‘rsatish. badge kichik status yoki hisoblagich uchun ishlatiladi. rounded-pill yumaloq shakl beradi."
+  },
+  {
+    "lesson_id": "WEB-BS-014",
+    "title": "Bootstrap Cards.",
+    "objective": "Qayta ishlatiladigan kontent kartalarini tuzish.",
+    "theory": [
+      "card tashqi qobiq, card-body ichki kontent, card-title sarlavha, card-text tavsif uchun ishlatiladi.",
+      "card-img-top yuqoridagi rasmni moslashtiradi. Kartalar grid bilan joylashtiriladi; h-100 bir qatordagi kartalar balandligini tenglashtirishga yordam beradi.",
+      "Karta ichidagi havola aniq maqsadga ega bo‘lishi kerak. Rasmga mazmunli alt yoziladi va sarlavha darajasi sahifaga mos tanlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Card",
+        "meaning": "Kontent qobig‘i"
+      },
+      {
+        "term": "Card body",
+        "meaning": "Kartaning ichki sohasi"
+      }
+    ],
+    "examples": [
+      "Kurs katalogidagi bitta kurs kartasi."
+    ],
+    "code_examples": [
+      {
+        "code": "<article class=\"card h-100\"><div class=\"card-body\"><h2 class=\"card-title h5\">HTML</h2><p class=\"card-text\">Web sahifa tuzilishi.</p><a href=\"html.html\" class=\"btn btn-primary\">HTML kursi</a></div></article>",
+        "explanation": "Namuna: Kurs katalogidagi bitta kurs kartasi.",
+        "result": "Sarlavha, tavsif va havolali karta."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Kartaga qat’iy piksel kenglik berish.",
+        "solution": "Grid ustunlari orqali responsive kenglik bering."
+      }
+    ],
+    "summary": "Qayta ishlatiladigan kontent kartalarini tuzish. card-img-top yuqoridagi rasmni moslashtiradi. Kartalar grid bilan joylashtiriladi; h-100 bir qatordagi kartalar balandligini tenglashtirishga yordam beradi."
+  },
+  {
+    "lesson_id": "WEB-BS-015",
+    "title": "Bootstrap Navbar.",
+    "objective": "Moslashuvchan navigatsiya panelini yaratish.",
+    "theory": [
+      "navbar navigatsiya qobig‘i, navbar-brand brend havolasi, navbar-nav menyu ro‘yxati uchun ishlatiladi.",
+      "navbar-expand-lg katta ekranda menyuni ochiq ko‘rsatadi. Kichik ekranda collapse va toggler yordamida ochiladi.",
+      "Toggler data-bs-target qiymati collapse elementining ID siga mos bo‘lishi kerak. Interaktivlik uchun Bootstrap bundle zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "Navbar",
+        "meaning": "Navigatsiya paneli"
+      },
+      {
+        "term": "Toggler",
+        "meaning": "Menyuni ochuvchi tugma"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasining mobil menyusi."
+    ],
+    "code_examples": [
+      {
+        "code": "<nav class=\"navbar navbar-expand-lg bg-body-tertiary\"><div class=\"container\"><a class=\"navbar-brand\" href=\"/\">SAIKO EDU</a><button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#menu\" aria-controls=\"menu\" aria-expanded=\"false\" aria-label=\"Menyu\"><span class=\"navbar-toggler-icon\"></span></button><div class=\"collapse navbar-collapse\" id=\"menu\"><ul class=\"navbar-nav\"><li class=\"nav-item\"><a class=\"nav-link\" href=\"/courses\">Kurslar</a></li></ul></div></div></nav>",
+        "explanation": "Namuna: Ta’lim platformasining mobil menyusi.",
+        "result": "Mobil menyu tugma orqali ochiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "ID va target mos kelmasligi.",
+        "solution": "Har bir collapse uchun noyob mos ID ishlating."
+      }
+    ],
+    "summary": "Moslashuvchan navigatsiya panelini yaratish. navbar-expand-lg katta ekranda menyuni ochiq ko‘rsatadi. Kichik ekranda collapse va toggler yordamida ochiladi."
+  },
+  {
+    "lesson_id": "WEB-BS-016",
+    "title": "Navs va Tabs.",
+    "objective": "Navigatsiya havolalari va tab panellarini farqlash.",
+    "theory": [
+      "nav klassi havolalarni guruhlaydi; nav-pills va nav-tabs vizual variantlarni beradi.",
+      "Haqiqiy dinamik tablar data-bs-toggle=tab orqali mos tab-pane elementini faollashtiradi. Oddiy sahifa havolalari esa boshqa manzilga o‘tadi.",
+      "Dinamik tablarda role, aria-controls va aria-selected atributlari muhim. Faol panel show active klasslariga ega bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Tab",
+        "meaning": "Kontent panellari boshqaruvi"
+      },
+      {
+        "term": "Nav",
+        "meaning": "Yo‘nalish havolalari guruhi"
+      }
+    ],
+    "examples": [
+      "Kurs tavsifi va dasturini almashtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"nav nav-tabs\" role=\"tablist\"><button class=\"nav-link active\" id=\"a-tab\" data-bs-toggle=\"tab\" data-bs-target=\"#a\" role=\"tab\" aria-controls=\"a\" aria-selected=\"true\">Tavsif</button><button class=\"nav-link\" id=\"b-tab\" data-bs-toggle=\"tab\" data-bs-target=\"#b\" role=\"tab\" aria-controls=\"b\" aria-selected=\"false\">Dastur</button></div><div class=\"tab-content\"><div class=\"tab-pane fade show active\" id=\"a\" role=\"tabpanel\" aria-labelledby=\"a-tab\" tabindex=\"0\">Kurs haqida</div><div class=\"tab-pane fade\" id=\"b\" role=\"tabpanel\" aria-labelledby=\"b-tab\" tabindex=\"0\">Mavzular</div></div>",
+        "explanation": "Namuna: Kurs tavsifi va dasturini almashtirish.",
+        "result": "Tab bosilganda mos panel chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Oddiy nav-tabs klassi panelni avtomatik almashtiradi deb o‘ylash.",
+        "solution": "Dinamik tab uchun JS bundle va mos target qo‘shing."
+      }
+    ],
+    "summary": "Navigatsiya havolalari va tab panellarini farqlash. Haqiqiy dinamik tablar data-bs-toggle=tab orqali mos tab-pane elementini faollashtiradi. Oddiy sahifa havolalari esa boshqa manzilga o‘tadi."
+  },
+  {
+    "lesson_id": "WEB-BS-017",
+    "title": "Bootstrap Forms.",
+    "objective": "Tushunarli va semantik formalar yaratish.",
+    "theory": [
+      "form-label maydon nomi, form-control matn kiritish maydoni, form-select tanlov ro‘yxati uchun ishlatiladi.",
+      "form-check checkbox va radio elementlarini uslublaydi. Label for qiymati input ID siga mos bo‘lishi kerak.",
+      "Input type qiymati brauzer klaviaturasi va dastlabki tekshiruvga ta’sir qiladi. Bootstrap ma’lumotlarni serverga o‘zi saqlamaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Label",
+        "meaning": "Maydon nomi"
+      },
+      {
+        "term": "Form control",
+        "meaning": "Kiritish elementi"
+      }
+    ],
+    "examples": [
+      "Ro‘yxatdan o‘tish formasi."
+    ],
+    "code_examples": [
+      {
+        "code": "<form><div class=\"mb-3\"><label for=\"email\" class=\"form-label\">Email</label><input type=\"email\" id=\"email\" name=\"email\" class=\"form-control\" required></div><button type=\"submit\" class=\"btn btn-primary\">Yuborish</button></form>",
+        "explanation": "Namuna: Ro‘yxatdan o‘tish formasi.",
+        "result": "Email maydoni va yuborish tugmasi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Placeholderni label o‘rnida ishlatish.",
+        "solution": "Doim ko‘rinadigan label qo‘shing."
+      }
+    ],
+    "summary": "Tushunarli va semantik formalar yaratish. form-check checkbox va radio elementlarini uslublaydi. Label for qiymati input ID siga mos bo‘lishi kerak."
+  },
+  {
+    "lesson_id": "WEB-BS-018",
+    "title": "Form Validation va Input Groups.",
+    "objective": "Forma holatlarini va birlashtirilgan maydonlarni ko‘rsatish.",
+    "theory": [
+      "HTML required, minlength va type atributlari brauzer validatsiyasini ta’minlaydi. Bootstrap was-validated klassi tekshiruv holatlarini vizual ko‘rsatadi.",
+      "is-invalid serverdan kelgan xatoni ko‘rsatish uchun ishlatilishi mumkin. invalid-feedback foydalanuvchiga xatoni tuzatish yo‘lini bildiradi.",
+      "input-group maydonni prefiks yoki tugma bilan birlashtiradi. Server validatsiyasi baribir majburiy; klient tekshiruvini chetlab o‘tish mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Validation",
+        "meaning": "Qiymatni qoidalarga tekshirish"
+      },
+      {
+        "term": "Input group",
+        "meaning": "Birlashtirilgan maydon"
+      }
+    ],
+    "examples": [
+      "Foydalanuvchi nomiga @ prefiks qo‘shish."
+    ],
+    "code_examples": [
+      {
+        "code": "<label for=\"username\" class=\"form-label\">Login</label><div class=\"input-group has-validation\"><span class=\"input-group-text\" id=\"prefix\">@</span><input id=\"username\" class=\"form-control is-invalid\" aria-invalid=\"true\" aria-describedby=\"prefix err\" required><div id=\"err\" class=\"invalid-feedback\">Login kiriting.</div></div>",
+        "explanation": "Namuna: Foydalanuvchi nomiga @ prefiks qo‘shish.",
+        "result": "Prefiks va xato xabari ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CSS klassi ma’lumotni xavfsiz qiladi deb o‘ylash.",
+        "solution": "Backendda ham qiymatni tekshiring."
+      }
+    ],
+    "summary": "Forma holatlarini va birlashtirilgan maydonlarni ko‘rsatish. is-invalid serverdan kelgan xatoni ko‘rsatish uchun ishlatilishi mumkin. invalid-feedback foydalanuvchiga xatoni tuzatish yo‘lini bildiradi."
+  },
+  {
+    "lesson_id": "WEB-BS-019",
+    "title": "Bootstrap Tables.",
+    "objective": "Jadval ma’lumotlarini o‘qilishi qulay ko‘rsatish.",
+    "theory": [
+      "table klassi jadvalning asosiy uslubini beradi; table-striped navbatma-navbat fon, table-hover kursor holatini qo‘shadi.",
+      "table-responsive qobig‘i kichik ekranda gorizontal aylantirish imkonini beradi. Jadvalning o‘ziga emas, tashqi div ga beriladi.",
+      "caption jadval mazmunini, th scope esa sarlavhaning qaysi ustun yoki qatorga tegishli ekanini bildiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Table",
+        "meaning": "Jadval ma’lumotlari"
+      },
+      {
+        "term": "Responsive wrapper",
+        "meaning": "Aylantiriladigan qobiq"
+      }
+    ],
+    "examples": [
+      "Kurslar bo‘yicha darslar soni."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"table-responsive\"><table class=\"table table-striped\"><caption>Kurslar</caption><thead><tr><th scope=\"col\">Kurs</th><th scope=\"col\">Dars</th></tr></thead><tbody><tr><td>Bootstrap</td><td>25</td></tr></tbody></table></div>",
+        "explanation": "Namuna: Kurslar bo‘yicha darslar soni.",
+        "result": "Sarlavhali moslashuvchan jadval."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Jadvalni sahifa maketi uchun ishlatish.",
+        "solution": "Maket uchun grid, ma’lumot uchun table ishlating."
+      }
+    ],
+    "summary": "Jadval ma’lumotlarini o‘qilishi qulay ko‘rsatish. table-responsive qobig‘i kichik ekranda gorizontal aylantirish imkonini beradi. Jadvalning o‘ziga emas, tashqi div ga beriladi."
+  },
+  {
+    "lesson_id": "WEB-BS-020",
+    "title": "Alerts va Toasts.",
+    "objective": "Doimiy va vaqtinchalik xabarlarni ajratish.",
+    "theory": [
+      "alert komponenti muhim xabarni sahifa ichida ko‘rsatadi. alert-success yoki alert-danger holat rangini belgilaydi.",
+      "Toast qisqa vaqtinchalik bildirishnoma bo‘lib, JavaScript orqali show metodi bilan ochiladi. Autohide va delay sozlanadi.",
+      "Muhim xato avtomatik yo‘qolmasligi kerak. Dinamik xabarlar uchun oldindan mavjud aria-live sohasi ekran o‘quvchiga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Alert",
+        "meaning": "Sahifa ichidagi xabar"
+      },
+      {
+        "term": "Toast",
+        "meaning": "Vaqtinchalik bildirishnoma"
+      }
+    ],
+    "examples": [
+      "Saqlash natijasini bildirish."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"alert alert-success\" role=\"status\">Ma’lumot saqlandi.</div><div aria-live=\"polite\"><div id=\"notice\" class=\"toast\" role=\"status\"><div class=\"toast-body\">Yangilandi</div></div></div><script>new bootstrap.Toast(document.querySelector('#notice')).show();</script>",
+        "explanation": "Namuna: Saqlash natijasini bildirish.",
+        "result": "Alert va vaqtinchalik toast ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Toast uchun faqat HTML yozish.",
+        "solution": "Bundle yuklangandan keyin show metodini chaqiring."
+      }
+    ],
+    "summary": "Doimiy va vaqtinchalik xabarlarni ajratish. Toast qisqa vaqtinchalik bildirishnoma bo‘lib, JavaScript orqali show metodi bilan ochiladi. Autohide va delay sozlanadi."
+  },
+  {
+    "lesson_id": "WEB-BS-021",
+    "title": "Modal oynalar.",
+    "objective": "Dialog oynasini to‘g‘ri tashkil qilish.",
+    "theory": [
+      "Modal sahifa ustida ochiladigan dialog bo‘lib, modal-dialog va modal-content qobiqlaridan tashkil topadi.",
+      "data-bs-toggle=modal va data-bs-target dialogni ochadi, data-bs-dismiss=modal yopadi. Bootstrap fokus va backdrop boshqaruvini ta’minlaydi.",
+      "Dialogga aria-labelledby orqali sarlavha bog‘lanadi. Muhim amal tasdiqlanishi uchun aniq tugma kerak; modal ichida modal ochish tavsiya etilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Modal",
+        "meaning": "Ustki dialog"
+      },
+      {
+        "term": "Backdrop",
+        "meaning": "Dialog ortidagi qatlam"
+      }
+    ],
+    "examples": [
+      "Kurs haqida qo‘shimcha ma’lumot."
+    ],
+    "code_examples": [
+      {
+        "code": "<button class=\"btn btn-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#info\">Batafsil</button><div class=\"modal fade\" id=\"info\" tabindex=\"-1\" aria-labelledby=\"infoTitle\" aria-hidden=\"true\"><div class=\"modal-dialog\"><div class=\"modal-content\"><div class=\"modal-header\"><h2 class=\"modal-title fs-5\" id=\"infoTitle\">Kurs</h2><button class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Yopish\"></button></div><div class=\"modal-body\">25 ta dars</div></div></div></div>",
+        "explanation": "Namuna: Kurs haqida qo‘shimcha ma’lumot.",
+        "result": "Tugma dialogni ochadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bir xil modal ID laridan foydalanish.",
+        "solution": "Har bir dialogga noyob ID bering."
+      }
+    ],
+    "summary": "Dialog oynasini to‘g‘ri tashkil qilish. data-bs-toggle=modal va data-bs-target dialogni ochadi, data-bs-dismiss=modal yopadi. Bootstrap fokus va backdrop boshqaruvini ta’minlaydi."
+  },
+  {
+    "lesson_id": "WEB-BS-022",
+    "title": "Accordion va Collapse.",
+    "objective": "Yig‘iladigan kontent bo‘limlarini yaratish.",
+    "theory": [
+      "Collapse komponenti elementni animatsiya bilan ochadi yoki yopadi. show klassi boshlang‘ich ochiq holatni belgilaydi.",
+      "Accordion bir nechta collapse bo‘limlarini umumiy uslubda birlashtiradi. data-bs-parent berilsa bir bo‘lim ochilganda boshqasi yopiladi.",
+      "Tugmaning aria-expanded holati va aria-controls bog‘lanishi foydalanuvchiga panel haqida axborot beradi. Muhim kontentni keraksiz yashirmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Collapse",
+        "meaning": "Yig‘iladigan panel"
+      },
+      {
+        "term": "Accordion",
+        "meaning": "Panellar guruhi"
+      }
+    ],
+    "examples": [
+      "Tez-tez so‘raladigan savollar."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"accordion\" id=\"faq\"><div class=\"accordion-item\"><h2 class=\"accordion-header\"><button class=\"accordion-button collapsed\" data-bs-toggle=\"collapse\" data-bs-target=\"#answer\" aria-expanded=\"false\" aria-controls=\"answer\">Kurs necha dars?</button></h2><div id=\"answer\" class=\"accordion-collapse collapse\" data-bs-parent=\"#faq\"><div class=\"accordion-body\">25 ta.</div></div></div></div>",
+        "explanation": "Namuna: Tez-tez so‘raladigan savollar.",
+        "result": "Savol bosilganda javob ochiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Boshlang‘ich klasslar va aria-expanded mos emas.",
+        "solution": "Ochiq panel uchun show va true, yopiq panel uchun collapsed va false ishlating."
+      }
+    ],
+    "summary": "Yig‘iladigan kontent bo‘limlarini yaratish. Accordion bir nechta collapse bo‘limlarini umumiy uslubda birlashtiradi. data-bs-parent berilsa bir bo‘lim ochilganda boshqasi yopiladi."
+  },
+  {
+    "lesson_id": "WEB-BS-023",
+    "title": "Carousel, Dropdown va Offcanvas.",
+    "objective": "Uch interaktiv komponentning vazifasini farqlash.",
+    "theory": [
+      "Carousel slaydlar ketma-ketligini ko‘rsatadi; boshlang‘ich carousel-item active bo‘lishi kerak. Avtomatik aylanish foydalanuvchini chalg‘itishi mumkin.",
+      "Dropdown qisqa amallar yoki havolalar ro‘yxatini ochadi; joylashuv uchun Popper kerak. Offcanvas ekran chetidan chiqadigan panel bo‘lib, mobil navigatsiyada foydali.",
+      "Uchala komponent JS bundle talab qiladi. Tugmalar nomi, fokus boshqaruvi va yopish imkoniyati aniq bo‘lishi lozim."
+    ],
+    "key_concepts": [
+      {
+        "term": "Carousel",
+        "meaning": "Slaydlar ketma-ketligi"
+      },
+      {
+        "term": "Dropdown",
+        "meaning": "Ochilib tushadigan menyu"
+      },
+      {
+        "term": "Offcanvas",
+        "meaning": "Chetki panel"
+      }
+    ],
+    "examples": [
+      "Mobil filtr paneli va amallar menyusi."
+    ],
+    "code_examples": [
+      {
+        "code": "<div class=\"dropdown\"><button class=\"btn btn-secondary dropdown-toggle\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\">Amallar</button><ul class=\"dropdown-menu\"><li><a class=\"dropdown-item\" href=\"/courses\">Kurslar</a></li></ul></div><button class=\"btn btn-primary\" data-bs-toggle=\"offcanvas\" data-bs-target=\"#filters\" aria-controls=\"filters\">Filtr</button><aside class=\"offcanvas offcanvas-start\" tabindex=\"-1\" id=\"filters\" aria-labelledby=\"filterTitle\"><div class=\"offcanvas-header\"><h2 id=\"filterTitle\" class=\"offcanvas-title\">Filtrlar</h2><button class=\"btn-close\" data-bs-dismiss=\"offcanvas\" aria-label=\"Yopish\"></button></div><div class=\"offcanvas-body\">Kategoriyalar</div></aside><div id=\"slides\" class=\"carousel slide\"><div class=\"carousel-inner\"><div class=\"carousel-item active\"><p>HTML</p></div><div class=\"carousel-item\"><p>CSS</p></div></div><button class=\"btn btn-secondary\" data-bs-target=\"#slides\" data-bs-slide=\"next\">Keyingi</button></div>",
+        "explanation": "Namuna: Mobil filtr paneli va amallar menyusi.",
+        "result": "Menyu, chetki panel va almashtiriladigan slayd ishlaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Popper bo‘lmagan JS faylini ulash.",
+        "solution": "bootstrap.bundle.min.js ishlating."
+      }
+    ],
+    "summary": "Uch interaktiv komponentning vazifasini farqlash. Dropdown qisqa amallar yoki havolalar ro‘yxatini ochadi; joylashuv uchun Popper kerak. Offcanvas ekran chetidan chiqadigan panel bo‘lib, mobil navigatsiyada foydali."
+  },
+  {
+    "lesson_id": "WEB-BS-024",
+    "title": "Bootstrap Icons, Sass va dizaynni moslashtirish.",
+    "objective": "Brendga mos Bootstrap dizayn tizimini yaratish.",
+    "theory": [
+      "Bootstrap Icons alohida kutubxona; asosiy Bootstrap CSS tarkibiga kirmaydi. SVG yoki icon font orqali ishlatiladi.",
+      "Sass o‘zgaruvchilari build vaqtida ranglar va o‘lchamlarni moslashtiradi. O‘zgaruvchilar Bootstrap Sass importidan oldin belgilanadi.",
+      "CSS custom properties ayrim komponentlarni build qilmasdan moslashtiradi. Ikonka ma’nosi matnda ifodalansa dekorativ ikonka aria-hidden bilan yashiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Sass",
+        "meaning": "CSS preprotsessori"
+      },
+      {
+        "term": "CSS variable",
+        "meaning": "Qayta ishlatiladigan uslub qiymati"
+      },
+      {
+        "term": "Icon",
+        "meaning": "Vizual belgi"
+      }
+    ],
+    "examples": [
+      "Platforma asosiy rangini almashtirish."
+    ],
+    "code_examples": [
+      {
+        "code": "$primary: #6045c5;\n@import \"bootstrap/scss/bootstrap\";",
+        "explanation": "Namuna: Platforma asosiy rangini almashtirish.",
+        "result": "Sass kompilyatsiyasidan keyin primary variantlar binafsha rang oladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "node_modules ichidagi Bootstrap faylini tahrirlash.",
+        "solution": "npm install bootstrap sass orqali paketlarni o‘rnating va o‘z SCSS faylingizni Vite orqali import qiling."
+      }
+    ],
+    "summary": "Brendga mos Bootstrap dizayn tizimini yaratish. Sass o‘zgaruvchilari build vaqtida ranglar va o‘lchamlarni moslashtiradi. O‘zgaruvchilar Bootstrap Sass importidan oldin belgilanadi."
+  },
+  {
+    "lesson_id": "WEB-BS-025",
+    "title": "Yakuniy Bootstrap web sayt.",
+    "objective": "Responsive kompaniya saytining arxitekturasini loyihalash.",
+    "theory": [
+      "Sayt semantik header, nav, main va footer qismlaridan iborat bo‘ladi. Main ichida hero, xizmatlar, kompaniya haqida, mijozlar fikri va aloqa bo‘limlari joylashadi.",
+      "Container va responsive grid bo‘limlarning kengligini boshqaradi. Navbar mobil ekranda collapse bo‘ladi, xizmatlar kartalari col-12 col-md-6 col-lg-4 orqali moslashadi.",
+      "Loyiha index.html, assets/css/custom.css, assets/js/main.js va assets/img kataloglariga ajratiladi. Forma backendga ulanmaguncha haqiqiy xabar yubormaydi. Yakunda klaviatura navigatsiyasi, kontrast, mobil ekranlar, havolalar va yuklanish tezligi tekshiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Architecture",
+        "meaning": "Loyiha qismlarining tashkil etilishi"
+      },
+      {
+        "term": "Accessibility",
+        "meaning": "Turli foydalanuvchilar uchun foydalanish qulayligi"
+      },
+      {
+        "term": "Deployment",
+        "meaning": "Saytni internetga joylashtirish"
+      }
+    ],
+    "examples": [
+      "Kompaniya sayti: navigatsiya → xizmatlar → aloqa formasi → server javobi."
+    ],
+    "code_examples": [],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat desktop ko‘rinishini tekshirish.",
+        "solution": "320 px dan katta ekranlargacha, klaviatura va haqiqiy qurilmalarda sinang."
+      }
+    ],
+    "summary": "Responsive kompaniya saytining arxitekturasini loyihalash. Container va responsive grid bo‘limlarning kengligini boshqaradi. Navbar mobil ekranda collapse bo‘ladi, xizmatlar kartalari col-12 col-md-6 col-lg-4 orqali moslashadi."
+  }
+]

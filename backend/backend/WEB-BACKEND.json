@@ -1,0 +1,2258 @@
+[
+  {
+    "lesson_id": "WEB-BACKEND-001",
+    "title": "Backend nima va qanday ishlaydi?",
+    "objective": "Backend nima va qanday ishlaydi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Backend ilovaning serverda bajariladigan mantiqiy qismidir.",
+      "U so‘rovni tekshiradi, biznes qoidalarini bajaradi va javob qaytaradi.",
+      "Baza esa doimiy ma’lumotlarni saqlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Backend",
+        "meaning": "Serverdagi biznes mantiq qatlami"
+      },
+      {
+        "term": "Server",
+        "meaning": "So‘rovlarni qabul qiluvchi xizmat"
+      }
+    ],
+    "examples": [
+      "Talaba kursni ochganda server uning kirish huquqini tekshiradi."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log('SAIKO EDU backend');",
+        "explanation": "Node.js terminalda matn chiqaradi.",
+        "result": "SAIKO EDU backend"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Backendni baza bilan tenglashtirish",
+        "solution": "Server mantiqi va saqlash qatlamini ajrating."
+      }
+    ],
+    "summary": "Backend ilovaning serverda bajariladigan mantiqiy qismidir. Server mantiqi va saqlash qatlamini ajrating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-002",
+    "title": "Frontend va Backend o‘rtasidagi aloqa.",
+    "objective": "Frontend va Backend o‘rtasidagi aloqa mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Frontend interfeysni boshqaradi, backend esa ma’lumot va biznes qoidalarini boshqaradi.",
+      "Brauzer HTTP orqali JSON olishi mumkin.",
+      "Tarmoq xatolari va muvaffaqiyatsiz statuslar alohida tekshiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Frontend",
+        "meaning": "Foydalanuvchi interfeysi"
+      },
+      {
+        "term": "Fetch",
+        "meaning": "Brauzerning HTTP so‘rov API si"
+      }
+    ],
+    "examples": [
+      "Kurslar sahifasi serverdan ro‘yxat oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "fetch('/api/courses').then(r => { if (!r.ok) throw Error('So‘rov xatosi'); return r.json(); }).then(console.log).catch(console.error);",
+        "explanation": "Bir xil origin manzilidagi API chaqiriladi.",
+        "result": "API mavjud bo‘lsa kurslar massivi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat frontendda huquqni tekshirish",
+        "solution": "Backendda ham ruxsatni tekshiring."
+      }
+    ],
+    "summary": "Frontend interfeysni boshqaradi, backend esa ma’lumot va biznes qoidalarini boshqaradi. Backendda ham ruxsatni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-003",
+    "title": "Client-server arxitekturasi.",
+    "objective": "Client-server arxitekturasi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Client xizmat so‘raydi, server xizmat ko‘rsatadi.",
+      "Bir server ko‘p clientga javob berishi mumkin.",
+      "HTTP odatda holatsiz bo‘lib, sessiya alohida boshqariladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Client",
+        "meaning": "Xizmat so‘rovchi dastur"
+      },
+      {
+        "term": "Server",
+        "meaning": "So‘rovlarni qabul qiluvchi xizmat"
+      }
+    ],
+    "examples": [
+      "Telefon va kompyuter bir LMS API xizmatidan foydalanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "GET /api/courses HTTP/1.1\nHost: localhost:3000",
+        "explanation": "Bu HTTP so‘rovining matnli ko‘rinishi.",
+        "result": "Server kurslar javobini yuborishi mumkin."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Clientni faqat brauzer deb bilish",
+        "solution": "Mobil ilova ham client bo‘lishi mumkin."
+      }
+    ],
+    "summary": "Client xizmat so‘raydi, server xizmat ko‘rsatadi. Mobil ilova ham client bo‘lishi mumkin."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-004",
+    "title": "HTTP so‘rovlari va javoblari.",
+    "objective": "HTTP so‘rovlari va javoblari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "So‘rov metod, manzil, header va ixtiyoriy bodydan iborat.",
+      "Javob status, header va ixtiyoriy bodydan tashkil topadi.",
+      "HTTPS uzatishni shifrlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Request",
+        "meaning": "Client yuborgan HTTP so‘rovi"
+      },
+      {
+        "term": "Response",
+        "meaning": "Server qaytargan HTTP javobi"
+      }
+    ],
+    "examples": [
+      "Kurs yaratishda JSON body yuboriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"id\":1}",
+        "explanation": "Bu HTTP javobining soddalashtirilgan ko‘rinishi.",
+        "result": "Client id qiymatini oladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Header va bodyni aralashtirish",
+        "solution": "Content-Type formatni, body mazmunni bildiradi."
+      }
+    ],
+    "summary": "So‘rov metod, manzil, header va ixtiyoriy bodydan iborat. Content-Type formatni, body mazmunni bildiradi."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-005",
+    "title": "API va REST API tushunchalari.",
+    "objective": "API va REST API tushunchalari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "API tizimlar orasidagi kelishilgan interfeysdir.",
+      "REST resurslar, standart HTTP semantikasi va holatsiz so‘rovlar asosidagi arxitektura uslubidir.",
+      "Har qanday JSON API REST bo‘lavermaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "API",
+        "meaning": "Dasturlar orasidagi kelishilgan interfeys"
+      },
+      {
+        "term": "REST",
+        "meaning": "Resurslarga asoslangan arxitektura uslubi"
+      }
+    ],
+    "examples": [
+      "Kurslar /api/courses resursida ifodalanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "GET /api/courses/1",
+        "explanation": "Bitta kurs resursi so‘raladi.",
+        "result": "Mavjud kurs uchun 200, topilmasa 404."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har amal uchun GET ishlatish",
+        "solution": "Metodni amal semantikasiga mos tanlang."
+      }
+    ],
+    "summary": "API tizimlar orasidagi kelishilgan interfeysdir. Metodni amal semantikasiga mos tanlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-006",
+    "title": "JSON ma’lumotlar formati.",
+    "objective": "JSON ma’lumotlar formati mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "JSON matnli almashinuv formatidir.",
+      "Obyekt kalitlari qo‘shtirnoqda yoziladi; funksiya, izoh va undefined JSON qiymati emas.",
+      "Parse matnni qiymatga aylantiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "JSON",
+        "meaning": "Matnli ma’lumot almashinuvi formati"
+      },
+      {
+        "term": "Serialization",
+        "meaning": "Qiymatni uzatiladigan formatga aylantirish"
+      }
+    ],
+    "examples": [
+      "Kurs nomi va identifikatori uzatiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "const text = JSON.stringify({id:1,title:'Backend'}); console.log(JSON.parse(text).title);",
+        "explanation": "Obyekt matnga, keyin obyektga aylantiriladi.",
+        "result": "Backend"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JSONda oxirgi vergul qoldirish",
+        "solution": "Qat’iy JSON sintaksisiga rioya qiling."
+      }
+    ],
+    "summary": "JSON matnli almashinuv formatidir. Qat’iy JSON sintaksisiga rioya qiling."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-007",
+    "title": "HTTP metodlari.",
+    "objective": "HTTP metodlari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "GET o‘qish, POST odatda yaratish, PUT to‘liq almashtirish, PATCH qisman yangilash, DELETE o‘chirish uchun ishlatiladi.",
+      "GET xavfsiz, PUT va DELETE semantik jihatdan idempotent bo‘lishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "GET",
+        "meaning": "Resursni o‘qish metodi"
+      },
+      {
+        "term": "POST",
+        "meaning": "Resursga ma’lumot yuborish metodi"
+      },
+      {
+        "term": "PUT",
+        "meaning": "Resurs holatini to‘liq almashtirish metodi"
+      },
+      {
+        "term": "PATCH",
+        "meaning": "Qisman yangilash metodi"
+      },
+      {
+        "term": "DELETE",
+        "meaning": "Resursni o‘chirish metodi"
+      }
+    ],
+    "examples": [
+      "Kurs nomini PATCH orqali o‘zgartirish mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "PATCH /api/courses/1\nContent-Type: application/json\n\n{\"title\":\"Node.js\"}",
+        "explanation": "Faqat nomni yangilash so‘raladi.",
+        "result": "API amalga oshirilgan bo‘lsa yangilangan kurs qaytadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "GET orqali o‘chirish",
+        "solution": "DELETE va ruxsat tekshiruvini ishlating."
+      }
+    ],
+    "summary": "GET o‘qish, POST odatda yaratish, PUT to‘liq almashtirish, PATCH qisman yangilash, DELETE o‘chirish uchun ishlatiladi. DELETE va ruxsat tekshiruvini ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-008",
+    "title": "HTTP status kodlari.",
+    "objective": "HTTP status kodlari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "2xx muvaffaqiyat, 4xx client so‘rovi bilan bog‘liq muammo, 5xx server xatosidir. 401 autentifikatsiya talabini, 403 ruxsat yetishmasligini bildiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "200",
+        "meaning": "Muvaffaqiyatli javob"
+      },
+      {
+        "term": "201",
+        "meaning": "Resurs yaratildi"
+      },
+      {
+        "term": "400",
+        "meaning": "Noto‘g‘ri so‘rov"
+      },
+      {
+        "term": "401",
+        "meaning": "Autentifikatsiya talab qilinadi"
+      },
+      {
+        "term": "403",
+        "meaning": "Ruxsat yo‘q"
+      },
+      {
+        "term": "404",
+        "meaning": "Resurs topilmadi"
+      },
+      {
+        "term": "500",
+        "meaning": "Ichki server xatosi"
+      }
+    ],
+    "examples": [
+      "Mavjud bo‘lmagan kurs 404 qaytaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "HTTP/1.1 404 Not Found\nContent-Type: application/json\n\n{\"error\":\"Kurs topilmadi\"}",
+        "explanation": "Status va tushunarli xabar birga beriladi.",
+        "result": "Client topilmagan resursni aniqlaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har doim 200 qaytarish",
+        "solution": "Vaziyatga mos status ishlating."
+      }
+    ],
+    "summary": "2xx muvaffaqiyat, 4xx client so‘rovi bilan bog‘liq muammo, 5xx server xatosidir. Vaziyatga mos status ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-009",
+    "title": "Postman bilan ishlash.",
+    "objective": "Postman bilan ishlash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Postman HTTP so‘rovlarini brauzer interfeysisiz sinashga yordam beradi.",
+      "Method, URL, Headers va Body sozlanadi.",
+      "Collection so‘rovlarni guruhlaydi; maxfiy tokenlarni umumiy eksportga qo‘shmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "Postman",
+        "meaning": "API sinash dasturi"
+      },
+      {
+        "term": "Collection",
+        "meaning": "Saqlangan so‘rovlar guruhi"
+      }
+    ],
+    "examples": [
+      "Mahalliy kurs API manzilini tekshirish."
+    ],
+    "code_examples": [
+      {
+        "code": "curl.exe -i http://localhost:3000/api/courses",
+        "explanation": "Windows terminalidagi muqobil tekshiruv; Postmanda GET va shu URL tanlanadi.",
+        "result": "Server ishlasa status va body chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Serverni ishga tushirmaslik",
+        "solution": "Avval serverni yoqing va portni tekshiring."
+      }
+    ],
+    "summary": "Postman HTTP so‘rovlarini brauzer interfeysisiz sinashga yordam beradi. Avval serverni yoqing va portni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-010",
+    "title": "Backend loyihasining strukturasi.",
+    "objective": "Backend loyihasining strukturasi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Router manzilni, service biznes mantiqni, repository baza bilan aloqani boshqaradi.",
+      "Konfiguratsiya alohida saqlanadi.",
+      "Kichik loyihada ortiqcha qatlamlar shart emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "Router",
+        "meaning": "Yo‘llarni handlerlarga bog‘lovchi obyekt"
+      },
+      {
+        "term": "Service",
+        "meaning": "Biznes qoidalari qatlami"
+      },
+      {
+        "term": "Repository",
+        "meaning": "Saqlash bilan ishlovchi qatlam"
+      }
+    ],
+    "examples": [
+      "Kurs yaratish qoidasi service ichida turadi."
+    ],
+    "code_examples": [
+      {
+        "code": "mkdir src\nmkdir src/routes\nmkdir src/services\nmkdir src/repositories",
+        "explanation": "PowerShell orqali papkalar yaratiladi.",
+        "result": "To‘rtta papka hosil bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha kodni bitta faylga yig‘ish",
+        "solution": "Mas’uliyatlar bo‘yicha ajrating."
+      }
+    ],
+    "summary": "Router manzilni, service biznes mantiqni, repository baza bilan aloqani boshqaradi. Mas’uliyatlar bo‘yicha ajrating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-011",
+    "title": "Node.js nima?",
+    "objective": "Node.js nima mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Node.js JavaScriptni brauzerdan tashqarida bajaruvchi muhitdir.",
+      "V8 JavaScriptni bajaradi, Node esa fayl va tarmoq APIlarini beradi.",
+      "U CPU og‘ir ishlarni avtomatik tezlashtirmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Runtime",
+        "meaning": "Kodni bajarish muhiti"
+      },
+      {
+        "term": "V8",
+        "meaning": "JavaScript dvigateli"
+      }
+    ],
+    "examples": [
+      "LMS API JavaScriptda yoziladi."
+    ],
+    "code_examples": [
+      {
+        "code": "console.log(process.version);",
+        "explanation": "Ishlayotgan Node versiyasini chiqaradi.",
+        "result": "O‘rnatilgan versiya ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Node.jsni til deb hisoblash",
+        "solution": "Til JavaScript, Node esa bajarish muhiti."
+      }
+    ],
+    "summary": "Node.js JavaScriptni brauzerdan tashqarida bajaruvchi muhitdir. Til JavaScript, Node esa bajarish muhiti."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-012",
+    "title": "Node.js o‘rnatish va sozlash.",
+    "objective": "Node.js o‘rnatish va sozlash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Rasmiy nodejs.org saytidan LTS Windows installerini tanlang.",
+      "PATH sozlamasi terminalga node buyrug‘ini topishga imkon beradi.",
+      "O‘rnatgach yangi terminal oching."
+    ],
+    "key_concepts": [
+      {
+        "term": "LTS",
+        "meaning": "Uzoq muddat qo‘llab-quvvatlanadigan versiya"
+      },
+      {
+        "term": "PATH",
+        "meaning": "Buyruqlar qidiriladigan papkalar ro‘yxati"
+      }
+    ],
+    "examples": [
+      "Windowsda loyiha muhiti tekshiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "node -v\nnpm -v",
+        "explanation": "PowerShell yoki CMDda versiyalar tekshiriladi.",
+        "result": "Ikki versiya raqami chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "npm.ps1 bloklanishi",
+        "solution": "PowerShell siyosatini zaiflashtirmasdan npm.cmd ishlating."
+      }
+    ],
+    "summary": "Rasmiy nodejs.org saytidan LTS Windows installerini tanlang. PowerShell siyosatini zaiflashtirmasdan npm.cmd ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-013",
+    "title": "NPM va package.json.",
+    "objective": "NPM va package.json mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "npm paketlarni boshqaradi. package.json loyiha metama’lumotlari va skriptlarini, package-lock.json aniq dependency daraxtini saqlaydi.",
+      "Lockfile repozitoriyga qo‘shiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "npm",
+        "meaning": "Node paket menejeri"
+      },
+      {
+        "term": "Lockfile",
+        "meaning": "Dependency versiyalarini qayd etuvchi fayl"
+      }
+    ],
+    "examples": [
+      "Express kutubxonasi o‘rnatiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "mkdir saiko-backend\ncd saiko-backend\nnpm.cmd init -y\nnpm.cmd install express@5",
+        "explanation": "Windows terminalida loyiha va Express 5 dependency yaratiladi.",
+        "result": "package.json va node_modules paydo bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "node_modulesni Gitga qo‘shish",
+        "solution": ".gitignore orqali chiqarib tashlang."
+      }
+    ],
+    "summary": "npm paketlarni boshqaradi. .gitignore orqali chiqarib tashlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-014",
+    "title": "CommonJS va ES Modules.",
+    "objective": "CommonJS va ES Modules mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "CommonJS require va module.exports ishlatadi.",
+      "ESM import va export ishlatadi; .mjs yoki package.json type module orqali tanlanadi.",
+      "Ushbu kursning Node misollari CommonJS asosida."
+    ],
+    "key_concepts": [
+      {
+        "term": "require",
+        "meaning": "CommonJS import funksiyasi"
+      },
+      {
+        "term": "import",
+        "meaning": "ES modul import sintaksisi"
+      }
+    ],
+    "examples": [
+      "Yordamchi funksiya eksport qilinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "// math.cjs\nmodule.exports = (a,b) => a+b;\n// app.cjs\nconst add = require('./math.cjs'); console.log(add(2,3));",
+        "explanation": "Ikki alohida fayl yarating va node app.cjs bajaring.",
+        "result": "5"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Modul tizimlarini sababsiz aralashtirish",
+        "solution": "Fayl kengaytmasi va package type ni moslang."
+      }
+    ],
+    "summary": "CommonJS require va module.exports ishlatadi. Fayl kengaytmasi va package type ni moslang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-015",
+    "title": "File System moduli.",
+    "objective": "File System moduli mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "node:fs fayllarni o‘qish va yozish imkonini beradi.",
+      "Promise API serverda bloklanmaydigan I/O uchun qulay.",
+      "Fayl yo‘lini foydalanuvchidan nazoratsiz olmang."
+    ],
+    "key_concepts": [
+      {
+        "term": "fs",
+        "meaning": "Fayl tizimi moduli"
+      },
+      {
+        "term": "Promise",
+        "meaning": "Kelajakdagi natija yoki xato"
+      }
+    ],
+    "examples": [
+      "Mahalliy kurs tavsifi saqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "const fs = require('node:fs/promises');\n(async()=>{await fs.writeFile('demo.txt','Backend','utf8'); console.log(await fs.readFile('demo.txt','utf8'));})().catch(console.error);",
+        "explanation": "demo.txt yoziladi va o‘qiladi.",
+        "result": "Backend"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "So‘rov ichida katta sinxron fayl o‘qish",
+        "solution": "Asinxron fs API ishlating."
+      }
+    ],
+    "summary": "node:fs fayllarni o‘qish va yozish imkonini beradi. Asinxron fs API ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-016",
+    "title": "Path va OS modullari.",
+    "objective": "Path va OS modullari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "path operatsion tizimga mos fayl yo‘llarini tuzadi. os tizim haqida ma’lumot beradi. path.join xavfsizlik tekshiruvining o‘rnini bosmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "path",
+        "meaning": "Fayl yo‘llari moduli"
+      },
+      {
+        "term": "os",
+        "meaning": "Tizim ma’lumotlari moduli"
+      }
+    ],
+    "examples": [
+      "Windows va Linuxda bir xil loyiha yo‘li tuziladi."
+    ],
+    "code_examples": [
+      {
+        "code": "const path=require('node:path'); const os=require('node:os'); console.log(path.join('src','routes')); console.log(os.platform());",
+        "explanation": "Yo‘l va platforma chiqariladi.",
+        "result": "Windowsda src\\\\routes va win32."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Yo‘lni qo‘lda slash bilan yig‘ish",
+        "solution": "path.join ishlating va tashqi yo‘llarni tekshiring."
+      }
+    ],
+    "summary": "path operatsion tizimga mos fayl yo‘llarini tuzadi. path.join ishlating va tashqi yo‘llarni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-017",
+    "title": "Events va Event Loop.",
+    "objective": "Events va Event Loop mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "EventEmitter hodisalarni tinglovchilarga yetkazadi; emit tinglovchilarni sinxron chaqiradi.",
+      "Event loop tayyor asinxron callbacklarni bajarishga imkon beradi.",
+      "Uzoq sinxron hisob boshqa so‘rovlarni kutdiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "EventEmitter",
+        "meaning": "Hodisa tarqatuvchi obyekt"
+      },
+      {
+        "term": "Event Loop",
+        "meaning": "Asinxron callbacklarni rejalovchi mexanizm"
+      }
+    ],
+    "examples": [
+      "Kurs yaratilganda ichki hodisa yuboriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "const {EventEmitter}=require('node:events'); const bus=new EventEmitter(); bus.on('created',id=>console.log(id)); bus.emit('created',1);",
+        "explanation": "Tinglovchi hodisa argumentini oladi.",
+        "result": "1"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "EventEmitterni doimiy navbat deb bilish",
+        "solution": "Ishonchli fon ishlari uchun durable queue kerak."
+      }
+    ],
+    "summary": "EventEmitter hodisalarni tinglovchilarga yetkazadi; emit tinglovchilarni sinxron chaqiradi. Ishonchli fon ishlari uchun durable queue kerak."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-018",
+    "title": "Asinxron dasturlash.",
+    "objective": "Asinxron dasturlash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Promise kelajakdagi natija yoki xatoni ifodalaydi. await async funksiya ichida natijani kutadi, butun event loopni bloklamaydi.",
+      "Mustaqil ishlar Promise.all bilan birga bajarilishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Promise",
+        "meaning": "Kelajakdagi natija yoki xato"
+      },
+      {
+        "term": "async/await",
+        "meaning": "Promise bilan ishlash sintaksisi"
+      }
+    ],
+    "examples": [
+      "Kurs va profil parallel olinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "async function main(){const values=await Promise.all([Promise.resolve('Kurs'),Promise.resolve('Profil')]); console.log(values);} main().catch(console.error);",
+        "explanation": "Ikki promise natijasi birlashtiriladi.",
+        "result": "[ 'Kurs', 'Profil' ]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Promise xatosini e’tiborsiz qoldirish",
+        "solution": "await va try/catch yoki catch ishlating."
+      }
+    ],
+    "summary": "Promise kelajakdagi natija yoki xatoni ifodalaydi. await va try/catch yoki catch ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-019",
+    "title": "Environment Variables.",
+    "objective": "Environment Variables mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Muhit o‘zgaruvchilari konfiguratsiyani koddan ajratadi.",
+      "Node 22+ --env-file orqali mahalliy faylni o‘qiydi. .env Gitga kiritilmaydi; ishlab chiqarishda secret manager afzal."
+    ],
+    "key_concepts": [
+      {
+        "term": "process.env",
+        "meaning": "Muhit o‘zgaruvchilari obyekti"
+      },
+      {
+        "term": ".env",
+        "meaning": "Mahalliy konfiguratsiya fayli"
+      }
+    ],
+    "examples": [
+      "PORT muhitga qarab o‘zgaradi."
+    ],
+    "code_examples": [
+      {
+        "code": "# .env faylida PORT=3000 yozing\n# app.cjs faylida console.log(process.env.PORT) yozing\nnode --env-file=.env app.cjs",
+        "explanation": "PowerShellda konfiguratsiya yuklanadi.",
+        "result": "3000"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Maxfiy kalitni logga chiqarish",
+        "solution": "Sirlarni loglamang va .env ni Gitdan chiqaring."
+      }
+    ],
+    "summary": "Muhit o‘zgaruvchilari konfiguratsiyani koddan ajratadi. Sirlarni loglamang va .env ni Gitdan chiqaring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-020",
+    "title": "Node.js yordamida HTTP server yaratish.",
+    "objective": "Node.js yordamida HTTP server yaratish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "node:http ichki modul bo‘lib, so‘rov va javob oqimlarini boshqaradi.",
+      "Server portni tinglaydi; Content-Type javob formatini bildiradi.",
+      "Lokal sinov uchun loopback manzilidan foydalaning."
+    ],
+    "key_concepts": [
+      {
+        "term": "http",
+        "meaning": "Node HTTP moduli"
+      },
+      {
+        "term": "listen",
+        "meaning": "Serverni portda tinglashga tushirish"
+      }
+    ],
+    "examples": [
+      "Kurslar API uchun boshlang‘ich server."
+    ],
+    "code_examples": [
+      {
+        "code": "const http=require('node:http'); http.createServer((req,res)=>{if(req.method==='GET'&&req.url==='/api/courses'){res.writeHead(200,{'Content-Type':'application/json'});return res.end('[]');}res.writeHead(404);res.end();}).listen(3000,'127.0.0.1');",
+        "explanation": "server.cjs sifatida saqlang, node server.cjs bajaring va boshqa terminalda curl.exe http://localhost:3000/api/courses ishlating.",
+        "result": "[]"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Port band bo‘lsa yana server ochish",
+        "solution": "Eski serverni Ctrl+C bilan to‘xtating yoki boshqa port tanlang."
+      }
+    ],
+    "summary": "node:http ichki modul bo‘lib, so‘rov va javob oqimlarini boshqaradi. Eski serverni Ctrl+C bilan to‘xtating yoki boshqa port tanlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-021",
+    "title": "Express.js o‘rnatish.",
+    "objective": "Express.js o‘rnatish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Express Node.js uchun HTTP framework bo‘lib, routing va middleware imkoniyatlarini beradi.",
+      "Node 22+ va Express 5 ushbu kurs uchun tanlangan.",
+      "Paketni loyiha papkasida o‘rnating."
+    ],
+    "key_concepts": [
+      {
+        "term": "Express",
+        "meaning": "Node HTTP frameworki"
+      },
+      {
+        "term": "Dependency",
+        "meaning": "Loyiha bog‘liq bo‘lgan paket"
+      }
+    ],
+    "examples": [
+      "LMS serveri Expressga o‘tadi."
+    ],
+    "code_examples": [
+      {
+        "code": "npm.cmd install express@5\nnpm.cmd ls express",
+        "explanation": "PowerShellda paket o‘rnatiladi va versiyasi tekshiriladi.",
+        "result": "Express 5 dependency ro‘yxatda chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Global o‘rnatishga tayanish",
+        "solution": "Mahalliy dependency ishlating."
+      }
+    ],
+    "summary": "Express Node.js uchun HTTP framework bo‘lib, routing va middleware imkoniyatlarini beradi. Mahalliy dependency ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-022",
+    "title": "Birinchi Express server.",
+    "objective": "Birinchi Express server mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "express() ilova obyektini yaratadi. app.get GET so‘rovini qabul qiladi, res.json JSON javob beradi. express.json JSON bodylarni tahlil qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "app",
+        "meaning": "Express ilova obyekti"
+      },
+      {
+        "term": "listen",
+        "meaning": "Serverni portda tinglashga tushirish"
+      }
+    ],
+    "examples": [
+      "Kurslar ro‘yxati uchun server."
+    ],
+    "code_examples": [
+      {
+        "code": "const express=require('express'); const app=express(); app.use(express.json({limit:'100kb'})); app.get('/api/courses',(req,res)=>res.json([])); app.listen(3000,'127.0.0.1');",
+        "explanation": "server.cjs faylini node server.cjs bilan ishga tushiring.",
+        "result": "GET /api/courses javobi []."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ikki serverni bir portda ishlatish",
+        "solution": "Avvalgisini to‘xtating."
+      }
+    ],
+    "summary": "express() ilova obyektini yaratadi. Avvalgisini to‘xtating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-023",
+    "title": "Routing.",
+    "objective": "Routing mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Routing metod va URLni handler bilan bog‘laydi.",
+      "Router yordamida tegishli endpointlar guruhlanadi.",
+      "Aniq yo‘llarni parametrli yo‘llardan oldin joylashtirish foydali."
+    ],
+    "key_concepts": [
+      {
+        "term": "Router",
+        "meaning": "Yo‘llarni handlerlarga bog‘lovchi obyekt"
+      },
+      {
+        "term": "Endpoint",
+        "meaning": "Metod va URL bilan aniqlangan API amali"
+      }
+    ],
+    "examples": [
+      "Kurs routeri /api/courses ostida ishlaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "const router=require('express').Router(); router.get('/',(req,res)=>res.json([])); app.use('/api/courses',router);",
+        "explanation": "Mavjud Express app ichida eski kurs route o‘rniga router ulanadi.",
+        "result": "GET /api/courses uchun []."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Router prefiksini ikki marta yozish",
+        "solution": "Router ichida nisbiy yo‘l ishlating."
+      }
+    ],
+    "summary": "Routing metod va URLni handler bilan bog‘laydi. Router ichida nisbiy yo‘l ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-024",
+    "title": "Request va Response.",
+    "objective": "Request va Response mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "req so‘rov ma’lumotlarini, res javobni boshqaradi. req.body ishonchsiz kirish hisoblanadi. res.status va res.json javobni yakunlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "req",
+        "meaning": "So‘rov obyekti"
+      },
+      {
+        "term": "res",
+        "meaning": "Javob obyekti"
+      }
+    ],
+    "examples": [
+      "Kurs yaratish so‘rovi nom oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "app.post('/api/preview',(req,res)=>{const title=req.body?.title; if(typeof title!=='string') return res.status(400).json({error:'Nom kerak'}); res.json({title});});",
+        "explanation": "express.json middleware mavjud appga qo‘shiladi.",
+        "result": "To‘g‘ri title uchun JSON, aks holda 400."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Javobdan keyin yana javob yuborish",
+        "solution": "Erta return ishlating."
+      }
+    ],
+    "summary": "req so‘rov ma’lumotlarini, res javobni boshqaradi. Erta return ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-025",
+    "title": "Route Parameters.",
+    "objective": "Route Parameters mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Yo‘ldagi :id dinamik parametrdir.",
+      "Parametr matn sifatida keladi; raqamga aylantirish va chegarasini tekshirish zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "req.params",
+        "meaning": "Yo‘l parametrlari"
+      },
+      {
+        "term": "ID",
+        "meaning": "Noyob identifikator"
+      }
+    ],
+    "examples": [
+      "Bitta kurs identifikatori olinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "app.get('/api/courses/:id',(req,res)=>{const id=Number(req.params.id); if(!Number.isSafeInteger(id)||id<=0) return res.sendStatus(400); res.json({id});});",
+        "explanation": "Mavjud appda parametr tekshiriladi; bu hali bazadan qidirmaydi.",
+        "result": "/api/courses/7 uchun {\"id\":7}."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "IDni tekshirmasdan bazaga berish",
+        "solution": "Musbat butun son ekanini tekshiring."
+      }
+    ],
+    "summary": "Yo‘ldagi :id dinamik parametrdir. Musbat butun son ekanini tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-026",
+    "title": "Query Parameters.",
+    "objective": "Query Parameters mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Query URLdagi ? dan keyingi parametrlar orqali filtr va sahifalashni ifodalaydi.",
+      "Qiymatlar ishonchsiz bo‘lib, tur va chegaralar tekshiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "req.query",
+        "meaning": "URL query parametrlari"
+      },
+      {
+        "term": "Pagination",
+        "meaning": "Natijalarni sahifalarga bo‘lish"
+      }
+    ],
+    "examples": [
+      "Kurslar sahifasi 10 tadan natija so‘raydi."
+    ],
+    "code_examples": [
+      {
+        "code": "app.get('/api/search',(req,res)=>{const limit=Number(req.query.limit??10); if(!Number.isInteger(limit)||limit<1||limit>100) return res.sendStatus(400); res.json({limit});});",
+        "explanation": "limit chegarasi tekshiriladi.",
+        "result": "/api/search?limit=5 uchun {\"limit\":5}."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Cheksiz limitga ruxsat berish",
+        "solution": "Maksimal limit belgilang."
+      }
+    ],
+    "summary": "Query URLdagi ? dan keyingi parametrlar orqali filtr va sahifalashni ifodalaydi. Maksimal limit belgilang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-027",
+    "title": "Middleware.",
+    "objective": "Middleware mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Middleware so‘rov va handler orasida ishlaydi.",
+      "U tekshiruv, loglash yoki parsing bajarishi mumkin.",
+      "Javob bermasa next chaqirishi kerak; tartib muhim."
+    ],
+    "key_concepts": [
+      {
+        "term": "next",
+        "meaning": "Keyingi middlewarega o‘tish funksiyasi"
+      },
+      {
+        "term": "Middleware",
+        "meaning": "So‘rov zanjiridagi oraliq funksiya"
+      }
+    ],
+    "examples": [
+      "So‘rov metodini maxfiy ma’lumotsiz loglash."
+    ],
+    "code_examples": [
+      {
+        "code": "app.use((req,res,next)=>{console.log(req.method); next();});",
+        "explanation": "Route handlerlardan oldin qo‘shiladi.",
+        "result": "GET so‘rovida GET loglanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "next chaqirmaslik",
+        "solution": "Javob yuboring yoki next chaqiring."
+      }
+    ],
+    "summary": "Middleware so‘rov va handler orasida ishlaydi. Javob yuboring yoki next chaqiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-028",
+    "title": "CRUD operatsiyalari.",
+    "objective": "CRUD operatsiyalari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "CRUD yaratish, o‘qish, yangilash va o‘chirishni bildiradi.",
+      "RESTda ular odatda POST, GET, PATCH va DELETE bilan ifodalanadi.",
+      "Xotiradagi demo restartda yo‘qoladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Create",
+        "meaning": "Yaratish"
+      },
+      {
+        "term": "Read",
+        "meaning": "O‘qish"
+      },
+      {
+        "term": "Update",
+        "meaning": "Yangilash"
+      },
+      {
+        "term": "Delete",
+        "meaning": "O‘chirish"
+      }
+    ],
+    "examples": [
+      "Kurslar uchun vaqtinchalik CRUD."
+    ],
+    "code_examples": [
+      {
+        "code": "const courses=new Map(); let seq=1;\napp.post('/api/demo',(req,res)=>{if(typeof req.body?.title!=='string')return res.sendStatus(400); const c={id:seq++,title:req.body.title};courses.set(c.id,c);res.status(201).json(c);});\napp.get('/api/demo',(req,res)=>res.json([...courses.values()]));\napp.patch('/api/demo/:id',(req,res)=>{const c=courses.get(Number(req.params.id));if(!c)return res.sendStatus(404);if(typeof req.body?.title!=='string')return res.sendStatus(400);c.title=req.body.title;res.json(c);});\napp.delete('/api/demo/:id',(req,res)=>res.sendStatus(courses.delete(Number(req.params.id))?204:404));",
+        "explanation": "Mavjud appda JSON middleware bilan to‘rtta amal ishlaydi.",
+        "result": "POST 201, GET massiv, PATCH 200, DELETE 204."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Xotirani doimiy baza deb bilish",
+        "solution": "PostgreSQLga o‘ting."
+      }
+    ],
+    "summary": "CRUD yaratish, o‘qish, yangilash va o‘chirishni bildiradi. PostgreSQLga o‘ting."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-029",
+    "title": "Ma’lumotlarni validatsiya qilish.",
+    "objective": "Ma’lumotlarni validatsiya qilish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Validatsiya kirish qiymatining turi, uzunligi va biznes qoidalarini tekshiradi.",
+      "Faqat ruxsat etilgan maydonlarni ajratib oling.",
+      "Frontend validatsiyasi backend tekshiruvini almashtirmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Validation",
+        "meaning": "Kirish qiymatlarini tekshirish"
+      },
+      {
+        "term": "Allowlist",
+        "meaning": "Ruxsat etilgan qiymatlar ro‘yxati"
+      }
+    ],
+    "examples": [
+      "Kurs nomi 1–120 belgidan iborat bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "function validTitle(v){return typeof v==='string'&&v.trim().length>0&&v.trim().length<=120;} console.log(validTitle('Backend'),validTitle(' '));",
+        "explanation": "Funksiya tur va uzunlikni tekshiradi.",
+        "result": "true false"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "req.body ni to‘liq bazaga yozish",
+        "solution": "Ruxsat etilgan maydonlarni tanlang."
+      }
+    ],
+    "summary": "Validatsiya kirish qiymatining turi, uzunligi va biznes qoidalarini tekshiradi. Ruxsat etilgan maydonlarni tanlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-030",
+    "title": "Xatolarni boshqarish.",
+    "objective": "Xatolarni boshqarish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Express 5 rad etilgan async handler promiseni error middlewarega uzatadi.",
+      "Error handler to‘rtta parametrga ega va routelardan keyin turadi.",
+      "Ichki stack clientga yuborilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Error middleware",
+        "meaning": "Xatolarni qayta ishlovchi middleware"
+      },
+      {
+        "term": "Status",
+        "meaning": "HTTP natija kodi"
+      }
+    ],
+    "examples": [
+      "Baza uzilganda umumiy xabar qaytariladi."
+    ],
+    "code_examples": [
+      {
+        "code": "app.use((err,req,res,next)=>{if(res.headersSent)return next(err); console.error('So‘rov xatosi'); res.status(err.status===400?400:500).json({error:'So‘rov bajarilmadi'});});",
+        "explanation": "Oxirgi middleware ichki tafsilotlarni yashiradi.",
+        "result": "Kutilmagan xatoda 500 JSON."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Stack traceni clientga chiqarish",
+        "solution": "Ichki logni cheklang va umumiy javob bering."
+      }
+    ],
+    "summary": "Express 5 rad etilgan async handler promiseni error middlewarega uzatadi. Ichki logni cheklang va umumiy javob bering."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-031",
+    "title": "Database nima?",
+    "objective": "Database nima mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Database tartibli doimiy ma’lumotlar to‘plamidir.",
+      "DBMS saqlash, so‘rash va yaxlitlikni boshqaradi.",
+      "PostgreSQL relyatsion DBMS bo‘lib, tranzaksiyalarni qo‘llaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Database",
+        "meaning": "Doimiy ma’lumotlar to‘plami"
+      },
+      {
+        "term": "DBMS",
+        "meaning": "Bazani boshqarish tizimi"
+      }
+    ],
+    "examples": [
+      "Talaba va kurslar restartdan keyin ham saqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "SELECT 1 AS ready;",
+        "explanation": "PostgreSQL Query Tool yoki psql da ulanish tekshiriladi.",
+        "result": "ready ustunida 1."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bazani zaxiralamaslik",
+        "solution": "Muntazam backup va tiklash sinovini bajaring."
+      }
+    ],
+    "summary": "Database tartibli doimiy ma’lumotlar to‘plamidir. Muntazam backup va tiklash sinovini bajaring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-032",
+    "title": "SQL va NoSQL farqlari.",
+    "objective": "SQL va NoSQL farqlari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Relyatsion bazalar jadvallar, bog‘lanishlar va SQLdan foydalanadi.",
+      "NoSQL hujjat, kalit-qiymat yoki boshqa modellardan foydalanishi mumkin.",
+      "Tanlov ma’lumot modeli va so‘rov talablariga bog‘liq."
+    ],
+    "key_concepts": [
+      {
+        "term": "SQL",
+        "meaning": "Relyatsion ma’lumotlar bilan ishlash tili"
+      },
+      {
+        "term": "NoSQL",
+        "meaning": "Muqobil ma’lumot modellari oilasi"
+      }
+    ],
+    "examples": [
+      "LMS ro‘yxatdan o‘tishlari relyatsion bog‘lanishga mos."
+    ],
+    "code_examples": [
+      {
+        "code": "SELECT '{\"title\":\"Backend\"}'::jsonb AS document;",
+        "explanation": "PostgreSQL JSONB hujjatlarini ham saqlay olishini ko‘rsatadi.",
+        "result": "JSON obyekt qaytadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "NoSQL har doim tezroq deb o‘ylash",
+        "solution": "Real yuklama va yaxlitlik talablarini baholang."
+      }
+    ],
+    "summary": "Relyatsion bazalar jadvallar, bog‘lanishlar va SQLdan foydalanadi. Real yuklama va yaxlitlik talablarini baholang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-033",
+    "title": "PostgreSQL o‘rnatish.",
+    "objective": "PostgreSQL o‘rnatish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "postgresql.org saytidagi Windows installer orqali server va vositalarni o‘rnating.",
+      "Administrator parolini xavfsiz saqlang, lokal port odatda 5432. psql PATHda bo‘lmasa SQL Shell yoki to‘liq exe yo‘lidan foydalaning."
+    ],
+    "key_concepts": [
+      {
+        "term": "psql",
+        "meaning": "PostgreSQL terminal clienti"
+      },
+      {
+        "term": "pgAdmin",
+        "meaning": "PostgreSQL grafik boshqaruv vositasi"
+      }
+    ],
+    "examples": [
+      "Mahalliy saiko bazasi tayyorlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "psql -U postgres -h localhost -p 5432 -d postgres",
+        "explanation": "PowerShellda ulanish; parol so‘ralganda kiriting.",
+        "result": "postgres=# prompti."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Administrator hisobini ilovada ishlatish",
+        "solution": "Ilova uchun cheklangan rol yarating."
+      }
+    ],
+    "summary": "postgresql.org saytidagi Windows installer orqali server va vositalarni o‘rnating. Ilova uchun cheklangan rol yarating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-034",
+    "title": "Database va Table yaratish.",
+    "objective": "Database va Table yaratish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Database jadvallarni guruhlaydi.",
+      "Jadval ustunlar va qatorlardan iborat; cheklovlar yaxlitlikni saqlaydi.",
+      "CREATE DATABASE tranzaksiya blokidan tashqarida bajariladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "CREATE DATABASE",
+        "meaning": "Yangi baza yaratish buyrug‘i"
+      },
+      {
+        "term": "CREATE TABLE",
+        "meaning": "Jadval yaratish buyrug‘i"
+      }
+    ],
+    "examples": [
+      "saiko bazasida courses jadvali yaratiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "CREATE DATABASE saiko;\n-- psql da: \\c saiko\nCREATE TABLE courses (id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, title varchar(120) NOT NULL);",
+        "explanation": "Birinchi buyruqni postgres bazasida, jadval buyrug‘ini saiko bazasida bajaring.",
+        "result": "courses jadvali yaratiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Noto‘g‘ri bazada jadval yaratish",
+        "solution": "Ulanish nomini tekshiring."
+      }
+    ],
+    "summary": "Database jadvallarni guruhlaydi. Ulanish nomini tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-035",
+    "title": "SQL ma’lumot turlari.",
+    "objective": "SQL ma’lumot turlari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "integer butun son, varchar chegaralangan matn, boolean mantiqiy qiymat, numeric aniq kasr, timestamptz vaqt lahzasini saqlaydi.",
+      "NULL noma’lum yoki yo‘q qiymatni bildiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "integer",
+        "meaning": "Butun son turi"
+      },
+      {
+        "term": "varchar",
+        "meaning": "Uzunligi cheklangan matn turi"
+      },
+      {
+        "term": "timestamptz",
+        "meaning": "Vaqt lahzasi turi"
+      }
+    ],
+    "examples": [
+      "Kurs narxi va yaratilish vaqti saqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "ALTER TABLE courses ADD COLUMN price numeric(12,2) NOT NULL DEFAULT 0 CHECK(price>=0), ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();",
+        "explanation": "Mavjud courses jadvaliga ustunlar qo‘shiladi.",
+        "result": "Narx va vaqt ustunlari paydo bo‘ladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Pul uchun float ishlatish",
+        "solution": "Aniq numeric turidan foydalaning."
+      }
+    ],
+    "summary": "integer butun son, varchar chegaralangan matn, boolean mantiqiy qiymat, numeric aniq kasr, timestamptz vaqt lahzasini saqlaydi. Aniq numeric turidan foydalaning."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-036",
+    "title": "INSERT va SELECT.",
+    "objective": "INSERT va SELECT mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "INSERT yangi qator yaratadi, SELECT ma’lumot o‘qiydi.",
+      "RETURNING yaratilgan qiymatlarni qaytaradi.",
+      "Ustunlarni aniq sanash kodni barqaror qiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "INSERT",
+        "meaning": "Qator qo‘shish buyrug‘i"
+      },
+      {
+        "term": "SELECT",
+        "meaning": "Ma’lumot o‘qish buyrug‘i"
+      }
+    ],
+    "examples": [
+      "Backend kursi bazaga yoziladi."
+    ],
+    "code_examples": [
+      {
+        "code": "INSERT INTO courses(title) VALUES ('Backend') RETURNING id,title;\nSELECT id,title FROM courses;",
+        "explanation": "saiko bazasida bajariladi.",
+        "result": "Yangi kurs IDsi va nomi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "INSERTda ustunlarni ko‘rsatmaslik",
+        "solution": "Ustun nomlarini yozing."
+      }
+    ],
+    "summary": "INSERT yangi qator yaratadi, SELECT ma’lumot o‘qiydi. Ustun nomlarini yozing."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-037",
+    "title": "UPDATE va DELETE.",
+    "objective": "UPDATE va DELETE mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "UPDATE qatorlarni o‘zgartiradi, DELETE o‘chiradi.",
+      "WHERE bo‘lmasa barcha qatorlarga ta’sir qiladi.",
+      "Muhim amallarda tranzaksiya va RETURNING yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "UPDATE",
+        "meaning": "Qator yangilash buyrug‘i"
+      },
+      {
+        "term": "DELETE",
+        "meaning": "Resursni o‘chirish metodi"
+      }
+    ],
+    "examples": [
+      "Demo kurs nomi yangilanadi va sinov bekor qilinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "BEGIN;\nUPDATE courses SET title='Backend asoslari' WHERE id=1 RETURNING id,title;\nDELETE FROM courses WHERE id=1 RETURNING id;\nROLLBACK;",
+        "explanation": "Tranzaksiya sinov o‘zgarishlarini bekor qiladi.",
+        "result": "ID 1 mavjud bo‘lsa natijalar chiqadi, yakunda asl holat saqlanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "WHEREsiz DELETE",
+        "solution": "Avval SELECT bilan nishonni tekshiring."
+      }
+    ],
+    "summary": "UPDATE qatorlarni o‘zgartiradi, DELETE o‘chiradi. Avval SELECT bilan nishonni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-038",
+    "title": "WHERE, ORDER BY va LIMIT.",
+    "objective": "WHERE, ORDER BY va LIMIT mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "WHERE filtrlaydi, ORDER BY tartiblaydi, LIMIT natija sonini cheklaydi.",
+      "Barqaror sahifalash uchun noyob ikkilamchi tartib qo‘shiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "WHERE",
+        "meaning": "Qatorlarni filtrlash sharti"
+      },
+      {
+        "term": "ORDER BY",
+        "meaning": "Natijani tartiblash"
+      },
+      {
+        "term": "LIMIT",
+        "meaning": "Natija sonini cheklash"
+      }
+    ],
+    "examples": [
+      "Arzon kurslar ro‘yxati."
+    ],
+    "code_examples": [
+      {
+        "code": "SELECT id,title,price FROM courses WHERE price>=0 ORDER BY price ASC,id ASC LIMIT 10;",
+        "explanation": "Filtr va tartibdan keyin o‘ntagacha qator olinadi.",
+        "result": "Mos kurslar ro‘yxati."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "ORDER BYsiz LIMIT",
+        "solution": "Deterministik tartib belgilang."
+      }
+    ],
+    "summary": "WHERE filtrlaydi, ORDER BY tartiblaydi, LIMIT natija sonini cheklaydi. Deterministik tartib belgilang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-039",
+    "title": "Primary Key va Foreign Key.",
+    "objective": "Primary Key va Foreign Key mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Primary key qatorni noyob aniqlaydi.",
+      "Foreign key boshqa jadvaldagi mavjud qatorga murojaatni ta’minlaydi.",
+      "UNIQUE takroriy ro‘yxatdan o‘tishni cheklaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "PK",
+        "meaning": "Qatorning birlamchi kaliti"
+      },
+      {
+        "term": "FK",
+        "meaning": "Boshqa jadvalga bog‘lovchi kalit"
+      }
+    ],
+    "examples": [
+      "Talaba kursga yoziladi."
+    ],
+    "code_examples": [
+      {
+        "code": "CREATE TABLE users (id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,email text UNIQUE NOT NULL,password_hash text NOT NULL,role text NOT NULL DEFAULT 'user' CHECK(role IN ('user','admin')));\nCREATE TABLE enrollments(user_id integer REFERENCES users(id),course_id integer REFERENCES courses(id),PRIMARY KEY(user_id,course_id));",
+        "explanation": "saiko bazasida bog‘langan jadvallar yaratiladi.",
+        "result": "Mavjud bo‘lmagan user yoki course IDsi rad etiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bog‘lanishni faqat dasturda tekshirish",
+        "solution": "FK cheklovini bazada ham belgilang."
+      }
+    ],
+    "summary": "Primary key qatorni noyob aniqlaydi. FK cheklovini bazada ham belgilang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-040",
+    "title": "JOIN va jadvallar orasidagi bog‘lanishlar.",
+    "objective": "JOIN va jadvallar orasidagi bog‘lanishlar mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "INNER JOIN mos qatorlarni birlashtiradi.",
+      "LEFT JOIN chap jadvaldagi mos kelmagan qatorlarni ham saqlaydi. enrollments ko‘pga-ko‘p bog‘lanishni ifodalaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "INNER JOIN",
+        "meaning": "Faqat mos qatorlarni birlashtirish"
+      },
+      {
+        "term": "LEFT JOIN",
+        "meaning": "Chap jadval qatorlarini saqlovchi birlashma"
+      }
+    ],
+    "examples": [
+      "Talaba emaili va kurs nomi olinadi."
+    ],
+    "code_examples": [
+      {
+        "code": "SELECT u.email,c.title FROM enrollments e JOIN users u ON u.id=e.user_id JOIN courses c ON c.id=e.course_id;",
+        "explanation": "Uch jadval kalitlar orqali birlashtiriladi.",
+        "result": "Ro‘yxatdan o‘tgan talabalar va kurslar chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "JOIN shartini unutish",
+        "solution": "ON orqali tegishli kalitlarni bog‘lang."
+      }
+    ],
+    "summary": "INNER JOIN mos qatorlarni birlashtiradi. ON orqali tegishli kalitlarni bog‘lang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-041",
+    "title": "PostgreSQL bazasini Node.js bilan ulash.",
+    "objective": "PostgreSQL bazasini Node.js bilan ulash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "pg kutubxonasi PostgreSQLga ulanadi.",
+      "Pool ulanishlarni qayta ishlatadi.",
+      "DATABASE_URL maxfiy konfiguratsiyada saqlanadi va parametrli so‘rovlar ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "pg",
+        "meaning": "Node PostgreSQL clienti"
+      },
+      {
+        "term": "Pool",
+        "meaning": "Qayta ishlatiladigan ulanishlar guruhi"
+      }
+    ],
+    "examples": [
+      "Express kurslarni bazadan oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install pg\nconst {Pool}=require('pg'); const pool=new Pool({connectionString:process.env.DATABASE_URL});\napp.get('/api/db-courses',async(req,res)=>{const {rows}=await pool.query('SELECT id,title FROM courses ORDER BY id LIMIT $1',[20]);res.json(rows);});",
+        "explanation": "Mavjud appga qo‘shing; .env da cheklangan rol uchun DATABASE_URL sozlang va node --env-file=.env server.cjs bajaring.",
+        "result": "Bazadagi yigirmatagacha kurs qaytadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har so‘rovda yangi pool yaratish",
+        "solution": "Bitta poolni qayta ishlating."
+      }
+    ],
+    "summary": "pg kutubxonasi PostgreSQLga ulanadi. Bitta poolni qayta ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-042",
+    "title": "ORM va Prisma.",
+    "objective": "ORM va Prisma mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "ORM jadvallarni dasturiy modellarga bog‘laydi.",
+      "Kursda CommonJS bilan mos Prisma 6 tanlangan.",
+      "Mavjud SQL sxemasini db pull orqali introspeksiya qilish mumkin; generate client yaratadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "ORM",
+        "meaning": "Obyekt va relyatsion modelni bog‘lovchi vosita"
+      },
+      {
+        "term": "Prisma Client",
+        "meaning": "Generatsiya qilingan baza clienti"
+      }
+    ],
+    "examples": [
+      "courses jadvali Prisma orqali o‘qiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "npm.cmd install @prisma/client@6\nnpm.cmd install -D prisma@6\nnpx.cmd prisma init --datasource-provider postgresql\nnpx.cmd prisma db pull\nnpx.cmd prisma generate",
+        "explanation": ".env DATABASE_URL ni saiko bazasiga sozlang; buyruqlar mavjud jadvallarni modelga aylantiradi.",
+        "result": "schema.prisma va Prisma Client yaratiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Prisma versiyalarini aralashtirish",
+        "solution": "CLI va clientni bir xil major versiyada saqlang."
+      }
+    ],
+    "summary": "ORM jadvallarni dasturiy modellarga bog‘laydi. CLI va clientni bir xil major versiyada saqlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-043",
+    "title": "Database Migration.",
+    "objective": "Database Migration mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Migratsiya sxema o‘zgarishlarini versiyalaydi.",
+      "Mavjud bazada avval baseline kerak; aks holda migrate dev reset talab qilishi mumkin.",
+      "Productionda migrate deploy ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Migration",
+        "meaning": "Sxemaning versiyalangan o‘zgarishi"
+      },
+      {
+        "term": "Baseline",
+        "meaning": "Mavjud sxemaning boshlang‘ich migratsiyasi"
+      }
+    ],
+    "examples": [
+      "Mavjud LMS sxemasi tarixga kiritiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "New-Item -ItemType Directory -Force prisma/migrations/0_init\ncmd /c \"npx.cmd prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > prisma/migrations/0_init/migration.sql\"\nnpx.cmd prisma migrate resolve --applied 0_init",
+        "explanation": "Prisma 6 va introspeksiya qilingan mavjud sxema uchun baseline; SQLni tekshirgandan keyin resolve bajaring.",
+        "result": "Boshlang‘ich migratsiya qo‘llangan deb belgilanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Productionda migrate reset ishlatish",
+        "solution": "Backup va tekshirilgan migrate deploy ishlating."
+      }
+    ],
+    "summary": "Migratsiya sxema o‘zgarishlarini versiyalaydi. Backup va tekshirilgan migrate deploy ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-044",
+    "title": "Transaction va Index.",
+    "objective": "Transaction va Index mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Tranzaksiya bir nechta amalni atomar bajaradi.",
+      "Index qidirishni tezlashtirishi mumkin, lekin yozish va disk xarajatini oshiradi.",
+      "EXPLAIN so‘rov rejasini ko‘rsatadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Transaction",
+        "meaning": "Atomar amallar guruhi"
+      },
+      {
+        "term": "Index",
+        "meaning": "Qidiruvga yordam beruvchi baza strukturasi"
+      }
+    ],
+    "examples": [
+      "Kurs bo‘yicha ro‘yxatdan o‘tishlar qidiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "CREATE INDEX enrollments_course_idx ON enrollments(course_id);\nBEGIN;\nSELECT course_id FROM enrollments WHERE course_id=1;\nCOMMIT;\nEXPLAIN SELECT * FROM enrollments WHERE course_id=1;",
+        "explanation": "Index yaratiladi va so‘rov rejasi tekshiriladi.",
+        "result": "Planner tanlagan reja chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har ustunga index qo‘yish",
+        "solution": "Real so‘rov va EXPLAIN asosida tanlang."
+      }
+    ],
+    "summary": "Tranzaksiya bir nechta amalni atomar bajaradi. Real so‘rov va EXPLAIN asosida tanlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-045",
+    "title": "Ma’lumotlar bazasi xavfsizligi.",
+    "objective": "Ma’lumotlar bazasi xavfsizligi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Ilova roli faqat kerakli huquqlarga ega bo‘lishi kerak.",
+      "Tarmoq kirishini cheklang, TLS va backup ishlating.",
+      "Migratsiya roli runtime rolidan ajratiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Least privilege",
+        "meaning": "Faqat zarur huquqlar prinsipi"
+      },
+      {
+        "term": "Backup",
+        "meaning": "Tiklash uchun zaxira nusxa"
+      }
+    ],
+    "examples": [
+      "LMS ilovasi jadvalni o‘qiydi va yozadi, lekin sxemani o‘zgartirmaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "CREATE ROLE saiko_app LOGIN;\n-- psql da: \\password saiko_app\nGRANT CONNECT ON DATABASE saiko TO saiko_app;\nGRANT USAGE ON SCHEMA public TO saiko_app;\nGRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA public TO saiko_app;\nGRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO saiko_app;",
+        "explanation": "Administrator saiko bazasida bajaradi; parol interaktiv kiritiladi, huquqlar real ehtiyojga qarab qisqartiriladi.",
+        "result": "Cheklangan ilova roli yaratiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Superuser bilan API ishlatish",
+        "solution": "Alohida runtime rolini ishlating."
+      }
+    ],
+    "summary": "Ilova roli faqat kerakli huquqlarga ega bo‘lishi kerak. Alohida runtime rolini ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-046",
+    "title": "Ro‘yxatdan o‘tish tizimi.",
+    "objective": "Ro‘yxatdan o‘tish tizimi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Ro‘yxatdan o‘tishda email normallashtiriladi, parol tekshiriladi va xeshlanadi.",
+      "UNIQUE cheklovi parallel so‘rovlarda ham takrorlanishni to‘xtatadi.",
+      "Rolni client belgilamasligi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Registration",
+        "meaning": "Yangi hisob yaratish"
+      },
+      {
+        "term": "Unique",
+        "meaning": "Takroriy qiymatni cheklash"
+      }
+    ],
+    "examples": [
+      "Talaba user sifatida yaratiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install bcrypt\nconst bcrypt=require('bcrypt');\napp.post('/api/register',async(req,res)=>{const {email,password}=req.body??{};if(typeof email!=='string'||email.length>254||!/^\\S+@\\S+\\.\\S+$/.test(email)||typeof password!=='string'||password.length<12||Buffer.byteLength(password)>72)return res.sendStatus(400);const hash=await bcrypt.hash(password,12);try{const {rows}=await pool.query('INSERT INTO users(email,password_hash) VALUES($1,$2) RETURNING id',[email.trim().toLowerCase(),hash]);res.status(201).json(rows[0]);}catch(e){if(e.code==='23505')return res.status(409).json({error:'Ro‘yxatdan o‘tish bajarilmadi'});throw e;}});",
+        "explanation": "Express app, pg pool va users jadvali kerak; ochiq endpointga rate limit ham qo‘shiladi.",
+        "result": "Muvaffaqiyatda 201 va ID."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Clientdan admin rolini qabul qilish",
+        "solution": "Rolni server belgilaydi."
+      }
+    ],
+    "summary": "Ro‘yxatdan o‘tishda email normallashtiriladi, parol tekshiriladi va xeshlanadi. Rolni server belgilaydi."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-047",
+    "title": "Parollarni bcrypt yordamida himoyalash.",
+    "objective": "Parollarni bcrypt yordamida himoyalash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "bcrypt parolni salt bilan bir tomonlama xeshlaydi.",
+      "Cost hisoblash xarajatini belgilaydi. bcrypt 72 bayt chegarasiga ega; parolni jim kesmang.",
+      "Xesh ham maxfiy ma’lumot hisoblanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hash",
+        "meaning": "Bir tomonlama hisoblangan qiymat"
+      },
+      {
+        "term": "Salt",
+        "meaning": "Xeshga qo‘shiladigan tasodifiy qiymat"
+      }
+    ],
+    "examples": [
+      "Login uchun parol xesh bilan solishtiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "const bcrypt=require('bcrypt'); (async()=>{const p='demo-parol-uzun';const h=await bcrypt.hash(p,12);console.log(await bcrypt.compare(p,h));})().catch(console.error);",
+        "explanation": "Mahalliy demo; real parolni kodga yozmang.",
+        "result": "true"
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Parolni oddiy matnda saqlash",
+        "solution": "Saltli xesh saqlang."
+      }
+    ],
+    "summary": "bcrypt parolni salt bilan bir tomonlama xeshlaydi. Saltli xesh saqlang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-048",
+    "title": "Login tizimini yaratish.",
+    "objective": "Login tizimini yaratish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Login email orqali hisobni topadi va bcrypt bilan parolni tekshiradi.",
+      "Noto‘g‘ri email va parol uchun bir xil xabar beriladi.",
+      "Muvaffaqiyatli tekshiruvdan keyin sessiya yoki token yaratiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Authentication",
+        "meaning": "Shaxsni tasdiqlash"
+      },
+      {
+        "term": "Credential",
+        "meaning": "Shaxsni tasdiqlovchi ma’lumot"
+      }
+    ],
+    "examples": [
+      "Talaba hisobini tasdiqlash."
+    ],
+    "code_examples": [
+      {
+        "code": "async function verifyLogin(email,password){if(typeof email!=='string'||typeof password!=='string'||Buffer.byteLength(password)>72)return null;const {rows}=await pool.query('SELECT id,password_hash FROM users WHERE email=$1',[email.trim().toLowerCase()]);const u=rows[0];return u&&await bcrypt.compare(password,u.password_hash)?{id:u.id}:null;}",
+        "explanation": "pool va bcrypt mavjud modulda ishlaydi; bu yordamchi funksiya, hali login sessiyasi emas.",
+        "result": "To‘g‘ri parolda ID, aks holda null."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Login urinishlarini cheklamaslik",
+        "solution": "Rate limit va monitoring qo‘shing; timing farqlarini ham kamaytiring."
+      }
+    ],
+    "summary": "Login email orqali hisobni topadi va bcrypt bilan parolni tekshiradi. Rate limit va monitoring qo‘shing; timing farqlarini ham kamaytiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-049",
+    "title": "JWT tokenlar.",
+    "objective": "JWT tokenlar mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "JWT imzolangan claimlarni tashiydi, odatda shifrlanmaydi.",
+      "Server imzo, algoritm, issuer, audience va amal muddatini tekshiradi.",
+      "Token ichiga parol yozilmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "JWT",
+        "meaning": "Imzolanishi mumkin bo‘lgan claimlar tokeni"
+      },
+      {
+        "term": "Signature",
+        "meaning": "Token yaxlitligini tekshiruvchi imzo"
+      }
+    ],
+    "examples": [
+      "Login natijasida qisqa muddatli token beriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install jsonwebtoken\nconst jwt=require('jsonwebtoken'); const key=process.env.JWT_SECRET; if(!key||Buffer.byteLength(key)<32)throw Error('JWT_SECRET kerak');\nfunction issue(id){return jwt.sign({},key,{algorithm:'HS256',subject:String(id),issuer:'saiko',audience:'saiko-web',expiresIn:'15m'});}\nfunction verify(token){return jwt.verify(token,key,{algorithms:['HS256'],issuer:'saiko',audience:'saiko-web'});}",
+        "explanation": "JWT_SECRET uchun kriptografik tasodifiy kalit yarating: node -e \"console.log(require('node:crypto').randomBytes(32).toString('hex'))\"; uni xavfsiz muhitda saqlang.",
+        "result": "verify(issue(1)).sub qiymati '1'."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat decode qilish",
+        "solution": "verify orqali imzo va claimlarni tekshiring."
+      }
+    ],
+    "summary": "JWT imzolangan claimlarni tashiydi, odatda shifrlanmaydi. verify orqali imzo va claimlarni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-050",
+    "title": "Cookies va Sessions.",
+    "objective": "Cookies va Sessions mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Cookie brauzerda saqlanadigan kichik qiymatdir.",
+      "Sessiya odatda serverdagi holatni cookie identifikatori bilan bog‘laydi.",
+      "HttpOnly JavaScript kirishini, Secure HTTPSsiz uzatishni cheklaydi; SameSite CSRF xavfini kamaytiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Cookie",
+        "meaning": "Brauzer saqlaydigan kichik qiymat"
+      },
+      {
+        "term": "Session",
+        "meaning": "Server boshqaradigan foydalanuvchi holati"
+      }
+    ],
+    "examples": [
+      "LMS sessiyasi serverda saqlanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install express-session\nconst session=require('express-session');\napp.use(session({secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:true,sameSite:'lax',maxAge:900000}}));",
+        "explanation": "HTTPS uchun konfiguratsiya namunasi; default MemoryStore faqat demo, productionda doimiy store va ishonchli proxy sozlamasi kerak.",
+        "result": "HTTPSda sessiya yaratilgach cookie yuboriladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Login paytida eski sessiya IDni saqlash",
+        "solution": "req.session.regenerate orqali IDni yangilang."
+      }
+    ],
+    "summary": "Cookie brauzerda saqlanadigan kichik qiymatdir. req.session.regenerate orqali IDni yangilang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-051",
+    "title": "Admin va User rollari.",
+    "objective": "Admin va User rollari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "RBAC ruxsatlarni rollar orqali boshqaradi.",
+      "Autentifikatsiya kimligini, avtorizatsiya nima qilish mumkinligini aniqlaydi.",
+      "Admin huquqi serverdagi ishonchli bazadan olinadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "RBAC",
+        "meaning": "Rolga asoslangan ruxsat nazorati"
+      },
+      {
+        "term": "Authorization",
+        "meaning": "Amalga ruxsatni tekshirish"
+      }
+    ],
+    "examples": [
+      "Faqat admin kurs yaratishi mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "async function adminOnly(req,res,next){const {rows}=await pool.query('SELECT role FROM users WHERE id=$1',[req.user.id]);if(rows[0]?.role!=='admin')return res.sendStatus(403);next();}",
+        "explanation": "Oldin autentifikatsiya middleware req.user.id ni o‘rnatishi kerak.",
+        "result": "Admin davom etadi, user 403 oladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Frontend tugmasini yashirish bilan cheklanish",
+        "solution": "Har bir himoyalangan server amalida rolni tekshiring."
+      }
+    ],
+    "summary": "RBAC ruxsatlarni rollar orqali boshqaradi. Har bir himoyalangan server amalida rolni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-052",
+    "title": "Himoyalangan API endpointlari.",
+    "objective": "Himoyalangan API endpointlari mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Himoyalangan endpoint tokenni tekshiradi va resursga ruxsatni baholaydi.",
+      "Token mavjudligi boshqa talaba ma’lumotini o‘qish huquqini bermaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Bearer",
+        "meaning": "Token orqali credential uzatish sxemasi"
+      },
+      {
+        "term": "Ownership",
+        "meaning": "Resursga egalik yoki kirish huquqi"
+      }
+    ],
+    "examples": [
+      "Talaba faqat o‘z kurslarini oladi."
+    ],
+    "code_examples": [
+      {
+        "code": "function auth(req,res,next){const h=req.get('authorization')??'';if(!h.startsWith('Bearer '))return res.sendStatus(401);try{const p=verify(h.slice(7));const id=Number(p.sub);if(!Number.isSafeInteger(id)||id<1)return res.sendStatus(401);req.user={id};next();}catch{return res.sendStatus(401);}}\napp.get('/api/me/courses',auth,async(req,res)=>{const {rows}=await pool.query('SELECT c.id,c.title FROM courses c JOIN enrollments e ON e.course_id=c.id WHERE e.user_id=$1',[req.user.id]);res.json(rows);});",
+        "explanation": "49-dars verify funksiyasi va pg pool ishlatiladi.",
+        "result": "Tokensiz 401, to‘g‘ri token bilan shaxsiy kurslar."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Client yuborgan user_idga ishonish",
+        "solution": "IDni tekshirilgan tokendan oling."
+      }
+    ],
+    "summary": "Himoyalangan endpoint tokenni tekshiradi va resursga ruxsatni baholaydi. IDni tekshirilgan tokendan oling."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-053",
+    "title": "CORS va CSRF.",
+    "objective": "CORS va CSRF mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "CORS brauzerning boshqa origin javobini o‘qish qoidalarini boshqaradi, autentifikatsiya emas.",
+      "CSRF brauzer avtomatik yuboradigan credentiallardan foydalanadi.",
+      "Cookie asosidagi yozuv amallarida CSRF token va origin tekshiruvi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "CORS",
+        "meaning": "Originlararo brauzer kirish qoidalari"
+      },
+      {
+        "term": "CSRF",
+        "meaning": "Credential bilan majburiy so‘rov yubortirish hujumi"
+      }
+    ],
+    "examples": [
+      "React localhost:5173 dan APIga murojaat qiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install cors\nconst cors=require('cors'); app.use(cors({origin:'http://localhost:5173',methods:['GET','POST','PATCH','DELETE'],allowedHeaders:['Content-Type','Authorization']}));",
+        "explanation": "Bearer tokenli demo uchun route oldidan CORS qo‘shiladi; cookie sessiyasi alohida himoya talab qiladi.",
+        "result": "Ruxsat etilgan origin brauzerda javobni o‘qiydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "CORSni CSRF himoyasi deb bilish",
+        "solution": "Cookie amallarida CSRF himoyasini alohida qo‘llang."
+      }
+    ],
+    "summary": "CORS brauzerning boshqa origin javobini o‘qish qoidalarini boshqaradi, autentifikatsiya emas. Cookie amallarida CSRF himoyasini alohida qo‘llang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-054",
+    "title": "Rate Limiting va Helmet.",
+    "objective": "Rate Limiting va Helmet mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Rate limit vaqt oralig‘ida so‘rov sonini cheklaydi.",
+      "Helmet xavfsizlik headerlarini sozlaydi.",
+      "Ko‘p serverli tizimda umumiy limiter store va to‘g‘ri proxy konfiguratsiyasi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Rate limit",
+        "meaning": "So‘rov tezligini cheklash"
+      },
+      {
+        "term": "Helmet",
+        "meaning": "Xavfsizlik headerlari middleware paketi"
+      }
+    ],
+    "examples": [
+      "Login urinishlari cheklanadi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install helmet express-rate-limit\nconst helmet=require('helmet');const {rateLimit}=require('express-rate-limit');app.use(helmet());app.use('/api/login',rateLimit({windowMs:60000,limit:10,standardHeaders:true,legacyHeaders:false}));",
+        "explanation": "Login route oldidan qo‘shing.",
+        "result": "Limit oshsa 429."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Proxyga nazoratsiz ishonish",
+        "solution": "trust proxy ni real tarmoq topologiyasiga moslang."
+      }
+    ],
+    "summary": "Rate limit vaqt oralig‘ida so‘rov sonini cheklaydi. trust proxy ni real tarmoq topologiyasiga moslang."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-055",
+    "title": "SQL Injection va XSS himoyasi.",
+    "objective": "SQL Injection va XSS himoyasi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "SQL injection kirish qiymati SQL sintaksisiga qo‘shilganda yuzaga keladi.",
+      "Parametrli so‘rov qiymatni koddan ajratadi.",
+      "XSS uchun kontekstga mos escaping, xavfsiz DOM API va zarur bo‘lsa HTML sanitizatsiyasi ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Parameterized query",
+        "meaning": "Qiymatlari SQL kodidan ajratilgan so‘rov"
+      },
+      {
+        "term": "Escaping",
+        "meaning": "Maxsus belgilarni xavfsiz ifodalash"
+      }
+    ],
+    "examples": [
+      "Kurs nomi foydalanuvchi kiritgan matn sifatida ko‘rsatiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "const {rows}=await pool.query('SELECT id,title FROM courses WHERE title=$1',[title]);\n// React JSX: <p>{course.title}</p>",
+        "explanation": "Birinchi qator async server handlerida, JSX React komponentida ishlaydi.",
+        "result": "SQL qiymat sifatida ishlanadi, React matnni escape qiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "SQL satrini konkatenatsiya qilish yoki raw HTML chiqarish",
+        "solution": "Parametrli SQL va xavfsiz render ishlating."
+      }
+    ],
+    "summary": "SQL injection kirish qiymati SQL sintaksisiga qo‘shilganda yuzaga keladi. Parametrli SQL va xavfsiz render ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-056",
+    "title": "Fayl, rasm, audio va video yuklash.",
+    "objective": "Fayl, rasm, audio va video yuklash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "multipart/form-data fayl uzatadi.",
+      "Hajm, haqiqiy fayl formati va ruxsat tekshiriladi.",
+      "Fayl nomini server yaratadi; yuklamalar web rootdan tashqarida yoki private object storageda saqlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Multipart",
+        "meaning": "Bir nechta qismli HTTP body formati"
+      },
+      {
+        "term": "Storage",
+        "meaning": "Fayl saqlash tizimi"
+      }
+    ],
+    "examples": [
+      "Admin dars videosini yuklaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install multer@2\nconst multer=require('multer');const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:2*1024*1024,files:1}});\napp.post('/api/upload-preview',auth,adminOnly,upload.single('file'),(req,res)=>{if(!req.file)return res.sendStatus(400);res.json({size:req.file.size});});",
+        "explanation": "Bu kichik faylni qabul qilish demosi, saqlamaydi. Katta video uchun streaming, format tekshiruvi va private storage kerak.",
+        "result": "Ruxsatli admin uchun hajm qaytadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "MIME headerga to‘liq ishonish",
+        "solution": "Fayl signaturasi, skanerlash va hajm limitini ishlating."
+      }
+    ],
+    "summary": "multipart/form-data fayl uzatadi. Fayl signaturasi, skanerlash va hajm limitini ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-057",
+    "title": "React frontendni Backend bilan ulash.",
+    "objective": "React frontendni Backend bilan ulash mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "React state yuklanish, xato va natijani aks ettiradi.",
+      "API manzili muhitga mos sozlanadi.",
+      "Bearer tokenni URLga qo‘ymang; productionda HTTPS ishlating."
+    ],
+    "key_concepts": [
+      {
+        "term": "React",
+        "meaning": "Interfeys yaratish kutubxonasi"
+      },
+      {
+        "term": "Fetch",
+        "meaning": "Brauzerning HTTP so‘rov API si"
+      }
+    ],
+    "examples": [
+      "Kurslar sahifasi PostgreSQLdagi ro‘yxatni ko‘rsatadi."
+    ],
+    "code_examples": [
+      {
+        "code": "import {useEffect,useState} from 'react';\nexport default function Courses(){const [items,setItems]=useState([]);const [error,setError]=useState('');useEffect(()=>{const c=new AbortController();fetch('http://localhost:3000/api/db-courses',{signal:c.signal}).then(r=>{if(!r.ok)throw Error('API xatosi');return r.json();}).then(setItems).catch(e=>{if(e.name!=='AbortError')setError(e.message);});return()=>c.abort();},[]);return <section>{error?<p>{error}</p>:items.map(c=><p key={c.id}>{c.title}</p>)}</section>;}",
+        "explanation": "React komponenti; 41-dars API va 53-dars CORS kerak. Vite loyiha uchun npm.cmd create vite@latest saiko-web -- --template react, keyin npm.cmd install va npm.cmd run dev.",
+        "result": "Kurs nomlari yoki xato xabari ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Fetch 404 da avtomatik reject bo‘ladi deb o‘ylash",
+        "solution": "response.ok ni tekshiring."
+      }
+    ],
+    "summary": "React state yuklanish, xato va natijani aks ettiradi. response.ok ni tekshiring."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-058",
+    "title": "API testlash va Swagger dokumentatsiyasi.",
+    "objective": "API testlash va Swagger dokumentatsiyasi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "OpenAPI endpoint, parametr, javob va autentifikatsiya shartlarini tasvirlaydi.",
+      "Swagger UI shu hujjatni interaktiv ko‘rsatadi.",
+      "Testlar muvaffaqiyat va xato holatlarini alohida tekshiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "OpenAPI",
+        "meaning": "HTTP API tavsif standarti"
+      },
+      {
+        "term": "Integration test",
+        "meaning": "Bir nechta komponent aloqasini sinash"
+      }
+    ],
+    "examples": [
+      "Kurslar endpointining shartnomasi hujjatlashtiriladi."
+    ],
+    "code_examples": [
+      {
+        "code": "// npm.cmd install swagger-ui-express\nconst swagger=require('swagger-ui-express');const spec={openapi:'3.0.3',info:{title:'SAIKO EDU API',version:'1.0.0'},paths:{'/api/db-courses':{get:{responses:{'200':{description:'Kurslar ro‘yxati'},'500':{description:'Server xatosi'}}}}}};app.use('/docs',swagger.serve,swagger.setup(spec));",
+        "explanation": "Mavjud appga qo‘shing; curl.exe -i http://localhost:3000/api/db-courses bilan tekshiring.",
+        "result": "/docs manzilida Swagger UI ochiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Production bazasida o‘chirish testini bajarish",
+        "solution": "Alohida test bazasi ishlating."
+      }
+    ],
+    "summary": "OpenAPI endpoint, parametr, javob va autentifikatsiya shartlarini tasvirlaydi. Alohida test bazasi ishlating."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-059",
+    "title": "Backendni serverga joylashtirish.",
+    "objective": "Backendni serverga joylashtirish mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "Deployment kodni doimiy ishlaydigan muhitga chiqaradi.",
+      "Node versiyasi va lockfile saqlanadi, sirlar hosting konfiguratsiyasida beriladi.",
+      "Reverse proxy HTTPSni boshqarishi mumkin; log, health check va backup zarur."
+    ],
+    "key_concepts": [
+      {
+        "term": "Deployment",
+        "meaning": "Ilovani ishlash muhitiga chiqarish"
+      },
+      {
+        "term": "HTTPS",
+        "meaning": "TLS bilan himoyalangan HTTP"
+      }
+    ],
+    "examples": [
+      "LMS API boshqariladigan serverga chiqariladi."
+    ],
+    "code_examples": [
+      {
+        "code": "npm.cmd ci\nnpx.cmd prisma migrate deploy\nnode server.cjs",
+        "explanation": "Windows server misoli; migratsiya alohida vakolatli ulanishda, runtime cheklangan rol bilan ishlaydi. Hosting PORT va bind manzilini talabiga mos sozlang; Linuxda .cmd ishlatilmaydi.",
+        "result": "Server ishga tushadi, migratsiyalar qo‘llanadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": ".env ni repozitoriyga yuklash",
+        "solution": "Hosting secret konfiguratsiyasidan foydalaning."
+      }
+    ],
+    "summary": "Deployment kodni doimiy ishlaydigan muhitga chiqaradi. Hosting secret konfiguratsiyasidan foydalaning."
+  },
+  {
+    "lesson_id": "WEB-BACKEND-060",
+    "title": "Yakuniy Full Stack loyiha — LMS platformasi.",
+    "objective": "Yakuniy Full Stack loyiha — LMS platformasi mavzusini tushunish va keltirilgan misol orqali ishlash prinsipini izohlash.",
+    "theory": [
+      "React interfeys kurslar, login va shaxsiy kabinetni ko‘rsatadi.",
+      "Express API validatsiya, autentifikatsiya va ruxsatlarni bajaradi.",
+      "PostgreSQL users, courses, enrollments hamda lessons va progress jadvallarini saqlaydi.",
+      "Prisma 6 orqali introspeksiya qilingan modellar bilan ishlash mumkin.",
+      "Talaba faqat yozilgan kurs darslarini o‘qishi, admin esa kontentni boshqarishi kerak.",
+      "Media private storage orqali ruxsat bilan beriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "LMS",
+        "meaning": "Ta’limni boshqarish tizimi"
+      },
+      {
+        "term": "Full Stack",
+        "meaning": "Frontend va backendni qamrab oluvchi yechim"
+      }
+    ],
+    "examples": [
+      "Talaba login qiladi, kursga yoziladi, darsni tugatadi va progressini ko‘radi."
+    ],
+    "code_examples": [
+      {
+        "code": "CREATE TABLE lessons(id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,course_id integer NOT NULL REFERENCES courses(id),title text NOT NULL,position integer NOT NULL CHECK(position>0),UNIQUE(course_id,position),UNIQUE(id,course_id));\nCREATE TABLE progress(user_id integer NOT NULL,course_id integer NOT NULL,lesson_id integer NOT NULL,completed_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(user_id,lesson_id),FOREIGN KEY(user_id,course_id) REFERENCES enrollments(user_id,course_id),FOREIGN KEY(lesson_id,course_id) REFERENCES lessons(id,course_id));\n-- Node async handlerida parametrli SQL:\n-- INSERT INTO progress(user_id,course_id,lesson_id) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
+        "explanation": "SQL sxemasi oldingi jadvallarni kengaytiradi. API auth orqali user ID oladi, darsga kirishni tekshiradi va progressni yozadi. React shaxsiy kurslar endpointini chaqiradi. Sxemani migratsiya orqali boshqaring va Prisma clientni qayta generatsiya qiling.",
+        "result": "Bog‘lanishlar boshqa kurs darsi uchun noto‘g‘ri progress yozilishini rad etadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat frontendda darsga kirishni cheklash",
+        "solution": "Har bir dars va media endpointida enrollment tekshiring."
+      }
+    ],
+    "summary": "React interfeys kurslar, login va shaxsiy kabinetni ko‘rsatadi. Har bir dars va media endpointida enrollment tekshiring."
+  }
+]

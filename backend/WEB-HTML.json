@@ -1,0 +1,1745 @@
+[
+  {
+    "lesson_id": "WEB-HTML-001",
+    "title": "HTML nima va u qanday ishlaydi?",
+    "objective": "HTML vazifasini anglash va birinchi sahifani ochish.",
+    "theory": [
+      "HTML (HyperText Markup Language) veb sahifaning mazmuni va tuzilishini belgilaydigan belgilash tilidir. U dasturlash tili emas: shartlar yoki hisoblash algoritmlarini o‘zi bajarmaydi.",
+      "Brauzer HTML matnini o‘qib, elementlardan DOM deb ataladigan daraxt hosil qiladi va sahifani ekranga chiqaradi. CSS ko‘rinishni, JavaScript esa interaktiv xatti-harakatlarni boshqaradi.",
+      "Matn muharririda index.html faylini UTF-8 kodlashda saqlang va brauzerda oching. Oddiy HTML uchun server shart emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "HTML",
+        "meaning": "Gipermatnni belgilash tili"
+      },
+      {
+        "term": "Brauzer",
+        "meaning": "Veb hujjatni ko‘rsatuvchi dastur"
+      },
+      {
+        "term": "DOM",
+        "meaning": "Hujjatning obyektlar daraxti"
+      }
+    ],
+    "examples": [
+      "Uy qurilishida HTML karkas, CSS bezak, JavaScript ishlaydigan mexanizmlarga o‘xshaydi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<h1>SAIKO EDU</h1>\n<p>HTML kursiga xush kelibsiz!</p>\n</body>\n</html>",
+        "explanation": [
+          "h1 asosiy sarlavhani bildiradi.",
+          "p alohida paragraf yaratadi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Katta sarlavha va uning ostida salomlashuv matni chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faylni .txt qilib saqlash",
+        "solution": "Kengaytmani .html qiling."
+      },
+      {
+        "mistake": "HTMLni CSS bilan adashtirish",
+        "solution": "HTMLda mazmun va tuzilishga e’tibor bering."
+      }
+    ],
+    "summary": "HTML veb sahifaning asosidir; brauzer belgilangan mazmunni o‘qib ko‘rsatadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-002",
+    "title": "HTML hujjatining asosiy strukturasi.",
+    "objective": "To‘liq HTML hujjatini mustaqil tuzish.",
+    "theory": [
+      "HTML hujjati deklaratsiya, ildiz element, xizmat ma’lumotlari va ko‘rinadigan mazmundan iborat. Elementlar ichma-ich joylashadi.",
+      "head ichida sahifa haqidagi ma’lumotlar, body ichida foydalanuvchi ko‘radigan kontent turadi. Chekinishlar brauzer uchun majburiy emas, ammo kodni o‘qishni yengillashtiradi.",
+      "Har bir yangi sahifani shu asosiy shablondan boshlash yaxshi odat."
+    ],
+    "key_concepts": [
+      {
+        "term": "Hujjat",
+        "meaning": "Bitta HTML fayli"
+      },
+      {
+        "term": "Ildiz",
+        "meaning": "Barcha elementlarni qamrab oluvchi html elementi"
+      },
+      {
+        "term": "Nesting",
+        "meaning": "Elementlarni ichma-ich joylashtirish"
+      }
+    ],
+    "examples": [
+      "Kitobning muqovasi haqidagi ma’lumotlar head, o‘qiladigan sahifalari body kabi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Birinchi sahifa</title>\n</head>\n<body>\n  <h1>Salom!</h1>\n</body>\n</html>",
+        "explanation": [
+          "DOCTYPE standart rejimni tanlatadi.",
+          "lang hujjat tilini bildiradi.",
+          "head metadata, body mazmunni saqlaydi."
+        ],
+        "result": "Brauzer yorlig‘ida Birinchi sahifa, sahifada Salom! chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "head ichiga h1 yozish",
+        "solution": "Ko‘rinadigan mazmunni body ichiga joylang."
+      },
+      {
+        "mistake": "Teglarni chalkash yopish",
+        "solution": "Ichki elementni avval yoping."
+      }
+    ],
+    "summary": "To‘g‘ri hujjat strukturasi keyingi barcha darslar uchun poydevordir."
+  },
+  {
+    "lesson_id": "WEB-HTML-003",
+    "title": "DOCTYPE, html, head va body teglari.",
+    "objective": "To‘rtta asosiy strukturaviy qism vazifasini farqlash.",
+    "theory": [
+      "DOCTYPE teg emas, hujjat deklaratsiyasidir. Zamonaviy <!DOCTYPE html> brauzerga standart rejimdan foydalanishni bildiradi.",
+      "html ildiz element bo‘lib, lang atributi ekran o‘quvchilari va tarjima vositalariga tilni anglatadi. head odatda ekranda bevosita ko‘rinmaydigan metadata uchun xizmat qiladi.",
+      "body sahifaning sarlavha, matn, rasm va boshqa kontentini qamrab oladi. Brauzer ayrim yetishmagan teglarni tiklashi mumkin, lekin ularga tayanmaslik kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "DOCTYPE",
+        "meaning": "Standart rejim deklaratsiyasi"
+      },
+      {
+        "term": "head",
+        "meaning": "Metadata bo‘limi"
+      },
+      {
+        "term": "body",
+        "meaning": "Hujjat mazmuni"
+      }
+    ],
+    "examples": [
+      "Yangilik saytida maqola body ichida, yorliq nomi head ichida bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head><meta charset=\"UTF-8\"><title>Yangilik</title></head>\n<body><p>Bugungi xabar</p></body>\n</html>",
+        "explanation": [
+          "Deklaratsiya birinchi qatorda.",
+          "html ikkala bo‘limni qamraydi.",
+          "p body ichida joylashgan."
+        ],
+        "result": "Yorliqda Yangilik, sahifada Bugungi xabar ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "DOCTYPE ni yopish",
+        "solution": "Uning yopuvchi tegi yo‘q."
+      },
+      {
+        "mistake": "Bir nechta body yaratish",
+        "solution": "Bitta body ishlating."
+      }
+    ],
+    "summary": "Deklaratsiya rejimni, html ildizni, head metadata va body mazmunni belgilaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-004",
+    "title": "Title va meta teglari.",
+    "objective": "Sahifa nomi, kodlash va mobil viewportni sozlash.",
+    "theory": [
+      "title brauzer yorlig‘i va xatcho‘plarda ishlatiladigan hujjat nomidir; u h1 bilan bir xil vazifani bajarmaydi.",
+      "meta charset UTF-8 o‘zbek harflarini to‘g‘ri talqin qilishga yordam beradi; uni head boshida yozing. viewport mobil qurilmada sahifa kengligini qurilma kengligiga moslaydi, ammo o‘zi responsiv dizayn yaratmaydi.",
+      "description qidiruv tizimlariga qisqa tavsif beradi; natijada aynan shu matn chiqishi kafolatlanmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "title",
+        "meaning": "Hujjat nomi"
+      },
+      {
+        "term": "charset",
+        "meaning": "Belgilar kodlashi"
+      },
+      {
+        "term": "viewport",
+        "meaning": "Ko‘rish sohasi sozlamasi"
+      },
+      {
+        "term": "description",
+        "meaning": "Sahifa tavsifi"
+      }
+    ],
+    "examples": [
+      "Kurs sahifasi yorlig‘ida HTML kursi deb yozilishi foydalanuvchiga ochiq yorliqlarni ajratishga yordam beradi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\"><head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"description\" content=\"HTML asoslarini o‘rganing\">\n<title>HTML kursi</title>\n</head><body><h1>O‘quv kursi</h1></body></html>",
+        "explanation": [
+          "charset kodlashni bildiradi.",
+          "viewport mobil kenglikni sozlaydi.",
+          "title yorliq nomini beradi."
+        ],
+        "result": "Yorliqda HTML kursi, sahifada O‘quv kursi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "title ni body ichida yozish",
+        "solution": "head ichiga ko‘chiring."
+      },
+      {
+        "mistake": "meta ni juft teg qilish",
+        "solution": "meta bo‘sh element, yopuvchi teg kerak emas."
+      }
+    ],
+    "summary": "Metadata sahifani brauzer va boshqa vositalarga tushuntiradi."
+  },
+  {
+    "lesson_id": "WEB-HTML-005",
+    "title": "HTML teglari, elementlari va atributlari.",
+    "objective": "Teg, element va atributni ajratish.",
+    "theory": [
+      "Teg burchakli qavslar ichidagi belgi, element esa teglar va ularning mazmunidan tashkil topgan birlikdir. Masalan, <p>Salom</p> butun elementdir.",
+      "Atribut ochuvchi tegda qo‘shimcha ma’lumot beradi. Qiymatlarni qo‘shtirnoqqa olish xavfsiz va tushunarli usul. img, br, input kabi bo‘sh elementlar yopuvchi teg olmaydi.",
+      "Elementlar to‘g‘ri ichma-ich joylashishi, id qiymatlari hujjatda takrorlanmasligi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "Teg",
+        "meaning": "Element chegarasini bildiruvchi yozuv"
+      },
+      {
+        "term": "Element",
+        "meaning": "Hujjatning mazmuniy birligi"
+      },
+      {
+        "term": "Atribut",
+        "meaning": "Elementning qo‘shimcha xususiyati"
+      }
+    ],
+    "examples": [
+      "Mahsulot havolasida a element, href esa uning manzilini bildiradi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<p id=\"kirish\">Salom, <strong>o‘quvchi</strong>!</p>\n<a href=\"https://example.com\">Sayt</a>\n</body>\n</html>",
+        "explanation": [
+          "id paragrafni noyob belgilaydi.",
+          "strong paragraf ichida joylashadi.",
+          "href havola manzilini beradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Salomlashuv va bosiladigan Sayt havolasi ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Atributni yopuvchi tegga yozish",
+        "solution": "Ochuvchi tegga yozing."
+      },
+      {
+        "mistake": "Teglarni kesishib yopish",
+        "solution": "Ichki elementni birinchi yoping."
+      }
+    ],
+    "summary": "Element mazmunni, atribut uning qo‘shimcha xususiyatlarini ifodalaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-006",
+    "title": "Sarlavhalar: h1 dan h6 gacha.",
+    "objective": "Mazmuniy sarlavha iyerarxiyasini yaratish.",
+    "theory": [
+      "h1–h6 sarlavha darajalaridir. h1 asosiy mavzu, h2 uning bo‘limi, h3 esa h2 ostidagi kichik bo‘lim bo‘lishi mumkin.",
+      "Sarlavhani faqat shrift kattaligi uchun tanlamang; ko‘rinish CSS bilan boshqariladi. Mantiqiy darajalar ekran o‘quvchisi orqali navigatsiyani osonlashtiradi.",
+      "Odatda sahifada bitta aniq h1 va izchil quyi darajalar ishlatish qulay."
+    ],
+    "key_concepts": [
+      {
+        "term": "h1",
+        "meaning": "Asosiy sarlavha"
+      },
+      {
+        "term": "h2",
+        "meaning": "Ikkinchi daraja"
+      },
+      {
+        "term": "Iyerarxiya",
+        "meaning": "Mazmunning darajali tartibi"
+      }
+    ],
+    "examples": [
+      "Darslik nomi h1, bob h2, bob ichidagi mavzu h3 bo‘lishi mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<h1>Web kursi</h1>\n<h2>HTML</h2>\n<h3>Teglar</h3>\n<h4>Matn teglari</h4>\n<h5>Misollar</h5>\n<h6>Izoh</h6>\n</body>\n</html>",
+        "explanation": [
+          "Har bir keyingi daraja oldingi bo‘limni aniqlashtiradi.",
+          "Brauzer odatda darajalarga turli standart uslub beradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Oltita darajali sarlavha ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "h2 dan h5 ga sababsiz sakrash",
+        "solution": "Mantiqiy darajalarni saqlang."
+      },
+      {
+        "mistake": "Oddiy matnni h1 qilish",
+        "solution": "Paragraf uchun p ishlating."
+      }
+    ],
+    "summary": "Sarlavhalar sahifa mazmunining xaritasini yaratadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-007",
+    "title": "Paragraflar va matn yozish.",
+    "objective": "Matnni o‘qishga qulay paragraflarga ajratish.",
+    "theory": [
+      "p elementi bir fikr yoki mazmuniy matn bo‘lagini ifodalaydi. Brauzer odatda paragraflar orasida masofa qoldiradi.",
+      "HTML manbasidagi ketma-ket bo‘sh joylar va oddiy yangi qatorlar odatda bitta bo‘sh joyga yig‘iladi. Maxsus belgilarni ko‘rsatish uchun &lt;, &gt; va &amp; kabi belgilar havolalari ishlatiladi.",
+      "p ichiga boshqa p yoki div joylashtirmang; brauzer paragrafni avtomatik yopib yuborishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "p",
+        "meaning": "Paragraf"
+      },
+      {
+        "term": "Whitespace",
+        "meaning": "Bo‘sh joy va yangi qatorlar"
+      },
+      {
+        "term": "Entity",
+        "meaning": "Maxsus belgining HTML yozuvi"
+      }
+    ],
+    "examples": [
+      "Yangilik maqolasida har bir alohida fikr yangi paragrafga yoziladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<p>HTML bilan tanishamiz.</p>\n<p>Bu    ikkinchi\nparagraf.</p>\n<p>&lt;p&gt; — paragraf tegi.</p>\n</body>\n</html>",
+        "explanation": [
+          "Birinchi va ikkinchi p alohida matn bloklari.",
+          "Ortiqcha bo‘sh joylar yig‘iladi.",
+          "&lt; va &gt; qavslarni matn sifatida chiqaradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Uch paragraf, oxirgisida <p> yozuvi ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bo‘sh joy bilan tekislash",
+        "solution": "Joylashuv uchun CSS ishlating."
+      },
+      {
+        "mistake": "Tegni matn sifatida yozish",
+        "solution": "Maxsus belgilar havolalaridan foydalaning."
+      }
+    ],
+    "summary": "p matnning mazmuniy bo‘linishini ta’minlaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-008",
+    "title": "Br va hr teglari.",
+    "objective": "Qator uzilishi va mavzuviy ajratishni qo‘llash.",
+    "theory": [
+      "br bitta matn bo‘lagi ichida yangi qator boshlaydi. Manzil yoki she’r kabi qator tartibi muhim joylarda foydalidir.",
+      "hr mazmunning mavzuviy o‘zgarishini bildiradi va odatda gorizontal chiziq sifatida ko‘rinadi. Ikkalasi ham bo‘sh elementdir.",
+      "Paragraflar orasida masofa yaratish uchun ketma-ket br ishlatish o‘rniga CSS margin qo‘llanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "br",
+        "meaning": "Qator uzilishi"
+      },
+      {
+        "term": "hr",
+        "meaning": "Mavzuviy ajratgich"
+      },
+      {
+        "term": "Bo‘sh element",
+        "meaning": "Yopuvchi tegsiz element"
+      }
+    ],
+    "examples": [
+      "Pochta manzilida ko‘cha va shahar alohida qatorlarda yoziladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<p>Toshkent shahri<br>Amir Temur ko‘chasi</p>\n<hr>\n<p>Ish vaqti: 09:00–18:00</p>\n</body>\n</html>",
+        "explanation": [
+          "br manzilni ikki qatorga ajratadi.",
+          "hr yangi mazmuniy qismni belgilaydi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki qatorli manzil, chiziq va ish vaqti chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "</br> yozish",
+        "solution": "Faqat <br> yozing."
+      },
+      {
+        "mistake": "Bo‘shliq uchun ko‘p br ishlatish",
+        "solution": "CSS margin ishlating."
+      }
+    ],
+    "summary": "br qatorni, hr mavzuviy bo‘limni ajratadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-009",
+    "title": "Matnni formatlash: strong, em, b va i.",
+    "objective": "Matndagi muhimlik va urg‘uni mazmunan belgilash.",
+    "theory": [
+      "strong kuchli muhimlikni, em nutqiy urg‘uni bildiradi. Brauzer odatda strong ni qalin, em ni qiya ko‘rsatadi.",
+      "b qo‘shimcha muhimlik bermasdan e’tiborni tortadi, i esa boshqa ohang, atama yoki boshqa tildagi iborani ajratishi mumkin. Ularning standart ko‘rinishi strong va em ga o‘xshash bo‘lsa ham ma’nosi farqli.",
+      "Faqat dekorativ qalin yoki qiya uslub kerak bo‘lsa CSS tanlanadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "strong",
+        "meaning": "Kuchli muhimlik"
+      },
+      {
+        "term": "em",
+        "meaning": "Urg‘u"
+      },
+      {
+        "term": "b",
+        "meaning": "E’tibor tortuvchi matn"
+      },
+      {
+        "term": "i",
+        "meaning": "Muqobil ohangdagi matn"
+      }
+    ],
+    "examples": [
+      "Ogohlantirishda strong, gapdagi alohida urg‘uda em ishlatiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<p><strong>Diqqat:</strong> faylni saqlang.</p>\n<p>Bu <em>juda</em> muhim.</p>\n<p><b>HTML</b> — <i>HyperText Markup Language</i>.</p>\n</body>\n</html>",
+        "explanation": [
+          "strong ogohlantirishni belgilaydi.",
+          "em juda so‘ziga urg‘u beradi.",
+          "b va i atamalarni ajratadi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Qalin va qiya matnlar ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hammasini strong qilish",
+        "solution": "Faqat muhim qismlarni belgilang."
+      },
+      {
+        "mistake": "b va strong ni bir xil deb bilish",
+        "solution": "Mazmuniy farqni hisobga oling."
+      }
+    ],
+    "summary": "Formatlash teglari ko‘rinish bilan birga mazmuniy vazifa ham bajaradi."
+  },
+  {
+    "lesson_id": "WEB-HTML-010",
+    "title": "Sub, sup, mark, small va del teglari.",
+    "objective": "Maxsus matn belgilarini o‘rinli qo‘llash.",
+    "theory": [
+      "sub pastki indeks, sup yuqori indeks uchun ishlatiladi. Kimyoviy formulalar va matematik darajalar bunga misol.",
+      "mark joriy kontekstda ajratilgan matnni, small izoh yoki mayda huquqiy yozuvni, del esa hujjatdan o‘chirilgan mazmunni bildiradi.",
+      "Ularni faqat tashqi ko‘rinish uchun emas, mazmuniga qarab tanlang."
+    ],
+    "key_concepts": [
+      {
+        "term": "sub",
+        "meaning": "Pastki indeks"
+      },
+      {
+        "term": "sup",
+        "meaning": "Yuqori indeks"
+      },
+      {
+        "term": "mark",
+        "meaning": "Ajratilgan matn"
+      },
+      {
+        "term": "small",
+        "meaning": "Qo‘shimcha izoh"
+      },
+      {
+        "term": "del",
+        "meaning": "O‘chirilgan mazmun"
+      }
+    ],
+    "examples": [
+      "Do‘konda eski narx del, qidiruv natijasidagi mos so‘z mark bilan belgilanishi mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<p>H<sub>2</sub>O va x<sup>2</sup></p>\n<p><mark>HTML</mark> kursi</p>\n<p><del>100 000</del> 80 000 so‘m</p>\n<small>Narx shartlari amal qiladi.</small>\n</body>\n</html>",
+        "explanation": [
+          "sub va sup indekslarni joylashtiradi.",
+          "mark mos so‘zni ajratadi.",
+          "del eski narxni, small izohni bildiradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Formula indekslari, ajratilgan so‘z, ustidan chizilgan narx va kichik izoh chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Darajani sub bilan yozish",
+        "solution": "sup ishlating."
+      },
+      {
+        "mistake": "small bilan butun maqolani kichraytirish",
+        "solution": "CSS font-size ishlating."
+      }
+    ],
+    "summary": "Maxsus matn teglari aniq mazmuniy vazifalarni bajaradi."
+  },
+  {
+    "lesson_id": "WEB-HTML-011",
+    "title": "HTML izohlari — Comments.",
+    "objective": "Kodga ko‘rinmaydigan tushuntirish qo‘shish.",
+    "theory": [
+      "Izoh <!-- bilan boshlanib --> bilan tugaydi. Brauzer uni sahifa matni sifatida ko‘rsatmaydi, ammo manba kodida saqlaydi.",
+      "Izohlar bo‘limlarni belgilash va vaqtincha kodni yashirish uchun qulay. Ularni ichma-ich yozib bo‘lmaydi. Maxfiy ma’lumotni izohga yozmang, chunki manbani har kim ko‘rishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "Comment",
+        "meaning": "Kod ichidagi izoh"
+      },
+      {
+        "term": "Source",
+        "meaning": "Brauzer olgan manba kodi"
+      }
+    ],
+    "examples": [
+      "Katta saytning navigatsiya qismi boshlanishini izoh bilan belgilash mumkin."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<!-- Kurs bo‘limi -->\n<h2>HTML kursi</h2>\n<!-- <p>Eski matn</p> -->\n</body>\n</html>",
+        "explanation": [
+          "Birinchi izoh bo‘limni nomlaydi",
+          "ikkinchisi eski paragrafni ko‘rinishdan yashiradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Faqat HTML kursi sarlavhasi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Izohni yopmaslik",
+        "solution": "--> bilan yakunlang"
+      },
+      {
+        "mistake": "Parolni izohga yozish",
+        "solution": "Maxfiy ma’lumotni serverda saqlang."
+      }
+    ],
+    "summary": "Izohlar kodni tushunarli qiladi, lekin maxfiylik bermaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-012",
+    "title": "Havolalar va a tegi.",
+    "objective": "Sahifalar va sahifa ichidagi bo‘limlarga havola yaratish.",
+    "theory": [
+      "a elementi href atributi orqali manzilga bog‘lanadi. Havola matni manzil maqsadini tushuntirishi kerak.",
+      "href qiymati URL yoki # bilan boshlanuvchi element identifikatori bo‘lishi mumkin. target=\"_blank\" yangi ko‘rish kontekstini ochadi; rel=\"noopener\" ochilgan sahifaning asl oynaga kirishini cheklaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "a",
+        "meaning": "Havola elementi"
+      },
+      {
+        "term": "href",
+        "meaning": "Manzil"
+      },
+      {
+        "term": "Fragment",
+        "meaning": "Sahifa ichidagi nishon"
+      }
+    ],
+    "examples": [
+      "Kurs katalogidan darsga yoki aloqa bo‘limiga o‘tish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Namuna sayt</a>\n<a href=\"#aloqa\">Aloqa bo‘limi</a>\n<h2 id=\"aloqa\">Aloqa</h2>\n</body>\n</html>",
+        "explanation": [
+          "Birinchi havola tashqi saytga olib boradi",
+          "ikkinchisi id qiymati aloqa bo‘lgan elementga yo‘naltiradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki bosiladigan havola va aloqa sarlavhasi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "href ni unutish",
+        "solution": "Manzilni kiriting"
+      },
+      {
+        "mistake": "Noaniq havola matni",
+        "solution": "Manzil maqsadini yozing."
+      }
+    ],
+    "summary": "Havolalar veb hujjatlarni o‘zaro bog‘laydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-013",
+    "title": "Absolyut va nisbiy fayl manzillari.",
+    "objective": "Fayllar orasidagi to‘g‘ri yo‘lni tanlash.",
+    "theory": [
+      "Absolyut URL protokol va domenni ham o‘z ichiga oladi. Nisbiy yo‘l joriy hujjat manziliga nisbatan hisoblanadi.",
+      "./ joriy papkani, ../ yuqori papkani, / esa sayt ildizidan boshlanadigan yo‘lni anglatadi. Fayl nomlarining katta-kichik harflari serverda farqlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "URL",
+        "meaning": "Resurs manzili"
+      },
+      {
+        "term": "Nisbiy yo‘l",
+        "meaning": "Joriy manzilga bog‘liq yo‘l"
+      },
+      {
+        "term": "../",
+        "meaning": "Yuqori papka"
+      }
+    ],
+    "examples": [
+      "index.html yonida courses/html.html bo‘lsa, courses/html.html orqali unga o‘tiladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<a href=\"https://example.com/\">Tashqi sayt</a>\n<a href=\"courses/html.html\">HTML darsi</a>\n<a href=\"../index.html\">Yuqori papka</a>\n</body>\n</html>",
+        "explanation": [
+          "Birinchi URL to‘liq",
+          "ikkinchi joriy papkadan, uchinchi yuqori papkadan hisoblanadi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Uch havola chiqadi; mahalliy manzillar tegishli fayllar mavjud bo‘lsa ochiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Windows disk yo‘lini ishlatish",
+        "solution": "Veb yo‘llarda / ishlating"
+      },
+      {
+        "mistake": "Noto‘g‘ri papka",
+        "solution": "Fayl daraxtini tekshiring."
+      }
+    ],
+    "summary": "Nisbiy yo‘llar loyihani ko‘chirishni osonlashtiradi."
+  },
+  {
+    "lesson_id": "WEB-HTML-014",
+    "title": "Rasmlar va img tegi.",
+    "objective": "Rasmni muqobil matn bilan joylashtirish.",
+    "theory": [
+      "img bo‘sh element bo‘lib, src rasm manzilini, alt uning mazmuniy muqobilini belgilaydi. Dekorativ rasm uchun alt=\"\" ishlatiladi.",
+      "width va height rasmning ichki nisbatiga mos berilsa, yuklanish paytida sahifa siljishi kamayadi. Rasm fayli topilmasa muqobil matn foydali bo‘ladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "img",
+        "meaning": "Rasm elementi"
+      },
+      {
+        "term": "src",
+        "meaning": "Resurs manzili"
+      },
+      {
+        "term": "alt",
+        "meaning": "Muqobil matn"
+      }
+    ],
+    "examples": [
+      "Kurs muqovasida o‘quvchi kompyuterda ishlayotganini tasvirlash."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<img src=\"images/kurs.jpg\" alt=\"Kompyuterda HTML yozayotgan o‘quvchi\" width=\"320\" height=\"180\">\n</body>\n</html>",
+        "explanation": [
+          "src images papkasidagi faylni yuklaydi",
+          "alt mazmunni ifodalaydi",
+          "o‘lchamlar 16:9 nisbatini bildiradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "320×180 rasm chiqadi, fayl yo‘q bo‘lsa muqobil matn ko‘rinishi mumkin."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "alt ni unutish",
+        "solution": "Mazmunli tavsif yozing"
+      },
+      {
+        "mistake": "Rasm cho‘zilishi",
+        "solution": "Asl nisbatni saqlang."
+      }
+    ],
+    "summary": "Rasm manzili va muqobil matn birdek muhim."
+  },
+  {
+    "lesson_id": "WEB-HTML-015",
+    "title": "Tartiblangan ro‘yxatlar — ol.",
+    "objective": "Ketma-ket bosqichlarni raqamlash.",
+    "theory": [
+      "ol tartib muhim bo‘lgan bandlarni ifodalaydi, har bir band li ichida yoziladi. Brauzer odatda avtomatik raqam beradi.",
+      "start boshlang‘ich raqamni, reversed teskari tartibni belgilaydi. Ichki ro‘yxat tegishli li ichiga joylashtiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "ol",
+        "meaning": "Tartiblangan ro‘yxat"
+      },
+      {
+        "term": "li",
+        "meaning": "Ro‘yxat bandi"
+      },
+      {
+        "term": "start",
+        "meaning": "Boshlang‘ich raqam"
+      }
+    ],
+    "examples": [
+      "Dastur o‘rnatish ketma-ketligi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<ol>\n<li>Muharrirni oching</li>\n<li>index.html yarating</li>\n<li>Brauzerda oching</li>\n</ol>\n</body>\n</html>",
+        "explanation": [
+          "ol raqamlashni boshqaradi",
+          "uchta li uchta bosqichni bildiradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "1, 2, 3 raqamli bosqichlar chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Raqamlarni qo‘lda yozish",
+        "solution": "ol ishlating"
+      },
+      {
+        "mistake": "li ni tashqarida yozish",
+        "solution": "ol ichiga joylang."
+      }
+    ],
+    "summary": "ol tartibi muhim mazmun uchun tanlanadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-016",
+    "title": "Tartiblanmagan ro‘yxatlar — ul.",
+    "objective": "Tartibi muhim bo‘lmagan bandlarni guruhlash.",
+    "theory": [
+      "ul elementida bandlarning ketma-ketligi asosiy ma’noni o‘zgartirmaydi. Har bir band li elementi bilan belgilanadi.",
+      "Brauzer odatda marker chiqaradi; marker shakli CSS orqali o‘zgartiriladi. Navigatsiya havolalari ham ul ichida guruhlanishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "ul",
+        "meaning": "Tartiblanmagan ro‘yxat"
+      },
+      {
+        "term": "li",
+        "meaning": "Band"
+      },
+      {
+        "term": "Marker",
+        "meaning": "Band belgisi"
+      }
+    ],
+    "examples": [
+      "Kurs uchun kerakli vositalar ro‘yxati."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<ul>\n<li>Brauzer</li>\n<li>Matn muharriri</li>\n<li>Kompyuter</li>\n</ul>\n</body>\n</html>",
+        "explanation": [
+          "ul umumiy guruh",
+          "li alohida vositalar.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Uchta markerli band ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "ul ichiga bevosita matn yozish",
+        "solution": "li ishlating"
+      },
+      {
+        "mistake": "Bosqichlar uchun ul tanlash",
+        "solution": "Tartib muhim bo‘lsa ol ishlating."
+      }
+    ],
+    "summary": "ul teng darajadagi bandlarni guruhlaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-017",
+    "title": "Tavsif ro‘yxatlari — dl, dt va dd.",
+    "objective": "Atama va tavsif juftliklarini tuzish.",
+    "theory": [
+      "dl nom va qiymat yoki atama va izoh guruhlarini ifodalaydi. dt nomni, dd tavsifni bildiradi.",
+      "Bitta nomga bir nechta tavsif berish mumkin. Bu tuzilma lug‘at, mahsulot xususiyatlari va metadata uchun mos, oddiy chekinish yaratish uchun emas."
+    ],
+    "key_concepts": [
+      {
+        "term": "dl",
+        "meaning": "Tavsif ro‘yxati"
+      },
+      {
+        "term": "dt",
+        "meaning": "Atama yoki nom"
+      },
+      {
+        "term": "dd",
+        "meaning": "Tavsif yoki qiymat"
+      }
+    ],
+    "examples": [
+      "Kurs davomiyligi va darajasi ko‘rsatiladigan katalog."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<dl>\n<dt>Davomiylik</dt><dd>35 dars</dd>\n<dt>Daraja</dt><dd>Boshlang‘ich</dd>\n</dl>\n</body>\n</html>",
+        "explanation": [
+          "dt nomlarni, dd ularga tegishli qiymatlarni beradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki nom va odatda ichkariga surilgan qiymatlar chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "dt va dd ni almashtirish",
+        "solution": "Nomni dt ga yozing"
+      },
+      {
+        "mistake": "dl ni faqat bezak uchun ishlatish",
+        "solution": "CSS tanlang."
+      }
+    ],
+    "summary": "dl nom va tavsif munosabatini aniq ifodalaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-018",
+    "title": "Jadvallar: table, tr, td va th.",
+    "objective": "Satr va ustunlardan iborat ma’lumot jadvali yaratish.",
+    "theory": [
+      "table jadvalni, tr satrni, td ma’lumot katagini, th sarlavha katagini bildiradi. caption jadval nomini beradi.",
+      "thead va tbody sarlavha va asosiy satrlarni guruhlaydi. scope=\"col\" ustun sarlavhasini bildiradi. Jadval sahifa maketi uchun emas, jadval ko‘rinishidagi ma’lumot uchun ishlatiladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "table",
+        "meaning": "Jadval"
+      },
+      {
+        "term": "tr",
+        "meaning": "Satr"
+      },
+      {
+        "term": "td",
+        "meaning": "Katak"
+      },
+      {
+        "term": "th",
+        "meaning": "Sarlavha katagi"
+      }
+    ],
+    "examples": [
+      "Kurslar va darslar sonini taqqoslash."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<table>\n<caption>Kurslar</caption>\n<thead><tr><th scope=\"col\">Kurs</th><th scope=\"col\">Dars</th></tr></thead>\n<tbody><tr><td>HTML</td><td>35</td></tr></tbody>\n</table>\n</body>\n</html>",
+        "explanation": [
+          "caption nom beradi",
+          "th ustunlarni nomlaydi",
+          "td qiymatlarni saqlaydi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki ustunli jadval chiqadi; chegaralar standart holatda ko‘rinmasligi mumkin."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "td ni tr tashqarisida yozish",
+        "solution": "Satr ichiga joylang"
+      },
+      {
+        "mistake": "Sarlavhani td qilish",
+        "solution": "th ishlating."
+      }
+    ],
+    "summary": "Jadval ma’lumotlar orasidagi satr-ustun aloqasini ko‘rsatadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-019",
+    "title": "Murakkab jadvallar: colspan va rowspan.",
+    "objective": "Bir nechta katakni qamrab oluvchi jadval tuzish.",
+    "theory": [
+      "colspan katak nechta ustunni, rowspan nechta satrni egallashini bildiradi. Qiymat odatda musbat butun son bo‘ladi.",
+      "Birlashtirilgan katak egallagan joyga keyingi satrda yana katak yozilmaydi. Jadvalning mantiqiy to‘rini oldindan hisoblash kerak. Murakkab sarlavhalarda id va headers bog‘lanishlari ham kerak bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "colspan",
+        "meaning": "Ustunlar qamrovi"
+      },
+      {
+        "term": "rowspan",
+        "meaning": "Satrlar qamrovi"
+      },
+      {
+        "term": "Grid",
+        "meaning": "Jadval to‘ri"
+      }
+    ],
+    "examples": [
+      "Haftalik dars jadvalida bir fan ikki vaqt oralig‘ini egallashi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<table>\n<tr><th colspan=\"2\">Dars jadvali</th></tr>\n<tr><td rowspan=\"2\">HTML</td><td>09:00</td></tr>\n<tr><td>10:00</td></tr>\n</table>\n</body>\n</html>",
+        "explanation": [
+          "Sarlavha ikki ustunni qamraydi",
+          "HTML katagi ikki satrga cho‘ziladi",
+          "oxirgi satrda faqat vaqt katagi bor.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki ustunli, birlashtirilgan kataklarga ega jadval chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Ortiqcha td qo‘shish",
+        "solution": "Band qilingan joyni hisoblang"
+      },
+      {
+        "mistake": "colspan va rowspan ni adashtirish",
+        "solution": "Ustun va satr yo‘nalishini tekshiring."
+      }
+    ],
+    "summary": "Kataklarni birlashtirishda jadval to‘ri izchil qolishi kerak."
+  },
+  {
+    "lesson_id": "WEB-HTML-020",
+    "title": "Audio fayllar bilan ishlash.",
+    "objective": "Brauzerning audio pleyerini joylashtirish.",
+    "theory": [
+      "audio elementi ovoz resursini ijro etadi. controls standart boshqaruv tugmalarini ko‘rsatadi. source orqali bir nechta format taklif qilish mumkin.",
+      "Brauzer mos manbani tanlaydi. autoplay ko‘pincha bloklanadi va foydalanuvchini bezovta qilishi mumkin. Ovozli mazmun uchun matnli transkript ham foydalidir."
+    ],
+    "key_concepts": [
+      {
+        "term": "audio",
+        "meaning": "Ovoz elementi"
+      },
+      {
+        "term": "controls",
+        "meaning": "Pleyer boshqaruvi"
+      },
+      {
+        "term": "source",
+        "meaning": "Media manbasi"
+      }
+    ],
+    "examples": [
+      "Darsning ovozli izohini tinglash pleyeri."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<audio controls preload=\"metadata\">\n<source src=\"lesson.mp3\" type=\"audio/mpeg\">\nBrauzeringiz audio elementini qo‘llamaydi.\n</audio>\n</body>\n</html>",
+        "explanation": [
+          "controls tugmalarni chiqaradi",
+          "preload metadata yuklash bo‘yicha tavsiya",
+          "source MP3 manzilini beradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Pleyer chiqadi; lesson.mp3 mavjud bo‘lsa ovoz ijro etiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "controls yo‘qligi",
+        "solution": "controls qo‘shing"
+      },
+      {
+        "mistake": "Noto‘g‘ri MIME turi",
+        "solution": "MP3 uchun audio/mpeg yozing."
+      }
+    ],
+    "summary": "audio tashqi pleyersiz ovoz ijrosini ta’minlaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-021",
+    "title": "Video fayllar bilan ishlash.",
+    "objective": "Video pleyer va subtitr manbasini belgilash.",
+    "theory": [
+      "video elementi video resurslarini ko‘rsatadi. controls ijro boshqaruvini, poster ijrodan oldingi muqovani belgilaydi.",
+      "source turli formatlarni taklif qiladi. track WebVTT subtitrlarini ulaydi; captions nutq va muhim tovushlarni matnga aylantiradi. Mobil qurilmalarda playsinline foydali bo‘lishi mumkin."
+    ],
+    "key_concepts": [
+      {
+        "term": "video",
+        "meaning": "Video elementi"
+      },
+      {
+        "term": "poster",
+        "meaning": "Muqova rasmi"
+      },
+      {
+        "term": "track",
+        "meaning": "Matnli media yo‘lagi"
+      }
+    ],
+    "examples": [
+      "Dasturlash darsining ekran yozuvini ko‘rsatish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<video controls width=\"480\" poster=\"cover.jpg\" playsinline>\n<source src=\"lesson.mp4\" type=\"video/mp4\">\n<track kind=\"captions\" src=\"uz.vtt\" srclang=\"uz\" label=\"O‘zbekcha\">\n</video>\n</body>\n</html>",
+        "explanation": [
+          "source videoni ulaydi",
+          "poster muqovani beradi",
+          "track subtitr faylini ko‘rsatadi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Pleyer chiqadi; media fayllari mavjud va mos bo‘lsa video hamda subtitr ishlaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Fayl yo‘li xato",
+        "solution": "Manzilni tekshiring"
+      },
+      {
+        "mistake": "Subtitr formati xato",
+        "solution": "WebVTT ishlating."
+      }
+    ],
+    "summary": "video boshqaruv va qulaylik imkoniyatlari bilan media ko‘rsatadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-022",
+    "title": "Iframe va tashqi kontentni joylashtirish.",
+    "objective": "Ichki ramkada boshqa hujjatni xavfsiz ko‘rsatish.",
+    "theory": [
+      "iframe joriy sahifa ichida mustaqil hujjat ko‘rsatadi. src tashqi yoki mahalliy URL bo‘lishi mumkin; srcdoc bevosita HTML mazmunini beradi.",
+      "title ramka maqsadini bildiradi. sandbox imkoniyatlarni cheklaydi. Tashqi saytlar CSP yoki X-Frame-Options orqali joylashtirishni taqiqlashi mumkin; buni HTML bilan chetlab o‘tib bo‘lmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "iframe",
+        "meaning": "Ichki ramka"
+      },
+      {
+        "term": "srcdoc",
+        "meaning": "Ichki HTML manbasi"
+      },
+      {
+        "term": "sandbox",
+        "meaning": "Cheklovlar"
+      }
+    ],
+    "examples": [
+      "Kurs ichida interaktiv xarita yoki alohida namuna sahifasi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<iframe title=\"HTML namunasi\" sandbox srcdoc=\"<h2>Ichki sahifa</h2><p>Salom!</p>\" width=\"320\" height=\"150\"></iframe>\n</body>\n</html>",
+        "explanation": [
+          "srcdoc mustaqil hujjatni beradi",
+          "sandbox faol imkoniyatlarni cheklaydi",
+          "title ramkani nomlaydi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ramka ichida sarlavha va paragraf ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "title yo‘qligi",
+        "solution": "Mazmunli nom bering"
+      },
+      {
+        "mistake": "Har qanday sayt ochiladi deb o‘ylash",
+        "solution": "Saytning joylashtirish siyosatini tekshiring."
+      }
+    ],
+    "summary": "iframe boshqa hujjatni ajratilgan kontekstda ko‘rsatadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-023",
+    "title": "Form va label teglari.",
+    "objective": "Kiritish maydonlarini nomlangan forma ichida yaratish.",
+    "theory": [
+      "form foydalanuvchi ma’lumotlarini yig‘adi. action yuborish manzilini, method HTTP usulini belgilaydi. GET ma’lumotni URL so‘roviga qo‘shadi, POST so‘rov tanasida yuboradi.",
+      "label for qiymati input id bilan mos bo‘lsa, yozuvni bosish maydonni faollashtiradi. name yuboriladigan maydon nomidir; id uning o‘rnini bosmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "form",
+        "meaning": "Ma’lumot yig‘uvchi element"
+      },
+      {
+        "term": "label",
+        "meaning": "Maydon nomi"
+      },
+      {
+        "term": "name",
+        "meaning": "Yuboriladigan kalit"
+      }
+    ],
+    "examples": [
+      "Kurs qidirish formasida qidiruv matnini kiritish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<form action=\"/search\" method=\"get\">\n<label for=\"q\">Kurs nomi</label>\n<input id=\"q\" name=\"q\" type=\"search\">\n<button>Qidirish</button>\n</form>\n</body>\n</html>",
+        "explanation": [
+          "label q maydoniga bog‘langan",
+          "name so‘rov kalitini beradi",
+          "tugma formani yuboradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Qidiruv maydoni va tugma chiqadi; yuborish /search manziliga o‘tadi, natija uchun server kerak."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "for va id mos emas",
+        "solution": "Bir xil qiymat bering"
+      },
+      {
+        "mistake": "name yo‘q",
+        "solution": "name qo‘shing."
+      }
+    ],
+    "summary": "Forma tuzilmasi va aniq label qulay kiritishni ta’minlaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-024",
+    "title": "Input turlari va matn maydonlari.",
+    "objective": "Ma’lumotga mos input turini tanlash.",
+    "theory": [
+      "input bo‘sh element bo‘lib, type uning xatti-harakatini belgilaydi. text oddiy matn, email elektron pochta, password yashirilgan yozuv, number son, date sana uchun ishlatiladi.",
+      "placeholder vaqtinchalik ko‘rsatma, label o‘rnini bosmaydi. password faqat ekrandagi belgilarni yashiradi; uzatish xavfsizligi HTTPS va serverga bog‘liq."
+    ],
+    "key_concepts": [
+      {
+        "term": "type",
+        "meaning": "Maydon turi"
+      },
+      {
+        "term": "placeholder",
+        "meaning": "Vaqtinchalik ko‘rsatma"
+      },
+      {
+        "term": "value",
+        "meaning": "Maydon qiymati"
+      }
+    ],
+    "examples": [
+      "Ro‘yxatdan o‘tishda ism, email va parol kiritish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<label for=\"n\">Ism</label><input id=\"n\" name=\"name\" type=\"text\"><br>\n<label for=\"e\">Email</label><input id=\"e\" name=\"email\" type=\"email\"><br>\n<label for=\"p\">Parol</label><input id=\"p\" name=\"password\" type=\"password\">\n</body>\n</html>",
+        "explanation": [
+          "Har bir label alohida id ga bog‘langan",
+          "type mos kiritish interfeysini tanlaydi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Uch maydon chiqadi, parol belgilari yashiriladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Barcha maydonlar text",
+        "solution": "Ma’lumotga mos type tanlang"
+      },
+      {
+        "mistake": "Placeholderni label qilish",
+        "solution": "Doimiy label qo‘shing."
+      }
+    ],
+    "summary": "Input turi kiritish tajribasini yaxshilaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-025",
+    "title": "Radio va checkbox elementlari.",
+    "objective": "Bitta yoki bir nechta tanlovni tashkil qilish.",
+    "theory": [
+      "Bir xil name ga ega radio tugmalari bir guruhda faqat bitta tanlovga ruxsat beradi. Checkbox mustaqil yoqiladi yoki o‘chiriladi.",
+      "value tanlangan qiymatni belgilaydi. Belgilanmagan checkbox odatda forma bilan yuborilmaydi. fieldset va legend bog‘liq tanlovlarni mazmunan guruhlaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "radio",
+        "meaning": "Bitta tanlov"
+      },
+      {
+        "term": "checkbox",
+        "meaning": "Mustaqil tanlov"
+      },
+      {
+        "term": "fieldset",
+        "meaning": "Maydonlar guruhi"
+      }
+    ],
+    "examples": [
+      "Ta’lim shaklini bittadan, qiziqishlarni bir nechtadan tanlash."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<fieldset><legend>Ta’lim shakli</legend>\n<label><input type=\"radio\" name=\"mode\" value=\"online\">Onlayn</label>\n<label><input type=\"radio\" name=\"mode\" value=\"offline\">Oflayn</label></fieldset>\n<label><input type=\"checkbox\" name=\"news\" value=\"yes\">Yangiliklar</label>\n</body>\n</html>",
+        "explanation": [
+          "Radio name qiymatlari bir xil",
+          "checkbox alohida tanlov",
+          "label inputni qamrab oladi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki radio va bitta belgilash katagi chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Radio name har xil",
+        "solution": "Bitta guruhga bir xil name bering"
+      },
+      {
+        "mistake": "value yo‘q",
+        "solution": "Aniq qiymat yozing."
+      }
+    ],
+    "summary": "Radio va checkbox turli tanlov mantiqlarini ifodalaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-026",
+    "title": "Select, option va textarea elementlari.",
+    "objective": "Ochilib tanlanadigan ro‘yxat va ko‘p qatorli matn yaratish.",
+    "theory": [
+      "select ichidagi option elementlari tanlov variantlaridir. value serverga yuboriladigan qiymat, option matni foydalanuvchi ko‘radigan nomdir.",
+      "selected dastlabki tanlovni, multiple bir nechta tanlovni bildiradi. textarea ko‘p qatorli matn uchun; boshlang‘ich qiymati teglar orasida yoziladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "select",
+        "meaning": "Tanlov ro‘yxati"
+      },
+      {
+        "term": "option",
+        "meaning": "Variant"
+      },
+      {
+        "term": "textarea",
+        "meaning": "Ko‘p qatorli maydon"
+      }
+    ],
+    "examples": [
+      "Kursni tanlash va izoh qoldirish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<label for=\"c\">Kurs</label>\n<select id=\"c\" name=\"course\"><option value=\"html\">HTML</option><option value=\"css\">CSS</option></select>\n<label for=\"m\">Izoh</label>\n<textarea id=\"m\" name=\"message\" rows=\"4\" cols=\"30\"></textarea>\n</body>\n</html>",
+        "explanation": [
+          "select ikkita variant beradi",
+          "textarea to‘rt qatorli ko‘rish maydonini yaratadi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ochilib tanlanadigan ro‘yxat va katta matn maydoni chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "textarea uchun value atributi",
+        "solution": "Boshlang‘ich matnni teglar orasiga yozing"
+      },
+      {
+        "mistake": "option ni tashqarida yozish",
+        "solution": "select ichiga joylang."
+      }
+    ],
+    "summary": "select cheklangan tanlov, textarea erkin uzun matn uchun mos."
+  },
+  {
+    "lesson_id": "WEB-HTML-027",
+    "title": "Button va formani yuborish.",
+    "objective": "Tugma turlari va yuborish jarayonini tushunish.",
+    "theory": [
+      "button ichida matn yoki boshqa ruxsat etilgan mazmun bo‘lishi mumkin. Forma ichida type ko‘rsatilmasa odatda submit hisoblanadi.",
+      "submit formani yuboradi, reset boshlang‘ich qiymatlarni tiklaydi, button esa o‘zi yubormaydi. Yuborishdan oldin brauzer HTML cheklovlarini tekshiradi; server ma’lumotni mustaqil tekshirishi kerak."
+    ],
+    "key_concepts": [
+      {
+        "term": "submit",
+        "meaning": "Yuborish tugmasi"
+      },
+      {
+        "term": "reset",
+        "meaning": "Qiymatlarni tiklash"
+      },
+      {
+        "term": "button",
+        "meaning": "Oddiy tugma"
+      }
+    ],
+    "examples": [
+      "Kursga ariza yuborish va maydonlarni tiklash."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<form action=\"/apply\" method=\"post\">\n<label>Ism <input name=\"name\" required></label>\n<button type=\"submit\">Yuborish</button>\n<button type=\"reset\">Tiklash</button>\n<button type=\"button\">Oddiy tugma</button>\n</form>\n</body>\n</html>",
+        "explanation": [
+          "submit POST so‘rovini boshlaydi",
+          "reset qiymatni tiklaydi",
+          "oddiy tugma JavaScriptsiz maxsus amal bajarmaydi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Maydon va uch tugma chiqadi; /apply serverda mavjud bo‘lishi kerak."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "type ni unutish",
+        "solution": "Har bir tugma turini aniq yozing"
+      },
+      {
+        "mistake": "HTML ma’lumotni saqlaydi deb o‘ylash",
+        "solution": "Server ishlovini yarating."
+      }
+    ],
+    "summary": "Tugma turi forma xatti-harakatini belgilaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-028",
+    "title": "Formani HTML yordamida tekshirish — Validation.",
+    "objective": "Brauzerning ichki tekshiruv atributlarini ishlatish.",
+    "theory": [
+      "required bo‘sh qiymatni, minlength va maxlength matn uzunligini, min va max son yoki sana chegarasini tekshiradi. pattern mos matn turlarida muntazam ifoda orqali formatni tekshiradi.",
+      "type=email asosiy email sintaksisini tekshiradi, lekin pochta mavjudligini tasdiqlamaydi. Brauzer tekshiruvi chetlab o‘tilishi mumkin, shuning uchun server tekshiruvi majburiy."
+    ],
+    "key_concepts": [
+      {
+        "term": "Validation",
+        "meaning": "Qiymat cheklovlarini tekshirish"
+      },
+      {
+        "term": "required",
+        "meaning": "Majburiy maydon"
+      },
+      {
+        "term": "pattern",
+        "meaning": "Format andozasi"
+      }
+    ],
+    "examples": [
+      "Arizada bo‘sh ism yoki chegaradan tashqari yoshni oldini olish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<form>\n<label>Ism <input name=\"name\" required minlength=\"2\"></label>\n<label>Email <input name=\"email\" type=\"email\" required></label>\n<label>Yosh <input name=\"age\" type=\"number\" min=\"10\" max=\"100\" required></label>\n<button type=\"submit\">Tekshirish</button>\n</form>\n</body>\n</html>",
+        "explanation": [
+          "required bo‘sh maydonni to‘sadi",
+          "minlength ismga cheklov qo‘yadi",
+          "min va max yosh oralig‘ini belgilaydi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Noto‘g‘ri qiymatda brauzer xabar beradi va odatiy yuborishni to‘xtatadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Faqat mijoz tekshiruviga ishonish",
+        "solution": "Serverda ham tekshiring"
+      },
+      {
+        "mistake": "Xatoni tushuntirmaslik",
+        "solution": "Maydon talablarini oldindan yozing."
+      }
+    ],
+    "summary": "HTML validation foydalanuvchiga tezkor yordam beradi."
+  },
+  {
+    "lesson_id": "WEB-HTML-029",
+    "title": "Block va inline elementlar.",
+    "objective": "Standart joylashuv xatti-harakatlarini farqlash.",
+    "theory": [
+      "Block va inline CSS joylashuv tushunchalaridir. Standart uslubda p va div odatda blok, span va a qator ichidagi element sifatida ko‘rsatiladi.",
+      "Blok odatda yangi qatordan boshlanib mavjud kenglikni egallaydi; inline matn oqimida davom etadi. CSS display bu xatti-harakatni o‘zgartirishi mumkin, lekin HTML mazmuniy joylashtirish qoidalari o‘zgarmaydi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Block",
+        "meaning": "Blok joylashuvi"
+      },
+      {
+        "term": "Inline",
+        "meaning": "Qator ichidagi joylashuv"
+      },
+      {
+        "term": "display",
+        "meaning": "CSS joylashuv xususiyati"
+      }
+    ],
+    "examples": [
+      "Maqola paragraflari blok, matn ichidagi havola inline bo‘ladi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<div>Birinchi blok</div>\n<div>Ikkinchi blok</div>\n<p>Bu <span>qator ichidagi</span> <a href=\"#\">havola</a>.</p>\n</body>\n</html>",
+        "explanation": [
+          "div elementlari alohida blok",
+          "span va a paragraf oqimida qoladi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Ikki alohida qator va ichki elementli paragraf chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Inline doim o‘zgarmaydi deb o‘ylash",
+        "solution": "CSS display ni hisobga oling"
+      },
+      {
+        "mistake": "p ichiga div qo‘yish",
+        "solution": "HTML mazmun qoidalariga rioya qiling."
+      }
+    ],
+    "summary": "Joylashuv va HTML semantikasi alohida tushunchalardir."
+  },
+  {
+    "lesson_id": "WEB-HTML-030",
+    "title": "Div va span elementlari.",
+    "objective": "Umumiy konteynerlarni maqsadli qo‘llash.",
+    "theory": [
+      "div umumiy oqim konteyneri, span esa matn ichidagi umumiy konteynerdir. Ular o‘zidan maxsus mazmuniy rol bermaydi.",
+      "class bir nechta elementga umumiy belgi, id noyob identifikator beradi. Mazmuniy element mavjud bo‘lsa, masalan nav yoki strong, umumiy konteynerdan ko‘ra o‘sha element afzal."
+    ],
+    "key_concepts": [
+      {
+        "term": "div",
+        "meaning": "Umumiy blok konteyner"
+      },
+      {
+        "term": "span",
+        "meaning": "Matn ichidagi konteyner"
+      },
+      {
+        "term": "class",
+        "meaning": "Qayta ishlatiladigan belgi"
+      }
+    ],
+    "examples": [
+      "Kurs kartasidagi nom va narxni guruhlash."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<div class=\"course\">\n<h2>HTML kursi</h2>\n<p>Narx: <span class=\"price\">80 000 so‘m</span></p>\n</div>\n</body>\n</html>",
+        "explanation": [
+          "div kartaning mazmunini guruhlaydi",
+          "span narxni alohida belgilaydi",
+          "class keyinchalik CSS uchun ishlatilishi mumkin.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Sarlavha va narxli paragraf chiqadi; class o‘zi bezak bermaydi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Hamma elementni div qilish",
+        "solution": "Mos semantik teg tanlang"
+      },
+      {
+        "mistake": "id ni takrorlash",
+        "solution": "Umumiy guruh uchun class ishlating."
+      }
+    ],
+    "summary": "div va span maxsus semantik element yetishmaganda foydali."
+  },
+  {
+    "lesson_id": "WEB-HTML-031",
+    "title": "Semantik HTML: header, nav, main va footer.",
+    "objective": "Sahifaning asosiy mazmuniy hududlarini belgilash.",
+    "theory": [
+      "header kirish mazmuni, nav asosiy navigatsiya, main hujjatning ustuvor mazmuni, footer esa yakuniy ma’lumotlarni bildiradi.",
+      "Sahifada odatda bitta ko‘rinadigan main bo‘ladi. header va footer maqola ichida ham ishlatilishi mumkin. Semantik hududlar yordamchi texnologiyalarga sahifada yo‘nalishni osonlashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "header",
+        "meaning": "Kirish hududi"
+      },
+      {
+        "term": "nav",
+        "meaning": "Navigatsiya"
+      },
+      {
+        "term": "main",
+        "meaning": "Asosiy mazmun"
+      },
+      {
+        "term": "footer",
+        "meaning": "Yakuniy hudud"
+      }
+    ],
+    "examples": [
+      "Ta’lim platformasining menyu, dars va mualliflik bo‘limlari."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<header><h1>SAIKO EDU</h1><nav><a href=\"#dars\">Dars</a></nav></header>\n<main id=\"dars\"><h2>HTML asoslari</h2><p>Dars mazmuni.</p></main>\n<footer><p>SAIKO EDU</p></footer>\n</body>\n</html>",
+        "explanation": [
+          "header nom va menyuni qamraydi",
+          "main darsni saqlaydi",
+          "footer yakuniy yozuvni beradi.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Menyu, asosiy dars va yakuniy matn ko‘rinadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Har bir havolani nav qilish",
+        "solution": "Asosiy navigatsiyaga ishlating"
+      },
+      {
+        "mistake": "Bir nechta ko‘rinadigan main",
+        "solution": "Bitta asosiy hudud tanlang."
+      }
+    ],
+    "summary": "Semantik hududlar sahifa tuzilishini aniq ifodalaydi."
+  },
+  {
+    "lesson_id": "WEB-HTML-032",
+    "title": "Section, article, aside, figure va figcaption.",
+    "objective": "Mazmunni vazifasiga mos semantik elementlarga ajratish.",
+    "theory": [
+      "section mavzuviy bo‘lim bo‘lib, odatda sarlavhaga ega. article mustaqil tarqatilishi mumkin bo‘lgan mazmun, aside esa asosiy mavzuga bilvosita aloqador ma’lumotdir.",
+      "figure mustaqil ko‘rgazmali mazmunni guruhlaydi; figcaption uning izohi bo‘lib, figure ichida birinchi yoki oxirgi farzand sifatida joylashadi."
+    ],
+    "key_concepts": [
+      {
+        "term": "section",
+        "meaning": "Mavzuviy bo‘lim"
+      },
+      {
+        "term": "article",
+        "meaning": "Mustaqil mazmun"
+      },
+      {
+        "term": "aside",
+        "meaning": "Qo‘shimcha mazmun"
+      },
+      {
+        "term": "figure",
+        "meaning": "Ko‘rgazmali birlik"
+      },
+      {
+        "term": "figcaption",
+        "meaning": "Izoh"
+      }
+    ],
+    "examples": [
+      "Dars maqolasi, qo‘shimcha eslatma va rasm izohi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<section><h2>Darslar</h2>\n<article><h3>HTML</h3><p>Belgilash tili.</p>\n<figure><pre>&lt;h1&gt;Salom&lt;/h1&gt;</pre><figcaption>Sarlavha kodi</figcaption></figure>\n</article><aside><p>CSS keyingi kursda.</p></aside></section>\n</body>\n</html>",
+        "explanation": [
+          "section darslarni guruhlaydi",
+          "article mustaqil dars",
+          "figure kod namunasi va izohni birlashtiradi",
+          "aside qo‘shimcha eslatma.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Sarlavhalar, kod namunasi, izoh va eslatma chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "section ni bezak uchun ishlatish",
+        "solution": "div tanlang"
+      },
+      {
+        "mistake": "figcaption ni tashqariga yozish",
+        "solution": "figure ichiga joylang."
+      }
+    ],
+    "summary": "Mazmuniy teglar hujjatning ichki tuzilishini tushuntiradi."
+  },
+  {
+    "lesson_id": "WEB-HTML-033",
+    "title": "HTML Accessibility — hamma uchun qulay sahifa.",
+    "objective": "Klaviatura va yordamchi texnologiyalar uchun qulay HTML yaratish.",
+    "theory": [
+      "Accessibility turli imkoniyatga ega insonlar sahifadan foydalana olishini anglatadi. Mahalliy HTML elementlari, mazmunli sarlavhalar, alt va label buning asosidir.",
+      "Havola navigatsiya, button amal uchun ishlatiladi. Klaviatura fokusi ko‘rinishi kerak; musbat tabindex bilan tabiiy tartibni buzmaslik lozim. ARIA faqat mahalliy HTML yetarli bo‘lmaganda ishlatiladi. Rang kontrasti va kattalashtirish ham tekshiriladi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Accessibility",
+        "meaning": "Qulay foydalanish"
+      },
+      {
+        "term": "Focus",
+        "meaning": "Klaviatura tanlagan element"
+      },
+      {
+        "term": "ARIA",
+        "meaning": "Yordamchi texnologiyalar uchun semantik atributlar"
+      }
+    ],
+    "examples": [
+      "Ko‘zi ojiz o‘quvchi ekran o‘quvchisi yordamida kurs bo‘limiga o‘tishi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>HTML namuna</title>\n</head>\n<body>\n<a href=\"#main\">Asosiy mazmunga o‘tish</a>\n<main id=\"main\"><h1>Kurs</h1>\n<label for=\"email\">Elektron pochta</label><input id=\"email\" type=\"email\">\n<button type=\"button\">Batafsil</button></main>\n</body>\n</html>",
+        "explanation": [
+          "Havola asosiy hududga yo‘naltiradi",
+          "label maydonni nomlaydi",
+          "button tabiiy klaviatura fokusiga ega.",
+          "Namuna to‘liq HTML hujjatiga joylangan; uni index.html nomi bilan UTF-8 formatida saqlab brauzerda ochish mumkin."
+        ],
+        "result": "Havola, sarlavha, nomlangan maydon va tugma chiqadi; Tab orqali interaktiv elementlarga o‘tiladi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Bosiladigan div ishlatish",
+        "solution": "button tanlang"
+      },
+      {
+        "mistake": "Fokusni yashirish",
+        "solution": "Ko‘rinadigan fokusni saqlang."
+      }
+    ],
+    "summary": "Qulaylik semantik HTML va amaliy klaviatura tekshiruvidan boshlanadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-034",
+    "title": "SEO asoslari, HTML validator va toza kod.",
+    "objective": "Qidiruv tizimlari uchun tushunarli va standartga mos HTML yozish.",
+    "theory": [
+      "SEO sahifani qidiruv tizimlari va foydalanuvchilar uchun tushunarli qilishni o‘z ichiga oladi. Noyob title, mazmunli description, sarlavhalar va aniq havolalar yordam beradi, lekin yuqori reytingni kafolatlamaydi.",
+      "HTML validator sintaksis va standartga moslik muammolarini aniqlaydi. validator.w3.org/nu/ orqali hujjatni tekshirish mumkin. Validator barcha qulaylik yoki biznes mantiqi xatolarini topmaydi. Izchil chekinish va tushunarli nomlar kodni saqlashni osonlashtiradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "SEO",
+        "meaning": "Qidiruv uchun optimallashtirish"
+      },
+      {
+        "term": "Validator",
+        "meaning": "Standartga moslik tekshiruvchisi"
+      },
+      {
+        "term": "Metadata",
+        "meaning": "Hujjat haqidagi ma’lumot"
+      }
+    ],
+    "examples": [
+      "HTML kursi sahifasiga aniq nom va tavsif berish."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"description\" content=\"Boshlang‘ich HTML kursi: 35 dars.\">\n<title>HTML kursi — SAIKO EDU</title>\n</head>\n<body><main><h1>HTML kursi</h1><p>35 ta dars.</p></main></body>\n</html>",
+        "explanation": [
+          "title sahifani nomlaydi",
+          "description qisqa tavsif beradi",
+          "main va h1 mazmunni aniqlashtiradi."
+        ],
+        "result": "Yorliqda kurs nomi, sahifada sarlavha va darslar soni chiqadi."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Kalit so‘zlarni haddan tashqari takrorlash",
+        "solution": "Tabiiy mazmun yozing"
+      },
+      {
+        "mistake": "Validatorni to‘liq sifat kafolati deb bilish",
+        "solution": "Qo‘lda ham tekshiring."
+      }
+    ],
+    "summary": "SEO va toza kod foydalanuvchiga tushunarli sahifadan boshlanadi."
+  },
+  {
+    "lesson_id": "WEB-HTML-035",
+    "title": "Yakuniy HTML loyihasini yaratish.",
+    "objective": "O‘rganilgan elementlarni yagona kurs sahifasida birlashtirish.",
+    "theory": [
+      "Yakuniy loyiha kurs katalogi va qiziqish bildirish formasidan iborat statik sahifadir. Avval hujjat strukturasi, so‘ng navigatsiya, asosiy mazmun, jadval va forma quriladi.",
+      "Semantik hududlar, izchil sarlavhalar, label va ichki tekshiruv atributlari birgalikda ishlaydi. HTML o‘zi ma’lumotlar bazasiga yozmaydi; haqiqiy ro‘yxatdan o‘tish uchun backend kerak. CSS keyinchalik dizaynni yaxshilaydi.",
+      "Sahifani brauzerda ochib havolalar, klaviatura tartibi, forma cheklovlari va HTML standartiga moslikni tekshirish loyiha sifatini baholashga yordam beradi."
+    ],
+    "key_concepts": [
+      {
+        "term": "Statik sahifa",
+        "meaning": "Server mantiqisiz hujjat"
+      },
+      {
+        "term": "Navigatsiya",
+        "meaning": "Sahifada yo‘nalish"
+      },
+      {
+        "term": "Integratsiya",
+        "meaning": "Qismlarni birlashtirish"
+      }
+    ],
+    "examples": [
+      "SAIKO EDU uchun HTML kursining tanishtiruv sahifasi."
+    ],
+    "code_examples": [
+      {
+        "code": "<!DOCTYPE html>\n<html lang=\"uz\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>SAIKO EDU — HTML</title></head>\n<body>\n<header><h1>SAIKO EDU</h1><nav><a href=\"#kurs\">Kurs</a> · <a href=\"#ariza\">Ariza</a></nav></header>\n<main>\n<section id=\"kurs\"><h2>HTML kursi</h2><p>Veb sahifa yaratishni o‘rganing.</p><ul><li>HTML asoslari</li><li>Formalar</li><li>Semantik HTML</li></ul>\n<table><caption>Kurs ma’lumotlari</caption><tr><th scope=\"col\">Kurs</th><th scope=\"col\">Darslar</th></tr><tr><td>HTML</td><td>35</td></tr></table></section>\n<section id=\"ariza\"><h2>Qiziqish bildirish</h2><form action=\"/apply\" method=\"post\"><p><label for=\"name\">Ism</label> <input id=\"name\" name=\"name\" required></p><p><label for=\"email\">Email</label> <input id=\"email\" name=\"email\" type=\"email\" required></p><button type=\"submit\">Yuborish</button></form></section>\n</main><footer><p>SAIKO EDU — ta’lim platformasi</p></footer>\n</body></html>",
+        "explanation": [
+          "head hujjat sozlamalarini beradi",
+          "nav fragment havolalar bilan bo‘limlarga o‘tadi",
+          "section kurs va arizani ajratadi",
+          "jadval kurs sonini ko‘rsatadi",
+          "form nomlangan majburiy maydonlarni yuboradi."
+        ],
+        "result": "To‘liq statik kurs sahifasi chiqadi. Ichki havolalar ishlaydi, bo‘sh forma yuborilmaydi; haqiqiy ariza uchun /apply backend manzili kerak."
+      }
+    ],
+    "common_mistakes": [
+      {
+        "mistake": "Backend mavjud deb hisoblash",
+        "solution": "Server endpointini alohida ulang"
+      },
+      {
+        "mistake": "Takroriy id",
+        "solution": "Noyob qiymatlar ishlating"
+      },
+      {
+        "mistake": "Tartibsiz sarlavhalar",
+        "solution": "h1 va h2 iyerarxiyasini saqlang."
+      }
+    ],
+    "summary": "HTML kursi yakunida o‘quvchi mazmunli, semantik va kengaytiriladigan sahifa tuza oladi."
+  }
+]
