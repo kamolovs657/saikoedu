@@ -1,0 +1,174 @@
+import Landing from "./Landing";
+import { Footer, ADMIN_URL } from "./Layout.jsx";
+import { useRef,useEffect, useState } from "react";
+import { api } from "./api.js";
+import { COURSES } from "./courses";
+import Login from "./Login.jsx";
+import Site from "./Site.jsx";
+import CoursePage from "./CoursePage.jsx";
+import SectionPage from "./SectionPage.jsx";
+import Lesson from "./Lesson.jsx";
+import {lazy,Suspense} from "react";
+import Recovery from "./Recovery";
+const Admin=lazy(()=>import("./Admin.jsx"));
+
+const HOME = { page: "home" };
+
+export default function App() {
+  const route=location.pathname.replace(/\/$/,"")
+  useEffect(()=>{
+    const restore=e=>{if(e.persisted)location.reload()}
+    addEventListener("pageshow",restore)
+    return ()=>removeEventListener("pageshow",restore)
+  },[])
+  if(["","/landing.html","/index.html"].includes(route))return <Landing/>
+  return <Account/>
+}
+function Account(){
+  const guard=useRef(null);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [view, setView] = useState(HOME);
+  const [data, setData] = useState(null); // o'quvchi holati: mavzular, XP, reyting
+
+  useEffect(() => {
+    api("me")
+      .then(authenticated)
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, []);
+
+  const isStudent = user && (user.role === "user" || user.impersonating);
+  const refresh = () => api("state").then(setData).catch(() => {});
+  useEffect(() => {
+    if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>clearInterval(t); }
+    else setData(null);
+  }, [user?.phone, isStudent]);
+
+  // Brauzer / telefon "orqaga" tugmasi
+  useEffect(() => {
+    window.history.replaceState(HOME, "");
+    const onPop = (e) => guard.current ? guard.current(e) : setView(e.state || HOME);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const go = (v) => {
+    window.history.pushState(v, "");
+    setView(v);
+    window.scrollTo(0, 0);
+  };
+  const back = () => window.history.back();
+
+  const logout = async () => {
+    try {
+      await api("logout", { method: "POST" });
+      window.location.replace("/");
+    } catch (e) {
+      window.alert("Chiqish amalga oshmadi. Qayta urinib ko‘ring.");
+    }
+  };
+
+  const enterAs = (u) => {
+    window.history.replaceState(HOME, "");
+    setView(HOME);
+    setData(null);
+    setUser(u);
+  };
+  const leaveStudent = async () => {
+    try { enterAs(await api("unimpersonate", {})); } catch { logout(); }
+  };
+
+  // Server holatini (qulf, tugagan mavzular) kurslar ro'yxatiga qo'shamiz
+  const courses = COURSES.filter(c => data?.courses?.includes(c.id)).map((c) => ({
+    ...c,
+    sections: c.sections.map((s) => ({
+      ...s,
+      topics: s.topics.map((t) => ({ ...t, status: data?.topics?.[t.id]?.status || "locked" })),
+    })),
+  }));
+
+  function authenticated(account){
+    const dest=account.role==="admin"&&!account.impersonating?"/admin":"/student"
+    history.replaceState(HOME,"",dest)
+    setUser(account)
+  }
+  if (loading) return <div className="auth">Yuklanmoqda…</div>;
+
+  if (!user) {
+    return (
+      <div className="auth">
+        <main className="card">
+          <div className="logo"><img src="/saiko.png" alt="SAIKO EDU"/></div>
+          <h1 className="brand">
+            SAIKO <span>EDU</span>
+          </h1>
+          <Login onLogin={authenticated} /><a href="/" className="returnHome">‹ Bosh sahifa</a>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
+        </main><Footer/>
+      </div>
+    );
+  }
+
+  if (user.role === "admin" && !user.impersonating) {
+    return <Suspense fallback="Yuklanmoqda…"><Admin user={user} onLogout={logout} onEnterAs={enterAs} /></Suspense>;
+  }
+
+  if (data?.expired) return <div className="site"><main className="site-main"><div className="panel"><h1>Foydalanish muddati tugagan yoki hali boshlanmagan</h1><p>Natijalaringiz saqlangan. Administrator bilan bog‘laning.</p><a className="btn" href={ADMIN_URL} target="_blank" rel="noopener noreferrer">Admin bilan bog‘lanish</a><button className="btn" onClick={logout}>Chiqish</button></div></main><Footer/></div>;
+  const course = courses.find((c) => c.id === view.courseId);
+  const section = course?.sections.find((s) => s.id === view.sectionId);
+  const topic = section?.topics.find((t) => t.id === view.topicId);
+
+  const latest = (id) => data?.subs?.find((x) => x.topic === id);
+  const banner = user.impersonating && (
+    <div className="ax-banner">
+      <span>👁 Admin sifatida <b>{user.name || user.phone}</b> ko'zi bilan ko'ryapsiz</span>
+      <button onClick={leaveStudent}>Admin panelga qaytish</button>
+    </div>
+  );
+  const wrap = (el) => <>{banner}{el}</>;
+
+  if (view.page === "lesson" && topic && topic.status !== "locked") {
+    return wrap(
+      <Lesson guard={guard} key={topic.id} topic={topic} info={data?.topics?.[topic.id]} review={latest(topic.id)}
+        section={section} course={course} onBack={back} refresh={refresh} onNext={section.topics[section.topics.indexOf(topic)+1]?.status && section.topics[section.topics.indexOf(topic)+1].status!=="locked" ? ()=>go({ ...view, topicId:section.topics[section.topics.indexOf(topic)+1].id }) : null} />
+    );
+  }
+
+  if (view.page === "section" && section) {
+    return wrap(
+      <SectionPage
+        user={user}
+        onLogout={logout}
+        course={course}
+        section={section}
+        onBack={back}
+        onOpenTopic={(t) =>
+          go({ page: "lesson", courseId: course.id, sectionId: section.id, topicId: t.id })
+        }
+      />
+    );
+  }
+
+  if (view.page === "course" && course) {
+    return wrap(
+      <CoursePage
+        user={user}
+        onLogout={logout}
+        course={course}
+        onBack={back}
+        onOpenSection={(id) => go({ page: "section", courseId: course.id, sectionId: id })}
+      />
+    );
+  }
+
+  return wrap(
+    <Site
+      user={user}
+      courses={courses}
+      data={data}
+      onNewsRead={refresh}
+      onLogout={logout}
+      onOpenCourse={(id) => go({ page: "course", courseId: id })}
+    />
+  );
+}
