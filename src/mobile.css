@@ -1,0 +1,64 @@
+html{width:100%;-webkit-text-size-adjust:100%}
+body,#root,.site,.site-main,.ax,.ax-rail,.ax-slide,.ax-in,.panel,.topic-body,.ax-st-body,.ax-edit>*{min-width:0;max-width:100%}
+.site-main,.panel,.ax-in,.ax-sheet,.studentPage,.recover,.tasks,.opt{overflow-wrap:anywhere}
+pre.code{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+audio,video,input,select,textarea{max-width:100%;min-width:0}
+summary{cursor:pointer;padding:12px 0}
+.recover{margin-top:20px;text-align:left}
+.recover :is(input,select){display:block;width:100%;padding:12px;background:#151e33;color:white;border:1px solid #536386;border-radius:12px;margin:8px 0;font-size:16px}
+.studentPage{position:fixed;inset:0;z-index:60;background:#10182a;overflow:auto;overscroll-behavior:contain}
+.studentInner{max-width:840px;margin:auto;padding:18px clamp(12px,4vw,28px) calc(56px + env(safe-area-inset-bottom))}
+.studentInner>*{margin-bottom:18px}
+.studentInner .ax-sec-h{font-size:16px;padding:16px}
+.studentInner .ax-tp-act button,.studentInner .ax-btn{min-height:44px;white-space:normal}
+.assigned{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px}
+.assigned button{flex:0 0 min(235px,82%);background:linear-gradient(135deg,#264798,#343669);border-radius:18px;padding:20px;text-align:left;scroll-snap-align:start}
+.assigned small,.ax-st-body small{display:block;margin-top:6px}
+.tasks article,.tasks section{margin:20px 0;line-height:1.65;white-space:pre-wrap}
+.tasks ol{padding-left:1.35em}.tasks h4,.tasks small{color:#acbfff}
+.testActions{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#171f34;z-index:2}
+.testActions .btn,.testActions .back{width:auto;margin:0;min-height:46px;padding-inline:14px}
+.ax-tp-top,.ax-row,.ax-acts,.ax-title,.ax-work-h,.footer-links{flex-wrap:wrap}
+.ax-tp-top>span{flex:1;min-width:110px}
+.ax-st-body small,.ax-st-body b{white-space:normal}
+@media(max-width:720px){
+ body:before,.ax:after,.ax-gl:before{display:none}
+ .ax *,.site *{backdrop-filter:none!important;animation-duration:0s!important}
+ .ax-dock,.student-dock,.nav,.ax-head,.nav-menu{background:#192239!important}
+ .ax-in,.site-main{width:100%;padding-inline:14px}
+ .site-main .panel,.ax-card,.ax-work,.ax-st{padding:15px;border-radius:18px}
+ .lesson-title,.hero h1{font-size:clamp(23px,6vw,32px);line-height:1.22}
+ .lesson-p,.opt{font-size:16px;line-height:1.55}
+ .nav-name,.ax-live{display:none}
+ .nav,.nav-left,.nav-logo,.ax-head,.ax-brand{gap:6px}
+ .nav{padding-inline:10px}.nav-logo,.ax-brand b{font-size:14px;letter-spacing:0}
+ .ax-edit,.ax-two{grid-template-columns:minmax(0,1fr)}
+ .ax-edit label{display:grid;gap:5px}
+ .ax .ax-input{font-size:16px;min-width:0}
+ .ax-dock{width:100%;left:0;transform:none;border-radius:18px 18px 0 0;bottom:0;padding:5px 2px calc(6px + env(safe-area-inset-bottom))}
+ .ax-dock button{padding:8px 0;min-height:48px}.ax-dock button span{font-size:clamp(8px,2.25vw,11px);letter-spacing:0}
+ .ax-st{gap:8px;padding:12px}.ax-st-side{max-width:26%}
+ .ax-acts{display:grid;grid-template-columns:1fr}
+ .ax-sh-head{padding:0}.ax-sh-head>div{min-width:0}
+ .ax-row>*{min-width:0}.ax-title h2{font-size:22px}
+ .dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-stat{padding:9px 5px}
+ .dash-stat small{font-size:11px}
+ .site .bcard{flex:0 0 min(82vw,320px);height:auto;min-height:265px}
+ .ax-tp-act small{width:100%}
+ .ax-btn,.btn,.back{white-space:normal;height:auto;min-height:44px}
+ .topic,.opt{height:auto;text-align:left}
+}
+@media(max-width:385px){.ax-me-name,.nav-logo img{display:none}.ax-dock button span{white-space:normal;font-size:8px}.ax-st .ax-av{display:none}}
+@media(max-width:720px){
+ .ax-review-tabs,.ax-quick{flex-wrap:wrap;gap:6px}
+ .ax-review-tabs button,.ax-quick button{font-size:12px;padding:10px 8px;white-space:normal}
+ .ax-btn.big{height:auto;min-height:48px;padding-block:12px}
+ .auth .card{width:100%;min-width:0;padding-inline:16px}
+ .auth{grid-template-columns:minmax(0,1fr)}
+ .ax-slide{min-width:0}
+}
+.bcarousel .bcar-btn.left{left:0}
+.bcarousel .bcar-btn.right{right:0}
+.studentPage .ax-tp{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.ax-me-name{max-width:32vw;overflow-wrap:anywhere}
+@media(max-width:720px){.ax-card-h,.ax-tp,.ax-st-body{overflow-wrap:anywhere}.ax-card-h{flex-wrap:wrap}.studentPage .ax-tp-act button{flex:1 1 auto}}
