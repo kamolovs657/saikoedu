@@ -71,3 +71,23 @@
 .site-main:has(.student-dock)>.panel{padding:18px 24px}
 .site-main .winter-lights{display:none}
 }
+.videoBox{margin-bottom:22px;min-width:0}
+.videoBox>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px}
+.videoBox a{color:#aecaff;font-size:14px}
+.videoBox :is(video,iframe){display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#060912;border:none;border-radius:16px;max-height:70dvh}
+.mediaGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:16px}
+.mediaGrid section{min-width:0;margin:0;padding:22px}
+.mediaGrid label{display:block;margin:18px 0;color:#cad9f2;font-size:14px;line-height:1.5}
+.mediaGrid input,.mediaGrid select,.mediaGrid audio{display:block;margin-top:8px;width:100%;min-height:44px}
+.mediaGrid input::file-selector-button{padding:12px;color:white;background:#364f86;border:0;border-radius:10px;margin-right:8px}
+.mediaGrid hr{border:0;border-top:1px solid #ffffff24;margin:22px 0}
+.mediaGrid .ax-btn{min-height:44px;margin:4px 8px 4px 0}
+.mediaGrid p{color:#adccff;margin:12px 0}
+@media(max-width:760px){
+.mediaGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+.mediaGrid section{padding:16px}.mediaGrid .ax-btn{width:100%}
+.mediaGrid label{margin:12px 0}.mediaGrid .ax-input,.auth input{font-size:16px}
+.ax-dock button{min-width:0}.ax-dock button span{white-space:normal}
+.ax-in{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.videoBox :is(video,iframe){border-radius:10px}
+}

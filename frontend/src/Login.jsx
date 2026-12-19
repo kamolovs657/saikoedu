@@ -20,7 +20,10 @@ export default function Login({ onLogin }) {
     setError("");
     setBusy(true);
     try {
-      onLogin(await api("login", { code, number, password }));
+      await api("login", { code, number, password });
+      const account=await api("me").catch(()=>null)
+      if(!account)throw new Error("Sessiya saqlanmadi. Saytni HTTPS orqali oching va cookie ruxsatini tekshiring.")
+      onLogin(account);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -47,7 +50,7 @@ export default function Login({ onLogin }) {
             id="number"
             type="tel"
             inputMode="numeric"
-            autoComplete="tel-national"
+            autoComplete="username"
             placeholder="90 123 45 67"
             value={number}
             onChange={(e) => setNumber(e.target.value.replace(/[^\d ]/g, "").slice(0, 18))}

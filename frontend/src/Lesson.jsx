@@ -1,3 +1,4 @@
+import Video from "./Video"
 import { Footer } from "./Layout.jsx";
 import { useState, useRef, useEffect } from "react";
 import Test from "./Test.jsx";
@@ -87,7 +88,7 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
         {step === 1 && (
           <div className="panel fade-in">
             {data.audio && <audio controls preload="none" src={data.audio} onError={e=>{e.currentTarget.hidden=true;}} />}
-            {data.video && <video preload="none" controls style={{width:"100%"}} src={data.video} onError={e=>{e.currentTarget.hidden=true;}} />}
+            <Video src={data.video} title={data.title||topic.title}/>
             {data.content.map((b, i) =>
               b.type === "code" ? (
                 <pre key={i} className="code"><code>{b.text}</code></pre>

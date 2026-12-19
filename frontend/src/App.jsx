@@ -15,15 +15,25 @@ const Admin=lazy(()=>import("./Admin.jsx"));
 const HOME = { page: "home" };
 
 export default function App() {
+  const route=location.pathname.replace(/\/$/,"")
+  useEffect(()=>{
+    const restore=e=>{if(e.persisted)location.reload()}
+    addEventListener("pageshow",restore)
+    return ()=>removeEventListener("pageshow",restore)
+  },[])
+  if(["","/landing.html","/index.html"].includes(route))return <Landing/>
+  return <Account/>
+}
+function Account(){
   const guard=useRef(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState(HOME);
-  const [data, setData] = useState(null); // o'quvchi holati: mavzular, Coin, reyting
+  const [data, setData] = useState(null); // o'quvchi holati: mavzular, XP, reyting
 
   useEffect(() => {
     api("me")
-      .then(setUser)
+      .then(authenticated)
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
@@ -53,10 +63,10 @@ export default function App() {
   const logout = async () => {
     try {
       await api("logout", { method: "POST" });
-    } catch (e) {}
-    window.history.replaceState(HOME, "");
-    setView(HOME);
-    setUser(null);
+      window.location.replace("/");
+    } catch (e) {
+      window.alert("Chiqish amalga oshmadi. Qayta urinib ko‘ring.");
+    }
   };
 
   const enterAs = (u) => {
@@ -78,9 +88,13 @@ export default function App() {
     })),
   }));
 
-  if (loading) return null;
+  function authenticated(account){
+    const dest=account.role==="admin"&&!account.impersonating?"/admin":"/student"
+    history.replaceState(HOME,"",dest)
+    setUser(account)
+  }
+  if (loading) return <div className="auth">Yuklanmoqda…</div>;
 
-  if (!user && !/^\/(admin|login)\/?$/.test(location.pathname)) return <Landing/>;
   if (!user) {
     return (
       <div className="auth">
@@ -89,7 +103,7 @@ export default function App() {
           <h1 className="brand">
             SAIKO <span>EDU</span>
           </h1>
-          <Login onLogin={setUser} /><a className="returnHome" href="/">‹ Bosh sahifa</a>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
+          <Login onLogin={authenticated} /><a href="/" className="returnHome">‹ Bosh sahifa</a>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
         </main><Footer/>
       </div>
     );

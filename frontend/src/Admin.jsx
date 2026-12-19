@@ -1,3 +1,4 @@
+import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -180,7 +181,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
         <Slide><Points active={idx===3} {...shared} /></Slide>
         <Slide><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide><Errors {...shared} active={idx === 5} /></Slide>
-        <Slide>{idx===6&&<LessonManager say={say} />}</Slide>
+        <Slide><LessonManager say={say} active={idx===6}/></Slide>
       </div>
 
       <nav className="ax-dock" aria-label="Bo'limlar">
@@ -780,14 +781,62 @@ function Errors({ active, tick, say, bump }) {
   );
 }
 
-function LessonManager({say}) {
- const [section,setSection]=useState(TOPICS[0].section); const [all,setAll]=useState({}), [id,setId]=useState(TOPICS[0].id), [busy,setBusy]=useState(false);
- useEffect(()=>{api("admin/lessons").then(r=>setAll(r.lessons)).catch(e=>say(e.message,true));},[]);
- const d=all[id];
- async function save(kind,file,remove=false){const topic=id;const form=new FormData();form.append("kind",kind);if(remove)form.append("remove","1");else if(file)form.append("file",file);else return;setBusy(true);try{const r=await api("admin/lesson/"+topic,form);setAll(a=>({...a,[topic]:r.lesson}));say("Saqlandi");}catch(e){say(e.message,true);}finally{setBusy(false);}}
- return <><Title sub="Faqat audio va video">Darslar</Title><div className="ax-card"><select aria-label="Bo‘lim" disabled={busy} className="ax-input" value={section} onChange={e=>{setSection(e.target.value);setId(TOPICS.find(t=>t.section===e.target.value).id)}}>{[...new Set(TOPICS.map(t=>t.section))].map(s=><option key={s}>{s}</option>)}</select><select aria-label="Dars" disabled={busy} className="ax-input" value={id} onChange={e=>setId(e.target.value)}>{TOPICS.filter(t=>t.section===section).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select>{d&&<div key={id}><h3>{d.title}</h3>{d.draft&&<p>Matn va test hali tayyorlanmoqda.</p>}{["audio","video"].map(k=><div key={k} className="ax-card"><h3>{k==="audio"?"Ovoz":"Video"}</h3><input disabled={busy} type="file" accept={k==="audio"?".mp3,.wav,.ogg,.m4a":".mp4,.webm"} onChange={e=>save(k,e.target.files[0])}/>{d[k]&&(k==="audio"?<audio controls src={d[k]}/>:<video controls style={{width:"100%"}} src={d[k]}/>)}{d[k]&&<button disabled={busy} className="ax-btn" onClick={()=>save(k,null,true)}>O‘chirish</button>}</div>)}</div>}{busy&&<p>Yuklanmoqda...</p>}</div></>;
+function LessonManager({say,active}){
+ const [id,select]=useState(TOPICS[0].id)
+ const [all,setAll]=useState({})
+ const [busy,setBusy]=useState(false)
+ const [msg,setMsg]=useState("")
+ const [link,setLink]=useState("")
+ const current=TOPICS.find(t=>t.id===id)
+ const sections=COURSES.find(c=>c.title===current.course).sections
+ const topics=TOPICS.filter(t=>t.course===current.course&&t.section===current.section)
+ const d=all[id]
+ const count=TOPICS.filter(t=>all[t.id]?.video).length
+ useEffect(()=>{if(!active)return;api("admin/lessons").then(r=>setAll(r.lessons)).catch(e=>setMsg(e.message))},[active])
+ function choose(value){select(value);setMsg("");setLink("")}
+ async function save(kind,file,remove=false){
+  if(busy)return
+  if(file&&file.size>=200*1024*1024){setMsg("200 MB dan kichik fayl tanlang.");return}
+  if(d[kind]&&!confirm(remove?"Darsdan olib tashlansinmi?":"Mavjud yozuv almashtirilsinmi?"))return
+  const form=new FormData()
+  form.append("kind",kind)
+  if(remove)form.append("remove","1")
+  else if(file)form.append("file",file)
+  else if(link.trim())form.append("link",link.trim())
+  else return
+  setBusy(true);setMsg("Saqlanmoqda…")
+  try{
+    const r=await api("admin/lesson/"+id,form)
+    setAll(prev=>({...prev,[id]:r.lesson}))
+    setLink("");setMsg("Saqlandi · "+id);say("Saqlandi")
+  }catch(e){setMsg(e.message)}
+  finally{setBusy(false)}
+ }
+ return <><Title sub={count+" / "+TOPICS.length+" darsga video qo‘shilgan"}>Darslar</Title>
+ <div className="mediaGrid">
+ <section className="ax-card">
+ <h3>Darsni tanlang</h3>
+ <label>Yo‘nalish<select className="ax-input" disabled={busy} value={current.course} onChange={e=>choose(TOPICS.find(t=>t.course===e.target.value).id)}>{COURSES.map(c=><option key={c.id}>{c.title}</option>)}</select></label>
+ <label>Bo‘lim<select className="ax-input" disabled={busy} value={current.section} onChange={e=>choose(TOPICS.find(t=>t.course===current.course&&t.section===e.target.value).id)}>{sections.map(s=><option key={s.id}>{s.title}</option>)}</select></label>
+ <label>Mavzu<select className="ax-input" disabled={busy} value={id} onChange={e=>choose(e.target.value)}>{topics.map((t,i)=><option key={t.id} value={t.id}>{i+1}. {all[t.id]?.video?"✓ ":""}{t.title}</option>)}</select></label>
+ <p>{id}</p><h3>{d?.title||current.title}</h3>
+ </section>
+ <section className="ax-card">
+ {d&&<>
+ {d.video?<Video key={d.video} title={d.title} src={d.video}/>:<h3>Video qo‘shish</h3>}
+ <label>Telefon yoki kompyuterdan · MP4, WebM<input type="file" accept="video/mp4,video/webm" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("video",f);e.target.value=""}}/></label>
+ <form onSubmit={e=>{e.preventDefault();save("video")}}>
+ <label>Yoki YouTube havolasi<input className="ax-input" type="url" placeholder="https://youtu.be/…" value={link} onChange={e=>setLink(e.target.value)} required disabled={busy}/></label>
+ <button className="ax-btn" disabled={busy||!link.trim()}>Havolani saqlash</button>
+ {d.video&&<button type="button" className="ax-btn ghost red" disabled={busy} onClick={()=>save("video",null,true)}>Videoni olib tashlash</button>}</form>
+ <hr/><h3>Audio dars</h3>
+ {d.audio&&<audio src={d.audio} controls preload="none"/>}
+ <label>Ovozli fayl<input type="file" accept=".mp3,.wav,.ogg,.m4a" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("audio",f);e.target.value=""}}/></label>
+ {d.audio&&<button className="ax-btn ghost red" disabled={busy} onClick={()=>save("audio",null,true)}>Audioni olib tashlash</button>}
+ </>}
+ <p role="status">{msg}</p>
+ </section></div></>
 }
-
 function duration(s){
  const now=Date.now()/1000
  const days=t=>Math.ceil(t/86400)

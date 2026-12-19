@@ -1,13 +1,11 @@
-FROM node:22 AS build
-WORKDIR /app/frontend
-COPY frontend/ ./
-RUN npm ci && npm run build
 FROM python:3.12-slim
 WORKDIR /app
-COPY backend/ backend/
-COPY --from=build /app/frontend/dist frontend/dist
-RUN pip install --no-cache-dir -r backend/requirements.txt gunicorn
-ENV DATA_DIR=/data HTTPS=1
-EXPOSE 8000
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+COPY backend/ /app/backend/
+COPY frontend/dist/ /app/frontend/dist/
+ENV PYTHONUNBUFFERED=1 DATA_DIR=/data HTTPS=1 PORT=10000
+RUN mkdir -p /data && test -f /app/frontend/dist/index.html
+EXPOSE 10000
 WORKDIR /app/backend
-CMD ["gunicorn","--workers","1","--threads","4","--bind","0.0.0.0:8000","app:app"]
+CMD ["sh", "-c", "exec gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:${PORT:-10000} app:app"]

@@ -1,5 +1,4 @@
 node_modules/
-dist/
 __pycache__/
 *.db*
 secret.key
@@ -7,3 +6,7 @@ uploads/
 users.json
 progress.json
 .env
+
+.venv/
+venv/
+private/

@@ -1,8 +1,23 @@
-# SAIKO EDU • Mobil yangilanish
+# SAIKO EDU V9
+
+Windows uchun tezkor start — ZIPni oching va saikoedu ichida START.bat faylini ikki marta bosing. Python 3.12 va birinchi ishga tushirishda internet kerak. Yangi bazada bosh admin hisobi avtomatik yaratiladi. Terminalni ochiq qoldiring.
+
+Bosh sahifa http://127.0.0.1:5000/ manzilida ochiladi. Kirish tugmasi orqali +998 tanlangan bo‘lsa 942236823 va belgilagan parolingizni kiriting. Oldindan ochilgan sessiya bo‘lsa Kirish to‘g‘ridan-to‘g‘ri tegishli kabinetga olib o‘tadi. Chiqish bosh sahifaga qaytaradi. HTML faylini diskdan alohida ochmang.
+
+## Videolar
+
+Admin panelining Darslar bo‘limida yo‘nalish, bo‘lim, mavzuni tanlang. MP4 (H.264 va AAC tavsiya qilinadi) yoki WebM faylini tanlaganingizda yuklash boshlanadi. YouTube uchun https havolasini kiriting va Havolani saqlash tugmasini bosing. YouTube egasi boshqa saytlarda ijro etishga ruxsat bergan bo‘lishi kerak. Havola boshqa odamga ham uzatilishi mumkin. Yopiq kontentni serverga yuklang. Bir mavzuda bitta video va bitta audio bo‘ladi. Almashtirishdan oldin asl faylingizni saqlab qo‘ying. Video yuklanmaguncha yozma dars ochiladi. ZIPda tayyor videodarslar yo‘q.
+
+Yuklash hajmi hosting chegarasidan hamda serverning 200 MB so‘rov chegarasidan past bo‘lsin. 2 GB tarifda ko‘p video uchun tashqi havolalardan foydalaning.
+
+## Hosting
+
+V9 birinchi ishga tushganda bosh admin uchun tayyor parol xeshini qo‘llaydi. Keyingi ishga tushirishlarda mavjud parol saqlanadi. ADMIN_PASSWORD ishlatilmaydi. GitHub repozitoriyni yopiq saqlang. Avvalgi loyihani yangilasangiz DATA_DIR ni o‘zgartirmang va bazani avval zaxiralang. Sayt.uz da Python ilova kirish nuqtasi backend papkasi ichidagi app:app. Butun loyihani ommaga ochiq papkaga joylamang. HTTPS o‘rnatilgach HTTPS=1 belgilang. Video va ma’lumotlar bazasi doimiy diskda bo‘lishi kerak.
+
 
 ## Kompyuterda ochish
 
-Arxivni alohida papkaga oching. Windows PowerShell orqali saikoedu papkasidan quyidagi buyruqlarni bajaring. Python 3.12 tavsiya etiladi. Frontend allaqachon yig‘ilgan.
+Arxivni alohida papkaga oching. Windows PowerShell orqali Dockerfile joylashgan papkadan quyidagi buyruqlarni bajaring. Python 3.12 tavsiya etiladi. Frontend allaqachon yig‘ilgan.
 
 ```powershell
 cd backend
@@ -10,17 +25,17 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Brauzerda http://127.0.0.1:5000 ochiladi. Yangi lokal bazada birinchi kirish uchun serverni to‘xtatib, shu papkada python create_admin.py ni ishga tushiring va bosh admin raqamini +998 bilan kiriting. Mavjud hisobni qayta yaratmang.
+Brauzerda http://127.0.0.1:5000 ochiladi. Bosh admin yangi bazada avtomatik yaratiladi.
 
 Frontendni qayta yig‘ish uchun frontend papkasida Node 22.12+ bilan npm ci va npm run build ni bajaring. Server sinovlari backend papkasida python verify.py bilan vaqtinchalik bazada ishlaydi.
 
 ## Render va bosh admin
 
 1. Eski bazaning zaxirasini oling. DATA_DIR ichidagi saiko.db, secret.key va uploads saqlanishi muhim. SQLite va yuklamalar doimiy disk talab qiladi. Vaqtinchalik diskda qayta joylash ma’lumotlarni yo‘qotishi mumkin.
-2. GitHub repozitoriy ildiziga saikoedu papkasining ichini, jumladan Dockerfile ni joylang. Shaxsiy baza, kalit, .env, uploads va node_modules ni yubormang. Render Web Service uchun Dockerfile ishlatiladi. Standart DATA_DIR=/data. Avvaldan disk ishlatilsa uning to‘g‘ri manzilini saqlang.
-3. Bosh admin raqami +998 94 223 68 23. Mavjud admin shu raqam bilan kirsa bosh admin vakolatiga ega. Yangilanishdan so‘ng qayta login talab qilinadi. Parol arxivda yo‘q.
-4. Shell ishlatmasdan yaratish yoki tiklash uchun kompyuterda backend papkasida python owner_setup.py ni bajaring. Shaxsiy savollar kerak bo‘lsa ha deb yozing. Javoblar terminalda ko‘rinmaydi. Ism uchun Said yoki Saidbek mos keladi. Hosil bo‘lgan OWNER_RECOVERY_KEY va ixtiyoriy OWNER_PROFILE_HASH qiymatlarini Render Environment bo‘limiga alohida kiriting. Kalitni chatga yoki GitHub’ga joylamang.
-5. Yangilangan sayt manziliga /admin qo‘shing. Hisobdan chiqqan holda “Bosh admin kirishini tiklash”ni oching. Raqam, bir martalik kalit, sozlangan bo‘lsa savollar javoblari va yangi 12+ belgili maxfiy parol kiriting. Eski parol va sessiyalar bekor bo‘ladi. Hisob raqami saqlanadi. Keyingi tiklashda yangi kalit kerak. Kalitdan foydalangach Environment’dan olib tashlash tavsiya etiladi. Doimiy disksiz qayta deploy qilmang.
+2. GitHub repozitoriy ildiziga ZIP ichidagi fayllarni, jumladan Dockerfile ni joylang. Shaxsiy baza, kalit, .env, uploads va node_modules ni yubormang. Render Web Service uchun Dockerfile ishlatiladi. Standart DATA_DIR=/data. Avvaldan disk ishlatilsa uning to‘g‘ri manzilini saqlang.
+3. Eski hisobni tiklash uchun backend/owner_setup.py orqali kalit yarating. OWNER_RECOVERY_KEY va ixtiyoriy OWNER_PROFILE_HASH ni hostingda belgilang, so‘ng /admin dagi tiklash shaklidan foydalaning.
+4. SECRET_KEY uchun doimiy tasodifiy maxfiy qiymat ishlating. Oldin ochiq tarqalgan kalitni yangilang. Barcha hisoblar qayta kiradi. Manual Deploy → Deploy latest commit. Health Check Path uchun /healthz ishlaydi.
+5. Telefonda saytni oching va Kirish tugmasini bosing. +998 tanlangan bo‘lsa 942236823 kiriting. Hisob turiga qarab tegishli kabinet ochiladi.
 6. O‘quvchilar bo‘limida bosh admin qo‘shimcha adminlarni yaratadi, ro‘yxatini ko‘radi va o‘chiradi. Bosh adminni o‘chirib bo‘lmaydi.
 
 ## O‘quv jarayoni
@@ -31,12 +46,3 @@ Frontendni qayta yig‘ish uchun frontend papkasida Node 22.12+ bilan npm ci va 
 - 810 darsdan 320 tasida test mavjud. CSS 1–10, Python, grafik dizayn va kompyuter savodxonligida test yo‘q. Testsiz darslarda mavjud amaliyotga to‘g‘ridan-to‘g‘ri o‘tiladi.
 - Web 269, backend 60, grafik dizayn 170, kompyuter savodxonligi 150 ta amaliy ish. WEB-INTRO-001 faqat test bilan tugaydi. Python amaliyotlari berilmagan. 21 ta yakuniy loyiha tegishli bo‘lim oxirgi darsida, amaliy ish bilan bitta ZIP orqali topshiriladi va birgalikda baholanadi. Grafik dizayn loyihalari paketga kirmagan.
 - Admin yechimlari faqat admin API orqali olinadi. Boshqa turdagi fayllar yoki bir nechta fayl uchun ZIP ishlating. Yuklama chegarasi 200 MB.
-
-## Bosh sahifa, profil va Coin
-
-- Tizimga kirmagan tashrifchi / manzilida kurslarni ko‘radi. /login orqali kiradi. /admin orqali bosh admin kirishini tiklash mumkin.
-- Mahalliy bazani almashtirmang. Yangilashdan oldin serverni to‘xtatib, DATA_DIR nusxasini saqlang. backend papkasida python -m pip install -r requirements.txt buyrug‘ini qayta bajaring. Profil rasmlari uchun Pillow qo‘shilgan. python app.py bazaga kerakli ustunlarni qo‘shadi.
-- Admin panelida O‘quvchilar bo‘limiga kirib, kerakli o‘quvchini tanlang. Mas’ul ustoz va rasmni belgilang. PNG, JPEG va WebP rasmlar 5 MB va 16 megapikselgacha qabul qilinadi. Profil tahriri faqat adminlarga ochiq. Reytingda ism, rasm va ustoz boshqa o‘quvchilarga ko‘rinadi. O‘quvchi roziligi bilan rasm yuklang.
-- Avvalgi XP qoldig‘i 1:1 Coin sifatida saqlanadi. Yangi test uchun kamida 80% kerak. Mukofot 10 dan xatolar soni va har takroriy urinish uchun 2 ayirilgach qoladigan miqdorga teng. Kamida 1 Coin beriladi. Jon tiklash takroriy urinishlar hisobini o‘chirmaydi. Mavzuni qaytadan boshlash natija va shu mavzudan yig‘ilgan Coinlarni ham olib tashlaydi.
-- Amaliy topshiriq ma’qullanganda bahoning har to‘liq 10 bali uchun 1 Coin beriladi. Qaytarilgan ishga Coin berilmaydi.
-- Reytingda bloklanmagan hisoblar jami Coin bo‘yicha tartiblanadi. Tenglikda oldinroq ochilgan hisob yuqorida turadi. Reyting va profil sahifalari ochiq bo‘lganda statistika 5 soniyada yangilanadi.

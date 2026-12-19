@@ -85,3 +85,16 @@ with m.connect() as c:
 board=student.get('/api/standings').json['board']
 assert len(board)==61 and board[-1]['me'] and board[-1]['rank']==61
 print('Coin, photos and 61-student ranking OK')
+client=m.app.test_client()
+assert all(client.get(route).status_code==200 for route in ('/','/admin','/student','/login','/healthz'))
+assert client.get('/api/admin/lessons').status_code==401
+assert client.get('/api/media/'+'a'*32+'.mp4').status_code==401
+lessons=owner.get('/api/admin/lessons').json['lessons']
+assert len(set(m.TOPICS)&set(lessons))==810
+target='/api/admin/lesson/WEB-HTML-001'
+for link,expected in [('https://example.org/demo',400),('https://youtu.be/abcdefghijk',200)]:
+ response=owner.post(target,data={'kind':'video','link':link},headers={'X-Requested-With':'saiko'})
+ assert response.status_code==expected
+assert response.json['lesson']['video'].endswith('/embed/abcdefghijk')
+assert student.post(target,data={'kind':'video','remove':'1'},headers={'X-Requested-With':'saiko'}).status_code==403
+print('810 lessons, routes, media permissions and link validation OK')

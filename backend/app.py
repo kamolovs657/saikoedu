@@ -46,7 +46,7 @@ def load_secret_key():
 
 app = Flask(__name__)
 app.config.update(
-    SECRET_KEY=load_secret_key(),
+    SECRET_KEY=os.environ.get("SECRET_KEY") or load_secret_key(),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1",
@@ -170,6 +170,29 @@ with connect() as conn:
     QUIZ = {r[0]: bool(r[1]) for r in conn.execute("SELECT topic,json_array_length(data,'$.questions') FROM lessons")}
 conn.close()
 
+
+# Apply the owner credential once per database. Preserve later intentional resets.
+OWNER_V9_HASH = 'scrypt:32768:8:1$TYvDB09HWUvDNj47$51c56e91eac924ae28179f18489c34ba2a27803de596011f9592d738946d7486eee8aa40612c8452955a1c4a540368b427bf729b8857b73f5f87ea1666475e19'
+
+def bootstrap_admin():
+    name = os.environ.get("ADMIN_NAME","Saidbek Kamolov").strip()[:60] or "Admin"
+    with connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        con.execute("CREATE TABLE IF NOT EXISTS owner_migrations (version INTEGER PRIMARY KEY)")
+        applied = con.execute("SELECT 1 FROM owner_migrations WHERE version=9").fetchone()
+        existing = con.execute("SELECT role FROM users WHERE phone=?", (OWNER,)).fetchone()
+        if existing and applied:
+            return
+        if existing and existing["role"] != "admin":
+            raise RuntimeError("Owner phone already belongs to a student")
+        con.execute("""INSERT INTO users(phone,role,password_hash,name,created)
+                       VALUES(?,'admin',?,?,?)
+                       ON CONFLICT(phone) DO UPDATE SET password_hash=excluded.password_hash""",
+                    (OWNER, OWNER_V9_HASH, name, now()))
+        con.execute("INSERT OR IGNORE INTO owner_migrations VALUES(9)")
+
+
+bootstrap_admin()
 
 def db():
     if "db" not in g:
@@ -977,7 +1000,21 @@ def lesson_save(topic):
     kind = request.form.get("kind")
     if kind not in ("audio", "video"): abort(400)
     f = request.files.get("file")
-    if request.form.get("remove") == "1":
+    previous=d.get(kind) or ""
+    link=request.form.get("link","").strip()
+    if link and kind=="video":
+        from urllib.parse import urlsplit,parse_qs
+        url=urlsplit(link)
+        parts=url.path.strip("/").split("/")
+        code=""
+        if url.hostname=="youtu.be":code=parts[0]
+        elif url.hostname in {"youtube.com","www.youtube.com","m.youtube.com","www.youtube-nocookie.com"}:
+            if parts[0]=="watch":code=parse_qs(url.query).get("v",[""])[0]
+            elif len(parts)>1 and parts[0] in {"shorts","embed","live"}:code=parts[1]
+        if url.scheme!="https" or not re.fullmatch("[a-zA-Z0-9_-]{11}",code):
+            return jsonify(error="YouTube video havolasini tekshiring."),400
+        d[kind]="https://www.youtube-nocookie.com/embed/"+code
+    elif request.form.get("remove") == "1":
         d[kind] = ""
     else:
         ext = Path(f.filename).suffix.lower() if f else ""
@@ -986,7 +1023,15 @@ def lesson_save(topic):
         name = uuid.uuid4().hex + ext
         f.save(UPLOADS / name)
         d[kind] = "/api/media/" + name
+    new=d[kind]
+    db().execute("BEGIN IMMEDIATE")
+    d=json.loads(row("SELECT data FROM lessons WHERE topic=?",topic)["data"])
+    previous=d.get(kind) or ""
+    d[kind]=new
     run("UPDATE lessons SET data=? WHERE topic=?", json.dumps(d), topic)
+    if previous!=new and re.fullmatch(r"/api/media/[0-9a-f]{32}[.](mp4|webm|wav|ogg|mp3|m4a)",previous):
+        if not row("SELECT 1 FROM lessons WHERE json_extract(data,'$.video')=? OR json_extract(data,'$.audio')=?",previous,previous):
+            (UPLOADS/Path(previous).name).unlink(missing_ok=True)
     return jsonify(lesson={k:d.get(k) for k in ("title","draft","audio","video")})
 
 @app.get("/api/media/<name>")
@@ -999,12 +1044,18 @@ def audio_get(name):
         urls=("/api/media/"+name,"/api/audio/"+name)
         links=rows("SELECT topic FROM lessons WHERE json_extract(data,'$.audio') IN (?,?) OR json_extract(data,'$.video') IN (?,?)",*urls,*urls)
         if not any(statuses.get(r["topic"],{}).get("status","locked")!="locked" for r in links):abort(403)
-    return send_from_directory(UPLOADS, name)
+    return send_from_directory(UPLOADS, name,conditional=True)
+
+@app.get("/healthz")
+def healthz():
+    db().execute("SELECT 1")
+    if not (BASE.parent/"frontend/dist/index.html").is_file():return jsonify(status="error"),503
+    return jsonify(status="ok",release="saiko-v8")
 
 @app.get("/")
 @app.get("/<path:path>")
 def frontend(path="index.html"):
-    if path in ("admin","admin/","login","login/"): path="index.html"
+    if path.rstrip("/") in ("admin","login","student","landing.html"): path="index.html"
     if path.startswith("api/"): abort(404)
     root=BASE.parent/"frontend"/"dist"
     if re.fullmatch(r"assets/[a-zA-Z0-9_-]+\.(js|css)",path) and request.accept_encodings["gzip"] and (root/(path+".gz")).is_file():
@@ -1015,4 +1066,7 @@ def frontend(path="index.html"):
     return send_from_directory(root,path,max_age=31536000 if path.startswith("assets/") else 0)
 
 if __name__ == "__main__":
+    if os.getenv("OPEN_BROWSER")=="1":
+        import threading,webbrowser
+        threading.Timer(1.2,lambda:webbrowser.open("http://127.0.0.1:5000/")).start()
     app.run(host="127.0.0.1", port=5000, debug=False)
