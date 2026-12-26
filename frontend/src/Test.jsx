@@ -1,14 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { api } from "./api.js";
 
 // Javoblar serverda tekshiriladi, shuning uchun to'g'ri javobni brauzerdan topib bo'lmaydi
-export default function Test({ topicId, questions, attempt,leave,retry, onDone }) {
+export default function Test({ topicId, questions, attempt,leave,retry, onDone, onExpired }) {
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [picked, setPicked] = useState(null);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [seconds,setSeconds]=useState(()=>Math.max(0,(attempt?.expires_at||Math.floor(Date.now()/1000)+600)-Math.floor(Date.now()/1000)));
+  const expired=useRef(false);
+  useEffect(()=>{
+    if(!attempt||result)return;
+    const tick=()=>{
+      const remain=Math.max(0,(attempt.expires_at||Math.floor(Date.now()/1000)+600)-Math.floor(Date.now()/1000));
+      setSeconds(remain);
+      if(remain===0&&!expired.current){
+        expired.current=true;
+        api("test/leave",{topic:topicId,token:attempt.token}).catch(()=>{}).finally(()=>onExpired?.());
+      }
+    };
+    tick();const interval=setInterval(tick,1000);return()=>clearInterval(interval)
+  },[attempt,result,topicId]);
+
 
   if (!questions.length) {
     return <div className="panel">Bu mavzu uchun test yo'q. Amaliy ishga o'ta olasiz.</div>;
@@ -62,7 +77,7 @@ export default function Test({ topicId, questions, attempt,leave,retry, onDone }
     <div className="panel">
       <div className="test-head">
         <span>Savol {i + 1} / {questions.length}</span>
-        <span>{"❤️".repeat(attempt.lives)}</span>
+        <span className={"test-timer"+(seconds<=60?" urgent":"")} aria-label="Qolgan vaqt">{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")}</span><span>{"❤️".repeat(attempt.lives)}</span>
       </div>
       <div className="test-bar"><div style={{ width: `${(i / questions.length) * 100}%` }} /></div>
       <h3 className="test-q">{q.q}</h3>
@@ -76,7 +91,7 @@ export default function Test({ topicId, questions, attempt,leave,retry, onDone }
       {error && <p className="error" role="alert">{error}</p>}
       <div className="testActions">
         <button className="back" disabled={busy} onClick={leave}>‹ Ortga</button>
-        <button className="btn" disabled={busy||picked===null} onClick={next}>{i+1<questions.length?"Keyingi savol":busy?"Tekshirilmoqda…":"Testni tugatish"}</button>
+        <button className="btn" disabled={busy||picked===null||seconds<=0} onClick={next}>{i+1<questions.length?"Keyingi savol":busy?"Tekshirilmoqda…":"Testni tugatish"}</button>
       </div>
     </div>
   );

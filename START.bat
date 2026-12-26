@@ -9,7 +9,7 @@ if not exist ".venv\Scripts\python.exe" (
 if errorlevel 1 goto fail
 set "HTTPS=0"
 set "OPEN_BROWSER=1"
-".venv\Scripts\python.exe" backend\app.py
+".venv\Scripts\python.exe" backend\local_start.py
 if errorlevel 1 goto fail
 exit /b 0
 :fail

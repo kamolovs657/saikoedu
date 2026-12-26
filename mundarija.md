@@ -929,3 +929,171 @@
 58. API testlash va Swagger dokumentatsiyasi. — WEB-BACKEND-058
 59. Backendni serverga joylashtirish. — WEB-BACKEND-059
 60. Yakuniy Full Stack loyiha — LMS platformasi. — WEB-BACKEND-060
+
+
+# Blender 3D
+
+1. Blender bilan tanishuv — BLENDER-3D-001
+2. Interfeys va ish joylari — BLENDER-3D-002
+3. Viewport navigatsiyasi — BLENDER-3D-003
+4. Obyektlar va tanlash — BLENDER-3D-004
+5. Transformatsiya — BLENDER-3D-005
+6. Koordinatalar va pivot — BLENDER-3D-006
+7. Mesh elementlari — BLENDER-3D-007
+8. Extrude va Inset — BLENDER-3D-008
+9. Loop Cut va Bevel — BLENDER-3D-009
+10. Merge va Dissolve — BLENDER-3D-010
+11. Proportional Editing — BLENDER-3D-011
+12. Mirror modifier — BLENDER-3D-012
+13. Subdivision Surface — BLENDER-3D-013
+14. Array modifier — BLENDER-3D-014
+15. Solidify va Boolean — BLENDER-3D-015
+16. Normallar va silliqlash — BLENDER-3D-016
+17. Curve va Text — BLENDER-3D-017
+18. Sculpt Mode asoslari — BLENDER-3D-018
+19. Remesh va retopologiya — BLENDER-3D-019
+20. Material asoslari — BLENDER-3D-020
+21. Shader Editor va nodlar — BLENDER-3D-021
+22. Teksturalar — BLENDER-3D-022
+23. UV Unwrap — BLENDER-3D-023
+24. UV Packing — BLENDER-3D-024
+25. PBR sirtlar — BLENDER-3D-025
+26. Yorug‘lik turlari — BLENDER-3D-026
+27. Uch nuqtali yoritish — BLENDER-3D-027
+28. Kamera va kompozitsiya — BLENDER-3D-028
+29. Eevee va Cycles — BLENDER-3D-029
+30. World va rang boshqaruvi — BLENDER-3D-030
+31. Render o‘lchami va format — BLENDER-3D-031
+32. Keyframe animatsiyasi — BLENDER-3D-032
+33. Graph Editor — BLENDER-3D-033
+34. Dope Sheet va Action — BLENDER-3D-034
+35. Constraints — BLENDER-3D-035
+36. Armature va suyaklar — BLENDER-3D-036
+37. Weight Paint — BLENDER-3D-037
+38. Shape Keys — BLENDER-3D-038
+39. Rigid Body — BLENDER-3D-039
+40. Cloth simulyatsiyasi — BLENDER-3D-040
+41. Geometry Nodes kirish — BLENDER-3D-041
+42. Geometry Nodes bilan tarqatish — BLENDER-3D-042
+43. Compositor — BLENDER-3D-043
+44. Video Sequence Editor — BLENDER-3D-044
+45. Import va eksport — BLENDER-3D-045
+46. Asset kutubxonasi — BLENDER-3D-046
+47. Low-poly model — BLENDER-3D-047
+48. Mahsulot vizualizatsiyasi — BLENDER-3D-048
+49. Arxitektura interyeri — BLENDER-3D-049
+50. Yakuniy 3D ish jarayoni — BLENDER-3D-050
+
+Yakuniy imtihon — BLENDER-3D-FINAL
+
+
+# Kiberxavfsizlik
+
+1. Kiberxavfsizlikka kirish — CYBER-SEC-001
+2. CIA triadasi — CYBER-SEC-002
+3. Etika va ruxsat — CYBER-SEC-003
+4. Axborot tasnifi — CYBER-SEC-004
+5. Risk baholash — CYBER-SEC-005
+6. Identifikatsiya va autentifikatsiya — CYBER-SEC-006
+7. Parol siyosati — CYBER-SEC-007
+8. MFA va passkey — CYBER-SEC-008
+9. Kirish huquqlari — CYBER-SEC-009
+10. Tarmoq asoslari — CYBER-SEC-010
+11. TCP va UDP — CYBER-SEC-011
+12. HTTP va HTTPS — CYBER-SEC-012
+13. DNS xavfsizligi — CYBER-SEC-013
+14. Tarmoq segmentatsiyasi — CYBER-SEC-014
+15. Firewall siyosati — CYBER-SEC-015
+16. IDS va IPS — CYBER-SEC-016
+17. VPN va masofaviy kirish — CYBER-SEC-017
+18. Wi-Fi himoyasi — CYBER-SEC-018
+19. Shifrlash asoslari — CYBER-SEC-019
+20. Simmetrik va asimmetrik kriptografiya — CYBER-SEC-020
+21. Hash va raqamli imzo — CYBER-SEC-021
+22. TLS va sertifikat zanjiri — CYBER-SEC-022
+23. Operatsion tizim himoyasi — CYBER-SEC-023
+24. Fayl huquqlari va disk himoyasi — CYBER-SEC-024
+25. Update va patch management — CYBER-SEC-025
+26. Endpoint himoyasi — CYBER-SEC-026
+27. Zararli dastur turlari — CYBER-SEC-027
+28. Phishingni aniqlash — CYBER-SEC-028
+29. Ijtimoiy muhandislikdan himoya — CYBER-SEC-029
+30. Brauzer va cookie xavfsizligi — CYBER-SEC-030
+31. Web ilova xavfsizligi — CYBER-SEC-031
+32. SQL Injectiondan himoya — CYBER-SEC-032
+33. XSSdan himoya — CYBER-SEC-033
+34. API xavfsizligi — CYBER-SEC-034
+35. Token va sessiya boshqaruvi — CYBER-SEC-035
+36. Xavfsiz dasturlash tamoyillari — CYBER-SEC-036
+37. Dependency va supply chain — CYBER-SEC-037
+38. Threat modeling — CYBER-SEC-038
+39. Zaifliklarni inventarlash — CYBER-SEC-039
+40. Loglar va monitoring — CYBER-SEC-040
+41. SIEM tushunchasi — CYBER-SEC-041
+42. SOC va operatsiyalar — CYBER-SEC-042
+43. Incident response — CYBER-SEC-043
+44. Raqamli kriminalistika — CYBER-SEC-044
+45. Backup va tiklash — CYBER-SEC-045
+46. Biznes uzluksizligi — CYBER-SEC-046
+47. Bulut xavfsizligi — CYBER-SEC-047
+48. Container himoyasi — CYBER-SEC-048
+49. Mobil qurilmalar himoyasi — CYBER-SEC-049
+50. Email xavfsizligi — CYBER-SEC-050
+51. Maxfiylik va shaxsiy axborot — CYBER-SEC-051
+52. DLP va ma’lumot oqimi — CYBER-SEC-052
+53. Zero Trust — CYBER-SEC-053
+54. Jismoniy xavfsizlik — CYBER-SEC-054
+55. Xavfsizlik siyosati — CYBER-SEC-055
+56. Audit dalillari — CYBER-SEC-056
+57. Xavfsizlik ko‘rsatkichlari — CYBER-SEC-057
+58. Himoyaviy laboratoriya — CYBER-SEC-058
+59. Xavfsizlik hisobotlari — CYBER-SEC-059
+60. Yakuniy himoya loyihasi — CYBER-SEC-060
+
+Yakuniy imtihon — CYBER-SEC-FINAL
+
+
+# Kali Linux
+
+1. Kali Linux bilan tanishuv — KALI-LINUX-001
+2. Virtual mashina tayyorlash — KALI-LINUX-002
+3. ISO va yaxlitlik tekshiruvi — KALI-LINUX-003
+4. Tarmoqni ajratish — KALI-LINUX-004
+5. Terminal bilan tanishuv — KALI-LINUX-005
+6. Fayl va papkalar — KALI-LINUX-006
+7. Matnni o‘qish — KALI-LINUX-007
+8. Matnni filtrlash — KALI-LINUX-008
+9. Fayl tizimi tuzilishi — KALI-LINUX-009
+10. Ruxsatlar — KALI-LINUX-010
+11. Hisob va guruhlar — KALI-LINUX-011
+12. Paket boshqaruvi — KALI-LINUX-012
+13. Jarayonlar — KALI-LINUX-013
+14. Xizmatlar — KALI-LINUX-014
+15. Disk va xotira — KALI-LINUX-015
+16. Tarmoq interfeysi — KALI-LINUX-016
+17. Mahalliy ulanish diagnostikasi — KALI-LINUX-017
+18. Mahalliy portlarni kuzatish — KALI-LINUX-018
+19. DNS diagnostikasi — KALI-LINUX-019
+20. Loglar bilan ishlash — KALI-LINUX-020
+21. Wireshark interfeysi — KALI-LINUX-021
+22. Paket tahlili asoslari — KALI-LINUX-022
+23. Fayl hashlarini tekshirish — KALI-LINUX-023
+24. Arxiv va zaxira — KALI-LINUX-024
+25. SSH xavfsizligi konsepsiyasi — KALI-LINUX-025
+26. Linux firewall tushunchasi — KALI-LINUX-026
+27. Fayl metama’lumotlari — KALI-LINUX-027
+28. Mahalliy audit inventari — KALI-LINUX-028
+29. Nmap nima ekanini tushunish — KALI-LINUX-029
+30. Burp Suite va web audit etikasi — KALI-LINUX-030
+31. OWASP himoyaviy tekshiruv — KALI-LINUX-031
+32. Python bilan log tahlili — KALI-LINUX-032
+33. Bash skriptlari — KALI-LINUX-033
+34. Hisobotda dalilni saqlash — KALI-LINUX-034
+35. Virtual lab tiklash — KALI-LINUX-035
+36. Xavfsiz brauzer konfiguratsiyasi — KALI-LINUX-036
+37. Incident triage laboratoriyasi — KALI-LINUX-037
+38. Kali ish muhitini tozalash — KALI-LINUX-038
+39. Audit xulosasi — KALI-LINUX-039
+40. Yakuniy Kali laboratoriya loyihasi — KALI-LINUX-040
+
+Yakuniy imtihon — KALI-LINUX-FINAL

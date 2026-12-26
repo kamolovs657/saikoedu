@@ -8,10 +8,12 @@ import sys
 import time
 import traceback
 import uuid
+import tempfile
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from flask import Flask, abort, g, jsonify, request, send_from_directory, session
+from flask import Flask, abort, g, jsonify, request, send_from_directory, send_file, session
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -19,19 +21,30 @@ from curriculum import ANSWERS, LEVEL_XP, MAX_TRIES, PASS_SCORE, SECTIONS
 
 BASE = Path(__file__).resolve().parent
 OWNER = "+998942236823"
+V10 = json.loads((BASE / "v10_catalog.json").read_text(encoding="utf8"))
+SECTIONS.update(V10["sections"])
+EXAMS = V10["exam_seconds"]
+
 packs = json.loads((BASE/"practice.json").read_text(encoding="utf8"))
 TASKS = packs["tasks"]
-PROJECTS = {SECTIONS[c][-1]: a for c,a in packs["projects"].items()}
-ALLOWED_DOCS = {".docx",".xlsx",".pptx",".csv",".py",".js",".css",".sql",".svg",".psd",".ai",".fig",".json",".md",".mov"}
+PROJECTS = {V10["project_last"].get(c, SECTIONS[c][-1]): a for c,a in packs["projects"].items()}
+ALLOWED_DOCS = {".blend",".docx",".xlsx",".pptx",".csv",".py",".js",".css",".sql",".svg",".psd",".ai",".fig",".json",".md",".mov"}
 DATA = Path(os.environ.get("DATA_DIR", str(BASE)))
 DATA.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA / "saiko.db"
+# Existing deployments must retain the exact DATA_DIR and source DB.
+# If explicitly required, do not boot an empty replacement database.
+if os.environ.get("SAIKO_REQUIRE_EXISTING_DB") == "1" and not DB_PATH.is_file():
+    raise RuntimeError("Existing saiko.db not found. Check DATA_DIR / persistent disk before deployment.")
+
 UPLOADS = DATA / "uploads"
 UPLOADS.mkdir(exist_ok=True)
 STARTED = time.time()
 TZ = timezone(timedelta(hours=5))  # Toshkent
 
 TOPICS = [t for ids in SECTIONS.values() for t in ids]
+# Active catalog is separate from historical SQLite rows. No retired data is deleted.
+ACTIVE_TOPICS_JSON = json.dumps(TOPICS)
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
 VIDEO_EXT = {".mp4", ".webm", ".mov"}
 ALLOWED_EXT = ALLOWED_DOCS | IMAGE_EXT | VIDEO_EXT | {".html", ".zip", ".txt", ".pdf"}
@@ -112,6 +125,13 @@ def connect():
 
 
 def init_db():
+    # One-time consistent pre-migration snapshot of the existing SQLite data.
+    # No delete, no table recreation: all existing lesson JSON and media links stay intact.
+    from backup_data import backup_database
+    if DB_PATH.is_file() and DB_PATH.stat().st_size:
+        dest=DATA / "backups" / "before-v10.db"
+        if not dest.exists():
+            backup_database(DB_PATH,dest)
     con = connect()
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
@@ -122,7 +142,12 @@ def init_db():
     cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
     for field in ("photo","mentor"):
         if field not in cols:con.execute(f"ALTER TABLE users ADD COLUMN {field} TEXT DEFAULT ''")
+    if "test_skipped" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
+        con.execute("ALTER TABLE topic_state ADD COLUMN test_skipped INTEGER NOT NULL DEFAULT 0")
+    if "started" not in {r[1] for r in con.execute("PRAGMA table_info(sessions_test)")}:
+        con.execute("ALTER TABLE sessions_test ADD COLUMN started INTEGER DEFAULT 0")
     if "runs" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
+
         con.execute("ALTER TABLE topic_state ADD COLUMN runs INTEGER DEFAULT 0")
         con.execute("UPDATE topic_state SET runs=attempts")
     if "coins" not in {r[1] for r in con.execute("PRAGMA table_info(submissions)")}:
@@ -132,17 +157,8 @@ def init_db():
         if col not in cols: con.execute(f"ALTER TABLE users ADD COLUMN {col} INTEGER")
     for topic, lesson in json.loads((BASE / "lesson_seed.json").read_text(encoding="utf-8")).items():
         con.execute("INSERT OR IGNORE INTO lessons VALUES(?,?)", (topic, json.dumps(lesson)))
-        if lesson.get("content_revision"):
-            existing = json.loads(con.execute("SELECT data FROM lessons WHERE topic=?", (topic,)).fetchone()[0])
-            if existing.get("content_revision", 0) < lesson["content_revision"]:
-                for key in ("title", "content", "draft", "content_revision"):
-                    existing[key] = lesson[key]
-                con.execute("UPDATE lessons SET data=? WHERE topic=?", (json.dumps(existing), topic))
-        if lesson.get("quiz_revision"):
-            existing = json.loads(con.execute("SELECT data FROM lessons WHERE topic=?", (topic,)).fetchone()[0])
-            if existing.get("quiz_revision", 0) < lesson["quiz_revision"]:
-                existing.update(questions=lesson["questions"], quiz_revision=lesson["quiz_revision"])
-                con.execute("UPDATE lessons SET data=? WHERE topic=?", (json.dumps(existing), topic))
+        # Do not overwrite existing JSON, even if a seed has a newer revision.
+        # Video/audio, edited theory, questions and custom metadata are preserved.
     # Eski users.json / progress.json dan bir marta ko'chirish
     if not con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
         users_file = BASE / "users.json"
@@ -160,7 +176,6 @@ def init_db():
                     for t in p.get("done", []):
                         con.execute("INSERT OR IGNORE INTO topic_state(phone,topic,passed,done) VALUES(?,?,1,1)",
                                     (phone, t))
-    con.execute("UPDATE users SET name='Admin' WHERE role='admin' AND name=''")
     con.commit()
     con.close()
 
@@ -171,25 +186,25 @@ with connect() as conn:
 conn.close()
 
 
-# Apply the owner credential once per database. Preserve later intentional resets.
-OWNER_V9_HASH = 'scrypt:32768:8:1$TYvDB09HWUvDNj47$51c56e91eac924ae28179f18489c34ba2a27803de596011f9592d738946d7486eee8aa40612c8452955a1c4a540368b427bf729b8857b73f5f87ea1666475e19'
-
+# Preserve any existing administrator password, including databases older than V9.
 def bootstrap_admin():
     name = os.environ.get("ADMIN_NAME","Saidbek Kamolov").strip()[:60] or "Admin"
     with connect() as con:
         con.execute("BEGIN IMMEDIATE")
-        con.execute("CREATE TABLE IF NOT EXISTS owner_migrations (version INTEGER PRIMARY KEY)")
-        applied = con.execute("SELECT 1 FROM owner_migrations WHERE version=9").fetchone()
         existing = con.execute("SELECT role FROM users WHERE phone=?", (OWNER,)).fetchone()
-        if existing and applied:
+        if existing:
+            if existing["role"] != "admin":
+                raise RuntimeError("Owner phone already belongs to a student")
             return
-        if existing and existing["role"] != "admin":
-            raise RuntimeError("Owner phone already belongs to a student")
-        con.execute("""INSERT INTO users(phone,role,password_hash,name,created)
-                       VALUES(?,'admin',?,?,?)
-                       ON CONFLICT(phone) DO UPDATE SET password_hash=excluded.password_hash""",
-                    (OWNER, OWNER_V9_HASH, name, now()))
-        con.execute("INSERT OR IGNORE INTO owner_migrations VALUES(9)")
+        password = os.environ.get("ADMIN_PASSWORD")
+        if password and not 8 <= len(password) <= 128:
+            raise RuntimeError("ADMIN_PASSWORD must contain 8–128 characters.")
+        # Without a setup password, keep a secure random hash. Owner recovery can set one.
+        if not password:
+            password = secrets.token_urlsafe(32)
+            print("New database: configure ADMIN_PASSWORD before first startup, or use owner recovery.", file=sys.stderr)
+        con.execute("INSERT INTO users(phone,role,password_hash,name,created) VALUES(?,'admin',?,?,?)",
+                    (OWNER, generate_password_hash(password), name, now()))
 
 
 bootstrap_admin()
@@ -374,9 +389,10 @@ def logout():
 COURSE_SECTIONS = {'web': ('WEB-INTRO', 'WEB-HTML', 'WEB-CSS', 'WEB-JS', 'WEB-BS', 'WEB-REACT', 'WEB-GIT', 'WEB-HOST', 'WEB-PORT'), 'python': ('PY-BASIC', 'PY-LOGIC', 'PY-DATA', 'PY-FUNC', 'PY-OOP', 'PY-FILE', 'PY-API', 'PY-DB', 'PY-BACKEND', 'PY-PROJECT'), 'design': ('GD-BASIC', 'GD-COLOR', 'GD-COMP', 'GD-TYPE', 'GD-PS', 'GD-AI', 'GD-FIGMA', 'GD-UIUX', 'GD-BRAND', 'GD-PORT'), 'literacy': ('CL-BASIC', 'CL-WIN', 'CL-FILE', 'CL-KEY', 'CL-WORD', 'CL-EXCEL', 'CL-PPT', 'CL-NET', 'CL-MAIL', 'CL-SEC', 'CL-AI')}
 
 COURSE_SECTIONS["backend"] = ("WEB-BACKEND",)
+COURSE_SECTIONS.update({k: tuple(v) for k,v in V10["courses"].items()})
 
 def assigned_courses(phone):
-    return [r['course'] for r in rows('SELECT course FROM course_access WHERE phone=?', phone)]
+    return [r['course'] for r in rows('SELECT course FROM course_access WHERE phone=?', phone) if r['course'] in COURSE_SECTIONS]
 
 def topic_statuses(phone):
     allowed = {sec for c in assigned_courses(phone) for sec in COURSE_SECTIONS.get(c, ())}
@@ -393,7 +409,7 @@ def topic_statuses(phone):
                 s = "done"
             elif t in pending:
                 s = "submitted"
-            elif r and r["passed"]:
+            elif r and (r["passed"] or r["test_skipped"]):
                 s = "passed"
             elif (r and r["unlocked"]) or i == 0 or (st.get(ids[i - 1]) or {}).get("done"):
                 s = "open"
@@ -401,7 +417,7 @@ def topic_statuses(phone):
                 s = "locked"
             out[t] = {"status": s, "best": r["best"] if r else 0,
                       "tries_left": max(0, MAX_TRIES - (r["attempts"] if r else 0)),
-                      "has_test": QUIZ.get(t,False)}
+                      "has_test": QUIZ.get(t,False), "test_skipped": bool(r and r["test_skipped"]), "is_final": t in EXAMS}
     return out
 
 
@@ -423,10 +439,10 @@ def streak_of(phone):
 
 def leaderboard(limit=-1):
     return rows("""SELECT u.phone,u.name,u.photo,u.mentor,COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone),0) xp,
-        (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1) done,
-        (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='approved') works,
+        (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
+        (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='approved' AND topic IN (SELECT value FROM json_each(?))) works,
         (SELECT COUNT(*) FROM points WHERE phone=u.phone AND reason LIKE 'Test: %') tests
-        FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT ?""",limit)
+        FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT ?""",ACTIVE_TOPICS_JSON,ACTIVE_TOPICS_JSON,limit)
 
 def standings(phone):
     board=leaderboard()
@@ -484,7 +500,7 @@ def state():
     board = standings(phone)
     rank = next((i + 1 for i, b in enumerate(board) if b["me"]), None)
     subs = rows("""SELECT id,topic,status,score,coins,comment,created,seen FROM submissions
-                   WHERE phone=? ORDER BY id DESC LIMIT 50""", phone)
+                   WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 50""", phone, ACTIVE_TOPICS_JSON)
     return jsonify(
         access_end=u["access_end"], courses=assigned_courses(phone), topics={t:v for t,v in topic_statuses(phone).items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
         streak=streak_of(phone), rank=rank, subs=subs,
@@ -503,8 +519,9 @@ def start_test():
         return jsonify(error="Test yopiq yoki jon qolmadi."),409
     token=secrets.token_hex(24)
     db().execute("INSERT INTO topic_state(phone,topic,attempts,runs) VALUES(?,?,1,1) ON CONFLICT(phone,topic) DO UPDATE SET attempts=attempts+1,runs=runs+1",(phone,t))
-    run("INSERT OR REPLACE INTO sessions_test VALUES(?,?,?)",phone,t,token)
-    return jsonify(token=token,lives=info["tries_left"])
+    started=now()
+    run("INSERT OR REPLACE INTO sessions_test(phone,topic,token,started) VALUES(?,?,?,?)",phone,t,token,started)
+    return jsonify(token=token,lives=info["tries_left"],expires_at=started+EXAMS.get(t,600))
 
 @app.post("/api/test/leave")
 def leave_test():
@@ -527,9 +544,13 @@ def take_test():
     if not isinstance(given, list) or len(given) != len(right):
         abort(400)
     db().execute("BEGIN IMMEDIATE")
-    if topic_statuses(u["phone"])[topic]["status"]!="open" or not db().execute(
-        "DELETE FROM sessions_test WHERE phone=? AND topic=? AND token=?", (u["phone"],topic,data.get("token"))).rowcount:
+    attempt = row("SELECT started FROM sessions_test WHERE phone=? AND topic=? AND token=?",u["phone"],topic,data.get("token"))
+    if topic_statuses(u["phone"])[topic]["status"]!="open" or not attempt:
         return jsonify(error="Test yakunlangan yoki boshqa oynada ochilgan."),409
+    if attempt["started"] and now()>=attempt["started"]+EXAMS.get(topic,600):
+        run("DELETE FROM sessions_test WHERE phone=? AND topic=?",u["phone"],topic)
+        return jsonify(error="Test vaqti tugadi. Jon sarflandi. Qayta boshlang."),409
+    db().execute("DELETE FROM sessions_test WHERE phone=? AND topic=? AND token=?", (u["phone"],topic,data.get("token")))
     wrong = [i for i, (a, b) in enumerate(zip(given, right)) if a != b]
     score = len(right) - len(wrong)
     passed = score * 100 >= len(right) * 80
@@ -640,7 +661,7 @@ def overview():
         day = (datetime.now(TZ).date() - timedelta(days=i)).isoformat()
         active = row("SELECT COUNT(*) c FROM days WHERE day=?", day)["c"]
         works = row("""SELECT COUNT(*) c FROM submissions
-                       WHERE date(created+18000,'unixepoch')=?""", day)["c"]
+                       WHERE date(created+18000,'unixepoch')=? AND topic IN (SELECT value FROM json_each(?))""", day, ACTIVE_TOPICS_JSON)["c"]
         series.append({"day": day[5:], "active": active, "works": works})
     feed = rows("""SELECT e.kind,e.text,e.created,e.phone,u.name FROM events e
                    LEFT JOIN users u ON u.phone=e.phone ORDER BY e.id DESC LIMIT 25""")
@@ -649,7 +670,7 @@ def overview():
     return jsonify(
         students=row("SELECT COUNT(*) c FROM users WHERE role='user'")["c"],
         active_today=row("SELECT COUNT(*) c FROM days WHERE day=?", today())["c"],
-        pending=row("SELECT COUNT(*) c FROM submissions WHERE status='pending'")["c"],
+        pending=row("SELECT COUNT(*) c FROM submissions WHERE status='pending' AND topic IN (SELECT value FROM json_each(?))", ACTIVE_TOPICS_JSON)["c"],
         errors_24h=row("SELECT COUNT(*) c FROM errors WHERE created>?", now() - 86400)["c"],
         tests=row("SELECT COUNT(*) c FROM events WHERE kind='test' AND created>?", since)["c"],
         series=series, feed=feed,
@@ -661,12 +682,12 @@ def overview():
 def students():
     require_admin()
     out = rows("""SELECT u.phone,u.name,u.photo,u.mentor,u.blocked,u.created,u.last_seen,u.access_start,u.access_end,
-                  (SELECT MAX(created) FROM submissions WHERE phone=u.phone) latest_work,
+                  (SELECT MAX(created) FROM submissions WHERE phone=u.phone AND topic IN (SELECT value FROM json_each(?))) latest_work,
                   COALESCE((SELECT SUM(delta) FROM points WHERE phone=u.phone),0) xp,
-                  (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1) done,
-                  (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='pending') pending,
-                  (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status!='pending') reviewed
-                  FROM users u WHERE u.role='user' ORDER BY u.created DESC""")
+                  (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
+                  (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='pending' AND topic IN (SELECT value FROM json_each(?))) pending,
+                  (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status!='pending' AND topic IN (SELECT value FROM json_each(?))) reviewed
+                  FROM users u WHERE u.role='user' ORDER BY u.created DESC""", ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON)
     return jsonify(students=out, total_topics=len(TOPICS))
 
 
@@ -719,7 +740,7 @@ def student_detail(phone):
         student={**{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
         courses=assigned_courses(phone), xp=xp_of(phone), streak=streak_of(phone), topics=topics, max_tries=MAX_TRIES,
         points=rows("SELECT delta,reason,created FROM points WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
-        subs=rows("SELECT id,topic,filename,status,score,created FROM submissions WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
+        subs=rows("SELECT id,topic,filename,status,score,created FROM submissions WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 15", phone, ACTIVE_TOPICS_JSON),
     )
 
 
@@ -802,7 +823,28 @@ def student_topic(phone):
     topic, action = d.get("topic"), d.get("action")
     if topic not in TOPICS:
         abort(400)
-    if not any(topic in SECTIONS[sec] for c in assigned_courses(phone) for sec in COURSE_SECTIONS[c]): abort(403)
+    if not any(topic in SECTIONS[sec] for c in assigned_courses(phone) for sec in COURSE_SECTIONS.get(c, ())): abort(403)
+    if action in ("skip_test","unskip_test"):
+        # Waiver is separate from a real passed test; no fake score / Coin.
+        con=db()
+        con.execute("BEGIN IMMEDIATE")
+        info=topic_statuses(phone)[topic]
+        if action=="skip_test":
+            if info["status"]!="open" or not info["has_test"]:
+                return jsonify(error="Faqat ochiq, testli, hali topshirilmagan mavzu o‘tkaziladi."),409
+            active=con.execute("DELETE FROM sessions_test WHERE phone=? AND topic=?",(phone,topic)).rowcount
+            con.execute("INSERT OR IGNORE INTO topic_state(phone,topic) VALUES(?,?)",(phone,topic))
+            con.execute("UPDATE topic_state SET test_skipped=1,unlocked=1,done=?,attempts=max(0,attempts-?) WHERE phone=? AND topic=?",
+                (int(topic not in TASKS),int(bool(active)),phone,topic))
+            event=f"{topic}: admin testni o‘tkazib yubordi (ball berilmadi)"
+        else:
+            if not info["test_skipped"] or info["status"] in ("submitted","done") or row("SELECT 1 FROM submissions WHERE phone=? AND topic=?",phone,topic):
+                return jsonify(error="Amaliyot topshirilmagan, o‘tkazilgan testni qaytarish mumkin."),409
+            con.execute("UPDATE topic_state SET test_skipped=0 WHERE phone=? AND topic=?",(phone,topic))
+            event=f"{topic}: test qayta majburiy qilindi"
+        con.execute("INSERT INTO events(phone,kind,text,created) VALUES(?,?,?,?)",(phone,"admin",event,now()))
+        con.commit()
+        return jsonify(ok=True)
     if action in ("wipe","reset","lock","done"):
         run("DELETE FROM sessions_test WHERE phone=? AND topic=?",phone,topic)
     if action == 'wipe':
@@ -810,7 +852,7 @@ def student_topic(phone):
         with con:
             con.execute('DELETE FROM submissions WHERE phone=? AND topic=?', (phone, topic))
             con.execute('DELETE FROM points WHERE phone=? AND reason IN (?,?)', (phone, f'Test: {topic}', f'Amaliy ish: {topic}'))
-            con.execute('INSERT INTO topic_state(phone,topic,unlocked) VALUES(?,?,1) ON CONFLICT(phone,topic) DO UPDATE SET unlocked=1,done=0,passed=0,best=0,attempts=0,runs=0', (phone,topic))
+            con.execute('INSERT INTO topic_state(phone,topic,unlocked) VALUES(?,?,1) ON CONFLICT(phone,topic) DO UPDATE SET unlocked=1,done=0,passed=0,best=0,attempts=0,runs=0,test_skipped=0', (phone,topic))
         return jsonify(ok=True)
     run("INSERT OR IGNORE INTO topic_state(phone,topic) VALUES(?,?)", phone, topic)
     sql = {"life":"UPDATE topic_state SET attempts=max(0,attempts-1) WHERE phone=? AND topic=?", "unlock": "UPDATE topic_state SET unlocked=1 WHERE phone=? AND topic=?",
@@ -844,7 +886,7 @@ def add_points():
 @app.get("/api/admin/submissions")
 def submissions():
     require_admin()
-    conditions, params = [], []
+    conditions, params = ["s.topic IN (SELECT value FROM json_each(?))"], [ACTIVE_TOPICS_JSON]
     if request.args.get("status") == "pending":
         conditions.append("s.status='pending'")
     if request.args.get("phone"):
@@ -905,6 +947,7 @@ def reset_owner():
 def review(sid):
     require_admin()
     s = row("SELECT * FROM submissions WHERE id=?", sid)
+    if s and s["topic"] not in TOPICS: abort(404)
     if not s or s["status"] != "pending":
         return jsonify(error="Bu ish allaqachon ko'rib chiqilgan."), 409
     d = body()
@@ -971,6 +1014,7 @@ def lesson_answers(topic):
 @app.get("/api/lesson/<topic>")
 def lesson_get(topic):
     u = current()
+    if topic not in TOPICS: abort(404)
     status=topic_statuses(u["phone"]).get(topic,{}).get("status","locked")
     if u["role"]!="admin" and status=="locked": abort(403)
     r = row("SELECT data FROM lessons WHERE topic=?", topic)
@@ -980,6 +1024,8 @@ def lesson_get(topic):
         q.pop("answer", None)
         q.pop("explanation", None)
     d["requires_practice"]=topic in TASKS
+    d["is_final"]=topic in EXAMS
+    d["test_skipped"]=bool(topic_statuses(u["phone"]).get(topic,{}).get("test_skipped"))
     if topic in TASKS:
         if not QUIZ.get(topic) or status in ("passed","submitted","done"):
             d["practice"]=[{k:v for k,v in a.items() if k!="admin_only"} for a in (TASKS[topic],PROJECTS.get(topic)) if a]
@@ -988,7 +1034,32 @@ def lesson_get(topic):
 @app.get("/api/admin/lessons")
 def lesson_list():
     require_admin()
-    return jsonify(lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons""")})
+    return jsonify(lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
+
+@app.post("/api/admin/youtube-import")
+def youtube_import():
+    # Emergency recovery of URLs only. Never overwrites a lesson that has a video.
+    if require_admin()["phone"] != OWNER: abort(403)
+    links=body().get("links")
+    if not isinstance(links,dict) or len(links)>3000:abort(400)
+    pattern=r"https://www[.]youtube-nocookie[.]com/embed/[a-zA-Z0-9_-]{11}"
+    if any(not isinstance(k,str) or not isinstance(v,str) or not re.fullmatch(pattern,v) for k,v in links.items()):
+        return jsonify(error="Faqat SAIKO formatidagi YouTube havolalari fayli qabul qilinadi."),400
+    con=db()
+    con.execute("BEGIN IMMEDIATE")
+    added=existing=unknown=0
+    for topic,link in links.items():
+        r=con.execute("SELECT data FROM lessons WHERE topic=?",(topic,)).fetchone()
+        if not r or topic not in TOPICS:
+            unknown+=1;continue
+        d=json.loads(r["data"])
+        if d.get("video"):
+            existing+=1;continue
+        d["video"]=link
+        con.execute("UPDATE lessons SET data=? WHERE topic=?",(json.dumps(d),topic))
+        added+=1
+    con.commit()
+    return jsonify(added=added,existing=existing,unknown=unknown)
 
 @app.post("/api/admin/lesson/<topic>")
 def lesson_save(topic):
@@ -1046,11 +1117,32 @@ def audio_get(name):
         if not any(statuses.get(r["topic"],{}).get("status","locked")!="locked" for r in links):abort(403)
     return send_from_directory(UPLOADS, name,conditional=True)
 
+@app.get("/api/admin/backup")
+def admin_backup():
+    actor=require_admin()
+    if actor["phone"]!=OWNER: abort(403)
+    from backup_data import create_backup
+    # The ZIP is private to the owner. Use a temporary path, then unlink after the
+    # response is closed (Linux); files are never served from frontend.
+    fd,name=tempfile.mkstemp(prefix="saiko-backup-",suffix=".zip")
+    os.close(fd)
+    target=Path(name)
+    try:
+        create_backup(DATA,target,include_secret=False)
+        response=send_file(target,as_attachment=True,download_name="SAIKO-EDU-BACKUP-"+datetime.now(TZ).strftime("%Y%m%d-%H%M")+".zip",mimetype="application/zip")
+        # The opened file handle remains usable on Linux after unlink.
+        try:target.unlink()
+        except PermissionError:response.call_on_close(lambda:target.unlink(missing_ok=True))
+        return response
+    except Exception:
+        target.unlink(missing_ok=True)
+        raise
+
 @app.get("/healthz")
 def healthz():
     db().execute("SELECT 1")
     if not (BASE.parent/"frontend/dist/index.html").is_file():return jsonify(status="error"),503
-    return jsonify(status="ok",release="saiko-v8")
+    return jsonify(status="ok",release="saiko-v10.2")
 
 @app.get("/")
 @app.get("/<path:path>")

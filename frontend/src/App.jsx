@@ -84,7 +84,7 @@ function Account(){
     ...c,
     sections: c.sections.map((s) => ({
       ...s,
-      topics: s.topics.map((t) => ({ ...t, status: data?.topics?.[t.id]?.status || "locked" })),
+      topics: s.topics.map((t) => ({ ...t, status: data?.topics?.[t.id]?.status || "locked", test_skipped: data?.topics?.[t.id]?.test_skipped || false })),
     })),
   }));
 

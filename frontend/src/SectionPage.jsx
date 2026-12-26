@@ -40,7 +40,7 @@ export default function SectionPage({ user, onLogout, course, section, onBack, o
               <div className="topic-num">{i + 1}</div>
               <div className="topic-body">
                 <div className="topic-title">{t.title}</div>
-                <div className="topic-status">{st.label}</div>
+                <div className="topic-status">{t.test_skipped && t.status!=="locked" ? (t.status==="done"?"Bajarildi · test o‘tkazildi":"Test o‘tkazildi · amaliyot") : st.label}</div>
               </div>
               <div className="topic-icon">{st.icon}</div>
             </button>

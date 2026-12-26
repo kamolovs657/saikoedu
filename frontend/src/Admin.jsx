@@ -168,7 +168,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
           </div>
         </div>
         <div className="ax-me">
-          <span className="ax-live" title="Jonli ulanish" />
+          <span className="ax-live" title="Jonli ulanish" />{user.owner&&<a className="backup-link" href="/api/admin/backup" download title="Baza va yuklamalarni shaxsiy zaxiralash">Zaxira ZIP</a>}
           <div className="ax-me-name"><b>{user.name || user.phone}</b><small>{user.phone}</small></div>
           <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
         </div>
@@ -181,7 +181,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
         <Slide><Points active={idx===3} {...shared} /></Slide>
         <Slide><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide><Errors {...shared} active={idx === 5} /></Slide>
-        <Slide><LessonManager say={say} active={idx===6}/></Slide>
+        <Slide><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
       </div>
 
       <nav className="ax-dock" aria-label="Bo'limlar">
@@ -488,13 +488,16 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
                 <div className="ax-tp" key={t.id}>
                   <div className="ax-tp-top">
                     <span>{t.title}</span>
-                    <em className={"ax-chip " + cls}>{label}</em>
+                    <em className={"ax-chip " + cls}>{info.test_skipped?"Test o‘tkazildi":label}</em>
                   </div>
                   <div className="ax-tp-act">
                     {info.has_test && <small>{"❤️".repeat(info.tries_left)||"Jon qolmadi"}{info.best ? ` · eng yaxshi ${info.best}` : ""}</small>}
                     {info.status === "locked" && <button onClick={() => topic(t.id, "unlock", "Dars ochildi")}><FiUnlock/> Ochish</button>}
                     {info.status !== "locked" && <button onClick={() => topic(t.id, "lock", "Dars qulflandi")}><FiLock/> Qulflash</button>}
                     {info.status !== "done" && <button onClick={() => topic(t.id, "done", "Bajarildi deb belgilandi")}>Bajarildi</button>}
+                    {info.has_test && info.status==="open" && !info.test_skipped && <button className="skip-test" onClick={()=>{if(confirm("Test o‘tkaziladi. Test balli va Coin berilmaydi. Davom etilsinmi?"))topic(t.id,"skip_test","Test o‘tkazildi · ball berilmadi")}}>⏩ Testni o‘tkazib yuborish</button>}
+                    {info.test_skipped && info.status==="passed" && <button onClick={()=>topic(t.id,"unskip_test","Test qayta majburiy qilindi")}>Testni qaytarish</button>}
+
                     {info.attempts>0&&<button onClick={()=>topic(t.id,"life","Jon qo‘shildi")}>+1 ❤️</button>}
                     {info.attempts > 0 && <button onClick={() => topic(t.id, "reset", "Urinishlar yangilandi")}>Test urinishlarini tiklash</button>}
                     <button className="danger" onClick={() => {if(confirm("Bu mavzuning test natijalari, amaliy ishlari va ballari o‘chadi. Qaytadan boshlansinmi?")) topic(t.id, "wipe", "Mavzu qayta boshlandi");}}><FiRefreshCw/> Qaytadan boshlash</button>
@@ -781,7 +784,7 @@ function Errors({ active, tick, say, bump }) {
   );
 }
 
-function LessonManager({say,active}){
+function LessonManager({say,active,owner}){
  const [id,select]=useState(TOPICS[0].id)
  const [all,setAll]=useState({})
  const [busy,setBusy]=useState(false)
@@ -812,7 +815,25 @@ function LessonManager({say,active}){
   }catch(e){setMsg(e.message)}
   finally{setBusy(false)}
  }
+ function exportLinks(){
+  const links=Object.fromEntries(Object.entries(all).filter(([,d])=>/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(d.video||"")).map(([id,d])=>[id,d.video]))
+  const url=URL.createObjectURL(new Blob([JSON.stringify({links},null,2)],{type:"application/json"}))
+  const a=document.createElement("a");a.href=url;a.download="SAIKO-YOUTUBE-LINKS.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+ }
+ async function importLinks(file){
+  if(!file||busy)return
+  if(file.size>1000000){setMsg("Fayl juda katta.");return}
+  try{
+   const data=JSON.parse(await file.text())
+   if(!data.links||!confirm("Faqat videosi bo‘sh mavzularga YouTube havolalari qaytariladi. Mavjud video almashtirilmaydi. Davom etasizmi?"))return
+   setBusy(true)
+   const r=await api("admin/youtube-import",data)
+   setAll((await api("admin/lessons")).lessons)
+   say(r.added+" ta qaytarildi · "+r.existing+" ta mavjud · "+r.unknown+" ta noma’lum")
+  }catch(e){say(e.message,true)}finally{setBusy(false)}
+ }
  return <><Title sub={count+" / "+TOPICS.length+" darsga video qo‘shilgan"}>Darslar</Title>
+ {owner&&<section className="ax-card media-recovery"><h3>YouTube havolalarini zaxiralash</h3><p>Faqat havolalar. To‘liq zaxira uchun yuqoridagi Zaxira ZIP tugmasidan foydalaning.</p><button className="ax-btn" disabled={busy||!Object.keys(all).length} onClick={exportLinks}>Havolalarni saqlash (JSON)</button><label>Avvalgi JSON faylidan tiklash (mavjud videolar saqlanadi)<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{importLinks(e.target.files[0]);e.target.value=""}}/></label></section>}
  <div className="mediaGrid">
  <section className="ax-card">
  <h3>Darsni tanlang</h3>

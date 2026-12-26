@@ -5,7 +5,7 @@ export default function CoursePage({ user, onLogout, course, onBack, onOpenSecti
   return (
     <Page user={user} onLogout={onLogout} onBack={onBack}>
       <section className="hero">
-        <div className="hero-icon">{<FiCode/>}</div>
+        <div className="hero-icon">{<img src={"/course-icons/"+course.id+".png"} alt=""/>}</div>
         <h1>{course.title}</h1>
         <p>{course.desc}</p>
       </section>
@@ -15,10 +15,10 @@ export default function CoursePage({ user, onLogout, course, onBack, onOpenSecti
         {course.sections.map((s) => (
           <BigCard
             key={s.id}
-            icon={<FiCode/>}
+            icon={<img src={"/course-icons/"+course.id+".png"} alt=""/>}
             title={s.title}
             desc={s.desc}
-            meta={`${s.topics.length} ta mavzu`}
+            meta={`${s.topics.filter(t=>!t.is_final).length} ta mavzu`}
             progress={progressOf(s.topics)}
             onClick={() => onOpenSection(s.id)}
           />

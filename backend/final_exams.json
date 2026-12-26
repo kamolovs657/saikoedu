@@ -3694,5 +3694,1589 @@
         "difficulty": "hard"
       }
     ]
+  },
+  "BLENDER-3D": {
+    "course_id": "BLENDER-3D",
+    "exam_id": "BLENDER-3D-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "BLENDER-3D-FINAL-Q01",
+        "question": "Yakuniy imtihon · Blender bilan tanishuv: Model bilan ishlashning interaktiv oynasi — qaysi atama?",
+        "options": [
+          "3D model",
+          "Viewport",
+          ".blend",
+          "Render"
+        ],
+        "correct_index": 1,
+        "explanation": "Viewport: Model bilan ishlashning interaktiv oynasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q02",
+        "question": "Yakuniy imtihon · Interfeys va ish joylari: Workspace tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Muayyan vazifaga mos oynalar tartibi",
+          "Sahnadagi obyektlar daraxti",
+          "Maydonni boshqa muharrir turiga aylantirish",
+          "Tanlangan obyekt va sahna sozlamalari"
+        ],
+        "correct_index": 0,
+        "explanation": "Workspace: Muayyan vazifaga mos oynalar tartibi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q03",
+        "question": "Yakuniy imtihon · Obyektlar va tanlash: Nusxa obyekt hosil qilish — qaysi atama?",
+        "options": [
+          "Active Object",
+          "Duplicate",
+          "Hide",
+          "Collection"
+        ],
+        "correct_index": 1,
+        "explanation": "Duplicate: Nusxa obyekt hosil qilish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q04",
+        "question": "Yakuniy imtihon · Transformatsiya: Location tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "O‘lchamning nisbiy koeffitsiyenti",
+          "Obyektning koordinata bo‘yicha joylashuvi",
+          "Ko‘rinish saqlangan holda transformni geometriyaga singdirish",
+          "Transformni ekranda boshqarish tutqichlari"
+        ],
+        "correct_index": 1,
+        "explanation": "Location: Obyektning koordinata bo‘yicha joylashuvi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q05",
+        "question": "Yakuniy imtihon · Koordinatalar va pivot: Obyektning o‘z o‘qlariga mos tizim — qaysi atama?",
+        "options": [
+          "Pivot",
+          "Global",
+          "Local",
+          "3D Cursor"
+        ],
+        "correct_index": 2,
+        "explanation": "Local: Obyektning o‘z o‘qlariga mos tizim.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q06",
+        "question": "Yakuniy imtihon · Mesh elementlari: Face tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Qirralar bilan chegaralangan sirt",
+          "Geometriyaning bitta nuqtasi",
+          "Ikki vertexni bog‘laydigan qirra",
+          "Qirra va yuzalarning bog‘lanish tartibi"
+        ],
+        "correct_index": 0,
+        "explanation": "Face: Qirralar bilan chegaralangan sirt.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q07",
+        "question": "Yakuniy imtihon · Loop Cut va Bevel: Topologiya bo‘ylab uzluksiz qirralar zanjiri — qaysi atama?",
+        "options": [
+          "Segments",
+          "Loop Cut",
+          "Width",
+          "Edge loop"
+        ],
+        "correct_index": 3,
+        "explanation": "Edge loop: Topologiya bo‘ylab uzluksiz qirralar zanjiri.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q08",
+        "question": "Yakuniy imtihon · Merge va Dissolve: Non-manifold tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Yopiq yaxlit sirt talabiga mos kelmaydigan geometriya",
+          "Tanlangan geometriyani o‘chirish",
+          "Sirtni imkon qadar saqlab elementni olib tashlash",
+          "Yaqin vertexlarni masofa chegarasida birlashtirish"
+        ],
+        "correct_index": 0,
+        "explanation": "Non-manifold: Yopiq yaxlit sirt talabiga mos kelmaydigan geometriya.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q09",
+        "question": "Yakuniy imtihon · Proportional Editing: O‘zgarishning masofa bilan kamayish shakli — qaysi atama?",
+        "options": [
+          "Falloff",
+          "Grid",
+          "Smooth falloff",
+          "Radius"
+        ],
+        "correct_index": 0,
+        "explanation": "Falloff: O‘zgarishning masofa bilan kamayish shakli.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q10",
+        "question": "Yakuniy imtihon · Mirror modifier: Clipping tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Markazdan o‘tuvchi vertex siljishini cheklash",
+          "Geometriyani tanlangan o‘q bo‘yicha akslantirish",
+          "Simmetriya chegara vertexlarini birlashtirish",
+          "Akslantirish markazini belgilashi mumkin bo‘lgan obyekt nuqtasi"
+        ],
+        "correct_index": 0,
+        "explanation": "Clipping: Markazdan o‘tuvchi vertex siljishini cheklash.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q11",
+        "question": "Yakuniy imtihon · Array modifier: Qat’iy birlikdagi siljish — qaysi atama?",
+        "options": [
+          "Object Offset",
+          "Constant Offset",
+          "Relative Offset",
+          "Count"
+        ],
+        "correct_index": 1,
+        "explanation": "Constant Offset: Qat’iy birlikdagi siljish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q12",
+        "question": "Yakuniy imtihon · Solidify va Boolean: Union tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Hajmdan boshqa hajmni ayirish",
+          "Faqat kesishgan hajmni saqlash",
+          "Qavat qalinligi",
+          "Ikki hajmni birlashtirish"
+        ],
+        "correct_index": 3,
+        "explanation": "Union: Ikki hajmni birlashtirish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q13",
+        "question": "Yakuniy imtihon · Normallar va silliqlash: Sirtning old-orqa yo‘nalishini ko‘rsatadigan overlay — qaysi atama?",
+        "options": [
+          "Face Orientation",
+          "Recalculate Outside",
+          "Shade Flat",
+          "Normal"
+        ],
+        "correct_index": 0,
+        "explanation": "Face Orientation: Sirtning old-orqa yo‘nalishini ko‘rsatadigan overlay.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q14",
+        "question": "Yakuniy imtihon · Curve va Text: Curve tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tahrir tutqichli egri chiziq turi",
+          "Nuqta va tutqichlar bilan belgilanadigan egri chiziq",
+          "Matnli obyekt",
+          "Egri chiziqqa hajmli kesim berish"
+        ],
+        "correct_index": 1,
+        "explanation": "Curve: Nuqta va tutqichlar bilan belgilanadigan egri chiziq.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q15",
+        "question": "Yakuniy imtihon · Remesh va retopologiya: Remesh detal miqyosi — qaysi atama?",
+        "options": [
+          "Voxel Size",
+          "Shrinkwrap",
+          "Polygon budget",
+          "Voxel Remesh"
+        ],
+        "correct_index": 0,
+        "explanation": "Voxel Size: Remesh detal miqyosi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q16",
+        "question": "Yakuniy imtihon · Material asoslari: Roughness tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Asosiy sirt rangi",
+          "Obyekt yoki yuzlarga biriktiriladigan material o‘rni",
+          "Mikrosirt notekisligi va aks tarqalishi",
+          "Sirtning yorug‘likka javob berish xususiyatlari"
+        ],
+        "correct_index": 2,
+        "explanation": "Roughness: Mikrosirt notekisligi va aks tarqalishi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q17",
+        "question": "Yakuniy imtihon · Shader Editor va nodlar: Nod ulanish nuqtasi — qaysi atama?",
+        "options": [
+          "Socket",
+          "Material Output",
+          "Principled BSDF",
+          "Node"
+        ],
+        "correct_index": 0,
+        "explanation": "Socket: Nod ulanish nuqtasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q18",
+        "question": "Yakuniy imtihon · Teksturalar: Texture Coordinate tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tasodifiy ko‘rinadigan uzluksiz naqsh",
+          "Tasvir faylidan sirt ma’lumoti olish",
+          "Tekstura namunasi olinadigan koordinatalar",
+          "Qiymatni rang oralig‘iga moslash"
+        ],
+        "correct_index": 2,
+        "explanation": "Texture Coordinate: Tekstura namunasi olinadigan koordinatalar.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q19",
+        "question": "Yakuniy imtihon · UV Packing: UV orollarni maydonga samarali joylashtirish — qaysi atama?",
+        "options": [
+          "Overlap",
+          "Texel density",
+          "Pack Islands",
+          "UV scale"
+        ],
+        "correct_index": 2,
+        "explanation": "Pack Islands: UV orollarni maydonga samarali joylashtirish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q20",
+        "question": "Yakuniy imtihon · PBR sirtlar: Normal Map tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Yoritishsiz asosiy rang ma’lumoti",
+          "Sirt sonli ma’lumot xaritalari uchun rangsiz talqin",
+          "Yaltiroqlik tarqalishini boshqaruvchi xarita",
+          "Mayda sirt yo‘nalishlarini ranglar orqali ifodalash"
+        ],
+        "correct_index": 3,
+        "explanation": "Normal Map: Mayda sirt yo‘nalishlarini ranglar orqali ifodalash.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q21",
+        "question": "Yakuniy imtihon · Yorug‘lik turlari: O‘lchamli yuzadan tarqaladigan yumshoq yorug‘lik — qaysi atama?",
+        "options": [
+          "Sun",
+          "Power",
+          "Spot",
+          "Area"
+        ],
+        "correct_index": 3,
+        "explanation": "Area: O‘lchamli yuzadan tarqaladigan yumshoq yorug‘lik.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q22",
+        "question": "Yakuniy imtihon · Uch nuqtali yoritish: Contrast tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Yorug‘ va soyali zonalar farqi",
+          "Soya chetining yumshoqligi",
+          "Qorong‘i sohalarni yumshatuvchi nur",
+          "Obyekt konturini fon bilan ajratuvchi nur"
+        ],
+        "correct_index": 0,
+        "explanation": "Contrast: Yorug‘ va soyali zonalar farqi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q23",
+        "question": "Yakuniy imtihon · Eevee va Cycles: Yakuniy tasvir hisoblanish davomiyligi — qaysi atama?",
+        "options": [
+          "Cycles",
+          "Eevee",
+          "Samples",
+          "Render time"
+        ],
+        "correct_index": 3,
+        "explanation": "Render time: Yakuniy tasvir hisoblanish davomiyligi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q24",
+        "question": "Yakuniy imtihon · World va rang boshqaruvi: World tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Sahna muhitining yorug‘lik sozlamasi",
+          "Tasvir yorqinligini umumiy sozlash",
+          "Chiziqli sahna qiymatini ekranga moslash",
+          "Ranglarning izchil talqinini boshqarish"
+        ],
+        "correct_index": 0,
+        "explanation": "World: Sahna muhitining yorug‘lik sozlamasi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q25",
+        "question": "Yakuniy imtihon · Render o‘lchami va format: Kenglik va balandlik nisbati — qaysi atama?",
+        "options": [
+          "RGBA",
+          "Aspect ratio",
+          "PNG",
+          "JPEG"
+        ],
+        "correct_index": 1,
+        "explanation": "Aspect ratio: Kenglik va balandlik nisbati.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q26",
+        "question": "Yakuniy imtihon · Keyframe animatsiyasi: Timeline tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Kalit kadrlar orasidagi qiymat o‘zgarishi",
+          "Muayyan kadrdagi xususiyat qiymati",
+          "Kadrlar oralig‘ini ko‘rish",
+          "Animatsiyani vaqt davomida ko‘rsatish"
+        ],
+        "correct_index": 2,
+        "explanation": "Timeline: Kadrlar oralig‘ini ko‘rish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q27",
+        "question": "Yakuniy imtihon · Dope Sheet va Action: Kadrlarni birgalikda tanlash — qaysi atama?",
+        "options": [
+          "Action",
+          "Channel",
+          "Keyframe selection",
+          "Dope Sheet"
+        ],
+        "correct_index": 2,
+        "explanation": "Keyframe selection: Kadrlarni birgalikda tanlash.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q28",
+        "question": "Yakuniy imtihon · Constraints: Influence tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Constraint ta’sir ulushi",
+          "Tanlangan o‘qni nishonga qaratish",
+          "Boshqa obyekt joylashuviga bog‘lanish",
+          "Burilishni belgilangan chegara bilan cheklash"
+        ],
+        "correct_index": 0,
+        "explanation": "Influence: Constraint ta’sir ulushi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q29",
+        "question": "Yakuniy imtihon · Armature va suyaklar: Skelet obyektlari to‘plami — qaysi atama?",
+        "options": [
+          "Parent",
+          "Deform",
+          "Bone",
+          "Armature"
+        ],
+        "correct_index": 3,
+        "explanation": "Armature: Skelet obyektlari to‘plami.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q30",
+        "question": "Yakuniy imtihon · Weight Paint: Weight tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Ta’sirlar yig‘indisini me’yorlash",
+          "Suyak ta’sirining 0 dan 1 gacha ulushi",
+          "Meshga skelet deformatsiyasini qo‘llash",
+          "Vertexlarga og‘irlik qiymati biriktiruvchi guruh"
+        ],
+        "correct_index": 1,
+        "explanation": "Weight: Suyak ta’sirining 0 dan 1 gacha ulushi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q31",
+        "question": "Yakuniy imtihon · Rigid Body: Jism massasi qiymati — qaysi atama?",
+        "options": [
+          "Active body",
+          "Collision Shape",
+          "Bake",
+          "Mass"
+        ],
+        "correct_index": 3,
+        "explanation": "Mass: Jism massasi qiymati.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q32",
+        "question": "Yakuniy imtihon · Cloth simulyatsiyasi: Self Collision tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Matoning egilishi va cho‘zilishini hisoblash",
+          "Matoning o‘ziga kirib ketishini kamaytirish",
+          "Matoning mahkamlangan vertexlari",
+          "Hisoblangan vaqt natijalarini saqlash"
+        ],
+        "correct_index": 1,
+        "explanation": "Self Collision: Matoning o‘ziga kirib ketishini kamaytirish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q33",
+        "question": "Yakuniy imtihon · Geometry Nodes kirish: Elementga qarab baholanadigan qiymat ifodasi — qaysi atama?",
+        "options": [
+          "Instance",
+          "Field",
+          "Group Output",
+          "Group Input"
+        ],
+        "correct_index": 1,
+        "explanation": "Field: Elementga qarab baholanadigan qiymat ifodasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q34",
+        "question": "Yakuniy imtihon · Geometry Nodes bilan tarqatish: Distribute Points on Faces tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Yuzlarda nuqtalar hosil qilish",
+          "Turli elementga tasodifiy qiymat berish",
+          "Maydon bo‘yicha nuqtalar zichligi",
+          "Nuqtalarga nusxalar joylash"
+        ],
+        "correct_index": 0,
+        "explanation": "Distribute Points on Faces: Yuzlarda nuqtalar hosil qilish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q35",
+        "question": "Yakuniy imtihon · Video Sequence Editor: Stripni ikki segmentga ajratish — qaysi atama?",
+        "options": [
+          "Strip",
+          "Export animation",
+          "Audio strip",
+          "Cut"
+        ],
+        "correct_index": 3,
+        "explanation": "Cut: Stripni ikki segmentga ajratish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q36",
+        "question": "Yakuniy imtihon · Import va eksport: glTF tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Uchburchak sirtli 3D chop etish formati",
+          "Asosan mesh almashinuv formati",
+          "Ko‘p 3D ilovalar ishlatadigan almashinuv formati",
+          "Real vaqt 3D sahnalar almashinuvi formati"
+        ],
+        "correct_index": 3,
+        "explanation": "glTF: Real vaqt 3D sahnalar almashinuvi formati.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q37",
+        "question": "Yakuniy imtihon · Asset kutubxonasi: Boshqa blend fayldan ma’lumot nusxalash — qaysi atama?",
+        "options": [
+          "Asset Browser",
+          "Link",
+          "Asset",
+          "Append"
+        ],
+        "correct_index": 3,
+        "explanation": "Append: Boshqa blend fayldan ma’lumot nusxalash.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q38",
+        "question": "Yakuniy imtihon · Low-poly model: LOD tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Yuzlarni uchburchaklarga ajratish",
+          "Masofaga mos detal darajasi",
+          "Tashqi kontur shakli",
+          "Poligon sonini kamaytiruvchi modifier"
+        ],
+        "correct_index": 1,
+        "explanation": "LOD: Masofaga mos detal darajasi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q39",
+        "question": "Yakuniy imtihon · Arxitektura interyeri: Haqiqiy o‘lchamga mos sahna miqyosi — qaysi atama?",
+        "options": [
+          "Reference plan",
+          "Real scale",
+          "Wall thickness",
+          "Camera eye level"
+        ],
+        "correct_index": 1,
+        "explanation": "Real scale: Haqiqiy o‘lchamga mos sahna miqyosi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "BLENDER-3D-FINAL-Q40",
+        "question": "Yakuniy imtihon · Yakuniy 3D ish jarayoni: Blockout tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Asosiy hajmlarni tez rejalash",
+          "Loyiha talabi va natija mezoni",
+          "Talab asosida kiritilgan tuzatish",
+          "Tekshiruvdan so‘ng qayta takomillashtirish"
+        ],
+        "correct_index": 0,
+        "explanation": "Blockout: Asosiy hajmlarni tez rejalash.",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "CYBER-SEC": {
+    "course_id": "CYBER-SEC",
+    "exam_id": "CYBER-SEC-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "CYBER-SEC-FINAL-Q01",
+        "question": "Yakuniy imtihon · Kiberxavfsizlikka kirish: Tizim himoyasidagi kamchilik — qaysi atama?",
+        "options": [
+          "Zaiflik",
+          "Aktiv",
+          "Xavf",
+          "Nazorat"
+        ],
+        "correct_index": 0,
+        "explanation": "Zaiflik: Tizim himoyasidagi kamchilik.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q02",
+        "question": "Yakuniy imtihon · Etika va ruxsat: Lab tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Sinovni to‘xtatish uchun belgilangan shart",
+          "Vakolatli egadan oldindan olingan ruxsat",
+          "Ajratilgan va ruxsatli o‘quv muhiti",
+          "Sinovga ruxsat berilgan chegaralar"
+        ],
+        "correct_index": 2,
+        "explanation": "Lab: Ajratilgan va ruxsatli o‘quv muhiti.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q03",
+        "question": "Yakuniy imtihon · Axborot tasnifi: Tasnif va foydalanish qoidalari uchun mas’ul shaxs — qaysi atama?",
+        "options": [
+          "Public",
+          "Confidential",
+          "Retention",
+          "Data owner"
+        ],
+        "correct_index": 3,
+        "explanation": "Data owner: Tasnif va foydalanish qoidalari uchun mas’ul shaxs.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q04",
+        "question": "Yakuniy imtihon · Identifikatsiya va autentifikatsiya: Identity tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Kirishdan keyingi vaqtinchalik holat",
+          "Da’vo qilingan shaxsni tekshirish",
+          "Qanday amallarga ruxsat borligini aniqlash",
+          "Shaxs yoki tizimning aniqlangan identifikatori"
+        ],
+        "correct_index": 3,
+        "explanation": "Identity: Shaxs yoki tizimning aniqlangan identifikatori.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q05",
+        "question": "Yakuniy imtihon · Parol siyosati: Har xizmat uchun boshqa parol — qaysi atama?",
+        "options": [
+          "Unique password",
+          "Password manager",
+          "Password reuse",
+          "Passphrase"
+        ],
+        "correct_index": 0,
+        "explanation": "Unique password: Har xizmat uchun boshqa parol.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q06",
+        "question": "Yakuniy imtihon · Kirish huquqlari: ACL tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Muhim vazifalarni turli mas’ullarga ajratish",
+          "Avval berilgan ruxsatni bekor qilish",
+          "Resurs bo‘yicha ruxsatlar ro‘yxati",
+          "Faqat vazifa uchun zarur minimal vakolat"
+        ],
+        "correct_index": 2,
+        "explanation": "ACL: Resurs bo‘yicha ruxsatlar ro‘yxati.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q07",
+        "question": "Yakuniy imtihon · Tarmoq asoslari: Boshqa tarmoqqa uzatish nuqtasi — qaysi atama?",
+        "options": [
+          "MAC",
+          "DNS",
+          "Gateway",
+          "IP"
+        ],
+        "correct_index": 2,
+        "explanation": "Gateway: Boshqa tarmoqqa uzatish nuqtasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q08",
+        "question": "Yakuniy imtihon · HTTP va HTTPS: Certificate tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "TLS bilan himoyalangan HTTP",
+          "Web so‘rov-javob protokoli",
+          "Serverning mijozga javobi",
+          "Server identifikatorini kalit bilan bog‘lovchi hujjat"
+        ],
+        "correct_index": 3,
+        "explanation": "Certificate: Server identifikatorini kalit bilan bog‘lovchi hujjat.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q09",
+        "question": "Yakuniy imtihon · DNS xavfsizligi: Nom bo‘yicha javob qidiradigan DNS xizmat — qaysi atama?",
+        "options": [
+          "TTL",
+          "DNSSEC",
+          "Authoritative",
+          "Resolver"
+        ],
+        "correct_index": 3,
+        "explanation": "Resolver: Nom bo‘yicha javob qidiradigan DNS xizmat.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q10",
+        "question": "Yakuniy imtihon · Firewall siyosati: Outbound tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tizimdan chiquvchi trafik",
+          "Tizimga kiruvchi trafik",
+          "Ulanish holatini hisobga oladigan filtr",
+          "Ruxsat etilgan obyektlar ro‘yxati"
+        ],
+        "correct_index": 0,
+        "explanation": "Outbound: Tizimdan chiquvchi trafik.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q11",
+        "question": "Yakuniy imtihon · IDS va IPS: Ma’lum hodisaga mos aniqlash belgisi — qaysi atama?",
+        "options": [
+          "IDS",
+          "IPS",
+          "Signature",
+          "False positive"
+        ],
+        "correct_index": 2,
+        "explanation": "Signature: Ma’lum hodisaga mos aniqlash belgisi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q12",
+        "question": "Yakuniy imtihon · Wi-Fi himoyasi: Firmware tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Qurilmani tez ulash funksiyasi",
+          "Qurilma ichki dasturi",
+          "Simsiz tarmoq nomi",
+          "Zamonaviy simsiz tarmoq himoya standarti"
+        ],
+        "correct_index": 1,
+        "explanation": "Firmware: Qurilma ichki dasturi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q13",
+        "question": "Yakuniy imtihon · Shifrlash asoslari: Kalit bilan asl ma’lumotni qaytarish — qaysi atama?",
+        "options": [
+          "Ciphertext",
+          "Plaintext",
+          "Encrypt",
+          "Decrypt"
+        ],
+        "correct_index": 3,
+        "explanation": "Decrypt: Kalit bilan asl ma’lumotni qaytarish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q14",
+        "question": "Yakuniy imtihon · Hash va raqamli imzo: Hash tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Ma’lumotdan qat’iy uzunlikdagi iz qiymat olish",
+          "Manba va yaxlitlikni tekshiruvchi kriptografik imzo",
+          "Parol hashiga qo‘shiladigan noyob tasodifiy qiymat",
+          "Imzo yoki iz qiymatini tekshirish"
+        ],
+        "correct_index": 0,
+        "explanation": "Hash: Ma’lumotdan qat’iy uzunlikdagi iz qiymat olish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q15",
+        "question": "Yakuniy imtihon · TLS va sertifikat zanjiri: Server sertifikatidan ishonch ildizigacha bog‘lanish — qaysi atama?",
+        "options": [
+          "Certificate chain",
+          "CA",
+          "Validity",
+          "Hostname validation"
+        ],
+        "correct_index": 0,
+        "explanation": "Certificate chain: Server sertifikatidan ishonch ildizigacha bog‘lanish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q16",
+        "question": "Yakuniy imtihon · Fayl huquqlari va disk himoyasi: Execute tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Ma’lumotni o‘qish vakolati",
+          "Fayl dastur sifatida ishlashi vakolati",
+          "Resursga kirishlar qaydi",
+          "Disk ma’lumotlarini shifrlash"
+        ],
+        "correct_index": 1,
+        "explanation": "Execute: Fayl dastur sifatida ishlashi vakolati.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q17",
+        "question": "Yakuniy imtihon · Update va patch management: Muammoli yangilanishdan oldingi holatga qaytish — qaysi atama?",
+        "options": [
+          "Inventory",
+          "Advisory",
+          "Rollback",
+          "Maintenance window"
+        ],
+        "correct_index": 2,
+        "explanation": "Rollback: Muammoli yangilanishdan oldingi holatga qaytish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q18",
+        "question": "Yakuniy imtihon · Zararli dastur turlari: Spyware tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Zararsiz dasturdek ko‘rinib yashirin zarar yetkazish",
+          "Tarmoq orqali o‘z-o‘zidan tarqalishi mumkin bo‘lgan dastur",
+          "Foydalanuvchi faoliyatini yashirin kuzatuvchi dastur",
+          "Faylga birikib tarqaladigan zararli kod"
+        ],
+        "correct_index": 2,
+        "explanation": "Spyware: Foydalanuvchi faoliyatini yashirin kuzatuvchi dastur.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q19",
+        "question": "Yakuniy imtihon · Phishingni aniqlash: Yuboruvchi nomi yoki manzilini soxtalashtirish — qaysi atama?",
+        "options": [
+          "Suspicious link",
+          "Verification channel",
+          "Sender spoofing",
+          "Report phishing"
+        ],
+        "correct_index": 2,
+        "explanation": "Sender spoofing: Yuboruvchi nomi yoki manzilini soxtalashtirish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q20",
+        "question": "Yakuniy imtihon · Brauzer va cookie xavfsizligi: HttpOnly tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Skript orqali cookie o‘qilishini cheklovchi atribut",
+          "Saytlararo cookie yuborilishini boshqarish",
+          "Web sayt saqlaydigan kichik holat ma’lumoti",
+          "Cookie faqat himoyalangan kanal orqali uzatilishi"
+        ],
+        "correct_index": 0,
+        "explanation": "HttpOnly: Skript orqali cookie o‘qilishini cheklovchi atribut.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q21",
+        "question": "Yakuniy imtihon · Web ilova xavfsizligi: SQL so‘rov va parametrlarini ajratish — qaysi atama?",
+        "options": [
+          "CSRF token",
+          "Input validation",
+          "Parameterized query",
+          "Access control"
+        ],
+        "correct_index": 2,
+        "explanation": "Parameterized query: SQL so‘rov va parametrlarini ajratish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q22",
+        "question": "Yakuniy imtihon · XSSdan himoya: textContent tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Saqlangan zararli skript mazmunidan keladigan xavf",
+          "Matnni HTML sifatida talqin qilmaydigan DOM xususiyati",
+          "Brauzer resurs manbalari siyosati",
+          "So‘rov ma’lumoti javobga xavfli qaytarilishidan keladigan xavf"
+        ],
+        "correct_index": 1,
+        "explanation": "textContent: Matnni HTML sifatida talqin qilmaydigan DOM xususiyati.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q23",
+        "question": "Yakuniy imtihon · API xavfsizligi: Serverda himoyalanadigan maxfiy kirish qiymati — qaysi atama?",
+        "options": [
+          "Quota",
+          "Schema validation",
+          "API secret",
+          "Object authorization"
+        ],
+        "correct_index": 2,
+        "explanation": "API secret: Serverda himoyalanadigan maxfiy kirish qiymati.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q24",
+        "question": "Yakuniy imtihon · Xavfsiz dasturlash tamoyillari: Secure defaults tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Bir nechta mustaqil himoya qatlami",
+          "Maxfiy kalitlarni koddan ajratib boshqarish",
+          "Koddagi xavf va sifatni jamoaviy tekshirish",
+          "Boshlang‘ich xavfsiz sozlamalar"
+        ],
+        "correct_index": 3,
+        "explanation": "Secure defaults: Boshlang‘ich xavfsiz sozlamalar.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q25",
+        "question": "Yakuniy imtihon · Dependency va supply chain: Aniq paket versiyalarini qayd etuvchi fayl — qaysi atama?",
+        "options": [
+          "Version pinning",
+          "Lockfile",
+          "SBOM",
+          "Dependency"
+        ],
+        "correct_index": 1,
+        "explanation": "Lockfile: Aniq paket versiyalarini qayd etuvchi fayl.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q26",
+        "question": "Yakuniy imtihon · Zaifliklarni inventarlash: Asset context tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Zaiflik joylashgan tizimning biznes ahamiyati",
+          "Vaqtincha qabul qilingan va hujjatlashtirilgan chetlanish",
+          "Zaiflikni bartaraf etish",
+          "Zaiflik og‘irligini baholash tizimi"
+        ],
+        "correct_index": 0,
+        "explanation": "Asset context: Zaiflik joylashgan tizimning biznes ahamiyati.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q27",
+        "question": "Yakuniy imtihon · Loglar va monitoring: Bir nechta hodisa aloqasini topish — qaysi atama?",
+        "options": [
+          "Retention",
+          "Correlation",
+          "Event ID",
+          "Source"
+        ],
+        "correct_index": 1,
+        "explanation": "Correlation: Bir nechta hodisa aloqasini topish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q28",
+        "question": "Yakuniy imtihon · SOC va operatsiyalar: Case tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Xavfsizlik hodisalarini kuzatuvchi operatsion markaz",
+          "Muayyan hodisaga javob amallari yo‘riqnomasi",
+          "Ogohlantirishlarni dolzarbligi bo‘yicha ajratish",
+          "Tekshirish uchun yig‘ilgan hodisa yozuvi"
+        ],
+        "correct_index": 3,
+        "explanation": "Case: Tekshirish uchun yig‘ilgan hodisa yozuvi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q29",
+        "question": "Yakuniy imtihon · Incident response: Hodisaga oldindan tayyorgarlik — qaysi atama?",
+        "options": [
+          "Eradication",
+          "Preparation",
+          "Containment",
+          "Recovery"
+        ],
+        "correct_index": 1,
+        "explanation": "Preparation: Hodisaga oldindan tayyorgarlik.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q30",
+        "question": "Yakuniy imtihon · Backup va tiklash: Incremental tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tarmoqdan ajratilgan nusxa",
+          "Tanlangan ma’lumotning to‘liq nusxasi",
+          "Nusxadan keyingi o‘zgargan ma’lumotlar",
+          "Nusxadan qayta tiklashni sinash"
+        ],
+        "correct_index": 2,
+        "explanation": "Incremental: Nusxadan keyingi o‘zgargan ma’lumotlar.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q31",
+        "question": "Yakuniy imtihon · Biznes uzluksizligi: Qabul qilinadigan ma’lumot yo‘qotishning maqsadli davri — qaysi atama?",
+        "options": [
+          "BIA",
+          "RPO",
+          "DRP",
+          "BCP"
+        ],
+        "correct_index": 1,
+        "explanation": "RPO: Qabul qilinadigan ma’lumot yo‘qotishning maqsadli davri.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q32",
+        "question": "Yakuniy imtihon · Container himoyasi: Rootless tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Ajratilgan ish muhiti jarayoni",
+          "Imtiyozsiz foydalanuvchi nomidan ishlash",
+          "Container ishga tushishi uchun fayllar shabloni",
+          "Container image saqlash manbasi"
+        ],
+        "correct_index": 1,
+        "explanation": "Rootless: Imtiyozsiz foydalanuvchi nomidan ishlash.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q33",
+        "question": "Yakuniy imtihon · Mobil qurilmalar himoyasi: Operatsion tizim xavfsizlik yangilanishi — qaysi atama?",
+        "options": [
+          "Screen lock",
+          "OS update",
+          "App permission",
+          "MDM"
+        ],
+        "correct_index": 1,
+        "explanation": "OS update: Operatsion tizim xavfsizlik yangilanishi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q34",
+        "question": "Yakuniy imtihon · Maxfiylik va shaxsiy axborot: PII tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Shaxsni aniqlashga bog‘liq ma’lumot",
+          "Saqlash ehtiyoji tugaganda ma’lumotni yo‘q qilish jarayoni",
+          "Faqat zarur ma’lumotni yig‘ish",
+          "Muayyan ishlovga bildirilgan rozilik"
+        ],
+        "correct_index": 0,
+        "explanation": "PII: Shaxsni aniqlashga bog‘liq ma’lumot.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q35",
+        "question": "Yakuniy imtihon · DLP va ma’lumot oqimi: Saqlanayotgan ma’lumot — qaysi atama?",
+        "options": [
+          "DLP",
+          "Classification tag",
+          "Data at rest",
+          "Exfiltration"
+        ],
+        "correct_index": 2,
+        "explanation": "Data at rest: Saqlanayotgan ma’lumot.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q36",
+        "question": "Yakuniy imtihon · Jismoniy xavfsizlik: Clean desk tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Harorat va muhitni nazorat qilish",
+          "Qurilmani qulflangan joyda saqlash",
+          "Kirishni aniqlovchi ruxsat kartasi",
+          "Maxfiy hujjatlarni ochiq qoldirmaslik"
+        ],
+        "correct_index": 3,
+        "explanation": "Clean desk: Maxfiy hujjatlarni ochiq qoldirmaslik.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q37",
+        "question": "Yakuniy imtihon · Xavfsizlik siyosati: Tavsiya etiladigan amaliyot — qaysi atama?",
+        "options": [
+          "Procedure",
+          "Policy",
+          "Guideline",
+          "Standard"
+        ],
+        "correct_index": 2,
+        "explanation": "Guideline: Tavsiya etiladigan amaliyot.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q38",
+        "question": "Yakuniy imtihon · Xavfsizlik ko‘rsatkichlari: Trend tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Ko‘rsatkichning vaqt bo‘yicha yo‘nalishi",
+          "Ogohlantirishlar soni",
+          "Hodisani aniqlashgacha o‘rtacha vaqt",
+          "Belgilangan javob yoki tiklashgacha o‘rtacha vaqt"
+        ],
+        "correct_index": 0,
+        "explanation": "Trend: Ko‘rsatkichning vaqt bo‘yicha yo‘nalishi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q39",
+        "question": "Yakuniy imtihon · Himoyaviy laboratoriya: Virtual mashinaning vaqtinchalik holat nusxasi — qaysi atama?",
+        "options": [
+          "Test account",
+          "Synthetic log",
+          "Baseline",
+          "Snapshot"
+        ],
+        "correct_index": 3,
+        "explanation": "Snapshot: Virtual mashinaning vaqtinchalik holat nusxasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "CYBER-SEC-FINAL-Q40",
+        "question": "Yakuniy imtihon · Yakuniy himoya loyihasi: Risk register tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tiklash jarayonining amaliy mashqi",
+          "Xavflar, choralar va mas’ullar jadvali",
+          "Himoyalanadigan resurslar ro‘yxati",
+          "Hodisa yuz bersa javob yo‘riqnomasi"
+        ],
+        "correct_index": 1,
+        "explanation": "Risk register: Xavflar, choralar va mas’ullar jadvali.",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "KALI-LINUX": {
+    "course_id": "KALI-LINUX",
+    "exam_id": "KALI-LINUX-FINAL",
+    "duration_minutes": 30,
+    "passing_percentage": 80,
+    "questions": [
+      {
+        "question_id": "KALI-LINUX-FINAL-Q01",
+        "question": "Yakuniy imtihon · Kali Linux bilan tanishuv: Paketlarning rasmiy manbasi — qaysi atama?",
+        "options": [
+          "Live system",
+          "Lab",
+          "Repository",
+          "Debian"
+        ],
+        "correct_index": 2,
+        "explanation": "Repository: Paketlarning rasmiy manbasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q02",
+        "question": "Yakuniy imtihon · Virtual mashina tayyorlash: Virtual disk tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Virtual tizim saqlash fayli",
+          "Virtual mashinalarni ishlatuvchi dastur",
+          "Virtual kompyuter muhiti",
+          "Muhitni avvalgi holatga qaytarish uchun holat nusxasi"
+        ],
+        "correct_index": 0,
+        "explanation": "Virtual disk: Virtual tizim saqlash fayli.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q03",
+        "question": "Yakuniy imtihon · ISO va yaxlitlik tekshiruvi: Fayl manbasi haqiqiyligini tekshirish dalili — qaysi atama?",
+        "options": [
+          "ISO",
+          "Signature",
+          "SHA256",
+          "Checksum"
+        ],
+        "correct_index": 1,
+        "explanation": "Signature: Fayl manbasi haqiqiyligini tekshirish dalili.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q04",
+        "question": "Yakuniy imtihon · Tarmoqni ajratish: Host-only tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "VM ni tashqi lokal tarmoqqa bevosita yaqin ulash",
+          "Virtual qurilmani host orqali tarmoqqa ulash",
+          "Faqat tanlangan virtual mashinalar o‘rtasidagi aloqa",
+          "VM lar va host bilan cheklangan aloqa"
+        ],
+        "correct_index": 3,
+        "explanation": "Host-only: VM lar va host bilan cheklangan aloqa.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q05",
+        "question": "Yakuniy imtihon · Terminal bilan tanishuv: Buyruq qabul qilishga tayyorlik belgisi — qaysi atama?",
+        "options": [
+          "cd",
+          "Prompt",
+          "pwd",
+          "Shell"
+        ],
+        "correct_index": 1,
+        "explanation": "Prompt: Buyruq qabul qilishga tayyorlik belgisi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q06",
+        "question": "Yakuniy imtihon · Fayl va papkalar: cp tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Faylni ko‘chirish yoki qayta nomlash",
+          "Fayl yaratish yoki vaqt belgisini yangilash",
+          "Bo‘sh papkani olib tashlash",
+          "Fayl nusxalash"
+        ],
+        "correct_index": 3,
+        "explanation": "cp: Fayl nusxalash.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q07",
+        "question": "Yakuniy imtihon · Matnni o‘qish: Faylning oxirgi qatorlarini ko‘rish — qaysi atama?",
+        "options": [
+          "less",
+          "cat",
+          "tail",
+          "head"
+        ],
+        "correct_index": 2,
+        "explanation": "tail: Faylning oxirgi qatorlarini ko‘rish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q08",
+        "question": "Yakuniy imtihon · Matnni filtrlash: Pipe tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Bir buyruq chiqishini keyingisiga uzatish",
+          "Ajratilgan ustun yoki belgilarni olish",
+          "Matnda naqshga mos qatorlarni topish",
+          "Ketma-ket takror qatorlarni ajratish"
+        ],
+        "correct_index": 0,
+        "explanation": "Pipe: Bir buyruq chiqishini keyingisiga uzatish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q09",
+        "question": "Yakuniy imtihon · Fayl tizimi tuzilishi: Oddiy foydalanuvchi uy papkalari — qaysi atama?",
+        "options": [
+          "/home",
+          "/tmp",
+          "/etc",
+          "/var"
+        ],
+        "correct_index": 0,
+        "explanation": "/home: Oddiy foydalanuvchi uy papkalari.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q10",
+        "question": "Yakuniy imtihon · Ruxsatlar: Group tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "O‘zgartirish huquqi",
+          "Faylga biriktirilgan foydalanuvchi guruhi",
+          "Ishga tushirish yoki katalogdan o‘tish huquqi",
+          "Fayl egasi"
+        ],
+        "correct_index": 1,
+        "explanation": "Group: Faylga biriktirilgan foydalanuvchi guruhi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q11",
+        "question": "Yakuniy imtihon · Hisob va guruhlar: Ruxsat siyosati bo‘yicha imtiyozli amalni bajarish — qaysi atama?",
+        "options": [
+          "Root",
+          "whoami",
+          "sudo",
+          "id"
+        ],
+        "correct_index": 2,
+        "explanation": "sudo: Ruxsat siyosati bo‘yicha imtiyozli amalni bajarish.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q12",
+        "question": "Yakuniy imtihon · Paket boshqaruvi: Repository tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Debian oilasining paket boshqarish vositasi",
+          "Ishonchli paket saqlash manbasi",
+          "O‘rnatilgan paketni yangi versiyaga yangilash",
+          "Mavjud paketlar haqidagi mahalliy ro‘yxat"
+        ],
+        "correct_index": 1,
+        "explanation": "Repository: Ishonchli paket saqlash manbasi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q13",
+        "question": "Yakuniy imtihon · Jarayonlar: Xotira ishlatilish miqdori — qaysi atama?",
+        "options": [
+          "CPU usage",
+          "top",
+          "Memory usage",
+          "ps"
+        ],
+        "correct_index": 2,
+        "explanation": "Memory usage: Xotira ishlatilish miqdori.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q14",
+        "question": "Yakuniy imtihon · Xizmatlar: systemd tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Hozir ishlayotgan xizmat holati",
+          "Ko‘plab Linux xizmatlarini boshqaruvchi tizim",
+          "Tizim yuklanganda ishga tushishi sozlangan holat",
+          "Fon rejimida xizmat beruvchi jarayon"
+        ],
+        "correct_index": 1,
+        "explanation": "systemd: Ko‘plab Linux xizmatlarini boshqaruvchi tizim.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q15",
+        "question": "Yakuniy imtihon · Disk va xotira: Fayl yoki papka egallagan joyni baholash — qaysi atama?",
+        "options": [
+          "du",
+          "free",
+          "Partition",
+          "Mount point"
+        ],
+        "correct_index": 0,
+        "explanation": "du: Fayl yoki papka egallagan joyni baholash.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q16",
+        "question": "Yakuniy imtihon · Tarmoq interfeysi: ip route tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Interfeys ulanish holati",
+          "Qurilmaning o‘ziga qaytuvchi interfeysi",
+          "Mahalliy interfeys manzillarini ko‘rsatish",
+          "Yo‘naltirish jadvalini ko‘rish"
+        ],
+        "correct_index": 3,
+        "explanation": "ip route: Yo‘naltirish jadvalini ko‘rish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q17",
+        "question": "Yakuniy imtihon · Mahalliy ulanish diagnostikasi: Uzatilgan paketlardan yo‘qolgan ulush — qaysi atama?",
+        "options": [
+          "Timeout",
+          "Packet loss",
+          "Latency",
+          "ping"
+        ],
+        "correct_index": 1,
+        "explanation": "Packet loss: Uzatilgan paketlardan yo‘qolgan ulush.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q18",
+        "question": "Yakuniy imtihon · Mahalliy portlarni kuzatish: Protocol tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Mahalliy socket va ulanishlar holatini ko‘rish",
+          "Ulanishning qoidalari",
+          "Faol o‘rnatilgan ulanish holati",
+          "Xizmat ulanish qabul qilishga tayyor holati"
+        ],
+        "correct_index": 1,
+        "explanation": "Protocol: Ulanishning qoidalari.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q19",
+        "question": "Yakuniy imtihon · DNS diagnostikasi: Mahalliy statik nom-manzil mosliklari fayli — qaysi atama?",
+        "options": [
+          "getent hosts",
+          "Resolver",
+          "hosts",
+          "NXDOMAIN"
+        ],
+        "correct_index": 2,
+        "explanation": "hosts: Mahalliy statik nom-manzil mosliklari fayli.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q20",
+        "question": "Yakuniy imtihon · Loglar bilan ishlash: Timestamp tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Kerakli loglarni mezon bo‘yicha tanlash",
+          "Log hodisasi muhimlik darajasi",
+          "Systemd hodisalari ombori",
+          "Hodisaning qayd vaqti"
+        ],
+        "correct_index": 3,
+        "explanation": "Timestamp: Hodisaning qayd vaqti.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q21",
+        "question": "Yakuniy imtihon · Wireshark interfeysi: Paketlar umumiy jadvali — qaysi atama?",
+        "options": [
+          "PCAP",
+          "Packet details",
+          "Packet list",
+          "Display filter"
+        ],
+        "correct_index": 2,
+        "explanation": "Packet list: Paketlar umumiy jadvali.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q22",
+        "question": "Yakuniy imtihon · Paket tahlili asoslari: Payload tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "IP paket sarlavhasi",
+          "Paketning olib yurilgan mazmuni",
+          "Mahalliy uzatish kadr formati",
+          "Kalitsiz mazmuni o‘qilmaydigan yuk"
+        ],
+        "correct_index": 1,
+        "explanation": "Payload: Paketning olib yurilgan mazmuni.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q23",
+        "question": "Yakuniy imtihon · Fayl hashlarini tekshirish: Ma’lumot o‘zgarmaganlik xususiyati — qaysi atama?",
+        "options": [
+          "Integrity",
+          "Known-good",
+          "sha256sum",
+          "Mismatch"
+        ],
+        "correct_index": 0,
+        "explanation": "Integrity: Ma’lumot o‘zgarmaganlik xususiyati.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q24",
+        "question": "Yakuniy imtihon · Arxiv va zaxira: tar tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Fayllarni arxivga jamlash vositasi",
+          "Zaxira nusxa yaxlitligini tekshirish qiymati",
+          "Arxivdan ma’lumotni qayta olish",
+          "Ma’lumotni siqish formati va vositasi"
+        ],
+        "correct_index": 0,
+        "explanation": "tar: Fayllarni arxivga jamlash vositasi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q25",
+        "question": "Yakuniy imtihon · SSH xavfsizligi konsepsiyasi: Serverning kriptografik identifikatori — qaysi atama?",
+        "options": [
+          "Passphrase",
+          "SSH",
+          "Known hosts",
+          "Host key"
+        ],
+        "correct_index": 3,
+        "explanation": "Host key: Serverning kriptografik identifikatori.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q26",
+        "question": "Yakuniy imtihon · Linux firewall tushunchasi: Output chain tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Mahalliy tizimga kirish trafik zanjiri",
+          "Mahalliy tizimdan chiqish trafik zanjiri",
+          "Trafik hodisasini qayd etish",
+          "Qoidaga ko‘ra trafikni tanlash"
+        ],
+        "correct_index": 1,
+        "explanation": "Output chain: Mahalliy tizimdan chiqish trafik zanjiri.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q27",
+        "question": "Yakuniy imtihon · Fayl metama’lumotlari: Faylning baytdagi hajmi — qaysi atama?",
+        "options": [
+          "Inode",
+          "atime",
+          "Size",
+          "stat"
+        ],
+        "correct_index": 2,
+        "explanation": "Size: Faylning baytdagi hajmi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q28",
+        "question": "Yakuniy imtihon · Mahalliy audit inventari: Finding tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tekshiruvda aniqlangan muammo",
+          "Xizmatning ishlash holati",
+          "Paketning aniq talqini",
+          "Boshlang‘ich xavfsizlik holati"
+        ],
+        "correct_index": 0,
+        "explanation": "Finding: Tekshiruvda aniqlangan muammo.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q29",
+        "question": "Yakuniy imtihon · Nmap nima ekanini tushunish: Ruxsatli resurslar mavjudligini aniqlash jarayoni — qaysi atama?",
+        "options": [
+          "Port state",
+          "Scope",
+          "Remediation",
+          "Discovery"
+        ],
+        "correct_index": 3,
+        "explanation": "Discovery: Ruxsatli resurslar mavjudligini aniqlash jarayoni.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q30",
+        "question": "Yakuniy imtihon · Burp Suite va web audit etikasi: HTTP history tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Faqat ruxsatli test resurslari ro‘yxati",
+          "Mijoz-server trafik o‘tishidagi vositachi",
+          "So‘rov va javob tarixini ko‘rish",
+          "Hisobotdan maxfiy qiymatlarni yashirish"
+        ],
+        "correct_index": 2,
+        "explanation": "HTTP history: So‘rov va javob tarixini ko‘rish.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q31",
+        "question": "Yakuniy imtihon · OWASP himoyaviy tekshiruv: Xavfli yoki noto‘g‘ri sozlama — qaysi atama?",
+        "options": [
+          "Input handling",
+          "Misconfiguration",
+          "Access control",
+          "Cryptographic failure"
+        ],
+        "correct_index": 1,
+        "explanation": "Misconfiguration: Xavfli yoki noto‘g‘ri sozlama.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q32",
+        "question": "Yakuniy imtihon · Python bilan log tahlili: Counter tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Matnni qismlarga ajratish",
+          "Ustunli matn ma’lumoti formati",
+          "Fayl bilan ishlash uchun ochish funksiyasi",
+          "Qiymatlar takrorlanishini hisoblaydigan to‘plam"
+        ],
+        "correct_index": 3,
+        "explanation": "Counter: Qiymatlar takrorlanishini hisoblaydigan to‘plam.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q33",
+        "question": "Yakuniy imtihon · Bash skriptlari: Matn va o‘zgaruvchini xavfsiz chegaralash — qaysi atama?",
+        "options": [
+          "Shebang",
+          "Quoting",
+          "Exit status",
+          "Variable"
+        ],
+        "correct_index": 1,
+        "explanation": "Quoting: Matn va o‘zgaruvchini xavfsiz chegaralash.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q34",
+        "question": "Yakuniy imtihon · Hisobotda dalilni saqlash: Artifact tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Tekshiruvdan olingan fayl yoki natija",
+          "Maxfiy ma’lumotni yashirish",
+          "Qayd yozilgan vaqt",
+          "Dalil yaxlitligini tekshirish iz qiymati"
+        ],
+        "correct_index": 0,
+        "explanation": "Artifact: Tekshiruvdan olingan fayl yoki natija.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q35",
+        "question": "Yakuniy imtihon · Virtual lab tiklash: Virtual mashinaning alohida nusxasi — qaysi atama?",
+        "options": [
+          "Baseline hash",
+          "Rollback",
+          "Clone",
+          "Snapshot restore"
+        ],
+        "correct_index": 2,
+        "explanation": "Clone: Virtual mashinaning alohida nusxasi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q36",
+        "question": "Yakuniy imtihon · Xavfsiz brauzer konfiguratsiyasi: HTTPS-only tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Brauzerning xavfsizlik yangilanishi",
+          "Sayt holat ma’lumotlari siyosati",
+          "Kengaytma foydalanishi mumkin bo‘lgan vakolat",
+          "Himoyalangan aloqa ishlatishga ustuvorlik"
+        ],
+        "correct_index": 3,
+        "explanation": "HTTPS-only: Himoyalangan aloqa ishlatishga ustuvorlik.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q37",
+        "question": "Yakuniy imtihon · Incident triage laboratoriyasi: Zarar kengayishini cheklash — qaysi atama?",
+        "options": [
+          "Severity",
+          "Alert",
+          "Escalation",
+          "Containment"
+        ],
+        "correct_index": 3,
+        "explanation": "Containment: Zarar kengayishini cheklash.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q38",
+        "question": "Yakuniy imtihon · Kali ish muhitini tozalash: Documentation tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Himoyalanishi kerak bo‘lgan ma’lumot",
+          "Bajarilgan ish yozuvi",
+          "Sinov va shaxsiy ma’lumotni ajratish",
+          "Qisqa muddatga yaratilgan fayl"
+        ],
+        "correct_index": 1,
+        "explanation": "Documentation: Bajarilgan ish yozuvi.",
+        "difficulty": "medium"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q39",
+        "question": "Yakuniy imtihon · Audit xulosasi: Topilmaning aniq nomi — qaysi atama?",
+        "options": [
+          "Finding title",
+          "Impact",
+          "Evidence",
+          "Affected asset"
+        ],
+        "correct_index": 0,
+        "explanation": "Finding title: Topilmaning aniq nomi.",
+        "difficulty": "easy"
+      },
+      {
+        "question_id": "KALI-LINUX-FINAL-Q40",
+        "question": "Yakuniy imtihon · Yakuniy Kali laboratoriya loyihasi: System baseline tushunchasini eng aniq ifodalovchi jumla qaysi?",
+        "options": [
+          "Ajratilgan o‘quv sinov muhiti",
+          "Hodisalarni yozuvlar bo‘yicha tahlil qilish",
+          "Fayl hash tekshiruvi natijasi",
+          "Boshlang‘ich tizim inventari"
+        ],
+        "correct_index": 3,
+        "explanation": "System baseline: Boshlang‘ich tizim inventari.",
+        "difficulty": "medium"
+      }
+    ]
   }
 }

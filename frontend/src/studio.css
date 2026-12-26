@@ -1,1 +1,44 @@
 .studio{background:#181c27;color:#dbe5f5;border:1px solid #39445b;border-radius:12px;overflow:hidden;min-width:0}.studio header,.studio nav,.studio-keys{display:flex;gap:6px;flex-wrap:wrap;padding:10px;align-items:center}.studio header{justify-content:space-between}.studio button{background:#293348;color:#e8edf7;border:1px solid #43516d;border-radius:5px;padding:8px;cursor:pointer}.studio button[aria-pressed=true]{border-color:#a9b9ff}.studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.studio-code{display:flex;background:#10131f;height:320px;overflow:hidden}.studio-code pre{padding:10px;color:#8290a9;margin:0;overflow:hidden;line-height:1.5;font:14px/1.5 monospace}.studio-code textarea{flex:1;min-width:0;resize:none;background:transparent;color:#a9d7ff;border:0;padding:10px;font:14px/1.5 monospace;white-space:pre;outline:none}.studio iframe{width:100%;height:100%;min-height:250px;background:white;border:0}.studio-terminal{background:#080d0a;color:#48ef83;padding:12px;font:14px/1.5 monospace}.studio-terminal pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}.studio-terminal form{display:flex;align-items:center;gap:5px}.studio-terminal input{flex:1;min-width:0;background:transparent;color:#48ef83;border:0;font:inherit}.studio-terminal button{color:#48ef83}@media(max-width:700px){.studio-grid{grid-template-columns:1fr}.studio-code textarea,.studio-terminal input{font-size:16px}.studio iframe{height:250px}.studio button{min-height:40px}}
+
+.v10-studio{background:#101826;border-color:#42516d;border-radius:18px}
+.v10-studio header{padding:14px;background:#1b2840;border-bottom:1px solid #ffffff12}
+.v10-studio header strong{font-size:13px;letter-spacing:.06em}.v10-studio header small{display:block;font-size:11px;color:#96a4bd;margin-top:4px}
+.v10-studio .studio-run{background:#216e5c;border-color:#54be9f;font-weight:700;min-width:72px;min-height:40px}
+.v10-studio .studio-file-nav{flex-wrap:nowrap;overflow-x:auto;padding:0;background:#151d30;border-bottom:1px solid #39445b}
+.v10-studio .studio-file-nav button{border:0;border-radius:0;border-right:1px solid #39445b;flex:none;min-height:44px;padding:10px 15px;background:transparent}
+.v10-studio .studio-file-nav button[aria-pressed=true]{background:#242f46;border-top:3px solid #80a7ff;color:white}
+.studio-mobile-tabs{display:none}.studio-tools{display:flex;align-items:center;gap:10px;color:#9eafce;font-size:11px;padding:10px}
+.studio-tools .studio-template{background:#273b68;color:#c8d7ff;border-color:#6883cb;font-weight:700}
+.studio-keys{flex-wrap:nowrap!important;overflow-x:auto;background:#141d30;padding:7px!important}.studio-keys button{flex:none;min-width:34px}
+.v10-studio .studio-code{height:370px;min-width:0}.studio-lines{flex:none;min-width:36px;width:44px;text-align:right;border-right:1px solid #35405a;white-space:pre;scrollbar-width:none}
+.editor-layer{position:relative;min-width:0;flex:1;overflow:hidden}
+.studio-highlight,.editor-layer textarea{position:absolute;inset:0;width:100%;height:100%;white-space:pre;word-wrap:normal;overflow:auto;tab-size:4;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;padding:10px!important;box-sizing:border-box;letter-spacing:0;margin:0!important;border:0!important}
+.studio-highlight{color:#c5d9f4;pointer-events:none;scrollbar-width:none;background:transparent;max-width:none!important}
+.editor-layer textarea{color:transparent!important;caret-color:#fff;background:transparent!important;resize:none;outline:none}
+.editor-layer textarea::selection{color:transparent;background:#3771ba80}
+.studio-highlight .studio-token-tag{color:#79b9ff}.studio-highlight .studio-token-string{color:#f2b38a}.studio-highlight .studio-token-keyword{color:#c2a2ff}.studio-highlight .studio-token-comment{color:#76ad8f}.studio-highlight .studio-token-number{color:#b5e2a3}
+.studio-status{display:flex;justify-content:space-between;gap:4px;background:#225391;padding:7px;color:#f2f6ff;font-size:10px}
+.studio-preview{display:flex;flex-direction:column;min-width:0;overflow:hidden}.studio-preview-head{display:flex;justify-content:space-between;gap:8px;padding:12px;background:#26334a;font-size:12px}.studio-preview iframe{flex:1;width:100%;min-height:300px}
+.v10-studio .studio-terminal{min-width:0;border-top:1px solid #26513b}
+@media(max-width:700px){
+ .studio-mobile-tabs{display:flex;padding:8px;gap:5px;background:#202c42}.studio-mobile-tabs button{flex:1;min-height:40px}
+ .studio-mobile-tabs button[aria-pressed=true]{background:#3d5292;border-color:#9eb6ff}
+ .v10-studio[data-view=code] :is(.studio-preview,.studio-terminal),.v10-studio[data-view=preview] :is(.studio-edit,.studio-terminal),.v10-studio[data-view=terminal] .studio-grid{display:none}
+ .v10-studio[data-view=terminal] .studio-terminal{display:block}
+ .v10-studio .studio-code{height:clamp(300px,44vh,450px)}
+ .studio-highlight,.editor-layer textarea,.studio-lines{font-size:16px!important;line-height:1.5!important}
+ .studio-preview iframe{height:55dvh;flex:auto}
+ .v10-studio .studio-terminal{min-height:340px}.studio-terminal pre{max-height:260px}
+}
+
+/* V10.1: syntax must share the textarea's exact geometry. No global badge styles. */
+.v10-studio .studio-highlight,.v10-studio .editor-layer textarea{
+  white-space:pre!important;word-break:normal!important;overflow-wrap:normal!important;letter-spacing:0!important;text-transform:none!important;font-variant-ligatures:none;line-height:1.5!important;font-weight:400!important;
+}
+.v10-studio .studio-highlight span{
+  display:inline!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;text-transform:none!important;letter-spacing:inherit!important;font:inherit!important;line-height:inherit!important;white-space:inherit!important;
+}
+.v10-studio .studio-lines{font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;line-height:1.5!important;padding:10px 7px!important;letter-spacing:0!important;overflow:hidden}
+.v10-studio .studio-keys,.v10-studio .editor-layer textarea,.v10-studio .studio-file-nav{scrollbar-color:#5b708f #111a2b;scrollbar-width:thin}
+.v10-studio .studio-highlight{scrollbar-width:none;overflow:hidden!important}
+.v10-studio .editor-layer textarea:focus{box-shadow:none}

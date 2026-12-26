@@ -45,7 +45,7 @@ r=student.post('/api/submit',headers={'X-Requested-With':'saiko'},data={'topic':
 assert r.status_code==200,r.data
 post(owner,'admin/submissions/1/review',dict(approve=True,score=95))
 assert student.get('/api/state').json['topics']['WEB-HTML-002']['status']=='open'
-assert len(m.TOPICS)==810 and len(m.TASKS)==649 and len(m.PROJECTS)==21
+assert len(m.TOPICS)==963 and len(m.TASKS)==799 and len(m.PROJECTS)==24
 print('OK',flush=True)
 user=owner.get('/api/admin/students').json['students'][0]
 assert user['access_end']-user['access_start']==30*86400
@@ -90,11 +90,11 @@ assert all(client.get(route).status_code==200 for route in ('/','/admin','/stude
 assert client.get('/api/admin/lessons').status_code==401
 assert client.get('/api/media/'+'a'*32+'.mp4').status_code==401
 lessons=owner.get('/api/admin/lessons').json['lessons']
-assert len(set(m.TOPICS)&set(lessons))==810
+assert len(set(m.TOPICS)&set(lessons))==963
 target='/api/admin/lesson/WEB-HTML-001'
 for link,expected in [('https://example.org/demo',400),('https://youtu.be/abcdefghijk',200)]:
  response=owner.post(target,data={'kind':'video','link':link},headers={'X-Requested-With':'saiko'})
  assert response.status_code==expected
 assert response.json['lesson']['video'].endswith('/embed/abcdefghijk')
 assert student.post(target,data={'kind':'video','remove':'1'},headers={'X-Requested-With':'saiko'}).status_code==403
-print('810 lessons, routes, media permissions and link validation OK')
+print('960 lessons and 3 exams, routes, media permissions and link validation OK')

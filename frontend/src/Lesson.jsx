@@ -12,6 +12,7 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
   useEffect(()=>{api("lesson/"+topic.id).then(r=>setData(r.lesson||LESSON_DATA[topic.id]||DEFAULT_LESSON)).catch(e=>setLoadError(e.message));},[topic.id]);
   const status = info?.status || topic.status;
   const noTest = !data?.questions?.length;
+  const skipped=Boolean(info?.test_skipped);
   const theoryOnly = !data?.requires_practice;
   const passed = noTest || status!=="open";
   const [step,setStep]=useState(1);
@@ -44,9 +45,10 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
     guard.current=pop;addEventListener("beforeunload",warn)
     return ()=>{guard.current=null;removeEventListener("beforeunload",warn)}
   },[live,attempt])
+  useEffect(()=>{if(skipped&&live){setLive(false);setStep(1);setError("")}},[skipped,live]);
   useEffect(()=>{
-    if(status==="passed")api("lesson/"+topic.id).then(r=>setData(r.lesson)).catch(e=>setError(e.message))
-  },[status])
+    if(status==="passed"||skipped)api("lesson/"+topic.id).then(r=>setData(r.lesson)).catch(e=>setError(e.message))
+  },[status,skipped])
   const [file, setFile] = useState(null);
   const [sentNow, setSentNow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -98,13 +100,14 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
                 <p key={i} className="lesson-p">{b.text}</p>
               )
             )}
+            {skipped&&<p className="skip-note">Admin bu testni o‘tkazib yubordi. Test balli va Coin berilmagan.</p>}
             {!noTest&&!passed&&<button className="btn" disabled={loadingTest||!info?.tries_left} onClick={start}>{info?.tries_left?"Testga o‘tish "+"❤️".repeat(info.tries_left):"Jon tugadi. Adminga yozing"}</button>}
             {passed&&!theoryOnly&&<button className="btn" disabled={!data.practice} onClick={()=>{setStep(3);window.scrollTo(0,0)}}>Amaliy ishga o‘tish</button>}
             {passed&&theoryOnly&&<button className="btn" onClick={onNext||onBack}>{onNext?"Keyingi mavzu":"Mavzularga qaytish"}</button>}
             {error&&<p role="alert">{error}</p>}
           </div>
         )}
-        {step===2&&<><Test key={attempt.token} attempt={attempt} leave={leave} retry={start} topicId={topic.id} questions={data.questions} onDone={()=>{setLive(false);refresh()}}/>
+        {step===2&&<><Test key={attempt.token} attempt={attempt} leave={leave} retry={start} topicId={topic.id} questions={data.questions} onDone={()=>{setLive(false);refresh()}} onExpired={()=>{setLive(false);setStep(1);setError("Test vaqti tugadi. Qayta boshlashingiz mumkin.");refresh()}}/>
         {error&&<p role="alert">{error}</p>}
         {!live&&passed&&<button className="btn" disabled={!theoryOnly&&!data.practice} onClick={theoryOnly?onNext||onBack:()=>{setStep(3);window.scrollTo(0,0)}}>{theoryOnly?"Davom etish":"Amaliy ishga o‘tish"}</button>}</>}
         {step===3&&data.practice&&<div className="panel">
@@ -130,7 +133,7 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
                 <label className="upload">
                   <input
                     type="file"
-                    accept="image/*,video/mp4,video/webm,.html,.zip,.txt,.pdf,.docx,.xlsx,.pptx,.csv,.py,.js,.css,.sql,.svg,.psd,.ai,.fig,.json,.md,.mov"
+                    accept="image/*,video/mp4,video/webm,.html,.zip,.txt,.pdf,.docx,.xlsx,.pptx,.csv,.py,.js,.css,.sql,.svg,.psd,.ai,.fig,.json,.md,.mov,.blend"
                     onChange={(e) => setFile(e.target.files?.[0] || null)}
                   />
                   {file ? `📎 ${file.name}` : "📎 Rasm, video yoki fayl tanlang"}
