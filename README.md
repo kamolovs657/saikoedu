@@ -1,6 +1,13 @@
-# SAIKO EDU V10.2 — FULL
+# SAIKO EDU V10.3 — TURSO EDITION
 
-## DIQQAT: avval Render ma’lumotlarini saqlang
+## V10.3 — Render Free uchun doimiy Turso bazasi
+
+Yangi deploy uchun avval **V10.3-RENDER-TURSO.md** faylini o‘qing.
+Render Docker endi majburiy Turso rejimida ishlaydi: TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, SECRET_KEY va birinchi baza uchun ADMIN_PASSWORD talab qilinadi. Yangi o‘quvchilar va video havolalari Render lokal diskida emas, Turso’da saqlanadi. Fayl yuklash cloud rejimida 20 MB gacha.
+Mavjud lokal V10.2 ma’lumotlar bo‘lsa, ularni avtomatik o‘tkazmaydi; yangi deploydan oldin zaxira oling. Real Turso endpointi bilan qabul sinovi foydalanuvchi tomonidan bajarilishi kerak.
+Quyidagi V10.2 va V9 ko‘rsatmalari tarixiy mahalliy SQLite migratsiyasi haqida; yangi Render deployida V10.3 qo‘llanmasi ustun.
+
+## Avvalgi release’lar: lokal SQLite uchun zaxira
 
 **V10 ZIP — saytning yangilangan kodi, jonli serverning zaxirasi emas.** Eski real baza, o‘quvchilar, video va audio fayllar ZIP ichida yo‘q. Yangilash V9 dagi yozuvlarni qayta yozmaydi, lekin hosting diskni o‘chirsa, kod oldingi ma’lumotni qaytara olmaydi. Hozirgi Render xizmatida doimiy disk va zaxira borligini tekshirmasdan yangi deploy qilmang, xizmatni o‘chirmang, tarifni yoki diskni o‘zgartirmang.
 

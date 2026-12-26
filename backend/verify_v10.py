@@ -3,6 +3,9 @@ import os, tempfile, secrets, io, json, zipfile
 from pathlib import Path
 from contextlib import closing
 
+for key in ("TURSO_DATABASE_URL","TURSO_AUTH_TOKEN","RENDER","SECRET_KEY","SAIKO_REQUIRE_EXISTING_DB"):
+    os.environ.pop(key,None)
+os.environ["SAIKO_DB_MODE"]="local"
 with tempfile.TemporaryDirectory() as tmp:
     os.environ.update(DATA_DIR=tmp, ADMIN_PASSWORD=secrets.token_hex(16), HTTPS="0")
     os.environ.pop("SAIKO_REQUIRE_EXISTING_DB",None)

@@ -1,4 +1,4 @@
-# SAIKO EDU V10.2 — sifat nazorati
+# SAIKO EDU V10.3 — sifat nazorati
 
 ## Tayyorlangan va tekshirilgan
 
@@ -32,3 +32,11 @@ Arxivda faqat loyiha manba kodi, o‘quv materiallari, dist, konfiguratsiya va h
 - Oldingi bazadan chiqarilgan kurs ro‘yxatdan yashiriladi; eski yozuvlar va foydalanuvchilar fayllari avtomatik yo‘q qilinmaydi. Bu yondashuv avval saqlangan ma’lumotlarni himoya qiladi. Real Render bazasi bilan ishlanmagan.
 - Backend verify.py va verify_v10.py regressiya sinovlari PASS. To‘liq interaktiv telefon brauzeri mavjud bo‘lmagani sabab vizual jonli sinov bajarilmagan.
 - V9 → V10.2 migratsiya (153 yangi yozuv) va V10.1 → V10.2 sun’iy test migratsiyasi PASS; eski SQLite yozuvlari, YouTube havolalari, parollar, ballar va fayllar o‘zgarmagan. Eski chiqarilgan kurs API da yangi faol kurs sifatida ochilmaydi.
+
+## V10.3 — Turso Cloud
+- V10.2 katalog, dars/test/practice/final JSON va 3 promo video fayllari o‘zgarmagan.
+- SQLite lokal regressiya: verify.py, verify_v10.py PASS.
+- Libsql 0.1.11 drayveri, izolyatsiyalangan persistent backing file, ikki alohida ishga tushirish va boshqacha DATA_DIR bilan: verify_v103.py PASS. YouTube, o‘quvchi, admin paroli/sessiya, progress/Coin, fayl, audio, avatar, ruxsat, backup, byte-range va qayta yuklanishda seed 0.
+- Remote transportning haqiqiy Turso endpointiga tarmoq/auth sinovi o'tkazilmagan; production token olinmagan.
+- Vite production build PASS; dizayn o‘zgartirilmagan, yuklama limiti va admin baza turi ko‘rsatiladi.
+- Cloud fayl limiti 20 MB; yirik backup uchun Turso dashboard eksporti talab qilinishi mumkin. Mahalliy V10.2 bazasi avtomatik cloudga ko‘chirilmaydi.

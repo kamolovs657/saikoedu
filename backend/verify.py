@@ -1,4 +1,7 @@
 import tempfile, os, secrets, io, time
+for key in ("TURSO_DATABASE_URL","TURSO_AUTH_TOKEN","RENDER","SECRET_KEY","SAIKO_REQUIRE_EXISTING_DB"):
+    os.environ.pop(key,None)
+os.environ["SAIKO_DB_MODE"]="local"
 tmp=tempfile.TemporaryDirectory()
 os.environ.update(DATA_DIR=tmp.name,OWNER_RECOVERY_KEY=secrets.token_hex(32),OWNER_PROFILE_HASH="")
 import app as m

@@ -1,5 +1,5 @@
 {
-  "release": "SAIKO EDU V10.2",
+  "release": "SAIKO EDU V10.3",
   "directions": 8,
   "sections": 44,
   "active_theory_lessons": 960,
@@ -90,6 +90,23 @@
       "backend regression tests: PASS",
       "Vite build and SSR 8 directions: PASS",
       "MP4 decode and updated promo frame review: PASS"
+    ]
+  },
+  "v10_3": {
+    "database": "Turso remote-only libSQL on Render; local SQLite for local development",
+    "libsql_driver": "0.1.11",
+    "automatic_local_fallback": false,
+    "seed_existing_rows_overwritten": false,
+    "cloud_upload_max_mb": 20,
+    "cloud_files_stored_as": "chunked BLOBs with SHA-256 integrity check",
+    "local_v10_2_migration": "not automatic",
+    "checks": [
+      "verify.py PASS",
+      "verify_v10.py PASS",
+      "verify_v103.py offline libSQL driver two-process persistence simulation PASS",
+      "missing credentials or network failure stops startup PASS",
+      "Vite build PASS",
+      "live Turso/Render connection NOT TESTED; user acceptance test required"
     ]
   }
 }

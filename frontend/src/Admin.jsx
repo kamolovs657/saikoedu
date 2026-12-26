@@ -763,7 +763,7 @@ function Errors({ active, tick, say, bump }) {
       {h && (
         <div className="ax-health">
           <div><b>{fmtUp(h.uptime)}</b><small>server ishlayapti</small></div>
-          <div><b>{h.db_kb} KB</b><small>baza</small></div>
+          <div><b>{h.database==="turso"?"Turso": "SQLite"}</b><small>{h.db_kb} KB · baza</small></div>
           <div><b>{h.uploads_mb} MB</b><small>fayllar</small></div>
           <div><b>{h.python}</b><small>Python</small></div>
         </div>
@@ -790,16 +790,17 @@ function LessonManager({say,active,owner}){
  const [busy,setBusy]=useState(false)
  const [msg,setMsg]=useState("")
  const [link,setLink]=useState("")
+ const [uploadLimit,setUploadLimit]=useState(20)
  const current=TOPICS.find(t=>t.id===id)
  const sections=COURSES.find(c=>c.title===current.course).sections
  const topics=TOPICS.filter(t=>t.course===current.course&&t.section===current.section)
  const d=all[id]
  const count=TOPICS.filter(t=>all[t.id]?.video).length
- useEffect(()=>{if(!active)return;api("admin/lessons").then(r=>setAll(r.lessons)).catch(e=>setMsg(e.message))},[active])
+ useEffect(()=>{if(!active)return;api("admin/lessons").then(r=>{setAll(r.lessons);setUploadLimit(r.upload_limit_mb||20)}).catch(e=>setMsg(e.message))},[active])
  function choose(value){select(value);setMsg("");setLink("")}
  async function save(kind,file,remove=false){
   if(busy)return
-  if(file&&file.size>=200*1024*1024){setMsg("200 MB dan kichik fayl tanlang.");return}
+  if(file&&file.size>uploadLimit*1024*1024){setMsg(uploadLimit+" MB gacha fayl tanlang. Katta video uchun YouTube havolasini kiriting.");return}
   if(d[kind]&&!confirm(remove?"Darsdan olib tashlansinmi?":"Mavjud yozuv almashtirilsinmi?"))return
   const form=new FormData()
   form.append("kind",kind)
@@ -845,14 +846,14 @@ function LessonManager({say,active,owner}){
  <section className="ax-card">
  {d&&<>
  {d.video?<Video key={d.video} title={d.title} src={d.video}/>:<h3>Video qo‘shish</h3>}
- <label>Telefon yoki kompyuterdan · MP4, WebM<input type="file" accept="video/mp4,video/webm" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("video",f);e.target.value=""}}/></label>
+ <label>Telefon yoki kompyuterdan · MP4, WebM · {uploadLimit} MB gacha<input type="file" accept="video/mp4,video/webm" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("video",f);e.target.value=""}}/></label>
  <form onSubmit={e=>{e.preventDefault();save("video")}}>
  <label>Yoki YouTube havolasi<input className="ax-input" type="url" placeholder="https://youtu.be/…" value={link} onChange={e=>setLink(e.target.value)} required disabled={busy}/></label>
  <button className="ax-btn" disabled={busy||!link.trim()}>Havolani saqlash</button>
  {d.video&&<button type="button" className="ax-btn ghost red" disabled={busy} onClick={()=>save("video",null,true)}>Videoni olib tashlash</button>}</form>
  <hr/><h3>Audio dars</h3>
  {d.audio&&<audio src={d.audio} controls preload="none"/>}
- <label>Ovozli fayl<input type="file" accept=".mp3,.wav,.ogg,.m4a" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("audio",f);e.target.value=""}}/></label>
+ <label>Ovozli fayl · {uploadLimit} MB gacha<input type="file" accept=".mp3,.wav,.ogg,.m4a" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("audio",f);e.target.value=""}}/></label>
  {d.audio&&<button className="ax-btn ghost red" disabled={busy} onClick={()=>save("audio",null,true)}>Audioni olib tashlash</button>}
  </>}
  <p role="status">{msg}</p>

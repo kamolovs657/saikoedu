@@ -56,6 +56,7 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
   const sent = (sentNow && review?.status!=="rejected") || status === "submitted" || status === "done";
   const submit = async () => {
     if (!file) return;
+    if(file.size>(data?.upload_limit_mb||20)*1024*1024){setError((data?.upload_limit_mb||20)+" MB gacha fayl tanlang.");return;}
     setBusy(true);
     setError("");
     try {
@@ -136,7 +137,7 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
                     accept="image/*,video/mp4,video/webm,.html,.zip,.txt,.pdf,.docx,.xlsx,.pptx,.csv,.py,.js,.css,.sql,.svg,.psd,.ai,.fig,.json,.md,.mov,.blend"
                     onChange={(e) => setFile(e.target.files?.[0] || null)}
                   />
-                  {file ? `📎 ${file.name}` : "📎 Rasm, video yoki fayl tanlang"}
+                  {file ? `📎 ${file.name}` : `📎 Rasm, video yoki fayl tanlang · ${data.upload_limit_mb||20} MB gacha`}
                 </label>
                 {error && <p className="error" role="alert">{error}</p>}
                 <button className="btn" disabled={!file || busy} onClick={submit}>

@@ -13,3 +13,9 @@ private/
 
 backups/
 *.zip
+
+# Persistent data and credentials must never enter Git/Docker builds
+*.sqlite*
+.env.*
+*.key
+*.pem

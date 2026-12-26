@@ -18,6 +18,12 @@ from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from curriculum import ANSWERS, LEVEL_XP, MAX_TRIES, PASS_SCORE, SECTIONS
+from contextlib import closing
+from db_adapter import config, connect as open_database, RemoteDatabaseError
+from persistent_files import FileStore, SCHEMA as FILE_SCHEMA, CLOUD_MAX
+
+DB_REMOTE, TURSO_URL, TURSO_TOKEN = config()
+DB_BACKEND = "turso" if DB_REMOTE else "sqlite"
 
 BASE = Path(__file__).resolve().parent
 OWNER = "+998942236823"
@@ -34,11 +40,11 @@ DATA.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA / "saiko.db"
 # Existing deployments must retain the exact DATA_DIR and source DB.
 # If explicitly required, do not boot an empty replacement database.
-if os.environ.get("SAIKO_REQUIRE_EXISTING_DB") == "1" and not DB_PATH.is_file():
+if not DB_REMOTE and os.environ.get("SAIKO_REQUIRE_EXISTING_DB") == "1" and not DB_PATH.is_file():
     raise RuntimeError("Existing saiko.db not found. Check DATA_DIR / persistent disk before deployment.")
 
 UPLOADS = DATA / "uploads"
-UPLOADS.mkdir(exist_ok=True)
+if not DB_REMOTE: UPLOADS.mkdir(exist_ok=True)
 STARTED = time.time()
 TZ = timezone(timedelta(hours=5))  # Toshkent
 
@@ -57,6 +63,9 @@ def load_secret_key():
     return path.read_text().strip()
 
 
+# Stable secret must live in Render's environment, not on its disposable disk.
+if DB_REMOTE and len(os.environ.get("SECRET_KEY", "")) < 32:
+    raise RuntimeError("Turso mode requires a persistent SECRET_KEY of at least 32 characters.")
 app = Flask(__name__)
 app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY") or load_secret_key(),
@@ -64,7 +73,7 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1",
     PERMANENT_SESSION_LIFETIME=timedelta(days=30),
-    MAX_CONTENT_LENGTH=200 * 1024 * 1024,
+    MAX_CONTENT_LENGTH=(CLOUD_MAX+1024*1024 if DB_REMOTE else 200*1024*1024),
 )
 
 # ---------------------------------------------------------------- baza
@@ -118,66 +127,81 @@ def today():
 
 
 def connect():
-    con = sqlite3.connect(DB_PATH, timeout=10)
-    con.row_factory = sqlite3.Row
-    con.execute("PRAGMA foreign_keys=ON")
-    return con
+    return open_database(DB_PATH, DB_REMOTE, TURSO_URL, TURSO_TOKEN)
 
+FILES = FileStore(connect, UPLOADS, DB_REMOTE)
 
 def init_db():
-    # One-time consistent pre-migration snapshot of the existing SQLite data.
-    # No delete, no table recreation: all existing lesson JSON and media links stay intact.
-    from backup_data import backup_database
-    if DB_PATH.is_file() and DB_PATH.stat().st_size:
-        dest=DATA / "backups" / "before-v10.db"
-        if not dest.exists():
-            backup_database(DB_PATH,dest)
-    con = connect()
-    con.execute("PRAGMA journal_mode=WAL")
-    con.executescript(SCHEMA)
-    con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
-    con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
-    for field in ("audio","video"):
-        con.execute(f"CREATE INDEX IF NOT EXISTS lesson_{field} ON lessons(json_extract(data,'$.{field}'))")
-    cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
-    for field in ("photo","mentor"):
-        if field not in cols:con.execute(f"ALTER TABLE users ADD COLUMN {field} TEXT DEFAULT ''")
-    if "test_skipped" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
-        con.execute("ALTER TABLE topic_state ADD COLUMN test_skipped INTEGER NOT NULL DEFAULT 0")
-    if "started" not in {r[1] for r in con.execute("PRAGMA table_info(sessions_test)")}:
-        con.execute("ALTER TABLE sessions_test ADD COLUMN started INTEGER DEFAULT 0")
-    if "runs" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
-
-        con.execute("ALTER TABLE topic_state ADD COLUMN runs INTEGER DEFAULT 0")
-        con.execute("UPDATE topic_state SET runs=attempts")
-    if "coins" not in {r[1] for r in con.execute("PRAGMA table_info(submissions)")}:
-        con.execute("ALTER TABLE submissions ADD COLUMN coins INTEGER")
-        con.execute("UPDATE submissions SET coins=score WHERE status='approved'")
-    for col in ("access_start", "access_end"):
-        if col not in cols: con.execute(f"ALTER TABLE users ADD COLUMN {col} INTEGER")
-    for topic, lesson in json.loads((BASE / "lesson_seed.json").read_text(encoding="utf-8")).items():
-        con.execute("INSERT OR IGNORE INTO lessons VALUES(?,?)", (topic, json.dumps(lesson)))
-        # Do not overwrite existing JSON, even if a seed has a newer revision.
-        # Video/audio, edited theory, questions and custom metadata are preserved.
-    # Eski users.json / progress.json dan bir marta ko'chirish
-    if not con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
-        users_file = BASE / "users.json"
-        if users_file.exists():
-            for phone, u in json.loads(users_file.read_text(encoding="utf-8")).items():
-                con.execute("INSERT INTO users(phone,role,password_hash,created) VALUES(?,?,?,?)",
-                            (phone, u["role"], u["password_hash"], now()))
-            prog_file = BASE / "progress.json"
-            if prog_file.exists():
-                for phone, p in json.loads(prog_file.read_text(encoding="utf-8")).items():
-                    if not con.execute("SELECT 1 FROM users WHERE phone=?", (phone,)).fetchone():
-                        continue
-                    for d in p.get("days", []):
-                        con.execute("INSERT OR IGNORE INTO days VALUES(?,?)", (phone, d))
-                    for t in p.get("done", []):
-                        con.execute("INSERT OR IGNORE INTO topic_state(phone,topic,passed,done) VALUES(?,?,1,1)",
-                                    (phone, t))
-    con.commit()
-    con.close()
+    # Local mode retains the consistent pre-migration snapshot.
+    # Remote mode uses Turso's authoritative storage, not any instance-local copy.
+    if not DB_REMOTE:
+        from backup_data import backup_database
+        if DB_PATH.is_file() and DB_PATH.stat().st_size:
+            dest=DATA / "backups" / "before-v10.db"
+            if not dest.exists():
+                backup_database(DB_PATH,dest)
+    with closing(connect()) as con:
+        if DB_REMOTE and os.environ.get("SAIKO_REQUIRE_EXISTING_DB") == "1":
+            exists=con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'").fetchone()
+            if not exists or not con.execute("SELECT 1 FROM users WHERE phone=? AND role='admin'",(OWNER,)).fetchone():
+                raise RuntimeError("Existing Turso database/owner not found. Check URL; refusing to initialize a replacement.")
+        if not DB_REMOTE:
+            con.execute("PRAGMA journal_mode=WAL")
+        con.executescript(SCHEMA + (FILE_SCHEMA if DB_REMOTE else ""))
+        con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
+        con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
+        for field in ("audio","video"):
+            con.execute(f"CREATE INDEX IF NOT EXISTS lesson_{field} ON lessons(json_extract(data,'$.{field}'))")
+        cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
+        for field in ("photo","mentor"):
+            if field not in cols:con.execute(f"ALTER TABLE users ADD COLUMN {field} TEXT DEFAULT ''")
+        if "test_skipped" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
+            con.execute("ALTER TABLE topic_state ADD COLUMN test_skipped INTEGER NOT NULL DEFAULT 0")
+        if "started" not in {r[1] for r in con.execute("PRAGMA table_info(sessions_test)")}:
+            con.execute("ALTER TABLE sessions_test ADD COLUMN started INTEGER DEFAULT 0")
+        if "runs" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
+            con.execute("ALTER TABLE topic_state ADD COLUMN runs INTEGER DEFAULT 0")
+            con.execute("UPDATE topic_state SET runs=attempts")
+        if "coins" not in {r[1] for r in con.execute("PRAGMA table_info(submissions)")}:
+            con.execute("ALTER TABLE submissions ADD COLUMN coins INTEGER")
+            con.execute("UPDATE submissions SET coins=score WHERE status='approved'")
+        for col in ("access_start","access_end"):
+            if col not in cols: con.execute(f"ALTER TABLE users ADD COLUMN {col} INTEGER")
+        con.commit()
+        # Only seed missing lesson IDs. Small batches avoid hundreds of remote round trips.
+        # Every batch commits independently; startup can resume without overwriting anything.
+        existing={r[0] for r in con.execute("SELECT topic FROM lessons")}
+        seed=json.loads((BASE/"lesson_seed.json").read_text(encoding="utf-8"))
+        missing=[(key,json.dumps(value,ensure_ascii=False)) for key,value in seed.items() if key not in existing]
+        batch=[];size=0
+        def flush():
+            if batch:
+                con.execute("INSERT OR IGNORE INTO lessons(topic,data) VALUES "+",".join("(?,?)" for _ in batch),
+                            tuple(v for pair in batch for v in pair))
+                con.commit();batch.clear()
+        for item in missing:
+            n=len(item[1].encode("utf-8"))
+            if batch and (len(batch)>=25 or size+n>300000):
+                flush();size=0
+            batch.append(item);size+=n
+        flush()
+        # Legacy files are only imported in local mode; never upload implicit local personal data.
+        if not DB_REMOTE and not con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
+            users_file=BASE/"users.json"
+            if users_file.exists():
+                for phone,u in json.loads(users_file.read_text(encoding="utf-8")).items():
+                    con.execute("INSERT INTO users(phone,role,password_hash,created) VALUES(?,?,?,?)",
+                                (phone,u["role"],u["password_hash"],now()))
+                prog_file=BASE/"progress.json"
+                if prog_file.exists():
+                    for phone,progress in json.loads(prog_file.read_text(encoding="utf-8")).items():
+                        if not con.execute("SELECT 1 FROM users WHERE phone=?",(phone,)).fetchone():continue
+                        for day in progress.get("days",[]):
+                            con.execute("INSERT OR IGNORE INTO days VALUES(?,?)",(phone,day))
+                        for topic in progress.get("done",[]):
+                            con.execute("INSERT OR IGNORE INTO topic_state(phone,topic,passed,done) VALUES(?,?,1,1)",(phone,topic))
+        con.commit()
+    print("SAIKO database ready:", DB_BACKEND, "new lessons:", len(missing), flush=True)
 
 
 init_db()
@@ -189,7 +213,7 @@ conn.close()
 # Preserve any existing administrator password, including databases older than V9.
 def bootstrap_admin():
     name = os.environ.get("ADMIN_NAME","Saidbek Kamolov").strip()[:60] or "Admin"
-    with connect() as con:
+    with closing(connect()) as con, con:
         con.execute("BEGIN IMMEDIATE")
         existing = con.execute("SELECT role FROM users WHERE phone=?", (OWNER,)).fetchone()
         if existing:
@@ -200,6 +224,8 @@ def bootstrap_admin():
         if password and not 8 <= len(password) <= 128:
             raise RuntimeError("ADMIN_PASSWORD must contain 8–128 characters.")
         # Without a setup password, keep a secure random hash. Owner recovery can set one.
+        if not password and DB_REMOTE:
+            raise RuntimeError("New Turso database: configure ADMIN_PASSWORD (8–128 characters) before deploy.")
         if not password:
             password = secrets.token_urlsafe(32)
             print("New database: configure ADMIN_PASSWORD before first startup, or use owner recovery.", file=sys.stderr)
@@ -286,7 +312,16 @@ MESSAGES = {400: "So'rov noto'g'ri.", 401: "Avval kiring.", 403: "Ruxsat yo'q.",
 @app.errorhandler(Exception)
 def on_error(e):
     if isinstance(e, HTTPException):
-        return jsonify(error=MESSAGES.get(e.code, e.description)), e.code
+        return jsonify(error="Turso rejimida yuklanadigan fayl 20 MB gacha; katta video uchun YouTube havolasidan foydalaning." if e.code==413 and DB_REMOTE else MESSAGES.get(e.code, e.description)), e.code
+    # Roll back pending writes before logging; otherwise log_error could commit them.
+    con=g.pop("db",None)
+    if con:
+        try:con.rollback()
+        except Exception:pass
+        con.close()
+    if isinstance(e,RemoteDatabaseError):
+        print("Turso operation failed:",str(e),file=sys.stderr,flush=True)
+        return jsonify(error="Doimiy bazaga ulanishda xatolik. Amal bajarilganini tekshirib, qayta urinib ko‘ring."),503
     log_error("backend", f"{type(e).__name__}: {e}", traceback.format_exc(), request.path,
               session.get("phone"), request.headers.get("User-Agent", ""))
     return jsonify(error="Serverda xatolik. Admin xabardor qilindi."), 500
@@ -476,17 +511,18 @@ def set_profile(phone):
                 pic=ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"),(256,256))
         except (ValueError,OSError,Image.DecompressionBombError):abort(400)
         photo=uuid.uuid4().hex+".webp"
-        pic.save(UPLOADS/photo,quality=85)
+        buffer=BytesIO();pic.save(buffer,format="WEBP",quality=85);buffer.seek(0)
+        FILES.put(photo,buffer)
     elif request.form.get("remove")=="1":photo=""
     run("UPDATE users SET mentor=?,photo=? WHERE phone=?",mentor,photo,phone)
-    if u["photo"] and u["photo"]!=photo:(UPLOADS/u["photo"]).unlink(missing_ok=True)
+    if u["photo"] and u["photo"]!=photo: FILES.remove(u["photo"])
     return jsonify(ok=True)
 
 @app.get("/api/avatar/<name>")
 def avatar(name):
     current()
     if not re.fullmatch("[0-9a-f]{32}[.]webp",name) or not row("SELECT 1 FROM users WHERE photo=?",name):abort(404)
-    res=send_from_directory(UPLOADS,name)
+    res=FILES.send(name)
     res.headers["Cache-Control"]="private, max-age=300"
     return res
 
@@ -583,10 +619,11 @@ def submit_work():
     if ext not in ALLOWED_EXT:
         return jsonify(error="Bu fayl turi qabul qilinmaydi."), 400
     stored = uuid.uuid4().hex + ext
-    f.save(UPLOADS / stored)
+    FILES.put(stored,f.stream)
     db().execute("BEGIN IMMEDIATE")
     if topic_statuses(u["phone"])[topic]["status"]!=info["status"]:
-        (UPLOADS/stored).unlink(missing_ok=True)
+        db().rollback()
+        FILES.remove(stored)
         abort(409)
     run("INSERT INTO submissions(phone,topic,filename,stored,note,created) VALUES(?,?,?,?,?,?)",
         u["phone"], topic, Path(f.filename).name[:120], stored, request.form.get("note", "")[:500], now())
@@ -614,7 +651,7 @@ def get_file(sid):
         require_admin()
     ext = Path(s["stored"]).suffix.lower()
     inline = ext in IMAGE_EXT | {".mp4", ".webm"}
-    resp = send_from_directory(UPLOADS, s["stored"], as_attachment=not inline,
+    resp = FILES.send(s["stored"], as_attachment=not inline,
                                download_name=s["filename"], conditional=True)
     resp.headers["Content-Security-Policy"] = "sandbox; default-src 'none'; img-src 'self'; media-src 'self'"
     return resp
@@ -794,11 +831,12 @@ def student_block(phone):
 @app.post("/api/admin/student/<phone>/delete")
 def student_delete(phone):
     require_admin()
-    student_or_404(phone)
+    student=student_or_404(phone)
     files = [r["stored"] for r in rows("SELECT stored FROM submissions WHERE phone=?", phone)]
+    if student["photo"]:files.append(student["photo"])
     run("DELETE FROM users WHERE phone=?", phone)
     for f in files:
-        (UPLOADS / f).unlink(missing_ok=True)
+        FILES.remove(f)
     return jsonify(ok=True)
 
 
@@ -849,10 +887,12 @@ def student_topic(phone):
         run("DELETE FROM sessions_test WHERE phone=? AND topic=?",phone,topic)
     if action == 'wipe':
         con = db()
+        files=[r["stored"] for r in rows("SELECT stored FROM submissions WHERE phone=? AND topic=?",phone,topic)]
         with con:
             con.execute('DELETE FROM submissions WHERE phone=? AND topic=?', (phone, topic))
             con.execute('DELETE FROM points WHERE phone=? AND reason IN (?,?)', (phone, f'Test: {topic}', f'Amaliy ish: {topic}'))
             con.execute('INSERT INTO topic_state(phone,topic,unlocked) VALUES(?,?,1) ON CONFLICT(phone,topic) DO UPDATE SET unlocked=1,done=0,passed=0,best=0,attempts=0,runs=0,test_skipped=0', (phone,topic))
+        for name in files:FILES.remove(name)
         return jsonify(ok=True)
     run("INSERT OR IGNORE INTO topic_state(phone,topic) VALUES(?,?)", phone, topic)
     sql = {"life":"UPDATE topic_state SET attempts=max(0,attempts-1) WHERE phone=? AND topic=?", "unlock": "UPDATE topic_state SET unlocked=1 WHERE phone=? AND topic=?",
@@ -1002,8 +1042,10 @@ def errors_clear():
 @app.get("/api/admin/health")
 def health():
     require_admin()
-    size = sum(f.stat().st_size for f in UPLOADS.iterdir() if f.is_file())
-    return jsonify(uptime=int(time.time() - STARTED), db_kb=DB_PATH.stat().st_size // 1024,
+    size = FILES.size()
+    db_kb=((row("SELECT COALESCE(SUM(length(data)),0) n FROM lessons")["n"]+size)//1024
+           if DB_REMOTE else DB_PATH.stat().st_size // 1024)
+    return jsonify(uptime=int(time.time() - STARTED), db_kb=db_kb, database=DB_BACKEND,
                    uploads_mb=round(size / 1048576, 1), python=sys.version.split()[0])
 
 
@@ -1023,6 +1065,7 @@ def lesson_get(topic):
     for q in d["questions"]:
         q.pop("answer", None)
         q.pop("explanation", None)
+    d["upload_limit_mb"]=20 if DB_REMOTE else 200
     d["requires_practice"]=topic in TASKS
     d["is_final"]=topic in EXAMS
     d["test_skipped"]=bool(topic_statuses(u["phone"]).get(topic,{}).get("test_skipped"))
@@ -1034,7 +1077,7 @@ def lesson_get(topic):
 @app.get("/api/admin/lessons")
 def lesson_list():
     require_admin()
-    return jsonify(lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
+    return jsonify(upload_limit_mb=20 if DB_REMOTE else 200, lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
 
 @app.post("/api/admin/youtube-import")
 def youtube_import():
@@ -1092,7 +1135,7 @@ def lesson_save(topic):
         allowed = {".mp3", ".wav", ".ogg", ".m4a"} if kind == "audio" else {".mp4", ".webm"}
         if ext not in allowed: abort(400)
         name = uuid.uuid4().hex + ext
-        f.save(UPLOADS / name)
+        FILES.put(name,f.stream)
         d[kind] = "/api/media/" + name
     new=d[kind]
     db().execute("BEGIN IMMEDIATE")
@@ -1102,7 +1145,7 @@ def lesson_save(topic):
     run("UPDATE lessons SET data=? WHERE topic=?", json.dumps(d), topic)
     if previous!=new and re.fullmatch(r"/api/media/[0-9a-f]{32}[.](mp4|webm|wav|ogg|mp3|m4a)",previous):
         if not row("SELECT 1 FROM lessons WHERE json_extract(data,'$.video')=? OR json_extract(data,'$.audio')=?",previous,previous):
-            (UPLOADS/Path(previous).name).unlink(missing_ok=True)
+            FILES.remove(Path(previous).name)
     return jsonify(lesson={k:d.get(k) for k in ("title","draft","audio","video")})
 
 @app.get("/api/media/<name>")
@@ -1115,7 +1158,7 @@ def audio_get(name):
         urls=("/api/media/"+name,"/api/audio/"+name)
         links=rows("SELECT topic FROM lessons WHERE json_extract(data,'$.audio') IN (?,?) OR json_extract(data,'$.video') IN (?,?)",*urls,*urls)
         if not any(statuses.get(r["topic"],{}).get("status","locked")!="locked" for r in links):abort(403)
-    return send_from_directory(UPLOADS, name,conditional=True)
+    return FILES.send(name,conditional=True)
 
 @app.get("/api/admin/backup")
 def admin_backup():
@@ -1128,7 +1171,13 @@ def admin_backup():
     os.close(fd)
     target=Path(name)
     try:
-        create_backup(DATA,target,include_secret=False)
+        if DB_REMOTE:
+            from remote_backup import create_remote_backup
+            try:create_remote_backup(connect,target)
+            except (ValueError, RemoteDatabaseError):
+                abort(503, description="Turso nazorat panelida Export Database → Download SQLite File orqali zaxira oling.")
+        else:
+            create_backup(DATA,target,include_secret=False)
         response=send_file(target,as_attachment=True,download_name="SAIKO-EDU-BACKUP-"+datetime.now(TZ).strftime("%Y%m%d-%H%M")+".zip",mimetype="application/zip")
         # The opened file handle remains usable on Linux after unlink.
         try:target.unlink()
@@ -1142,7 +1191,7 @@ def admin_backup():
 def healthz():
     db().execute("SELECT 1")
     if not (BASE.parent/"frontend/dist/index.html").is_file():return jsonify(status="error"),503
-    return jsonify(status="ok",release="saiko-v10.2")
+    return jsonify(status="ok",release="saiko-v10.3",database=DB_BACKEND)
 
 @app.get("/")
 @app.get("/<path:path>")
