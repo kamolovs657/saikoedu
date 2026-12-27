@@ -769,8 +769,10 @@ def student_or_404(phone):
 
 
 @app.get("/api/admin/student/<phone>")
-def student_detail(phone):
+@app.get("/api/admin/student-detail")
+def student_detail(phone=None):
     require_admin()
+    phone = phone if phone is not None else request.args.get("phone", "")
     s = student_or_404(phone)
     st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
     topics = {t: {**v, "attempts": st.get(t, {}).get("attempts", 0), "unlocked": st.get(t, {}).get("unlocked", 0)}
