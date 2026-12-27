@@ -384,15 +384,16 @@ function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }
 
 function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, onEnterAs }) {
   const [d, setD] = useState(null);
+  const [loadError, setLoadError] = useState("");
   const [edit, setEdit] = useState(null);
   const [del, setDel] = useState(false);
   const [courseTab, setCourseTab] = useState(false);
   const url = `admin/student/${encodeURIComponent(phone)}`;
 
-  const load = useCallback(() => api(url).then((r) => {
+  const load = useCallback(() => { setLoadError(""); return api(url).then((r) => {
     setD(r);
     setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
-  }).catch((e) => say(e.message, true)), [url, say]);
+  }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [url, say]);
   useEffect(() => { load(); }, [load]);
 
   const act = async (path, body = {}, ok) => {
@@ -414,7 +415,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
     else load();
   }
 
-  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet"><Skeleton /></div></div>;
+  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet" onClick={e=>e.stopPropagation()}>{loadError ? <><p role="alert">{loadError}</p><button className="ax-btn" onClick={load}>Qayta urinish</button><button className="ax-btn ghost" onClick={onClose}>Orqaga</button></> : <Skeleton />}</div></div>;
   const s = d.student;
   const course=COURSES.find(c=>c.id===selected&&d.courses.includes(c.id))
   const next=course?.sections.flatMap(x=>x.topics).find(t=>d.topics[t.id]?.status==="locked")
