@@ -23,6 +23,8 @@ from db_adapter import config, connect as open_database, RemoteDatabaseError
 from persistent_files import FileStore, SCHEMA as FILE_SCHEMA, CLOUD_MAX
 
 DB_REMOTE, TURSO_URL, TURSO_TOKEN = config()
+if os.getenv("VERCEL") == "1" and not DB_REMOTE:
+    raise RuntimeError("Configure Turso on Vercel. Temporary SQLite storage is disabled.")
 DB_BACKEND = "turso" if DB_REMOTE else "sqlite"
 
 BASE = Path(__file__).resolve().parent
@@ -1074,10 +1076,13 @@ def lesson_get(topic):
             d["practice"]=[{k:v for k,v in a.items() if k!="admin_only"} for a in (TASKS[topic],PROJECTS.get(topic)) if a]
     return jsonify(lesson=d)
 
+from lesson_media import register as register_media, MAX_MB
+register_media(app, require_admin, db, TOPICS, DB_REMOTE)
+
 @app.get("/api/admin/lessons")
 def lesson_list():
     require_admin()
-    return jsonify(upload_limit_mb=20 if DB_REMOTE else 200, lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
+    return jsonify(upload_limit_mb=MAX_MB, chunked=DB_REMOTE, lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
 
 @app.post("/api/admin/youtube-import")
 def youtube_import():
@@ -1143,9 +1148,6 @@ def lesson_save(topic):
     previous=d.get(kind) or ""
     d[kind]=new
     run("UPDATE lessons SET data=? WHERE topic=?", json.dumps(d), topic)
-    if previous!=new and re.fullmatch(r"/api/media/[0-9a-f]{32}[.](mp4|webm|wav|ogg|mp3|m4a)",previous):
-        if not row("SELECT 1 FROM lessons WHERE json_extract(data,'$.video')=? OR json_extract(data,'$.audio')=?",previous,previous):
-            FILES.remove(Path(previous).name)
     return jsonify(lesson={k:d.get(k) for k in ("title","draft","audio","video")})
 
 @app.get("/api/media/<name>")
@@ -1158,6 +1160,7 @@ def audio_get(name):
         urls=("/api/media/"+name,"/api/audio/"+name)
         links=rows("SELECT topic FROM lessons WHERE json_extract(data,'$.audio') IN (?,?) OR json_extract(data,'$.video') IN (?,?)",*urls,*urls)
         if not any(statuses.get(r["topic"],{}).get("status","locked")!="locked" for r in links):abort(403)
+    if DB_REMOTE: return FILES.stream_media(name)
     return FILES.send(name,conditional=True)
 
 @app.get("/api/admin/backup")
@@ -1190,7 +1193,7 @@ def admin_backup():
 @app.get("/healthz")
 def healthz():
     db().execute("SELECT 1")
-    if not (BASE.parent/"frontend/dist/index.html").is_file():return jsonify(status="error"),503
+    if os.getenv("VERCEL") != "1" and not (BASE.parent/"frontend/dist/index.html").is_file():return jsonify(status="error"),503
     return jsonify(status="ok",release="saiko-v10.3",database=DB_BACKEND)
 
 @app.get("/")

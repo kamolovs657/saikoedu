@@ -97,13 +97,21 @@ function Account(){
 
   if (!user) {
     return (
-      <div className="auth">
-        <main className="card">
-          <div className="logo"><img src="/saiko.png" alt="SAIKO EDU"/></div>
-          <h1 className="brand">
-            SAIKO <span>EDU</span>
-          </h1>
+      <div className="auth academy">
+        <main className="gateway">
+          <aside className="academy-art">
+            <a className="academy-brand" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a>
+            <div className="orbit" aria-hidden="true">
+              <i/><i/><i/>
+              <img className="core" src="/saiko.png" alt=""/>
+              {["web","python","design","blender"].map((name,i)=><img key={name} className={"sat s"+i} src={"/course-icons/"+name+".png"} alt=""/>)}
+            </div>
+            <div className="art-note"><strong>Har darsda yangi ko‘nikma.</strong><p>Videoni ko‘ring, testni yeching va amalda sinab ko‘ring.</p></div>
+          </aside>
+          <section className="entry-form">
+            <h1>Xush kelibsiz!</h1>
           <Login onLogin={authenticated} /><a href="/" className="returnHome">‹ Bosh sahifa</a>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
+          </section>
         </main><Footer/>
       </div>
     );

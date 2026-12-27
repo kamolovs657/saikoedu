@@ -1,7 +1,7 @@
 """Durable private uploads in Turso. Local mode keeps existing filesystem workflow.
 
 Files are split into bounded blocks. A file is visible only after every block has committed.
-Large lesson videos should remain YouTube links; cloud database is not a video CDN.
+Large lessons use lesson_media for uploads and stream_media for bounded reads.
 """
 from contextlib import closing
 from io import BytesIO
@@ -109,3 +109,38 @@ class FileStore:
         if not self.remote:return sum(f.stat().st_size for f in self.uploads.iterdir() if f.is_file())
         with closing(self.connect()) as con:
             return con.execute("SELECT COALESCE(SUM(size),0) FROM stored_files WHERE complete=1").fetchone()[0]
+
+    def stream_media(self, name):
+        """Serve only authenticated lesson media. Range reads also work for old uploads."""
+        import mimetypes
+        from flask import Response, abort, request
+        from werkzeug.http import parse_range_header
+        with closing(self.connect()) as con:
+            meta=con.execute("SELECT size,sha256 FROM stored_files WHERE name=? AND complete=1",(name,)).fetchone()
+        if not meta: abort(404)
+        size=meta["size"]
+        start,stop=0,size
+        partial="Range" in request.headers
+        if partial:
+            header=parse_range_header(request.headers["Range"])
+            bounds=header.range_for_length(size) if header else None
+            if not bounds:
+                return Response(status=416,headers={"Content-Range":f"bytes */{size}"})
+            start,stop=bounds
+            stop=min(stop,start+2*1024*1024)
+        def read_bytes():
+            i=start//CHUNK
+            with closing(self.connect()) as con:
+                while i*CHUNK<stop:
+                    group=con.execute("SELECT part,data FROM stored_file_chunks WHERE name=? AND part BETWEEN ? AND ? ORDER BY part",
+                                      (name,i,min(i+3,(stop-1)//CHUNK))).fetchall()
+                    if not group: raise IOError("Missing media block")
+                    for part,block in group:
+                        offset=i*CHUNK
+                        if part!=i or len(block)!=min(CHUNK,size-offset): raise IOError("Invalid media block")
+                        yield block[max(0,start-offset):stop-offset]
+                        i+=1
+        headers={"Content-Length":str(stop-start),"Accept-Ranges":"bytes","Cache-Control":"private, no-store"}
+        if partial: headers["Content-Range"]=f"bytes {start}-{stop-1}/{size}"
+        return Response(read_bytes(), status=206 if partial else 200,headers=headers,
+                        mimetype=mimetypes.guess_type(name)[0] or "application/octet-stream")

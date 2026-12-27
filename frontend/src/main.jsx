@@ -12,3 +12,5 @@ import "./mobile.css";
 import "./final.css";
 
 import "./v10.css";
+
+import "./academy.css";

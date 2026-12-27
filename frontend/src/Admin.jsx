@@ -1,3 +1,4 @@
+import {uploadLesson} from "./upload.js"
 import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
@@ -790,17 +791,19 @@ function LessonManager({say,active,owner}){
  const [busy,setBusy]=useState(false)
  const [msg,setMsg]=useState("")
  const [link,setLink]=useState("")
+ const [chunked,setChunked]=useState(false)
+ const [progress,setProgress]=useState(null)
  const [uploadLimit,setUploadLimit]=useState(20)
  const current=TOPICS.find(t=>t.id===id)
  const sections=COURSES.find(c=>c.title===current.course).sections
  const topics=TOPICS.filter(t=>t.course===current.course&&t.section===current.section)
  const d=all[id]
  const count=TOPICS.filter(t=>all[t.id]?.video).length
- useEffect(()=>{if(!active)return;api("admin/lessons").then(r=>{setAll(r.lessons);setUploadLimit(r.upload_limit_mb||20)}).catch(e=>setMsg(e.message))},[active])
+ useEffect(()=>{if(!active)return;api("admin/lessons").then(r=>{setAll(r.lessons);setChunked(!!r.chunked);setUploadLimit(r.upload_limit_mb||20)}).catch(e=>setMsg(e.message))},[active])
  function choose(value){select(value);setMsg("");setLink("")}
  async function save(kind,file,remove=false){
   if(busy)return
-  if(file&&file.size>uploadLimit*1024*1024){setMsg(uploadLimit+" MB gacha fayl tanlang. Katta video uchun YouTube havolasini kiriting.");return}
+  if(file&&file.size>uploadLimit*1024*1024){setMsg(uploadLimit+" MB gacha fayl tanlang.");return}
   if(d[kind]&&!confirm(remove?"Darsdan olib tashlansinmi?":"Mavjud yozuv almashtirilsinmi?"))return
   const form=new FormData()
   form.append("kind",kind)
@@ -808,9 +811,11 @@ function LessonManager({say,active,owner}){
   else if(file)form.append("file",file)
   else if(link.trim())form.append("link",link.trim())
   else return
-  setBusy(true);setMsg("Saqlanmoqda…")
+  setBusy(true);setProgress(null);setMsg("Saqlanmoqda…")
   try{
-    const r=await api("admin/lesson/"+id,form)
+    const r=chunked&&file
+      ? await uploadLesson(id,kind,file,d[kind],n=>{setProgress(n);setMsg(n===100?"Tekshirilmoqda…":"Yuklanmoqda · "+n+"%")})
+      : await api("admin/lesson/"+id,form)
     setAll(prev=>({...prev,[id]:r.lesson}))
     setLink("");setMsg("Saqlandi · "+id);say("Saqlandi")
   }catch(e){setMsg(e.message)}
@@ -834,7 +839,7 @@ function LessonManager({say,active,owner}){
   }catch(e){say(e.message,true)}finally{setBusy(false)}
  }
  return <><Title sub={count+" / "+TOPICS.length+" darsga video qo‘shilgan"}>Darslar</Title>
- {owner&&<section className="ax-card media-recovery"><h3>YouTube havolalarini zaxiralash</h3><p>Faqat havolalar. To‘liq zaxira uchun yuqoridagi Zaxira ZIP tugmasidan foydalaning.</p><button className="ax-btn" disabled={busy||!Object.keys(all).length} onClick={exportLinks}>Havolalarni saqlash (JSON)</button><label>Avvalgi JSON faylidan tiklash (mavjud videolar saqlanadi)<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{importLinks(e.target.files[0]);e.target.value=""}}/></label></section>}
+ {owner&&<section className="ax-card media-recovery"><h3>Video manzillarini zaxiralash</h3><p>Faqat havolalar. Katta fayllar uchun Turso bazasini to‘liq eksport qiling.</p><button className="ax-btn" disabled={busy||!Object.keys(all).length} onClick={exportLinks}>Havolalarni saqlash (JSON)</button><label>Avvalgi JSON faylidan tiklash (mavjud videolar saqlanadi)<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{importLinks(e.target.files[0]);e.target.value=""}}/></label></section>}
  <div className="mediaGrid">
  <section className="ax-card">
  <h3>Darsni tanlang</h3>
@@ -845,10 +850,11 @@ function LessonManager({say,active,owner}){
  </section>
  <section className="ax-card">
  {d&&<>
+ {busy&&progress!==null&&<div className="transfer"><progress max="100" value={progress} aria-label="Yuklanmoqda"/><b>{progress}%</b></div>}
  {d.video?<Video key={d.video} title={d.title} src={d.video}/>:<h3>Video qo‘shish</h3>}
  <label>Telefon yoki kompyuterdan · MP4, WebM · {uploadLimit} MB gacha<input type="file" accept="video/mp4,video/webm" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("video",f);e.target.value=""}}/></label>
  <form onSubmit={e=>{e.preventDefault();save("video")}}>
- <label>Yoki YouTube havolasi<input className="ax-input" type="url" placeholder="https://youtu.be/…" value={link} onChange={e=>setLink(e.target.value)} required disabled={busy}/></label>
+ <label>Yoki YouTube manzili (faqat admin uchun)<input className="ax-input" type="url" placeholder="https://youtu.be/…" value={link} onChange={e=>setLink(e.target.value)} required disabled={busy}/></label>
  <button className="ax-btn" disabled={busy||!link.trim()}>Havolani saqlash</button>
  {d.video&&<button type="button" className="ax-btn ghost red" disabled={busy} onClick={()=>save("video",null,true)}>Videoni olib tashlash</button>}</form>
  <hr/><h3>Audio dars</h3>

@@ -17,6 +17,7 @@ export default function Login({ onLogin }) {
 
   async function submit(e) {
     e.preventDefault();
+    if (busy) return;
     setError("");
     setBusy(true);
     try {
@@ -33,7 +34,7 @@ export default function Login({ onLogin }) {
 
   return (
     <>
-      <p className="sub">IT ta'lim platformasiga kirish</p>
+      <p className="sub">Darslarni davom ettirish uchun hisobingizga kiring.</p>
       {error && <p className="error" role="alert">{error}</p>}
 
       <form onSubmit={submit}>
@@ -70,7 +71,7 @@ export default function Login({ onLogin }) {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <button type="button" onClick={() => setShow(!show)}>
+          <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
             {show ? "Yashirish" : "Ko'rsatish"}
           </button>
         </div>

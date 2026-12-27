@@ -1,7 +1,8 @@
 // Server bilan aloqa. FormData yuborilsa fayl sifatida ketadi.
-export async function api(path, body) {
+export async function api(path, body, uploadToken) {
   const form = body instanceof FormData;
   const headers = { "X-Requested-With": "saiko" };
+  if(uploadToken) headers["X-Upload-Token"]=uploadToken;
   if (body && !form) headers["Content-Type"] = "application/json";
   let res;
   try {
