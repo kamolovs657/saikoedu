@@ -24,6 +24,9 @@ export async function api(path, body, uploadToken) {
 // Brauzerdagi xatolar admin panelning "Xatolar" bo'limiga tushadi
 const sent = new Set();
 export function reportError(message, stack = "") {
+  // Ignore only the known injected Instagram Android bridge error.
+  if (String(message).includes("Error invoking postMessage: Java object is gone") &&
+      String(stack).includes("iabjs://navigation_performance_logger_android")) return;
   const key = String(message) + String(stack).slice(0, 80);
   if (sent.has(key) || sent.size > 40) return;
   sent.add(key);
