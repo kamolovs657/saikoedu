@@ -390,10 +390,10 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
   const [courseTab, setCourseTab] = useState(false);
   const url = `admin/student/${encodeURIComponent(phone)}`;
 
-  const load = useCallback(() => { setLoadError(""); return api(url).then((r) => {
+  const load = useCallback(() => { setLoadError(""); return api(`admin/student-detail?phone=${encodeURIComponent(phone)}`).then((r) => {
     setD(r);
     setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
-  }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [url, say]);
+  }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
   useEffect(() => { load(); }, [load]);
 
   const act = async (path, body = {}, ok) => {
