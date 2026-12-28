@@ -32,8 +32,26 @@
 .sk[data-premium=true]{outline:1px solid #f8cd77;box-shadow:0 0 20px #e5ab4625}
 .sk[data-premium=true] .sk-avatar{animation:scGlow 3s ease-in-out infinite alternate}
 .sc-loader{display:grid;place-items:center;gap:12px;padding:16px}
-.sc-loader b{font:bold italic 42px/1 system-ui;color:#a3efff;text-shadow:0 0 20px #41c3ff;animation:scPulse 1s ease-in-out infinite alternate}
+.sc-loader img,.splash-mark img{object-fit:contain;animation:scPulse 1s ease-in-out infinite alternate}
 @keyframes scPulse{from{opacity:.45;transform:scale(.84)}to{opacity:1;transform:scale(1.05)}}
 @keyframes scGlow{from{box-shadow:0 0 8px #feb85b77}to{box-shadow:0 0 22px #f7ce78}}
 @media(max-width:540px){.sc-actions{gap:6px}.sc-actions button{font-size:12px;flex-direction:column;gap:5px;padding:10px 3px}.sc-modal{max-height:92dvh;width:96vw}.sc-work input,.sc-modal input{font-size:16px}.sk .sk-line{flex-wrap:wrap}.sc-modal .sc-item{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.sc-loader b,.sk[data-premium=true] .sk-avatar{animation:none}}
+@media(prefers-reduced-motion:reduce){.sc-loader img,.splash-mark img,.sk[data-premium=true] .sk-avatar{animation:none}}
+.profile-actions,.sk .profile-themes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.account-tools .profile-actions button,.sk .profile-themes button{margin:0;padding:12px 6px;border:1px solid #88caff55;border-radius:14px;background:#203859;color:#eef7ff;min-height:46px;font-weight:700;white-space:normal}
+.account-tools .profile-actions button:first-child,.sk .profile-themes>button{background:#b6e5ff;color:#0b2343}
+.sk .profile-themes>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sk .profile-themes button span{display:block;height:40px;border-radius:9px;margin:0 0 6px}
+.sk .profile-themes legend{font-weight:700;color:var(--tone)}
+.sk .profile-themes>button{width:100%;margin:12px 0}
+.sk{scroll-margin-top:95px}
+.sk[data-premium=true][data-effect=aurora] .sk-avatar{animation:scAurora 3s ease-in-out infinite alternate}
+.sk[data-premium=true][data-effect=ocean] .sk-avatar{animation:scOcean 2.5s ease-in-out infinite}
+.sk[data-premium=true][data-effect=still] .sk-avatar{animation:none!important}
+@keyframes scAurora{from{box-shadow:0 0 0 3px #66f7cb,0 0 13px #20dcba}to{box-shadow:0 0 0 3px #bea0ff,0 0 25px #955cff}}
+@keyframes scOcean{0%,100%{box-shadow:0 0 0 3px #50d4ff,0 0 0 4px #62dbff77}50%{box-shadow:0 0 0 3px #adf5ff,0 0 0 14px #62dbff00}}
+@media(prefers-reduced-motion:reduce){.sk[data-premium=true][data-effect] .sk-avatar{animation:none!important}}
+body:has(.student-dock) .ax-banner{position:relative;inset:auto;transform:none;box-sizing:border-box;margin:8px auto;z-index:1;overflow-wrap:anywhere}
+body:has(.student-dock) .ax-banner button{max-width:46%;white-space:normal}
+.account-tools .my-card,.sk .sk-line>div,.profile-themes,.chart-board .chart-row strong{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.sk .sk-line>div.sk-avatar{min-width:64px}

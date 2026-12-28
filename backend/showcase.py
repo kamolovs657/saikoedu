@@ -139,6 +139,10 @@ def register(app, current, row, run, owner, rows):
                 value=form.get(key_name,'').strip()
                 if len(value)>limit:abort(400)
                 data[key_name]=value
+            effect=form.get('effect','gold')
+            if effect not in ('gold','aurora','ocean','still'):abort(400)
+            if not premium and effect!='gold':abort(403)
+            data['effect']=effect if premium else previous.get('effect','gold')
             for k,limit in [('banner',10),('ring',6)]:
                 data[k]=form.get(k,type=int)
                 if data[k] not in range(limit):
@@ -169,6 +173,7 @@ def register(app, current, row, run, owner, rows):
         return response(data,saved['revision'],{},saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium)
 
     def response(data,revision,changes,saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium):
+        if not premium:data['effect']='gold'
         saved['revision']=revision
         for kind,blob in changes.items():
             saved[kind]=bool(blob)

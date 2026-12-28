@@ -457,7 +457,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
     else load();
   }
 
-  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet" onClick={e=>e.stopPropagation()}>{loadError ? <><p role="alert">{loadError}</p><button className="ax-btn" onClick={load}>Qayta urinish</button><button className="ax-btn ghost" onClick={onClose}>Orqaga</button></> : <div className="sc-loader" role="status"><b>S</b> Profil yuklanmoqda…</div>}</div></div>;
+  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet" onClick={e=>e.stopPropagation()}>{loadError ? <><p role="alert">{loadError}</p><button className="ax-btn" onClick={load}>Qayta urinish</button><button className="ax-btn ghost" onClick={onClose}>Orqaga</button></> : <div className="sc-loader" role="status"><img src="/saiko.png" width="72" height="72" alt="SAIKO EDU"/> Profil yuklanmoqda…</div>}</div></div>;
   const s = d.student;
   const course=COURSES.find(c=>c.id===selected&&d.courses.includes(c.id))
   const next=course?.sections.flatMap(x=>x.topics).find(t=>d.topics[t.id]?.status==="locked")

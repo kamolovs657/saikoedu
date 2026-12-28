@@ -64,7 +64,7 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         return u,group
 
     def members():
-        return rows("""SELECT u.phone,p.handle,p.nickname FROM users u
+        return rows("""SELECT u.phone,u.name,p.handle,p.nickname FROM users u
                        LEFT JOIN portfolios p ON p.phone=u.phone AND p.visible=1
                        WHERE u.role='user' AND u.blocked=0""")
 
@@ -90,7 +90,7 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
            LEFT JOIN passes b ON b.phone=u.phone
            WHERE u.role='user' AND u.blocked=0 AND u.phone<>?
            ORDER BY recent DESC,u.name""",u['phone'],u['phone'])
-        return [(m,dict(key=token(m['phone']),name=(m['name'] if staff else m['nickname']) or
+        return [(m,dict(key=token(m['phone']),name=(m['name'] or '').strip() or m['nickname'] or
                     m['handle'] or alias(m),handle=m['handle'],premium=(m['expires'] or 0)>now(),
                     received=bool(m['recent']) and not session.get("admin")))
                 for m in members if staff or m['phone'].startswith('qa-reel-f72af2a-')==qa]
@@ -118,12 +118,18 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
 
     @app.get('/api/rooms/member/<key>')
     def summary(key):
-        actor()
-        m=next((i for i in members() if token(i['phone'])==key),None)
+        # Basic ranking cards are visible in preview. Chat endpoints still require actor().
+        viewer=current()
+        qa=viewer['phone'].startswith('qa-reel-f72af2a-')
+        m=next((i for i in members() if
+                (viewer['role']=='admin' or i['phone'].startswith('qa-reel-f72af2a-')==qa)
+                and token(i['phone'])==key),None)
         if not m:abort(404)
         from medal_lab import CATALOG
         badges=rows("SELECT medal FROM medal_entries WHERE phone=? AND status='approved' ORDER BY id DESC",m['phone'])
-        return jsonify(**person(m),coins=row('SELECT coalesce(sum(delta),0) xp FROM points WHERE phone=?',m['phone'])['xp'],
+        card=person(m)
+        card['name']=(m.get('name') or '').strip() or card['name']
+        return jsonify(**card,coins=row('SELECT coalesce(sum(delta),0) xp FROM points WHERE phone=?',m['phone'])['xp'],
                        medals=[CATALOG[i['medal']]['name'] for i in badges])
 
     @app.get('/api/rooms')

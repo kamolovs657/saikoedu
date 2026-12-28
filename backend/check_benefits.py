@@ -30,6 +30,19 @@ def check():
         target=peer.get('/api/people').json['items'][0]
         assert target['received'] and not peer.get('/api/people/'+target['key']+'/messages').json['items'][0]['mine']
         assert user.post('/api/people/creator/messages',json=dict(content='test')).status_code==404
+        for period in ('all','week','month'):
+            board=user.get('/api/standings?period='+period).json['board']
+            assert {s['name'] for s in board}=={'Alice','Bob'}
+            assert all('phone' not in s for s in board)
+        preview=client(a.OWNER)
+        assert preview.post('/api/admin/impersonate',json={'phone':alice}).status_code==200
+        assert preview.get('/api/rooms/member/'+people[0]['key']).json['name']=='Bob'
+        assert preview.get(path).status_code==403
+        assert preview.get('/api/rooms').status_code==403
+        assert preview.get('/api/my-card').status_code==403
+        style=dict(color='#92caff',ring='1',banner='2',effect='aurora',revision='0')
+        assert user.post('/api/showcase/self',data=style).status_code==403
+        assert user.post('/api/showcase/self',data=dict(style,effect='gold')).status_code==200
         def upload():
             return user.post('/api/profile-work',data={'title':'Demo','link':'https://example.org'})
         for i in range(3):assert upload().status_code==200
@@ -43,6 +56,8 @@ def check():
         first=gift(kind='premium',requestId=ref).json['expires']
         assert gift(kind='premium',requestId=ref).json['expires']==first
         assert upload().status_code==200
+        assert user.post('/api/showcase/self',data=dict(style,revision='1')).status_code==200
+        assert user.get('/api/showcase/self').json['effect']=='aurora'
         def order():
             return parse_qs(urlsplit(user.post('/api/premium/order',json={}).json['url']).query)['transaction_param'][0]
         client_click=a.app.test_client()

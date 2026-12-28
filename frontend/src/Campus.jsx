@@ -242,7 +242,7 @@ function Circle({kind}){
  {i.avatar&&<img alt="" width="40" height="40" src={'/api/portfolio/'+i.handle+'/image/avatar'}/>}
  <span>{i.nickname}<small>@{i.handle}</small></span>↗</a>)}<small>{list.length?'Faqat ochiq profillar ko‘rsatilgan.':'Hozircha ochiq profil yo‘q.'}</small></div>
 }
-function MyCard({me,courses,edit,go,revision,refresh}){
+function MyCard({me,courses,edit,go,revision,refresh,design}){
  const [data,set]=useState(),[error,err]=useState(''),[circle,see]=useState(''),[message,say]=useState('')
  function load(){err('');api('my-card').then(set).catch(e=>err(e.message))}
  useEffect(load,[revision])
@@ -256,17 +256,17 @@ function MyCard({me,courses,edit,go,revision,refresh}){
   catch(e){if(e.name!=='AbortError')say(url)}
  }
  return <section className="person my-card" style={x.color?{"--ink":x.color}:undefined}>
-<Showcase avatar={x.avatar?'/api/my-card/image/avatar?v='+revision:me.photo?'/api/avatar/'+me.photo:null} name={x.nickname||me.name}><Cover x={x} member path={'/api/my-card/image/cover?v='+revision}/></Showcase>
+<Showcase design={design} avatar={x.avatar?'/api/my-card/image/avatar?v='+revision:me.photo?'/api/avatar/'+me.photo:null} name={x.nickname||me.name}><Cover x={x} member path={'/api/my-card/image/cover?v='+revision}/></Showcase>
  <div className="identity"><h2>{x.nickname||me.name}</h2><span>{x.visible?'Ochiq':'Yopiq'}</span></div>
  {x.handle&&<small><Username x={x}/></small>}
  {x.bio&&<p>{x.bio}</p>}
  <div className="talents">{skills.map(i=><span key={i}>{i}</span>)}</div>
  <div className="metrics">{[['followers','Obunachi'],['following','Obuna'],['projects','Loyiha']].map(([key,label])=><button key={key} aria-pressed={circle===key} onClick={()=>key==='projects'?go('Loyihalarim'):see(circle===key?'':key)}><b>{x[key]||0}</b>{label}</button>)}</div>
  {circle&&<Circle key={circle} kind={circle}/>}
- <div className="me-actions"><button onClick={edit}>{x.handle?'Tahrirlash':'Profil yaratish'}</button>
+ <div className="me-actions"><button onClick={edit}>{x.handle?'Rasm va ma’lumotlar':'Profil yaratish'}</button>
  {url?<button onClick={share}>Ulashish</button>:<button onClick={()=>go('Daftar')}>Daftarim</button>}</div>
  {message&&<p role="status">{message}</p>}
- {url?<a className="view-as" href={url} target="_blank" rel="noreferrer">Portfolio · <Username x={x}/></a>:<p className="privacy-note">Profilingizni faqat siz ko‘rasiz. Uni sozlamalarda ochishingiz mumkin.</p>}
+ {url?<a className="view-as" href={url} target="_blank" rel="noreferrer">Portfolio · <Username x={x}/></a>:<p className="privacy-note">Portfolio yopiq. Ism-familiyangiz va Coin natijangiz ichki reytingda ko‘rinadi.</p>}
  <p><Links links={{GitHub:x.github,Portfolio:x.site}}/></p>
  <Studio x={x} reload={load} refresh={refresh}/>
  <div className="me-study"><strong>{me.name} · {me.xp} XP · #{me.rank}</strong>
@@ -277,11 +277,15 @@ function MyCard({me,courses,edit,go,revision,refresh}){
 export default function Campus({settings=false,me,courses,refresh}){
  const [page,change]=useState(settings?'Tahrirlash':'Profilim')
  const [rev,bump]=useState(0)
- const go=k=>{change(k);window.scrollTo(0,0)}
+ const [design,customize]=useState(0)
+ const go=k=>{customize(0);change(k);window.scrollTo(0,0)}
  const links=['Profilim','Hamjamiyat','Daftar','Ustoz']
  return <section className="grad tools account-tools">
  <div className="me-tabs">{links.map(k=><button key={k} aria-pressed={page===k} onClick={()=>go(k)}>{k}</button>)}</div>
- {page==='Profilim'?<><MyCard refresh={refresh} me={me} courses={courses} edit={()=>go('Tahrirlash')} go={go} revision={rev}/>
+ {page==='Profilim'?<><div className="profile-actions">
+ <button onClick={()=>go('Tahrirlash')}>Profilni tahrirlash</button>
+ <button onClick={()=>customize(n=>n+1)}>Dizayn va ramka</button>
+ </div><MyCard design={design} refresh={refresh} me={me} courses={courses} edit={()=>go('Tahrirlash')} go={go} revision={rev}/>
  <button className="my-work" onClick={()=>go('Loyihalarim')}>Loyihalarim va postlarim →</button></>:
  page==='Daftar'?<Notebook/>:page==='Ustoz'?<Chat/>:
  <Community key={page} page={page} go={go} refresh={()=>{bump(n=>n+1);refresh?.()}}/>}

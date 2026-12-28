@@ -540,8 +540,8 @@ def standings(phone,period='all'):
     d=datetime.now(TZ).replace(hour=0,minute=0,second=0,microsecond=0)
     start={'week':d-timedelta(days=d.weekday()),'month':d.replace(day=1)}.get(period)
     board=leaderboard(start=int(start.timestamp()) if start else 0)
-    if not phone.startswith('qa-reel-f72af2a-'):
-        board=[b for b in board if not b['phone'].startswith('qa-reel-f72af2a-')]
+    qa=phone.startswith('qa-reel-f72af2a-')
+    board=[b for b in board if b['phone'].startswith('qa-reel-f72af2a-')==qa]
     public={x['phone']:x for x in rows("SELECT p.phone,p.handle,p.nickname,o.avatar IS NOT NULL has_avatar FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone WHERE p.visible=1")}
     for i,b in enumerate(board):
         card=public.get(b['phone'])
@@ -549,10 +549,9 @@ def standings(phone,period='all'):
         b['alias']=student_rooms.alias(card or b)
         b['has_avatar']=bool(card and card['has_avatar'])
         b['handle']=card['handle'] if card else None
-        b["name"]=label(b)
+        b["name"]=(b.get("name") or "").strip() or b["alias"]
         b["me"]=b.pop("phone")==phone
         if not b["me"]:
-            b['name']=b['alias']
             for private in ('tests','works','done','mentor','photo'):b.pop(private,None)
         b["rank"]=i+1
         if b["me"]:b["mentor"]=b["mentor"] or "Saidbek · Saiko"

@@ -1,4 +1,4 @@
-import StudentRooms from './StudentRooms'
+import StudentRooms,{MemberSummary} from './StudentRooms'
 import MedalLab from './MedalLab'
 import Showcase from './Showcase'
 import Personalize from './Personalize'
@@ -53,7 +53,9 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating}/>}
  {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>XP</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
  {(tab==='home'||tab==='courses')&&<><h2 className="block-title">Mening kurslarim</h2>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<img src={"/course-icons/"+c.id+".png"} alt=""/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
- {tab==="profile"&&user.impersonating&&!user.testClip&&<section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>}
+ {tab==="profile"&&user.impersonating&&!user.testClip&&<><section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>
+ <section className="grad tools account-tools"><p>Admin ko‘rish rejimi. Profilni tahrirlash va dizayn tanlash uchun o‘quvchi o‘z hisobidan kiradi.</p>
+ {me.member_key&&<MemberSummary person={{key:me.member_key}}/>}</section></>}
  {tab==='rank'&&<><h2 className="block-title">Admin profili</h2><Showcase who="creator"/><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
  {period==='month'&&ranking.some(i=>i.xp>0)&&<div className="podium"><b>Oyning yetakchilari</b>{ranking.filter(i=>i.xp>0).slice(0,3).map(i=><span key={i.rank}>#{i.rank} · {i.name} · {i.xp} Coin</span>)}</div>}
  <p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 20 soniyada yangilanadi"}</p><Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/></>}

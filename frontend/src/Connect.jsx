@@ -53,7 +53,7 @@ function People({staff,preview}){
  {error?<p role="alert">{error}</p>:!people&&<p>Yuklanmoqda…</p>}
  {[creator,...(matches||[])].map(p=><button key={p.key} className="sc-item" onClick={()=>pick(p)}>
  <b>{p.name[0]}</b><span>{p.name}{p.premium&&<FiStar/>}<small>{p===creator?'Yaratuvchi · PHOENIX':p.received?'Xabar kelgan':p.handle?'@'+p.handle:'O‘quvchi'}</small></span><FiChevronRight/></button>)}
- {!staff&&<small>Ochiq profillar ism yoki @username bilan chiqadi. Yopiq profillarda taxallus ko‘rinadi.</small>}
+ {!staff&&<small>Ism-familiya reytingda ko‘rinadi. Yopiq portfoliodagi ishlar ko‘rsatilmaydi.</small>}
  {matches?.length===0&&<p>Boshqa profil topilmadi.</p>}</>
 }
 function Pass({preview}){

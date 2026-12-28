@@ -76,7 +76,7 @@ function RankProfile({student,close,edit,preview}){
  useEffect(()=>{const el=ref.current;el.showModal();return()=>el.close()},[])
  return createPortal(<dialog className="grad rank-sheet" aria-label="O‘quvchi profili" ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
  <div><header><b>#{student.rank} · {student.xp} Coin</b><button onClick={close}>Yopish</button></header>
- {student.handle?<PublicCard handle={student.handle} interactive={!preview}/>:<MemberSummary person={{key:student.member_key}}/>}
+ {student.handle?<><h2>{student.name}</h2><PublicCard showcase handle={student.handle} interactive={!preview}/></>:<MemberSummary person={{key:student.member_key}}/>}
  {!student.me&&!preview&&student.member_key&&<StudentRooms contact={student.member_key}/>}
  {student.me&&!preview&&<button onClick={()=>{close();edit()}}>Profilimni sozlash</button>}
  </div></dialog>,document.body)
