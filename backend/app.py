@@ -1,3 +1,4 @@
+import student_rooms
 import showcase
 import medal_lab
 import studio
@@ -171,7 +172,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -536,15 +537,19 @@ def standings(phone,period='all'):
     d=datetime.now(TZ).replace(hour=0,minute=0,second=0,microsecond=0)
     start={'week':d-timedelta(days=d.weekday()),'month':d.replace(day=1)}.get(period)
     board=leaderboard(start=int(start.timestamp()) if start else 0)
+    if not phone.startswith('qa-reel-f72af2a-'):
+        board=[b for b in board if not b['phone'].startswith('qa-reel-f72af2a-')]
     public={x['phone']:x for x in rows("SELECT p.phone,p.handle,p.nickname,o.avatar IS NOT NULL has_avatar FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone WHERE p.visible=1")}
     for i,b in enumerate(board):
         card=public.get(b['phone'])
+        b['member_key']=student_rooms.token(b['phone'])
+        b['alias']=student_rooms.alias(card or b)
         b['has_avatar']=bool(card and card['has_avatar'])
         b['handle']=card['handle'] if card else None
         b["name"]=label(b)
         b["me"]=b.pop("phone")==phone
         if not b["me"]:
-            b['name']=card['nickname'] if card else 'O‘quvchi'
+            b['name']=b['alias']
             for private in ('tests','works','done','mentor','photo'):b.pop(private,None)
         b["rank"]=i+1
         if b["me"]:b["mentor"]=b["mentor"] or "Saidbek · Saiko"
@@ -807,6 +812,7 @@ def state():
             notify(phone,'Kirish muddati 3 kun ichida tugaydi.',f"expiry-{u['access_end']}")
         if streak in (3,7,15,30,100):notify(phone,f'{streak} kunlik yutuq ochildi!',f'streak-{today()}')
     return jsonify(
+        room_invites=row("SELECT count(*) n FROM room_people WHERE phone=? AND state='invited'",phone)['n'],
         unread=row('SELECT count(*) n FROM alerts WHERE phone=? AND seen=0',phone)['n'],
         graduation={c:diploma_progress(phone,c,states,records.get(c,{})) for c in courses},
         learning=learning_summary(phone),
@@ -1555,6 +1561,7 @@ def community_learner():
         abort(403)
     return u['phone']
 
+student_rooms.register(app,current,community_learner,require_admin,row,rows,run,db,now,body,OWNER,FILES)
 medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,studio.flags)
 showcase.register(app,current,row,run,OWNER,rows)
 drills.register(app,learner,topic_statuses,body,row,now)

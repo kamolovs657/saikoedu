@@ -1,3 +1,4 @@
+import StudentRooms,{MemberSummary} from './StudentRooms'
 import { FiZap, FiAward, FiCornerUpLeft } from "react-icons/fi";
 import {createPortal} from "react-dom"
 import {PublicCard} from "./Campus"
@@ -75,7 +76,8 @@ function RankProfile({student,close,edit,preview}){
  useEffect(()=>{const el=ref.current;el.showModal();return()=>el.close()},[])
  return createPortal(<dialog className="grad rank-sheet" aria-label="O‘quvchi profili" ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
  <div><header><b>#{student.rank} · {student.xp} Coin</b><button onClick={close}>Yopish</button></header>
- {student.handle?<PublicCard handle={student.handle} interactive={!preview}/>:<p>Profil yopiq. O‘quvchi ochiq profil yaratganda ma’lumotlari shu yerda ko‘rinadi.</p>}
+ {student.handle?<PublicCard handle={student.handle} interactive={!preview}/>:<MemberSummary person={{key:student.member_key}}/>}
+ {!student.me&&!preview&&student.member_key&&<StudentRooms contact={student.member_key}/>}
  {student.me&&!preview&&<button onClick={()=>{close();edit()}}>Profilimni sozlash</button>}
  </div></dialog>,document.body)
 }
@@ -88,7 +90,7 @@ export function Leaderboard({board=[],edit,preview}){
  {!shown.length&&<p>O‘quvchi topilmadi.</p>}
  {shown.map(b=><button key={b.rank} className={'chart-row '+(b.me?'its-me':'')} onClick={()=>pick(b)}>
  <b>#{b.rank}</b><Portrait person={b}/>
- <span><strong>{b.name}{b.me?' (siz)':''}</strong><small>{b.handle?'@'+b.handle:b.me?'Profilimni sozlash':'Yopiq profil'}</small></span>
+ <span><strong>{b.name}{b.me?' (siz)':''}</strong><small>{b.handle?'@'+b.handle:b.me?'Profilimni sozlash':'O‘quvchi profili'}</small></span>
  <span><strong>{b.xp}</strong><small>Coin</small></span><span aria-hidden="true">›</span>
  </button>)}
  {selected&&<RankProfile student={selected} close={()=>pick(null)} edit={edit} preview={preview}/>}

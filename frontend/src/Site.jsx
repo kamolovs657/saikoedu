@@ -1,3 +1,4 @@
+import StudentRooms from './StudentRooms'
 import MedalLab from './MedalLab'
 import Showcase from './Showcase'
 import Personalize from './Personalize'
@@ -42,6 +43,7 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  {tab==="home"&&<section className="hero learner-welcome"><Satellites/><Greeting/><div className="dash-clock"><FiClock/> Toshkent · {clock.toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})}</div><h1>Salom, <span>{me.name}</span></h1><p>Bugungi rejangiz va o‘quv natijalaringiz</p></section>}
  {tab==="home"&&!user.impersonating&&<><button className="channelOpen" onClick={()=>setTab("channel")}><FiRadio/> Yangiliklar ↗</button><Hub unread={data.unread} refresh={onNewsRead}/></>}
  {tab==='home'&&(!user.impersonating||user.testClip)&&<button className="ml-open" onClick={()=>{setTab('medals');window.scrollTo(0,0)}}><FiAward size={24}/> Medal <span>Kod topshirish →</span></button>}
+ {tab==='home'&&(!user.impersonating||user.testClip)&&<StudentRooms count={data.room_invites} onChange={onNewsRead}/>}
  {tab==='medals'&&<><button className="btn" onClick={()=>setTab('home')}>‹ Asosiy</button><MedalLab/></>}
  {tab==="channel" &&!user.impersonating&&<Channel/>}
  {tab==="reels"&&<Reels setup={()=>{configure(x=>x+1);setTab("profile")}}/>}

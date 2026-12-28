@@ -114,8 +114,8 @@ CREATE INDEX IF NOT EXISTS medal_history ON medal_entries(phone,medal,id);
 """
 
 def catalog(rows,phone,creator=False):
-    stats=rows("""SELECT e.medal,COUNT(*) n,MAX(e.phone=?) mine,
-      (SELECT count(*) FROM users WHERE role='user' AND blocked=0) total
+    stats=rows("""SELECT e.medal,SUM(CASE WHEN e.phone LIKE 'qa-reel-f72af2a-%' THEN 0 ELSE 1 END) n,MAX(e.phone=?) mine,
+      (SELECT count(*) FROM users WHERE role='user' AND blocked=0 AND phone NOT LIKE 'qa-reel-f72af2a-%') total
       FROM medal_entries e JOIN users u ON u.phone=e.phone
       WHERE e.status='approved' AND u.blocked=0 AND u.role='user' GROUP BY e.medal""",phone)
     stats={r['medal']:r for r in stats}
@@ -123,7 +123,7 @@ def catalog(rows,phone,creator=False):
     for i,m in CATALOG.items():
         r=stats.get(i)
         unlocked=creator or (i!=PHOENIX and bool(r and r['mine']))
-        percent=None if i==PHOENIX else round(100*r['n']/r['total'],2) if r else 0
+        percent=None if i==PHOENIX else round(100*r['n']/r['total'],2) if r and r['total'] else 0
         result.append(dict(m,percent=percent,unlocked=unlocked))
     return result
 
