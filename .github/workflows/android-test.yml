@@ -1,0 +1,95 @@
+name: SAIKO Android test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android-test.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: frontend/public
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Prepare Android project for the existing SAIKO web app
+        run: |
+          set -eu
+          mkdir -p android/app/src/main/res/{drawable-nodpi,values}
+          cp frontend/public/saiko.png android/app/src/main/res/drawable-nodpi/saiko.png
+          cd android
+          echo 'android.useAndroidX=true' > gradle.properties
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name='SaikoEdu'
+          include ':app'
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.10.1' }
+          android {
+              namespace 'uz.saikoedu.learn'
+              compileSdk 36
+              defaultConfig {
+                  applicationId 'uz.saikoedu.learn'
+                  minSdk 23
+                  targetSdk 36
+                  versionCode 1
+                  versionName '1.0'
+              }
+              buildTypes { debug { applicationIdSuffix '.test' } }
+          }
+          dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
+          EOF
+          cat > app/src/main/res/values/resources.xml <<'EOF'
+          <resources>
+              <color name="ink">#081429</color>
+              <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://saikoedu.vercel.app\"}}]</string>
+          </resources>
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <queries><intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent></queries>
+            <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="SAIKO EDU" android:icon="@drawable/saiko" android:supportsRtl="true">
+              <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
+              <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+                <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://saikoedu.vercel.app/login"/>
+                <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/ink"/>
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+      - name: Build test APK and unsigned release bundle
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug :app:bundleRelease
+      - name: Validate packages
+        run: |
+          set -eu
+          mkdir -p packages
+          cp android/app/build/outputs/apk/debug/app-debug.apk packages/SAIKO-EDU-test.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab packages/SAIKO-EDU-unsigned.aab
+          cd packages
+          unzip -tq SAIKO-EDU-unsigned.aab
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose SAIKO-EDU-test.apk
+          sha256sum *.apk *.aab > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SAIKO-Android-test
+          path: packages/
+          if-no-files-found: error
+          retention-days: 14
