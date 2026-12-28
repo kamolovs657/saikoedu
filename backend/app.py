@@ -1,3 +1,4 @@
+import arena,services
 import hmac
 import json
 import os
@@ -167,7 +168,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus
-        con.executescript(SCHEMA + campus.SCHEMA + (FILE_SCHEMA if DB_REMOTE else ""))
+        con.executescript(SCHEMA + arena.SCHEMA + services.SCHEMA + campus.SCHEMA + (FILE_SCHEMA if DB_REMOTE else ""))
         con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
         con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
         for field in ("audio","video"):
@@ -732,6 +733,7 @@ def award_decision():
         else:abort(400)
     else:abort(409)
     log_event("admin",p,f"{c} sertifikat {action} · {actor['name']}")
+    notify(p,PROGRAMS[c]+' · '+{'approve':'Sertifikatingiz tayyor','reject':'Loyihaga izoh berildi','revoke':'Sertifikat bekor qilindi'}[action])
     return jsonify(ok=True)
 
 def award_data(rec):
@@ -767,11 +769,17 @@ def state():
     courses=assigned_courses(phone)
     states=topic_statuses(phone,courses)
     records={r["course"]:r for r in rows("SELECT course,status,score,project,note,serial,until FROM graduation WHERE phone=?",phone)}
+    streak=streak_of(phone)
+    if not session.get("admin"):
+        if u['access_end'] and 0<u['access_end']-now()<=259200:
+            notify(phone,'Kirish muddati 3 kun ichida tugaydi.',f"expiry-{u['access_end']}")
+        if streak in (3,7,15,30,100):notify(phone,f'{streak} kunlik yutuq ochildi!',f'streak-{today()}')
     return jsonify(
+        unread=row('SELECT count(*) n FROM alerts WHERE phone=? AND seen=0',phone)['n'],
         graduation={c:diploma_progress(phone,c,states,records.get(c,{})) for c in courses},
         learning=learning_summary(phone),
         access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
-        streak=streak_of(phone), rank=rank, subs=subs,
+        streak=streak, rank=rank, subs=subs,
         news=[s for s in subs if s["status"] != "pending" and not s["seen"]],
         board=board,profile={"name":u["name"],"photo":u["photo"],"mentor":u["mentor"] or "Saidbek · Saiko"},
     )
@@ -837,6 +845,7 @@ def take_test():
     if passed and topic not in TASKS:
         run("UPDATE topic_state SET done=1 WHERE phone=? AND topic=?", u["phone"], topic)
     log_event("test", u["phone"], f"{topic} testi: {score}/{len(right)} " + ("✓ o'tdi" if passed else "✗ o'tmadi"))
+    if xp_gain:notify(u['phone'],f'{topic} · +{xp_gain} Coin')
     return jsonify(score=score, total=len(right), passed=passed, wrong=wrong, xp=xp_gain,
                    tries_left=topic_statuses(u["phone"])[topic]["tries_left"])
 
@@ -1098,6 +1107,7 @@ def student_course(phone):
     if course not in COURSE_SECTIONS or not isinstance(d.get('enabled'), bool): abort(400)
     if d['enabled']:
         run('INSERT OR IGNORE INTO course_access VALUES(?,?)', phone, course)
+        notify(phone,'Kurs biriktirildi · '+PROGRAMS.get(course,course))
     else:
         run('DELETE FROM course_access WHERE phone=? AND course=?', phone, course)
     return jsonify(ok=True)
@@ -1152,6 +1162,7 @@ def student_topic(phone):
     if not sql:
         abort(400)
     run(sql, phone, topic)
+    if action=='unlock':notify(phone,'Dars ochildi · '+topic)
     return jsonify(ok=True)
 
 
@@ -1169,6 +1180,7 @@ def add_points():
         return jsonify(error="Ball 1 dan 1000 gacha bo'lsin."), 400
     run("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)", s["phone"], delta, reason, now())
     log_event("points", s["phone"], f"{delta:+d} ball: {reason}")
+    notify(s['phone'],f'Coin balansi {delta:+d}')
     return jsonify(xp=xp_of(s["phone"]))
 
 
@@ -1261,6 +1273,7 @@ def review(sid):
             (s["phone"], coins, f"Amaliy ish: {s['topic']}", now()))
     db().commit()
     log_event("review", s["phone"], f"{s['topic']} ishi " + (f"qabul qilindi ({score} ball)" if approve else "qaytarildi"))
+    notify(s['phone'],s['topic']+(' · Ish qabul qilindi. +'+str(coins)+' Coin' if approve else ' · Ish qaytarildi. Izohni tekshiring.'))
     return jsonify(ok=True)
 
 
@@ -1456,7 +1469,7 @@ def healthz():
 @app.get("/")
 @app.get("/<path:path>")
 def frontend(path="index.html"):
-    if path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","landing.html"): path="index.html"
+    if path.rstrip("/")=="battle" or path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","landing.html"): path="index.html"
     if path.startswith("api/"): abort(404)
     root=BASE.parent/"frontend"/"dist"
     if re.fullmatch(r"assets/[a-zA-Z0-9_-]+\.(js|css)",path) and request.accept_encodings["gzip"] and (root/(path+".gz")).is_file():
@@ -1467,7 +1480,14 @@ def frontend(path="index.html"):
     return send_from_directory(root,path,max_age=31536000 if path.startswith("assets/") else 0)
 
 import campus
-campus.register(app,current,require_admin,body,run,rows,row,now,db)
+notify=services.notifier(row,rows,run,now)
+def learner():
+    u=current()
+    if session.get("admin") or u["role"]!="user":abort(403)
+    return u["phone"]
+campus.register(app,current,require_admin,body,run,rows,row,now,db,notify)
+arena.register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify)
+services.register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,EXAMS)
 
 if __name__ == "__main__":
     if os.getenv("OPEN_BROWSER")=="1":

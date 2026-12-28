@@ -25,9 +25,10 @@ CREATE TABLE IF NOT EXISTS mistakes(
 CREATE TABLE IF NOT EXISTS mentoring(
  id INTEGER PRIMARY KEY AUTOINCREMENT, student TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  teacher INTEGER, content TEXT, created INTEGER, seen INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS chat_files(id INTEGER PRIMARY KEY REFERENCES mentoring(id) ON DELETE CASCADE,filename TEXT,content BLOB);
 CREATE INDEX IF NOT EXISTS inbox_student ON mentoring(student,id);
 """
-def register(app,current,require_admin,body,run,rows,row,now,db):
+def register(app,current,require_admin,body,run,rows,row,now,db,notify):
     def learner():
         u=current()
         if session.get('admin') or u['role']!='user':abort(403)
@@ -103,6 +104,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db):
             if action=='reply':
                 if target['parent']:abort(400)
                 run('INSERT INTO entries(author,parent,content,created) VALUES(?,?,?,?)',p,eid,text,now())
+                if target['author']!=p:notify(target['author'],'Postingizga izoh yozildi.')
             else:
                 run('INSERT INTO entries(author,title,content,code,repo,demo,created) VALUES(?,?,?,?,?,?,?)',
                     p,field(d,'title',90),text,field(d,'code',4000),link(d,'repo'),link(d,'demo'),now())
@@ -136,6 +138,15 @@ def register(app,current,require_admin,body,run,rows,row,now,db):
         else:cur=run('UPDATE notebook SET memo=?,revision=revision+1 WHERE phone=? AND topic=? AND revision=?',memo,p,topic,rev)
         if not cur.rowcount:return jsonify(error='Boshqa oynada o‘zgargan. Matnni nusxalang va sahifani yangilang.'),409
         return jsonify(revision=rev+1)
+    @app.get('/api/chat-file/<int:mid>')
+    def chat_file(mid):
+        from flask import send_file
+        import io
+        u=current()
+        if session.get('admin'):abort(403)
+        f=row('SELECT f.filename,f.content,m.student FROM chat_files f JOIN mentoring m ON m.id=f.id WHERE f.id=?',mid)
+        if not f or (u['role']!='admin' and u['phone']!=f['student']):abort(404)
+        return send_file(io.BytesIO(f['content']),mimetype='application/octet-stream',as_attachment=True,download_name=f['filename'],max_age=0)
     @app.post('/api/mentor')
     def mentoring():
         d=body()
@@ -150,8 +161,20 @@ def register(app,current,require_admin,body,run,rows,row,now,db):
         msg=field(d,'content',4000)
         if msg:
             if row('SELECT count(*) n FROM mentoring WHERE student=? AND created>?',p,now()-60)['n']>=40:abort(429)
-            run('INSERT INTO mentoring(student,teacher,content,created) VALUES(?,?,?,?)',p,int(staff),msg,now())
-        items=rows('SELECT id,teacher,content,created,seen FROM mentoring WHERE student=? ORDER BY id DESC LIMIT 100',p)
+            blob=d.get('file')
+            if blob:
+                import base64
+                from werkzeug.utils import secure_filename
+                name=secure_filename(field(d,'filename',160))
+                if not name.lower().endswith(('.png','.jpg','.jpeg','.webp','.pdf','.txt','.md')) or not isinstance(blob,str) or len(blob)>700000:abort(400)
+                try:raw=base64.b64decode(blob,validate=True)
+                except ValueError:abort(400)
+                if not 0<len(raw)<=512*1024:abort(400)
+            mid=db().execute('INSERT INTO mentoring(student,teacher,content,created) VALUES(?,?,?,?)',(p,int(staff),msg,now())).lastrowid
+            if blob:db().execute('INSERT INTO chat_files VALUES(?,?,?)',(mid,name,raw))
+            db().commit()
+            if staff:notify(p,'Ustozingiz yangi xabar yubordi.')
+        items=rows('SELECT id,teacher,content,created,seen,(SELECT filename FROM chat_files f WHERE f.id=mentoring.id) filename FROM mentoring WHERE student=? ORDER BY id DESC LIMIT 100',p)
         if any(x['teacher']!=staff and not x['seen'] for x in items):
             run('UPDATE mentoring SET seen=1 WHERE student=? AND teacher!=? AND id<=?',p,int(staff),items[0]['id'])
         return jsonify(items=items)
