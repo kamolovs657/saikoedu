@@ -137,6 +137,28 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
             if not cur.rowcount:return jsonify(error='Sozlamalar o‘zgargan. Qayta oching.'),409
         return jsonify(**settings(),programs=programs)
 
+    @app.post('/api/payments/test-expire')
+    def expire_test_courses():
+        u=student()
+        if session.get('admin')!=owner or not sandbox(u):abort(403)
+        phone=u['phone']
+        con=db()
+        con.execute('BEGIN IMMEDIATE')
+        try:
+            # Use normal expiry checks. Never accept a target account from the browser.
+            account=row(ACCOUNT,phone)
+            if not account or not sandbox(account) or account['role']!='user':abort(403)
+            end=now()-1
+            if not deadlines(account):
+                con.execute("INSERT INTO course_access(phone,course) VALUES(?,'python')",(phone,))
+            con.execute("UPDATE users SET access_end=? WHERE phone=?",(end,phone))
+            con.execute("UPDATE course_terms SET expires=? WHERE phone=? AND expires>?",(end,phone,end))
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+        return jsonify(ok=True)
+
     @app.get('/api/payments')
     def payments():
         u=student()

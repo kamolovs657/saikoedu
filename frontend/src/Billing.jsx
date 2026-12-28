@@ -5,7 +5,7 @@ import {api} from './api'
 import './billing.css'
 
 const sum=n=>Number(n).toLocaleString('ru-RU')+' so‘m'
-const date=t=>new Date(t*1000).toLocaleString('uz-UZ',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'})
+const date=t=>new Date(t*1000).toLocaleString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'})
 const states={pending:'Tekshiruvda',approved:'Tasdiqlandi',rejected:'Rad etildi',all:'Barchasi'}
 const title=(data,k)=>k==='premium'?'Premium':data.programs[k]||k
 const digits=s=>s.replace(/(.{4})(?=.)/g,'$1 ')
@@ -74,6 +74,7 @@ export function Checkout({initial='',refresh,locked=false,startHistory=false}){
  {initial==='premium'&&data.premium*1000>Date.now()&&<p className="pay-note">Premium faol · {date(data.premium)} gacha</p>}
  <div className="pay-tabs">{['To‘lov qilish','Tarix'].map((label,index)=><button key={label} disabled={busy} aria-pressed={history===!!index} onClick={()=>{view(!!index);say('');note('')}}>{label}</button>)}</div>
  {message&&<p className="pay-note" role="status">{message}</p>}
+ {data.is_test&&locked&&history&&<p>Admin panelga qayting va To‘lovlar bo‘limida chekni tasdiqlang. So‘ng shu sinov hisobini qayta oching.</p>}
  {history?<><button disabled={busy} onClick={()=>act(async()=>{await load();refresh?.()})}>Yangilash</button>
  {!data.history.length&&<p>Hali to‘lovlar yo‘q.</p>}{data.history.map(i=><Record key={i.id} data={data} item={i}/>)}</>:
  !price||!data.ready?<p>Admin hali {!data.ready?'to‘lov kartasini':k?title(data,k)+' kursi narxini':'kurs narxlarini'} kiritmagan. Hozircha pul yubormang.</p>:
@@ -198,13 +199,31 @@ export function BillingAdmin({receipts,bump,say}){
  {open&&<Window heading="To‘lovlar" close={()=>toggle(false)}><Desk count={receipts?.latest} bump={bump}/></Window>}</>
 }
 
-export function Deadlines({data,catalog,refresh,preview}){
+function TestExpiry({refresh}){
+ const [busy,wait]=useState(false),[error,say]=useState('')
+ async function expire(){
+  if(busy||!confirm('Shu sinov hisobidagi barcha kurslar muddati tugaydi. Chek tasdiqlangach tanlangan kurs ochiladi. Davom etasizmi?'))return
+  wait(true);say('')
+  try{
+   await api('payments/test-expire',{})
+   await refresh()
+   window.scrollTo(0,0)
+  }catch(e){say(e.message)}finally{wait(false)}
+ }
+ return <div className="pay-demo">
+ <em className="pay-test">Sinov</em>Barcha kurslar qulflanadi. Premium va natijalar saqlanadi.
+ <button style={{width:'100%',marginTop:10}} disabled={busy} onClick={expire}>{busy?'Qulflanmoqda…':'Kurs muddatini tugatish'}</button>
+ {error&&<p role="alert">{error}</p>}</div>
+}
+
+export function Deadlines({data,catalog,refresh,preview,test}){
  const ends=Object.entries(data.deadlines||{})
  if(!ends.length&&data.access_end)ends.push(['account',data.access_end])
  if(data.premium_end>0)ends.push(['premium',data.premium_end])
  ends.sort((a,b)=>(a[1]||Infinity)-(b[1]||Infinity))
  const time=Date.now()/1000
  return <section className="pay pay-dates">
+ {test&&<TestExpiry refresh={refresh}/>}
  {ends.map(([k,end])=>{
   const name=k==='premium'?'Premium':catalog.find(c=>c.id===k)?.title||'Kirish'
   const remaining=end-time

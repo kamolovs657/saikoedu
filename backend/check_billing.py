@@ -97,15 +97,23 @@ def check():
         assert admin.post('/api/admin/impersonate',json={'phone':alice}).status_code==200
         assert admin.get('/api/payments').status_code==403
         assert admin.post('/api/unimpersonate').status_code==200
+        lock='/api/payments/test-expire'
+        for c in (user,admin,assistant):
+            assert c.post(lock,json={}).status_code==403
         p=demo['phone']
         assert quote(user,'premium',p).status_code==400
         for plan in ('premium','python'):
             assert admin.post(qa,json={'action':'1'}).status_code==200
             assert quote(admin,plan,alice).status_code==400
+            if plan=='python':
+                assert admin.post(lock,json={}).status_code==200
+                assert state(admin)['expired'] and state(admin)['courses']==[]
+                assert quote(admin,'premium',p).status_code==409
             test=quote(admin,plan,p).json
             assert test['is_test'] and not test['card'] and not test['recipient']
             assert receipt(admin,test,1).status_code==200
             assert receipt(admin,test,1).status_code==409
+            if plan=='python':assert state(admin)['expired']
             assert admin.get('/api/payments').json['history'][0]['is_test']
             assert admin.post('/api/unimpersonate').status_code==200
             assert pending()['is_test'] and admin.get('/api/admin/overview').json['receipts']['n']==1
@@ -114,6 +122,18 @@ def check():
         assert admin.post(qa,json={'action':'1'}).status_code==200
         assert state(admin)['premium_end']>=start+7*DAY
         assert state(admin)['deadlines']['python']>=start+30*DAY
+        assert state(admin)['courses']==['python']
+        with a.app.app_context():
+            a.run("INSERT INTO course_access VALUES(?,'web')",p)
+        assert admin.post(lock,json={}).status_code==200
+        assert state(admin)['expired']
+        assert state(user)['deadlines']==dict(web=start+16*DAY,python=start+DAY)
+        assert receipt(admin,quote(admin,'web',p).json,2).status_code==200
+        assert admin.post('/api/unimpersonate').status_code==200
+        assert accept(pending()['id'],p).status_code==200
+        assert admin.post(qa,json={'action':'1'}).status_code==200
+        assert state(admin)['courses']==['web']
+        assert state(admin)['premium_end']>=start+7*DAY
         assert admin.post('/api/unimpersonate').status_code==200
         assert admin.post(qa,json={'action':'clean'}).status_code==200
         assert admin.get(path).json['stats']==stats

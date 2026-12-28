@@ -43,7 +43,7 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile}} onLogout={onLogout}>
  <Suspense fallback={<p role="status">Yuklanmoqda…</p>}>
  {tab==="home"&&<section className="hero learner-welcome"><Satellites/><Greeting/><div className="dash-clock"><FiClock/> Toshkent · {clock.toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})}</div><h1>Salom, <span>{me.name}</span></h1><p>Bugungi rejangiz va o‘quv natijalaringiz</p></section>}
- {['home','courses'].includes(tab)&&<Deadlines data={data} catalog={allCourses} preview={user.impersonating&&!user.testClip} refresh={onNewsRead}/>}
+ {['home','courses'].includes(tab)&&<Deadlines test={user.testClip} data={data} catalog={allCourses} preview={user.impersonating&&!user.testClip} refresh={onNewsRead}/>}
  {['home','profile'].includes(tab)&&<Connect preview={user.impersonating&&!user.testClip} qa={user.testClip}/>}
  {tab==="home"&&<><button className="channelOpen" onClick={()=>user.impersonating&&!user.testClip?alert("Yangiliklar o‘quvchining o‘z hisobida ochiladi."):setTab("channel")}><FiRadio/> Yangiliklar ↗</button>{!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}</>}
  {tab==='home'&&(!user.impersonating||user.testClip)&&<button className="ml-open" onClick={()=>{setTab('medals');window.scrollTo(0,0)}}><FiAward size={24}/> Medal <span>Kod topshirish →</span></button>}
