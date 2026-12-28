@@ -1,10 +1,11 @@
 import {useMemo,useState} from "react"
-import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiBookOpen} from "react-icons/fi"
+import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotateCcw} from "react-icons/fi"
 const COURSES=__COURSE_SUMMARY__
-import {Garland,Greeting,Satellites} from "./Festival"
+import {Garland,Greeting} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
 const contact="https://t.me/kamolovsaiko"
 import './certificate.css'
+import './discovery.css'
 const prices={web:100,design:100,literacy:80,python:110,backend:120,blender:120,cyber:130,kali:130}
 const details={
  web:["Veb-dasturlash","Portfolio saytlar, responsive dizayn va interaktiv web ilovalar."],
@@ -32,34 +33,84 @@ function Promo({r,active,onOpen}){
    <div className="reel-info"><h3>{r.title}</h3><p>{r.desc}</p>{r.id==="courses"?<a href={contact} target="_blank" rel="noopener noreferrer">{r.cta} <FiArrowUpRight/></a>:<a href={r.id==="advantages"?"#courses":"#how"}>{r.cta} <FiArrowRight/></a>}</div>
  </article>
 }
+const scenes=[["Tun","#638aff"],["Shafaq","#ff946c"],["Qutb yog‘dusi","#42edc6"]]
+
+function Landscape(){
+ return <svg aria-hidden="true" viewBox="0 0 500 200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+   <linearGradient id="dusk" x2="0" y2="1">
+    <stop stopColor="#0a1037"/><stop offset=".47" stopColor="#483cd5"/>
+    <stop offset=".72" stopColor="#fc85ae"/><stop offset=".82" stopColor="#ffcb99"/><stop offset="1" stopColor="#6a55e9"/>
+   </linearGradient>
+   <linearGradient id="lake" x2="0" y2="1"><stop stopColor="#a582ff"/><stop offset="1" stopColor="#172687"/></linearGradient>
+   <path id="pine" d="M0 0l-5 16 3-1-7 13 5-2-9 16 11-3v7h4v-7l11 3-9-16 5 2-7-13 3 1Z"/>
+   <path id="spark" d="M0-5L1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0H500V200H0Z"/>
+  {Array.from({length:47},(_,i)=><circle key={i} cx={i*137%500} cy={i*71%110} r={i%3*.32+.32} fill="white" opacity=".74"/>)}
+  {[32,115,277,321,463].map((x,i)=><use key={x} href="#spark" x={x} y={22+i*31%74} fill="white"/>)}
+  <g fill="#fff2d4"><circle cx="388" cy="64" r="50" opacity=".07"/><circle cx="388" cy="64" r="37" opacity=".13"/><circle cx="388" cy="64" r="26"/></g>
+  <path d="M0 130L55 80 105 120 156 103 230 143 288 115 310 119 364 83 399 111 455 67 500 109V180H0Z" fill="#7355cf"/>
+  <path d="M310 119L364 83 350 106 346 101 326 119ZM399 111L455 67 433 99 432 89Z" fill="#f8b9e3"/>
+  <path d="M0 92L70 131 99 118 175 154 232 147 292 155 405 111 425 115 500 82V180H0Z" fill="#313895"/>
+  <path d="M0 161H500V200H0Z" fill="url(#lake)"/>
+  {Array.from({length:21},(_,i)=><rect key={i} x={100+i*83%310} y={163+i*19%36} width={8+i*43%48} height="1" fill="#ffd6e1" opacity=".54"/>)}
+  <path d="M0 120L132 155 201 163 65 174 0 190ZM500 112L409 154 293 166 500 178Z" fill="#171d60"/>
+  {[0,1].map(side=><g key={side} transform={side?'translate(500) scale(-1 1)':undefined} fill="#090e33">
+   <path d="M0 147L85 177 165 200H0Z"/>
+   {Array.from({length:12},(_,i)=><use key={i} href="#pine" transform={'translate('+i*10+' '+(161+i*3)+') scale('+((1-i/13)*(1.4+(i*7+side)%5*.26))+') translate(0 -46)'}/>)}
+  </g>)}
+ </svg>
+}
+
+function MiniStudio(){
+ const [heading,setHeading]=useState("Salom, dunyo!")
+ const [scene,setScene]=useState(0)
+ return <div className="mini-studio">
+   <div className="lab-bar"><FiCode/> Code Studio <span>Sinov mashqi</span></div>
+   <div className="lab-output" data-scene={scene}><Landscape/><b>{heading}</b></div>
+   <div className="lab-tools">
+    <label htmlFor="lab-text">Sarlavhani o‘zgartirib ko‘ring</label>
+    <div className="lab-line">&lt;h1&gt;<input id="lab-text" maxLength={18} value={heading} onFocus={e=>e.target.select()} onChange={e=>setHeading(e.target.value)}/>&lt;/h1&gt;</div>
+    <div className="lab-palette">Osmon rangi
+     {scenes.map(([name,color],i)=><button key={name} aria-label={name} title={name} aria-pressed={scene===i} style={{'--swatch':color}} onClick={()=>setScene(i)}/>)}
+     <button aria-label="Mashqni qayta boshlash" title="Qayta boshlash" onClick={()=>{setHeading("Salom, dunyo!");setScene(0)}}><FiRotateCcw/></button>
+    </div>
+   </div>
+ </div>
+}
+
+const goals={web:"Sayt yaratish",python:"Ishlarni avtomatlashtirish",design:"Dizayn chizish",literacy:"Ofis dasturlarini o‘rganish",backend:"API yaratish",blender:"3D model yasash",cyber:"Ma’lumotlarni himoyalash",kali:"Linuxni o‘rganish"}
+const questions=[
+ ["Telefonda o‘qisam bo‘ladimi?","Ha. Telefonda darslarni ko‘rib, test ishlashingiz mumkin. Blender va Photoshop kabi dasturlar bilan mashq qilish uchun kompyuter kerak bo‘ladi."],
+ ["Shaxsiy kabinetga qanday kiraman?","Kursni tanlab, ustozga Telegram orqali yozing. Hisobingiz ochilgach, «Kirish» tugmasini bosing va telefon raqamingiz hamda parolingizni kiriting."],
+ ["Yozgan kodimni kim tekshiradi?","Amaliy ishni kabinetingizdan yuboring. Ustoz ishni tekshiradi va izoh qoldiradi. Tuzatish kerak bo‘lsa, izoh asosida kodingizni yangilang."],
+ ["Yutuqlarim qayerda ko‘rinadi?","Profilingizda medallaringizni ko‘rasiz. Kundalik missiyalarni bajaring, Coin yig‘ing va profilingizni bezating."]
+]
+
 export default function Landing(){
  const [query,Q]=useState(""),[active,A]=useState(null),[chosen,C]=useState("all")
  const courses=useMemo(()=>COURSES.filter(c=>(chosen==="all"||chosen===c.id)&&[c.title,c.desc,details[c.id]?.join(" ")].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query,chosen])
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
- return <div className="welcome v10-welcome">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses" onClick={()=>{C("all");Q("")}}>Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
+ return <div className="welcome v10-welcome discovery">
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses" onClick={()=>{C("all");Q("")}}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <section className="intro v10-intro">
-     <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>Kelajagingizni<br/><span>bugun yarating.</span></h1>
-      <p>IT, dizayn, 3D va kiberxavfsizlik — o‘zingizga mos kasbni tanlang. Bosqichma-bosqich o‘rganing, amaliy loyihalar yarating.</p>
-      <div className="actions"><a href="#courses" onClick={()=>{C("all");Q("")}}>Kurslarni tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
-      <div className="hero-checks"><span><FiCheckCircle/> O‘zbek tilida</span><span><FiCheckCircle/> Ustoz nazorati</span><span><FiCheckCircle/> Telefon orqali</span></div>
+     <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>IT’ni amalda<br/><span>o‘rganing.</span></h1>
+      <p>Ilk satr kodingizni yozing, dizayn chizing yoki 3D model yarating. Har bir yo‘nalishda mashq qiling va ustozdan fikr oling.</p>
+      <div className="actions"><a href="#courses" onClick={()=>{C("all");Q("")}}>Kurs tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
+      <div className="hero-checks"><span><FiCheckCircle/> Amaliy darslar</span><span><FiCheckCircle/> Ustoz nazorati</span><span><FiCheckCircle/> Telefon orqali</span></div>
      </div>
-     <div className="hero-platform" aria-label="SAIKO EDU o‘quv yo‘nalishlari">
-       <Satellites/><div className="hero-window">
-         <div className="hero-window-head"><img src="/saiko.png" alt="" width="38"/><div><b>SAIKO EDU</b><small>O‘quv platformasi</small></div><span className="hero-live">● ONLAYN</span></div>
-         <div className="hero-window-title"><small>O‘RGANISHNI BOSHLANG</small><h3>Qaysi kasb sizniki?</h3></div>
-         <div className="hero-mini-grid">{["web","blender","cyber","python"].map(id=><a href="#courses" onClick={()=>{C(id);Q("")}} key={id}><img src={"/course-icons/"+id+".png"} alt=""/><b>{details[id][0]}</b><FiArrowUpRight/></a>)}</div>
-         <div className="hero-window-foot"><FiBookOpen/> Dars → test → amaliy ish</div>
-       </div>
-       <div className="hero-orbit"/><div className="hero-float"><FiCheckCircle/><div><b>O‘z sur’atingizda</b><small>Istalgan joydan</small></div></div>
-     </div>
+     <MiniStudio/>
     </section>
     <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[lessons.toLocaleString("uz-UZ"),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
     <section id="courses" className="v10-section">
-      <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value);C("all")}}/></label></div>
-      {chosen!=="all"&&<button className="all-courses" onClick={()=>C("all")}>← Barcha kurslar</button>}
+      <div className="section-head"><div><h2>Nima qilishni o‘rganmoqchisiz?</h2><p>Maqsadingizni tanlang yoki kurs nomini yozing.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value);C("all")}}/></label></div>
+      <div className="goal-list" role="group" aria-label="Maqsad bo‘yicha saralash">
+       {["all",...COURSES.map(c=>c.id)].map(id=><button key={id} aria-pressed={id===chosen&&!query} onClick={()=>{C(id);Q("")}}>{id==="all"?"Barchasi":goals[id]||id}</button>)}
+      </div>
+      <span className="result-count" role="status">{courses.length} ta yo‘nalish{courses.length===1?" · "+details[courses[0].id]?.[0]:""}</span>
       <div className="v10-course-grid">{courses.map(c=>{
        const count=c.lessons
        return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
@@ -73,10 +124,14 @@ export default function Landing(){
       <div className="section-head"><div><h2>SAIKO EDU bilan tanishing</h2><p>Uchta qisqa video — imkoniyatlar, o‘quv jarayoni va kurslar narxi.</p></div><a className="all-courses" href={IG} target="_blank" rel="noopener noreferrer">@saikoedu <FiArrowUpRight/></a></div>
       <div className="v10-reels">{promos.map(r=><Promo key={r.id} r={r} active={active===r.id} onOpen={()=>A(active===r.id?null:r.id)}/>)}</div>
     </section>
-    <section id="how" className="v10-section"><h2>O‘rganish juda oson</h2><div className="how-grid">
-    {[[ "Yo‘nalishni tanlang","Telegram orqali ustoz bilan bog‘laning. Sizga shaxsiy hisob ochiladi."],["Darsni o‘ting","Video yoki yozma dars, test va amaliyot bilan bilimlaringizni mustahkamlang."],["Natijangizni ko‘ring","Ishingizni yuboring, ustoz fikrini oling, Coin va progressni kuzating."]].map(([t,d],i)=><article key={t}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+    <section id="how" className="v10-section"><h2>Darsdan loyihagacha</h2><div className="how-grid">
+    {[[ "Yo‘nalishni tanlang","Telegram orqali ustoz bilan bog‘laning. Sizga shaxsiy hisob ochiladi."],["Darsni o‘ting","Video yoki yozma dars, test va amaliyot bilan bilimlaringizni mustahkamlang."],["Natijangizni ko‘ring","Ishingizni ustozga yuboring. Izohlar asosida loyihani yaxshilang va yutuqlaringizni profilingizda ko‘rsating."]].map(([t,d],i)=><article key={t}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+    <section id="faq" className="v10-section"><h2>Ko‘p so‘raladigan savollar</h2>
+     {questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
     <section className="v10-cta"><div><h2>Bir qadamdan boshlang.</h2><p>Sizga mos yo‘nalishni ustoz bilan tanlang.</p></div><a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowRight/></a></section>
   </main>
   <footer className="frame"><a href="/verify">Sertifikatni tekshirish</a><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><a href="https://t.me/saikoeduuz" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href={IG} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={contact} target="_blank" rel="noopener noreferrer">Kamolov Saiko ↗</a></footer>
  </div>
 }
+

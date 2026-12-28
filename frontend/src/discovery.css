@@ -1,0 +1,52 @@
+.discovery.v10-welcome .v10-intro{grid-template-columns:1fr 1fr;gap:5%;padding:74px 0 54px}
+.discovery .v10-intro h1{font-size:clamp(56px,6.2vw,86px);line-height:1.03;letter-spacing:-.06em}
+.discovery .intro-copy p{max-width:490px}
+.discovery .v10-intro:after{content:"";position:absolute;inset:0 -10%;z-index:-2;background:radial-gradient(#8fabff40 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent 20%,black 90%);pointer-events:none}
+.discovery .mini-studio{position:relative;width:100%;max-width:550px;margin:auto;min-width:0;border:1px solid #9fbaff59;border-radius:24px;background:linear-gradient(120deg,#16274a,#0c1630);box-shadow:0 30px 65px #03082570,0 0 90px #4255ff33;overflow:hidden}
+.lab-bar,.lab-palette,.lab-line,.lab-palette button{display:flex;align-items:center}
+.lab-bar{gap:10px;padding:17px 22px;color:#eef5ff;font-size:15px;font-weight:700}
+.lab-bar svg{color:#81bcff;font-size:22px}
+.lab-bar span{margin-left:auto;font-size:12px;font-weight:500;color:#88f3d4}
+.lab-output{width:100%;position:relative;display:grid;place-items:center;aspect-ratio:2.5;min-height:138px;isolation:isolate}
+.lab-output svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:filter .45s}
+.lab-output[data-scene="1"] svg{filter:hue-rotate(110deg)}
+.lab-output[data-scene="2"] svg{filter:hue-rotate(-73deg)}
+.lab-output b{font:800 clamp(19px,2.3vw,34px)/1.15 system-ui;letter-spacing:-.04em;max-width:88%;text-align:center;overflow-wrap:anywhere;color:white;text-shadow:0 2px 14px #150742,0 1px 3px #211950}
+.lab-tools{padding:17px 22px 10px;color:#c4d3f4;font-size:13px}
+.lab-line{background:#080f23;border:1px solid #96afff38;border-radius:12px;color:#89bfff;font:15px monospace;padding:0 16px;gap:6px;margin:10px 0 5px}
+.lab-line:focus-within{border-color:#64dff7}
+.discovery .lab-line input{font:inherit;width:100%;min-width:0;height:47px;border:0;border-radius:0;outline:none;background:transparent;color:#ffda99;padding:0}
+.lab-palette{gap:0}
+.lab-palette button{background:none;border:none;padding:0;justify-content:center;width:44px;height:44px;color:#c2d2ff;font-size:17px;cursor:pointer}
+.lab-palette button:first-of-type{margin-left:8px}
+.lab-palette button:last-child{margin-left:auto}
+.lab-palette button[aria-pressed]:after{content:"";width:19px;height:19px;background:var(--swatch);border-radius:50%}
+.lab-palette button[aria-pressed=true]:after{outline:2px solid white;outline-offset:3px}
+.goal-list{display:flex;gap:8px;flex-wrap:wrap}
+.goal-list button{background:#13203b;color:#d0ddfe;border:1px solid #b1c3ff35;padding:10px 16px;min-height:44px;font-size:14px;border-radius:30px;cursor:pointer}
+.goal-list button:hover{border-color:#86b5ff}
+.goal-list button[aria-pressed=true]{color:white;background:#2959d9}
+.result-count{display:block;margin:19px 0;color:#9edeff;font-size:14px}
+.discovery #faq details{border-bottom:1px solid #bad3ff30}
+.discovery #faq summary{padding:20px 0;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+.discovery #faq summary:after{content:"+";color:#95bbff;font:22px monospace}
+.discovery #faq details[open] summary:after{content:"−"}
+.discovery #faq p{padding:0 0 21px;max-width:730px}
+.discovery #courses .v10-course{background:radial-gradient(ellipse at 0 0,#5489ff28,transparent 64%),#101c35}
+@media(min-width:1050px){.discovery .v10-course-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:905px){
+ .discovery.v10-welcome .v10-intro{grid-template-columns:minmax(0,1fr);gap:28px;padding:50px 0 26px}
+ .discovery .intro-copy{width:100%;max-width:550px;margin:auto}
+ .discovery .v10-intro h1{font-size:clamp(44px,12vw,66px);margin:16px 0}
+ .discovery .hero-checks{gap:10px;font-size:11px;margin-top:17px}
+ .discovery .v10-intro .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .discovery .v10-intro .actions a{font-size:13px;justify-content:center;padding:12px 5px}
+ .discovery header nav{display:none}
+ .goal-list button{font-size:13px;padding:8px 12px}
+ .lab-tools{padding:14px 14px 6px}
+ .lab-bar{padding:13px 15px}
+ .lab-line{font-size:13px;padding:0 8px}.discovery .lab-line input{font-size:16px}
+ .lab-palette button:first-of-type{margin-left:0}
+}
+@media(max-width:480px){.discovery .v10-course-grid{grid-template-columns:1fr}.discovery #courses .v10-course p{min-height:0;font-size:14px!important}.discovery #courses .v10-course h3{font-size:20px}.discovery #courses .v10-course a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.discovery .lab-output svg{transition:none}.campus .discovery .intro-copy>*{animation:none}}
