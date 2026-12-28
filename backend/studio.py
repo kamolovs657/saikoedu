@@ -47,7 +47,7 @@ def outfit(rows,p):
             result['clip']=x['clip']
     return result
 
-def medals(rows,p):
+def medals(rows,p,*,creator=False):
     people=rows("""WITH scores AS (
       SELECT phone,sum(delta) xp,count(distinct CASE WHEN reason LIKE 'Test: %' THEN reason END) tests,
       count(distinct CASE WHEN reason LIKE 'Test: %' AND delta=10 THEN reason END) perfect
@@ -62,11 +62,11 @@ def medals(rows,p):
       (SELECT count(*) FROM mission_log WHERE phone=u.phone AND mission='race') wins
       FROM users u LEFT JOIN scores USING(phone) LEFT JOIN reads USING(phone)
       WHERE role='user' AND blocked=0""")
-    me=next(x for x in people if x['phone']==p)
+    me=None if creator else next(x for x in people if x['phone']==p)
     def badge(key,title,goal,r,name):
         count=sum(x[key]>=goal for x in people)
-        return dict(id=key+str(r),name=name,condition=title,goal=goal,value=me[key],
-                    rarity=RARITY[r],percent=round(100*count/len(people),2))
+        return dict(id=key+str(r),name=name,condition=title,goal=goal,value=goal if creator else me[key],
+                    rarity=RARITY[r],percent=round(100*count/len(people),2) if people else None)
     return [badge(k,t,g,r,n+' '+TITLES[r]) for k,t,n,goals in TRACKS for r,g in enumerate(goals)]+[
         badge('wins','Haftalik bellashuv sovrinini olish',1,6,'Kod kubogi')]
 

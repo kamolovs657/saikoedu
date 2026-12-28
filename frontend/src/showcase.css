@@ -1,0 +1,36 @@
+.sk{--tone:var(--fest,#95bcff);background:#101727;color:#f4f7ff;border:1px solid #ffffff22;border-radius:22px;padding:16px;margin:12px auto 22px;overflow:hidden;max-width:800px;text-align:left;overflow-wrap:anywhere;color-scheme:dark}
+.sk .sk-banner{height:112px;margin:-16px -16px 0}
+.sk-line,.sk-grid,.sk-colors{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sk-line{flex-wrap:nowrap;position:relative;margin-bottom:14px}
+.sk-line strong{font-size:1.16rem;color:white}
+.sk-line span,.sk-info b,.sk-settings summary{color:var(--tone);font-weight:700}
+.sk .sk-avatar{position:relative;display:grid;place-items:center;flex:none;width:clamp(64px,18vw,94px);aspect-ratio:1;background:#182640;border:4px solid #101727;outline:2px solid var(--tone);border-radius:50%;font-size:28px;font-weight:bold;margin:-26px 4px 0}
+.sk .sk-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.sk .sk-avatar .sk-overlay{inset:-16%;width:132%;height:132%;max-width:none;border-radius:0;object-fit:contain}
+.sk-avatar[data-ring="1"]{box-shadow:0 0 22px var(--tone)}
+.sk-avatar[data-ring="2"]{outline:6px double var(--tone)}
+.sk-avatar[data-ring="3"]{animation:shine 2s ease-in-out infinite alternate}
+.sk-avatar[data-ring="4"]{outline:4px dotted var(--tone)}
+.sk-avatar[data-ring="5"]{border-radius:30%}
+.sk fieldset{margin:12px 0 0;padding:0;border:none;min-width:0}
+.sk label,.sk small{display:block;margin:10px 0;color:#c6d4ed}
+.sk :is(input:not([type=color]),textarea,select){display:block;background:#19253d;color:white;width:100%;box-sizing:border-box;border:1px solid #334462;border-radius:10px;padding:10px;margin-top:5px}
+.sk button,.sk-settings summary{cursor:pointer;font:inherit}
+.sk button{padding:9px 12px;color:white;background:#23304a;border:1px solid #ffffff28;border-radius:12px;margin:0;width:auto}
+.sk button:disabled{opacity:.55}
+.sk .sk-grid,.sk .sk-colors{gap:9px;margin:14px 0}
+.sk .sk-grid button{position:relative;display:grid;place-items:center;padding:0;width:44px;height:49px;background:linear-gradient(145deg,#ffffff25,#ffffff04),#18213a;border:1px solid currentColor;border-radius:15px 15px 48% 48%;color:var(--metal);font-size:22px}
+.sk .sk-grid button[data-glow=true]{animation:shine 2.2s ease-in-out infinite alternate}
+.sk .sk-colors button{width:29px;height:29px;padding:0;border-radius:50%}
+.sk button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+.sk-info{background:#ffffff0b;border-radius:14px;padding:12px;margin:12px 0;line-height:1.65}
+.sk-settings{margin:28px auto 84px}
+.sk-settings summary{padding:6px}
+.sk-settings summary svg{vertical-align:middle}
+.sk-settings .switch-mode{position:static;margin-top:12px}
+.campus[data-custom=true] .site{background-image:radial-gradient(ellipse at top right,color-mix(in srgb,var(--fest) 22%,transparent),transparent 68%)}
+.campus[data-custom=true] .student-dock button[aria-current=true]{background:var(--fest)!important;color:#111827!important}
+.campus[data-custom=true] .learner-welcome{border-color:var(--fest)}
+@keyframes shine{from{filter:drop-shadow(0 0 2px var(--metal,var(--tone)))}to{filter:drop-shadow(0 0 7px var(--metal,var(--tone)))}}
+@media(prefers-reduced-motion:reduce){.sk *,.festival-trim *{animation:none!important}}
+.sk-grid[data-edit=true]{max-height:230px;overflow:auto;padding:8px;align-content:flex-start}

@@ -1,7 +1,14 @@
+import {preferences} from './preferences'
 import {useState,useEffect,createContext,useContext} from 'react'
 import {occasion,override} from './calendar'
 const Events=createContext(null)
 export function Festival({children}){
+ const [look,setLook]=useState(preferences)
+ useEffect(()=>{
+  const update=e=>setLook(e.detail)
+  window.addEventListener('saiko-look',update)
+  return ()=>window.removeEventListener('saiko-look',update)
+ },[])
  const [event,setEvent]=useState(()=>occasion())
  useEffect(()=>{
    const refresh=()=>setEvent(current=>{
@@ -16,8 +23,8 @@ export function Festival({children}){
  },[])
  const [name,title,mark,color]=event
  const on=name!=='normal'
- return <Events.Provider value={{name,title,mark,on}}>
-  <div className="campus" data-theme={on?name:'normal'} style={{'--fest':on?color:'#91baff'}}>
+ return <Events.Provider value={{name,title,mark,on,look}}>
+  <div className="campus" data-theme={on?name:'normal'} data-custom={!!look.color} style={{'--fest':look.color||(on?color:'#91baff')}}>
    {children}
   </div>
  </Events.Provider>
@@ -55,10 +62,12 @@ function Trim({name,mark}){
  </div>
 }
 export function Garland(){
- const {name,on,mark}=useContext(Events)
- if(!on)return null
+ const {name,on,mark,look}=useContext(Events)
+ const lights=look.lights==='on'||(look.lights!=='off'&&name==='winter')
+ const snow=look.snow==='on'||(look.snow!=='off'&&['winter','bloom','spring','joy','freedom','youth','eid'].includes(name))
+ if(!on&&!lights&&!snow)return null
  return <div aria-hidden="true" className="festival-trim">
- {name==='winter'&&<div className="lights">{Array.from({length:10},(_,i)=>
+ {lights&&<div className="lights">{Array.from({length:10},(_,i)=>
  <svg key={i} viewBox="0 0 216 32" width="216" height="32">
    <path d="M0 1Q108 27 216 1" fill="none" stroke="#869ebe" strokeWidth="1.2"/>
    {colors.map((_,j)=>{
@@ -69,8 +78,8 @@ export function Garland(){
     </g>
    })}
  </svg>)}</div>}
- {name!=='winter'&&<Trim name={name} mark={mark}/> }
- {['winter','bloom','spring','joy','freedom','youth','eid'].includes(name)&&<div className="flakes">{flurries.map((style,i)=><span key={i} style={style}>{i%3===0?mark:'•'}</span>)}</div>}
+ {on&&name!=='winter'&&!lights&&<Trim name={name} mark={mark}/> }
+ {snow&&<div className="flakes">{flurries.map((style,i)=><span key={i} style={style}>{i%3===0?(look.snow==='on'?'❄':mark):'•'}</span>)}</div>}
  </div>
 }
 

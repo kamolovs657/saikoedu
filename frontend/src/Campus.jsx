@@ -1,3 +1,4 @@
+import Showcase from './Showcase'
 import {Studio,Cover,Username} from './Studio'
 import {Reels,Paint,ReelReports} from './Reels'
 import {highlight} from './Editor'
@@ -65,8 +66,8 @@ function Member({handle,interactive}){
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
  const projects=data.items.filter(i=>i.repo||i.demo||i.picture||i.category||i.stack)
  return <div className="person" style={x.color?{"--ink":x.color}:undefined}>
- <Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/>
- <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
+{interactive?<Showcase who={'@'+handle} avatar={x.avatar?'/api/portfolio/'+handle+'/image/avatar':null} name={x.nickname}><Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/></Showcase>:<>  <Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/>
+ <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div></>}
  <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer"><Username x={x}/></a>
  <p>{x.bio}</p>
  <div className="metrics"><span><b>{x.followers}</b>Obunachi</span><span><b>{x.following}</b>Obuna</span><span><b>{x.projects??projects.length}</b>Loyiha</span></div>
@@ -255,8 +256,7 @@ function MyCard({me,courses,edit,go,revision,refresh}){
   catch(e){if(e.name!=='AbortError')say(url)}
  }
  return <section className="person my-card" style={x.color?{"--ink":x.color}:undefined}>
- <Cover x={x} member path={'/api/my-card/image/cover?v='+revision}/>
- <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/my-card/image/avatar?v='+revision}/>:me.photo?<img alt="" src={'/api/avatar/'+me.photo}/>:(x.nickname||me.name)?.slice(0,1)}</div>
+<Showcase avatar={x.avatar?'/api/my-card/image/avatar?v='+revision:me.photo?'/api/avatar/'+me.photo:null} name={x.nickname||me.name}><Cover x={x} member path={'/api/my-card/image/cover?v='+revision}/></Showcase>
  <div className="identity"><h2>{x.nickname||me.name}</h2><span>{x.visible?'Ochiq':'Yopiq'}</span></div>
  {x.handle&&<small><Username x={x}/></small>}
  {x.bio&&<p>{x.bio}</p>}

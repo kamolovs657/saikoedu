@@ -1,3 +1,4 @@
+import Showcase from './Showcase'
 import {useEffect,useRef,useState} from 'react'
 import {FiCamera,FiEdit3,FiX,FiCheck,FiGithub,FiGlobe,FiShield,FiImage,FiTrash2,FiChevronDown} from 'react-icons/fi'
 import {api} from './api'
@@ -84,8 +85,9 @@ function CardDialog({card,owner,ov,saved,close}){
  <div className="ac-shell"><div className="ac-toolbar"><b id="ac-title">{editing?'Profilni sozlash':'Mening profilim'}</b>
  <button type="button" onClick={dismiss} aria-label="Profilni yopish"><FiX/></button></div>
  <Preview card={draft} owner={owner} avatar={source('avatar')} cover={source('cover')} ov={ov}/>
+ {owner&&!editing&&<section style={{padding:16}}><b>Reytingdagi ochiq profil</b><Showcase/></section>}
  {!editing?<div className="ac-foot"><button className="ac-primary" onClick={()=>edit(true)}><FiEdit3/>Profilni tahrirlash</button>
- <small><FiShield/> Bu profil faqat sizga ko‘rinadi.</small></div>:
+ <small><FiShield/> Admin kartasi shaxsiy. Reyting uchun alohida profil ishlatiladi.</small></div>:
  <form onSubmit={submit}>
  <fieldset disabled={busy} className="ac-form">
  <div className="ac-upload">{[['avatar','Rasm',FiCamera],['cover','Muqova',FiImage]].map(([k,label,Icon])=><div key={k}>
