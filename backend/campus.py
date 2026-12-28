@@ -37,7 +37,10 @@ CREATE TABLE IF NOT EXISTS chat_files(id INTEGER PRIMARY KEY REFERENCES mentorin
 CREATE INDEX IF NOT EXISTS inbox_student ON mentoring(student,id);
 """
 import reels
-SCHEMA+=reels.SCHEMA
+import studio
+import channel
+SCHEMA+=channel.SCHEMA
+SCHEMA+=reels.SCHEMA+studio.SCHEMA
 
 def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,programs):
     def learner():
@@ -45,6 +48,8 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         if u['role']!='user' or (session.get('admin') and not (u['phone'] in ('qa-reel-f72af2a-1','qa-reel-f72af2a-2') and u['mentor']=='QA-f72af2a')):abort(403)
         return u['phone']
     reels.register(app,learner,require_admin,body,run,rows,row,now,db)
+    studio.register(app,learner,require_admin,body,run,rows,row,now,db)
+    channel.register(app,learner,require_admin,body,run,rows,row,now,db)
     def field(d,key,size=2000):
         val=d.get(key,'')
         if not isinstance(val,str) or len(val)>size:abort(400)
@@ -121,6 +126,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
 
     @app.get('/api/portfolio/<handle>')
     def public_profile(handle):
+        handle=handle.lower()
         profile=row("""SELECT p.phone,p.handle,p.nickname,p.bio,p.skills,p.github,p.site,o.languages,o.study,
           o.avatar IS NOT NULL avatar,o.cover IS NOT NULL cover,
           (SELECT count(*) FROM follows WHERE target=p.phone) followers,
@@ -138,6 +144,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
             profile['courses']=[programs[r['course']] for r in rows('SELECT course FROM course_access WHERE phone=?',p) if r['course'] in programs]
             profile['awards']=[dict(title=programs.get(r['course'],r['course']),serial=r['serial']) for r in rows("SELECT course,serial FROM graduation WHERE phone=? AND status='issued'",p)]
         profile['projects']=project_count(p);profile['color']=(row('SELECT color FROM profile_paint WHERE phone=?',p) or {}).get('color')
+        if profile:profile["outfit"]=studio.outfit(rows,p)
         return jsonify(profile=profile,items=feed('',handle,offset=max(0,request.args.get('offset',0,type=int))))
 
     def project_count(p):
@@ -153,6 +160,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
            (SELECT count(*) FROM follows WHERE actor=?) following
            FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?""",p,p,p)
         if profile:profile['projects']=project_count(p);profile['color']=(row('SELECT color FROM profile_paint WHERE phone=?',p) or {}).get('color')
+        if profile:profile["outfit"]=studio.outfit(rows,p)
         return jsonify(profile=profile)
 
     @app.get('/api/my-card/image/<kind>')

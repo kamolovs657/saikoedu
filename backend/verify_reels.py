@@ -15,6 +15,9 @@ post(b,path,409,action='publish')
 for n in range(3):
     assert b.post('/api/'+path+'/part/'+str(n),data={'clip':(BytesIO(data[n*MB:n*MB+MB]),'c')},headers={'X-Requested-With':'saiko'}).status_code==200
 post(b,path,action='publish')
+post(c,'studio',400,action='cover',clip=i)
+post(b,'studio',action='cover',clip=i)
+assert b.get('/api/my-card').json['profile']['outfit']['clip']==i
 assert v.get(url).status_code==401
 assert c.get(url).data==data[:2*MB]
 assert c.get(url,headers={'Range':'bytes=1000-1100000'}).data==data[1000:1100001]
@@ -31,4 +34,5 @@ assert c.get(url).status_code==404
 assert a.get('/api/admin/reels').json['items'][0]['id']==i
 post(a,'admin/reels',id=i,remove=True)
 assert b.get(url).status_code==404
+assert 'clip' not in b.get('/api/my-card').json['profile']['outfit']
 print('PASS reels, privacy, range, moderation')

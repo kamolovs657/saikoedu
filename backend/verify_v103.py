@@ -88,6 +88,14 @@ def child(phase,root):
         # A changed bootstrap password must NOT reset the live owner password.
         post(m.app.test_client(),"login",dict(code="998",number=m.OWNER[4:],password="Different-admin-pw2"),401)
         login(student,TEST_PHONE)
+    if phase=="create":
+        post(student,"studio",dict(action="buy",sku="mint"))
+        post(student,"studio",dict(action="wear",sku="mint"))
+        post(owner,"admin/channel",dict(action="publish",kind="post",title="Sinov",content="Mahalliy"))
+    studio=student.get("/api/studio").json
+    assert studio["coins"]==19 and studio["xp"]==24 and len(studio["medals"])==64
+    assert any(x["active"] and x["sku"]=="mint" for x in studio["items"])
+    assert student.get("/api/channel").json["items"][0]["title"]=="Sinov"
     state=student.get("/api/state").json
     assert state["topics"][TOPIC]["status"]=="done" and state["xp"]==24
     assert state["courses"]==["blender"]
