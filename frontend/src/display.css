@@ -26,3 +26,9 @@ html[data-mode=light] .site .jr-box .jr-chart button[aria-pressed=true]{color:#1
 html[data-mode=light] .site .jr-box h2 svg{color:#276cbb}
 .control details,.tools article{scroll-margin:115px 0 160px}
 .control input,.control textarea,.tools input,.tools textarea{scroll-margin-block:135px 180px}
+.self-check{margin:18px 0;padding:clamp(14px,3vw,24px);color:#eaf3ff;background:linear-gradient(125deg,#193760,#0c1a36);border-radius:20px;text-align:left;overflow-wrap:anywhere}
+.self-check button{display:block;text-align:left;min-height:46px;width:100%;border-radius:14px;padding:12px;border:1px solid #93c6ff75;background:#183662;color:white;font:inherit;cursor:pointer;margin:7px 0;white-space:pre-wrap}
+.self-check button[aria-pressed=true]{background:#214fc7;border-color:#98f4ef;box-shadow:inset 4px 0 #8deede}
+.self-check button:disabled{opacity:.55}
+.self-check p,.self-check b,.self-check small,.site .panel .self-check h3,.self-check summary{white-space:pre-wrap;display:block;color:#eaf3ff!important;-webkit-text-fill-color:#eaf3ff!important;margin:10px 0}
+.self-check small{font-size:14px;line-height:1.5}.self-check summary{cursor:pointer;padding:10px;background:#22466f;border-radius:12px}

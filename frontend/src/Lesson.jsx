@@ -1,3 +1,4 @@
+import Drill from "./Drill"
 import Video from "./Video"
 import { Footer } from "./Layout.jsx";
 import { useState, useRef, useEffect } from "react";
@@ -128,6 +129,7 @@ export default function Lesson({ preview,readToday,onVisit,guard,topic, info, re
             )}
             {saveError&&<small role="alert">{saveError}</small>}
             {!preview&&<button className="read-lesson" disabled={marking||marked} onClick={read}>{marked?'✓ Bugun o‘qildi':marking?'Saqlanmoqda…':'Darsni o‘qidim'}<small>Kunlik reja</small></button>}
+            {!preview&&data?.has_drill&&<Drill key={topic.id} topic={topic.id}/>}
             {skipped&&<p className="skip-note">Admin bu testni o‘tkazib yubordi. Test balli va Coin berilmagan.</p>}
             {!noTest&&!passed&&<button className="btn" disabled={loadingTest||!info?.tries_left} onClick={start}>{info?.tries_left?"Testga o‘tish "+"❤️".repeat(info.tries_left):"Jon tugadi. Adminga yozing"}</button>}
             {passed&&!theoryOnly&&<button className="btn" disabled={!data.practice} onClick={()=>{setStep(3);window.scrollTo(0,0)}}>Amaliy ishga o‘tish</button>}

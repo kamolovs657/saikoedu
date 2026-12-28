@@ -1368,6 +1368,7 @@ def lesson_get(topic):
         q.pop("explanation", None)
     d["upload_limit_mb"]=20 if DB_REMOTE else 200
     d["requires_practice"]=topic in TASKS
+    d["has_drill"]=not d["questions"] and topic in drills.source()
     d["is_final"]=topic in EXAMS
     d["test_skipped"]=bool(info["test_skipped"])
     if topic in TASKS:
@@ -1516,6 +1517,8 @@ def learner():
     u=current()
     if session.get("admin") or u["role"]!="user":abort(403)
     return u["phone"]
+import drills
+drills.register(app,learner,topic_statuses,body,row,now)
 control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,notify,log_event,topic_statuses,EXAMS)
 campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS)
 arena.register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify)
