@@ -26,7 +26,7 @@ def snapshot(connect, target):
             for r in objects:
                 if r["type"]!="table":continue
                 table=ident(r["name"])
-                step=4 if r["name"]=="stored_file_chunks" else 25
+                step=4 if r["name"] in ("stored_file_chunks","reel_blocks") else 25
                 cursor_id=-(2**63)
                 while True:
                     records=source.execute("SELECT rowid AS __backup_rowid,* FROM "+table+" WHERE rowid>? ORDER BY rowid LIMIT ?",(cursor_id,step)).fetchall()

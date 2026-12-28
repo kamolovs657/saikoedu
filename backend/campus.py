@@ -36,11 +36,15 @@ CREATE TABLE IF NOT EXISTS mentoring(
 CREATE TABLE IF NOT EXISTS chat_files(id INTEGER PRIMARY KEY REFERENCES mentoring(id) ON DELETE CASCADE,filename TEXT,content BLOB);
 CREATE INDEX IF NOT EXISTS inbox_student ON mentoring(student,id);
 """
+import reels
+SCHEMA+=reels.SCHEMA
+
 def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,programs):
     def learner():
         u=current()
-        if session.get('admin') or u['role']!='user':abort(403)
+        if u['role']!='user' or (session.get('admin') and not (u['phone'] in ('qa-reel-f72af2a-1','qa-reel-f72af2a-2') and u['mentor']=='QA-f72af2a')):abort(403)
         return u['phone']
+    reels.register(app,learner,require_admin,body,run,rows,row,now,db)
     def field(d,key,size=2000):
         val=d.get(key,'')
         if not isinstance(val,str) or len(val)>size:abort(400)
@@ -133,7 +137,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
             profile['achievements']=stats
             profile['courses']=[programs[r['course']] for r in rows('SELECT course FROM course_access WHERE phone=?',p) if r['course'] in programs]
             profile['awards']=[dict(title=programs.get(r['course'],r['course']),serial=r['serial']) for r in rows("SELECT course,serial FROM graduation WHERE phone=? AND status='issued'",p)]
-        profile['projects']=project_count(p)
+        profile['projects']=project_count(p);profile['color']=(row('SELECT color FROM profile_paint WHERE phone=?',p) or {}).get('color')
         return jsonify(profile=profile,items=feed('',handle,offset=max(0,request.args.get('offset',0,type=int))))
 
     def project_count(p):
@@ -148,7 +152,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
            (SELECT count(*) FROM follows WHERE target=?) followers,
            (SELECT count(*) FROM follows WHERE actor=?) following
            FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?""",p,p,p)
-        if profile:profile['projects']=project_count(p)
+        if profile:profile['projects']=project_count(p);profile['color']=(row('SELECT color FROM profile_paint WHERE phone=?',p) or {}).get('color')
         return jsonify(profile=profile)
 
     @app.get('/api/my-card/image/<kind>')
@@ -186,7 +190,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         if request.method=='GET':
             query=request.args.get('q','')[:80].strip().lstrip('@')
             people=rows("SELECT handle,nickname FROM portfolios JOIN users USING(phone) WHERE visible=1 AND blocked=0 AND instr(lower(handle||'  '||nickname),lower(?))>0 ORDER BY handle LIMIT 20",query) if query else []
-            return jsonify(people=people,profile=row('SELECT nickname,handle,bio,skills,github,site,visible,languages,study,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?',p),
+            return jsonify(people=people,profile=row('SELECT (SELECT color FROM profile_paint WHERE phone=portfolios.phone) color,nickname,handle,bio,skills,github,site,visible,languages,study,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?',p),
                            items=feed(p,query=query,mode=request.args.get('mode','all'),offset=max(0,min(request.args.get('offset',0,type=int),10000))))
         d=request.form if request.form else body()
         pic=None
@@ -217,6 +221,10 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
             db().execute("""INSERT INTO portfolios VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(phone) DO UPDATE SET
                 nickname=excluded.nickname,bio=excluded.bio,skills=excluded.skills,github=excluded.github,site=excluded.site,visible=excluded.visible""",
                 (p,handle,nick,field(d,'bio',600),field(d,'skills',180),link(d,'github'),link(d,'site'),int(d.get('visible') is True)))
+            if 'color' in d:
+                color=field(d,'color',7)
+                if not re.fullmatch('#[a-fA-F0-9]{6}',color):abort(400)
+                db().execute('INSERT OR REPLACE INTO profile_paint VALUES(?,?)',(p,color))
             run('INSERT INTO profile_options(phone,study,languages) VALUES(?,?,?) ON CONFLICT(phone) DO UPDATE SET study=excluded.study,languages=excluded.languages',
                 p,int(d.get('study') is True),field(d,'languages',140))
             return jsonify(ok=True)

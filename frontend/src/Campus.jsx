@@ -1,3 +1,4 @@
+import {Reels,Paint,ReelReports} from './Reels'
 import {highlight} from './Editor'
 import {Retry} from "./Control"
 import {useState,useEffect,useRef} from 'react'
@@ -59,7 +60,7 @@ export function PublicCard({handle,interactive=false}){
  }
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
  const projects=data.items.filter(i=>i.repo||i.demo||i.picture||i.category||i.stack)
- return <div className="person">
+ return <div className="person" style={x.color?{"--ink":x.color}:undefined}>
  <div className="skyline">{x.cover?<img alt="" src={'/api/portfolio/'+handle+'/image/cover'}/>:<span>SAIKO EDU</span>}</div>
  <div className="face">{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
  <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer">@{x.handle}</a>
@@ -74,6 +75,7 @@ export function PublicCard({handle,interactive=false}){
  <p>{x.courses.join(' · ')}</p>
  <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.awards.length}</b>Sertifikat</span></div>
  {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title} ↗</a></p>)}</>}</>}
+ {interactive&&<Reels handle={x.handle}/>}
   {data.items.length>0&&<div className="me-tabs post-filter">{[['all','Barchasi'],['work','Loyihalar'],['posts','Postlar']].map(([k,label])=><button key={k} aria-pressed={section===k} onClick={()=>select(k)}>{label}</button>)}</div>}
  {data.items.filter(i=>section==='all'||(section==='work')===projects.includes(i)).map(i=><Entry i={i} key={i.id}/>)}
  {more&&data.items.length>=40&&<button disabled={busy} onClick={async()=>{wait(true);try{const r=await api('portfolio/'+handle+'?offset='+data.items.length);mark(r.items.length===40);set({...data,items:[...data.items,...r.items]})}catch(e){tell(e.message)}finally{wait(false)}}}>Yana ko‘rsatish</button>}</div>
@@ -125,6 +127,7 @@ function Community({page,go,refresh}){
  <form onSubmit={async e=>{e.preventDefault();const d=fields(e);save(true);const ok=await load({...d,action:'profile',visible:!!d.visible,study:!!d.study});save(false);if(ok){refresh();go('Profilim')}}}>
  <label>Username · 3–24 ta kichik lotin harfi, raqam yoki _. Harf bilan boshlang. Keyin o‘zgarmaydi.<input autoCapitalize="none" autoComplete="off" required pattern="[a-z][a-z0-9_]{2,23}" name="handle" readOnly={!!x} defaultValue={x?.handle} placeholder="kamolov"/></label>
  <label>Ism-familiya yoki taxallus<input required name="nickname" maxLength={50} defaultValue={x?.nickname}/></label>
+ <Paint initial={x?.color}/>
  <label>Men haqimda<textarea name="bio" maxLength={600} defaultValue={x?.bio}/></label>
  <label>Dasturlash tillari<input name="languages" maxLength={140} defaultValue={x?.languages} placeholder="Python, JavaScript"/></label>
  <label>Ko‘nikmalar<input name="skills" maxLength={180} defaultValue={x?.skills}/></label>
@@ -222,7 +225,7 @@ export function Reports(){
  const [list,set]=useState([]),[error,err]=useState('')
  async function load(body){try{set((await api('admin/reports',body)).items)}catch(e){err(e.message)}}
  useEffect(()=>{load()},[])
- return <><p>{error||(!list.length?'Shikoyat yo‘q.':'')}</p>{list.map(i=><article key={i.id}><b>{i.title}</b><pre>{[i.content,i.code,i.repo,i.demo].join('\n')}</pre>
+ return <><ReelReports/><p>{error||(!list.length?'Postlarga shikoyat yo‘q.':'')}</p>{list.map(i=><article key={i.id}><b>{i.title}</b><pre>{[i.content,i.code,i.repo,i.demo].join('\n')}</pre>
  <button onClick={()=>confirm('O‘chirilsinmi?')&&load({id:i.id,remove:true})}>O‘chirish</button>
  <button onClick={()=>load({id:i.id})}>Qoldirish</button></article>)}</>
 }
@@ -247,7 +250,7 @@ function MyCard({me,courses,edit,go,revision}){
    else{await navigator.clipboard.writeText(url);say('Havola nusxalandi.')}}
   catch(e){if(e.name!=='AbortError')say(url)}
  }
- return <section className="person my-card">
+ return <section className="person my-card" style={x.color?{"--ink":x.color}:undefined}>
  <div className="skyline">{x.cover?<img alt="" src={'/api/my-card/image/cover?v='+revision}/>:<span>SAIKO EDU</span>}</div>
  <div className="face">{x.avatar?<img alt="" src={'/api/my-card/image/avatar?v='+revision}/>:me.photo?<img alt="" src={'/api/avatar/'+me.photo}/>:(x.nickname||me.name)?.slice(0,1)}</div>
  <div className="identity"><h2>{x.nickname||me.name}</h2><span>{x.visible?'Ochiq':'Yopiq'}</span></div>
@@ -262,6 +265,7 @@ function MyCard({me,courses,edit,go,revision}){
  {url?<a className="view-as" href={url} target="_blank" rel="noreferrer">Portfolio · @{x.handle}</a>:<p className="privacy-note">Profilingizni faqat siz ko‘rasiz. Uni sozlamalarda ochishingiz mumkin.</p>}
  <div className="me-study"><strong>{me.name} · {me.xp} Coin · #{me.rank}</strong>
  <small>{courses.map(c=>c.title).join(' · ')}</small><small>Ustoz · {me.mentor}</small></div>
+ {x.handle&&<Reels own handle={x.handle} setup={edit}/>}
  </section>
 }
 export default function Campus({settings=false,me,courses,refresh}){

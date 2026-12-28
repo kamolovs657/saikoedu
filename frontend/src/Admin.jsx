@@ -266,7 +266,13 @@ function Home({ ov, go, user }) {
   if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
   return (
     <>
-      <Hub staff/><div className="ax-hello ax-rise"><Satellites/><Greeting/>
+      {user.owner&&<details><summary>Reels · vaqtinchalik sinov</summary>
+ {['1','2','clean'].map(action=><button key={action} style={{padding:14,margin:6}} onClick={async e=>{
+ if(action==='clean'&&!confirm('Faqat SAIKO QA 1 va SAIKO QA 2 hisoblarini o‘chirish?'))return
+ e.currentTarget.disabled=true
+ try{await api('admin/qa-reel-check',{action});location.assign(action==='clean'?'/admin':'/student')}catch(e){alert(e.message)}
+ }}>{action==='clean'?'Ikkala sinov hisobini o‘chirish':'SAIKO QA '+action}</button>)}</details>}
+ <Hub staff/><div className="ax-hello ax-rise"><Satellites/><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0

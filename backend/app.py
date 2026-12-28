@@ -375,7 +375,7 @@ def on_error(e):
 
 def public_user(u):
     return {"phone": u["phone"], "role": u["role"], "name": u["name"],
-            "owner": u["phone"]==OWNER and u["role"]=="admin", "impersonating": bool(session.get("admin"))}
+            "owner": u["phone"]==OWNER and u["role"]=="admin", "testClip":session.get("admin")==OWNER and u["phone"] in ("qa-reel-f72af2a-1","qa-reel-f72af2a-2"), "impersonating": bool(session.get("admin"))}
 
 
 def expired(u):
@@ -1307,6 +1307,30 @@ def review(sid):
     notify(s['phone'],s['topic']+(' · Ish qabul qilindi. +'+str(coins)+' Coin' if approve else ' · Ish qaytarildi. Izohni tekshiring.'))
     return jsonify(ok=True)
 
+
+# Temporary, owner-only acceptance test. No login credentials are issued.
+@app.post('/api/admin/qa-reel-check')
+def qa_check():
+    if require_admin()['phone']!=OWNER:abort(403)
+    action=body().get('action')
+    if action not in ('1','2','clean'):abort(400)
+    db().execute("BEGIN IMMEDIATE")
+    for k in ('1','2'):
+        if action not in (k,'clean'):continue
+        p='qa-reel-f72af2a-'+k
+        name='SAIKO QA '+k
+        r=row('SELECT * FROM users WHERE phone=?',p)
+        if r and (r['name']!=name or r['role']!='user' or r['mentor']!='QA-f72af2a'):abort(409)
+        if action=='clean':
+            if r:db().execute('DELETE FROM users WHERE phone=? AND mentor=?',(p,'QA-f72af2a'))
+        else:
+            if not r:
+                db().execute("INSERT INTO users(phone,role,password_hash,name,created,mentor) VALUES(?,'user',?,?,?,?)",
+                             (p,generate_password_hash(secrets.token_urlsafe(40)),name,now(),'QA-f72af2a'))
+            session['admin']=OWNER
+            session['phone']=p
+    db().commit()
+    return jsonify(ok=True)
 
 @app.post("/api/admin/impersonate")
 def impersonate():

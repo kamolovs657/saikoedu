@@ -1,0 +1,30 @@
+.person[style]{background:linear-gradient(165deg,color-mix(in srgb,var(--ink) 23%,transparent),transparent 75%);border-radius:22px;padding:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 24%,transparent)}
+.person[style] .skyline,.paint .skyline{background:radial-gradient(ellipse at 98% 10%,#ffffff40,transparent 55%),repeating-radial-gradient(ellipse at 93% 0%,transparent 0 11px,#ffffff23 12px,transparent 13px),linear-gradient(125deg,var(--ink),color-mix(in srgb,var(--ink),#010e27 57%))}
+.person[style] .face{border-color:var(--ink)}
+.person .skyline span,.paint .skyline span{color:white!important;text-shadow:0 1px 5px #0009}
+.paint{min-width:0;margin:8px 0;padding:8px;border:1px solid #739dd14a;border-radius:16px}
+.paint .skyline{height:75px;position:relative;border-radius:12px}
+.paint div+div{display:flex;gap:4px;align-items:center;margin-top:8px}
+.grad .paint button,.grad .paint input{width:0;flex:1;aspect-ratio:1;min-width:0;min-height:32px;max-width:44px;height:auto;border-radius:50%;margin:0;padding:0;border:2px solid #fff6}
+.paint button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+.clips{margin:0 auto 12px;width:min(100%,460px);min-width:0;box-sizing:border-box}
+.clip-bar,.clip-bar b,.clips button,.short-credit a{display:flex;gap:8px;align-items:center;justify-content:center}
+.clip-bar{justify-content:space-between;padding:6px 0 10px}
+.clip-bar b{font-size:20px}
+.clips button{border:none;margin:0;min-height:44px;border-radius:16px;background:#2655cd;color:white;cursor:pointer;font-weight:650;padding:8px 14px;width:auto}
+.clip-feed{height:clamp(310px,calc(100dvh - 250px),740px);overflow-y:auto;scroll-snap-type:y mandatory;border-radius:22px;background:#070c19;scrollbar-width:none}
+.grad .clip-feed .short-video,.clip-feed .short-video{position:relative;isolation:isolate;scroll-snap-align:start;scroll-snap-stop:always;height:100%;width:100%;margin:0;padding:0;border:0;background:#080e19;overflow:hidden}
+.short-video video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.short-credit{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#01040af5);padding:65px 65px 20px 16px;pointer-events:none;text-align:left}
+.short-credit div{font-size:14px;line-height:1.45;max-height:6em;overflow:auto;pointer-events:auto;overflow-wrap:anywhere}
+.short-credit a{width:max-content;max-width:100%;pointer-events:auto;font-weight:700;word-break:break-all;margin-bottom:8px;text-decoration:none}
+.short-credit img{border:1px solid white;border-radius:100%;height:35px;width:35px;object-fit:cover}
+.short-actions{position:absolute;right:9px;bottom:12px;display:grid;gap:8px;z-index:2}
+.clips .short-actions button{background:#111827bb;width:46px;padding:6px;flex-direction:column;gap:3px;border:1px solid #ffffff42;border-radius:17px;font-size:20px}
+.short-actions small{font-size:12px}
+html .site .clips .clip-feed :is(button,small,a,div),html .grad .clips .clip-feed :is(button,small,a,div){color:white!important}
+.clip-upload{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding:16px;border-radius:20px;background:#678bbd21;margin-bottom:14px}
+.clip-upload small{line-height:1.55}
+.clip-upload input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #91add870;background:#7196cf17;color:inherit;border-radius:14px;padding:12px;font-size:16px}
+.clip-upload video{width:100%;max-height:32vh;background:black;border-radius:15px}
+@media(max-width:430px){.site .student-dock:has(button:nth-child(7)){left:4px;right:4px;gap:0;padding:4px 1px}.site .student-dock:has(button:nth-child(7)) button{font-size:clamp(9px,2.55vw,11px)}}
