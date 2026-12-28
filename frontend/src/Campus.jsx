@@ -1,6 +1,7 @@
 import {useState,useEffect,useRef} from 'react'
 import {api} from './api'
 import './certificate.css'
+import './people.css'
 const fields=e=>Object.fromEntries(new FormData(e.currentTarget))
 function Links({links}){
  return Object.entries(links).map(([name,url])=>url?<a key={name} href={url} rel="noreferrer nofollow" target="_blank">{name} ↗ </a>:null)
@@ -28,16 +29,73 @@ function Entry({i,send}){
  <input required aria-label="Izoh" name="content" placeholder="Izoh yozing" maxLength={2000}/><button>Izoh yuborish</button></form></>}
  </article>
 }
-export function Portfolio(){
- const [data,set]=useState(),[error,err]=useState('')
- useEffect(()=>{api('portfolio/'+encodeURIComponent(location.pathname.split('/')[2])).then(set).catch(e=>err(e.message))},[])
+export function PublicCard({handle,interactive=false}){
+ const [data,set]=useState(),[error,err]=useState(''),[rel,link]=useState(null),[message,tell]=useState(''),[busy,wait]=useState(false)
+ const url='/u/'+encodeURIComponent(handle)
+ useEffect(()=>{
+  let active=true
+  api('portfolio/'+encodeURIComponent(handle)).then(x=>{if(active)set(x)}).catch(()=>{if(active)err('Profil yopiq yoki topilmadi.')})
+  if(interactive)api('connections/'+handle).then(x=>{if(active)link(x)}).catch(()=>{})
+  return ()=>{active=false}
+ },[handle,interactive])
  const x=data?.profile
- return <main className="verify-page"><section className="grad"><a href="/">SAIKO EDU</a>
- {x?<><h1>{x.nickname}</h1><b>@{x.handle}</b><p>{x.bio}</p><p>{x.skills}</p>
- <Links links={{GitHub:x.github,Portfolio:x.site}}/><p>{x.followers} obunachi · {x.following} obuna</p>
- {data.items.map(i=><Entry i={i} key={i.id}/>)}</>:<p>{error||'Yuklanmoqda…'}</p>}</section></main>
+ if(!x)return <p role="status">{error||'Profil yuklanmoqda…'}</p>
+ async function follow(){
+  wait(true)
+  try{
+   link(await api('connections/'+handle,{follow:!rel.following}))
+   set(await api('portfolio/'+handle))
+  }catch(e){tell(e.message)}finally{wait(false)}
+ }
+ async function share(){
+  const address=location.origin+url
+  try{
+   if(navigator.share)await navigator.share({title:x.nickname,url:address})
+   else{await navigator.clipboard.writeText(address);tell('Havola nusxalandi.')}
+  }catch(e){if(e.name!=='AbortError')tell(address)}
+ }
+ const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
+ const projects=data.items.filter(i=>i.repo||i.demo)
+ return <div className="person">
+ <div className="skyline">{x.cover?<img alt="" src={'/api/portfolio/'+handle+'/image/cover'}/>:<span>SAIKO EDU</span>}</div>
+ <div className="face">{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
+ <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer">@{x.handle}</a>
+ <p>{x.bio}</p>
+ <div className="metrics"><span><b>{x.followers}</b>Obunachi</span><span><b>{x.following}</b>Obuna</span><span><b>{projects.length}</b>Loyiha</span></div>
+ {rel&&!rel.me&&<button disabled={busy} onClick={follow}>{rel.following?'Obunadan chiqish':'Obuna bo‘lish'}</button>}
+ <button onClick={share}>Ulashish</button>
+ {message&&<p role="status">{message}</p>}
+ <p><Links links={{GitHub:x.github,Portfolio:x.site}}/></p>
+ {skills.length>0&&<div className="talents">{skills.map(v=><span key={v}>{v}</span>)}</div>}
+ {x.achievements&&<><h3>{x.level}-daraja · Yutuqlar</h3>
+ <p>{x.courses.join(' · ')}</p>
+ <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.achievements.wins}</b>G‘alaba</span></div>
+ {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title} ↗</a></p>)}</>}</>}
+ {data.items.length>0&&<h3>Loyihalar va postlar</h3>}
+ {data.items.map(i=><Entry i={i} key={i.id}/>)}</div>
 }
-function Community(){
+export function Portfolio(){
+ return <main className="verify-page"><section className="grad profile-view"><a href="/">SAIKO EDU</a><PublicCard handle={location.pathname.split('/')[2]}/></section></main>
+}
+function Pictures({x,reload}){
+ const [message,say]=useState(''),[busy,wait]=useState(false)
+ async function save(kind,image){
+  const form=new FormData()
+  form.set('kind',kind)
+  if(image)form.set('image',image)
+  else form.set('clear','1')
+  wait(true)
+  try{await api('profile-image',form);await reload();say('Rasm yangilandi.')}
+  catch(e){say(e.message)}finally{wait(false)}
+ }
+ return <details><summary>Profil rasmi va muqova</summary>
+ <p>JPG, PNG yoki WebP · 3 MB gacha. Ochiq profilda bu rasmlar hammaga ko‘rinadi.</p>
+ {['avatar','cover'].map(k=><div key={k}><label>{k==='avatar'?'Profil rasmi':'Muqova rasmi'}
+ <input disabled={busy} type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const f=e.target.files[0];if(f)save(k,f);e.target.value=''}}/></label>
+ {!!x[k]&&<button disabled={busy} onClick={()=>save(k,null)}>Rasmni olib tashlash</button>}</div>)}
+ <p role="status">{busy?'Yuklanmoqda…':message}</p></details>
+}
+function Community({settings=false}){
  const [data,set]=useState(),[query,q]=useState(''),[message,say]=useState(''),[filter,choose]=useState('all')
  async function load(body,search=query){
   try{
@@ -51,17 +109,20 @@ function Community(){
  const x=data?.profile
  return <><h2>SAIKO Community</h2>
  {data&&<>
- <details><summary>Profil va portfolio sozlamalari</summary>
- <form onSubmit={e=>{e.preventDefault();const d=fields(e);load({...d,action:'profile',visible:!!d.visible})}}>
+ <details open={settings}><summary>Profil va portfolio sozlamalari</summary>
+ <form onSubmit={e=>{e.preventDefault();const d=fields(e);load({...d,action:'profile',visible:!!d.visible,study:!!d.study})}}>
  <label>Username · keyin o‘zgarmaydi<input required pattern="[a-z][a-z0-9_]{2,23}" name="handle" readOnly={!!x} defaultValue={x?.handle} placeholder="kamolov"/></label>
  <label>Ochiq ism yoki taxallus<input required name="nickname" maxLength={50} defaultValue={x?.nickname}/></label>
  <label>Men haqimda<textarea name="bio" maxLength={600} defaultValue={x?.bio}/></label>
+ <label>Dasturlash tillari<input name="languages" maxLength={140} defaultValue={x?.languages} placeholder="Python, JavaScript"/></label>
  <label>Ko‘nikmalar<input name="skills" maxLength={180} defaultValue={x?.skills}/></label>
  <label>GitHub<input type="url" name="github" placeholder="https://github.com/…" defaultValue={x?.github}/></label>
  <label>Portfolio<input type="url" name="site" placeholder="https://…" defaultValue={x?.site}/></label>
  <p>Telefon, parol va manzilingizni yozmang. Voyaga yetmagan bo‘lsangiz, ota-onangiz bilan kelishing.</p>
  <label><input type="checkbox" name="visible" defaultChecked={!!x?.visible}/> Profilim va postlarim internetda hammaga ko‘rinsin</label>
+ <label><input type="checkbox" name="study" defaultChecked={!!x?.study}/> Darajam, kurslarim, yutuqlarim va sertifikatlarim ochiq profilda ko‘rinsin</label>
  <button>Profilni saqlash</button></form></details>
+ {x&&<Pictures x={x} reload={()=>load()}/>}
  {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · @{x.handle} ↗</a></p>
  <details><summary>Loyiha yoki post joylash</summary>
  <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;if(await load({action:'post',...fields(e)},'')){f.reset();q('');choose('all');f.parentElement.open=false}}}>
@@ -144,8 +205,8 @@ export function Reports(){
  <button onClick={()=>confirm('O‘chirilsinmi?')&&load({id:i.id,remove:true})}>O‘chirish</button>
  <button onClick={()=>load({id:i.id})}>Qoldirish</button></article>)}</>
 }
-export default function Campus(){
- const [page,go]=useState('')
- const pages={'Hamjamiyat':<Community/>,'Daftar':<Notebook/>,'Ustoz':<Chat/>}
+export default function Campus({settings=false}){
+ const [page,go]=useState(settings?'Hamjamiyat':'')
+ const pages={'Hamjamiyat':<Community settings={settings}/>,'Daftar':<Notebook/>,'Ustoz':<Chat/>}
  return <section className="grad tools">{Object.keys(pages).map(k=><button key={k} aria-pressed={k===page} onClick={()=>go(k===page?'':k)}>{k}</button>)}{pages[page]}</section>
 }

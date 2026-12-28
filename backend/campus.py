@@ -6,6 +6,9 @@ SCHEMA="""
 CREATE TABLE IF NOT EXISTS portfolios(
  phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  handle TEXT UNIQUE NOT NULL, nickname TEXT, bio TEXT, skills TEXT, github TEXT, site TEXT, visible INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS profile_options(
+ phone TEXT PRIMARY KEY REFERENCES portfolios(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ study INTEGER DEFAULT 0, languages TEXT DEFAULT '', avatar BLOB, cover BLOB);
 CREATE TABLE IF NOT EXISTS entries(
  id INTEGER PRIMARY KEY AUTOINCREMENT, author TEXT REFERENCES portfolios(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  parent INTEGER REFERENCES entries(id) ON DELETE CASCADE, title TEXT, content TEXT, code TEXT, repo TEXT, demo TEXT, created INTEGER);
@@ -28,7 +31,7 @@ CREATE TABLE IF NOT EXISTS mentoring(
 CREATE TABLE IF NOT EXISTS chat_files(id INTEGER PRIMARY KEY REFERENCES mentoring(id) ON DELETE CASCADE,filename TEXT,content BLOB);
 CREATE INDEX IF NOT EXISTS inbox_student ON mentoring(student,id);
 """
-def register(app,current,require_admin,body,run,rows,row,now,db,notify):
+def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,programs):
     def learner():
         u=current()
         if session.get('admin') or u['role']!='user':abort(403)
@@ -60,19 +63,80 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify):
                 WHERE p.visible=1 AND u.blocked=0 AND e.parent IN ("""+ids+") ORDER BY e.id DESC LIMIT 200",p)
             for r in result:r['replies']=[a for a in replies if a['parent']==r['id']][::-1]
         return result
+    @app.get('/api/portfolio/<handle>/image/<kind>')
+    def profile_image(handle,kind):
+        from flask import send_file
+        from io import BytesIO
+        if kind not in ('cover','avatar'):abort(404)
+        f=row(f"""SELECT o.{kind} image FROM portfolios p JOIN profile_options o ON o.phone=p.phone
+            JOIN users u ON u.phone=p.phone WHERE p.handle=? AND p.visible=1 AND u.blocked=0""",handle)
+        if not f or not f['image']:abort(404)
+        response=send_file(BytesIO(f['image']),mimetype='image/webp')
+        response.headers['Cache-Control']='no-store'
+        return response
+
+    @app.post('/api/profile-image')
+    def upload_profile_image():
+        from io import BytesIO
+        from PIL import Image,ImageOps
+        p=learner()
+        kind=request.form.get('kind')
+        if kind not in ('avatar','cover'):abort(400)
+        if not row('SELECT 1 FROM portfolios WHERE phone=?',p):abort(409)
+        blob=None
+        if request.form.get('clear')!='1':
+            f=request.files.get('image')
+            if not f:abort(400)
+            content=f.stream.read(3145729)
+            if len(content)>3145728:return jsonify(error='Rasm 3 MB dan oshmasin.'),400
+            try:
+                with Image.open(BytesIO(content),formats=('PNG','WEBP','JPEG')) as im:
+                    if im.width*im.height>16000000:abort(400)
+                    pic=ImageOps.fit(ImageOps.exif_transpose(im).convert('RGB'),(1000,325) if kind=='cover' else (260,260))
+                    out=BytesIO()
+                    pic.save(out,format='WEBP',quality=83)
+                    blob=out.getvalue()
+            except (ValueError,OSError,Image.DecompressionBombError):abort(400)
+        run(f'INSERT INTO profile_options(phone,{kind}) VALUES(?,?) ON CONFLICT(phone) DO UPDATE SET {kind}=excluded.{kind}',p,blob)
+        return jsonify(ok=True)
+
     @app.get('/api/portfolio/<handle>')
     def public_profile(handle):
-        profile=row("""SELECT handle,nickname,bio,skills,github,site,
+        profile=row("""SELECT p.phone,p.handle,p.nickname,p.bio,p.skills,p.github,p.site,o.languages,o.study,
+          o.avatar IS NOT NULL avatar,o.cover IS NOT NULL cover,
           (SELECT count(*) FROM follows WHERE target=p.phone) followers,
           (SELECT count(*) FROM follows WHERE actor=p.phone) following
-          FROM portfolios p JOIN users u ON u.phone=p.phone WHERE p.handle=? AND visible=1 AND u.blocked=0""",handle)
+          FROM portfolios p JOIN users u ON u.phone=p.phone LEFT JOIN profile_options o ON o.phone=p.phone
+          WHERE p.handle=? AND p.visible=1 AND u.blocked=0""",handle)
         if not profile:abort(404)
+        p=profile.pop('phone')
+        if profile.pop('study'):
+            stats=row("""SELECT coalesce((SELECT sum(delta) FROM points WHERE phone=?),0) xp,
+                (SELECT count(*) FROM topic_state WHERE phone=? AND done=1) done,
+                (SELECT count(*) FROM submissions WHERE phone=? AND status='approved') works,
+                (SELECT count(*) FROM runs_arena WHERE phone=? AND prize>0) wins""",p,p,p,p)
+            profile['level']=max(1,stats.pop('xp')//level_xp+1)
+            profile['achievements']=stats
+            profile['courses']=[programs[r['course']] for r in rows('SELECT course FROM course_access WHERE phone=?',p) if r['course'] in programs]
+            profile['awards']=[dict(title=programs.get(r['course'],r['course']),serial=r['serial']) for r in rows("SELECT course,serial FROM graduation WHERE phone=? AND status='issued'",p)]
         return jsonify(profile=profile,items=feed('',handle))
+
+    @app.route('/api/connections/<handle>',methods=['GET','POST'])
+    def connections(handle):
+        actor=learner()
+        owner=row('SELECT p.phone FROM portfolios p JOIN users u ON u.phone=p.phone WHERE handle=? AND visible=1 AND u.blocked=0',handle)
+        if not owner:abort(404)
+        target=owner['phone']
+        if request.method=='POST':
+            if actor==target:abort(400)
+            if body().get('follow') is True:run('INSERT OR IGNORE INTO follows VALUES(?,?)',actor,target)
+            else:run('DELETE FROM follows WHERE actor=? AND target=?',actor,target)
+        return jsonify(me=actor==target,following=bool(row('SELECT 1 FROM follows WHERE actor=? AND target=?',actor,target)))
     @app.route('/api/community',methods=['GET','POST'])
     def community():
         p=learner()
         if request.method=='GET':
-            return jsonify(profile=row('SELECT nickname,handle,bio,skills,github,site,visible FROM portfolios WHERE phone=?',p),
+            return jsonify(profile=row('SELECT nickname,handle,bio,skills,github,site,visible,languages,study,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?',p),
                            items=feed(p,query=request.args.get('q','')[:80]))
         d=body()
         action=field(d,'action',16)
@@ -82,9 +146,11 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify):
             if not re.fullmatch('[a-z][a-z0-9_]{2,23}',handle) or not nick or re.search(r'\d{6}',nick+handle):abort(400)
             db().execute('BEGIN IMMEDIATE')
             if row('SELECT 1 FROM portfolios WHERE handle=? AND phone!=?',handle,p):return jsonify(error='Username band.'),409
-            run("""INSERT INTO portfolios VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(phone) DO UPDATE SET
+            db().execute("""INSERT INTO portfolios VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(phone) DO UPDATE SET
                 nickname=excluded.nickname,bio=excluded.bio,skills=excluded.skills,github=excluded.github,site=excluded.site,visible=excluded.visible""",
-                p,handle,nick,field(d,'bio',600),field(d,'skills',180),link(d,'github'),link(d,'site'),int(d.get('visible') is True))
+                (p,handle,nick,field(d,'bio',600),field(d,'skills',180),link(d,'github'),link(d,'site'),int(d.get('visible') is True)))
+            run('INSERT INTO profile_options(phone,study,languages) VALUES(?,?,?) ON CONFLICT(phone) DO UPDATE SET study=excluded.study,languages=excluded.languages',
+                p,int(d.get('study') is True),field(d,'languages',140))
             return jsonify(ok=True)
         eid=d.get('id')
         if action=='delete':

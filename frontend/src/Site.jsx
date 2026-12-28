@@ -10,6 +10,7 @@ import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
 import Editor from './Editor.jsx';
 export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse,onResume}) {
+ const [settings,configure]=useState(0)
  const [tab,setTab]=useState('home'); const [clock,setClock]=useState(new Date());
  useEffect(()=>{const t=setInterval(()=>setClock(new Date()),30000);return()=>clearInterval(t)},[]);
  const [board,setBoard]=useState(null)
@@ -31,12 +32,12 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  return <Page openProfile={()=>setTab("profile")} user={{...user,...data?.profile}} onLogout={onLogout}>
  {tab==="home"&&<section className="hero learner-welcome"><Satellites/><Greeting/><div className="dash-clock"><FiClock/> Toshkent · {clock.toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})}</div><h1>Salom, <span>{me.name}</span></h1><p>Bugungi rejangiz va o‘quv natijalaringiz</p></section>}
  {tab==="home"&&!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
- {tab==="profile"&&!user.impersonating&&<Campus/>}
+ {tab==="profile"&&!user.impersonating&&<Campus key={settings} settings={!!settings}/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating}/>}
  {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong>{data?.xp??0}</strong><small>Coin</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
  {(tab==='home'||tab==='courses')&&<><h2 className="block-title">Mening kurslarim</h2>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<img src={"/course-icons/"+c.id+".png"} alt=""/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
  {tab==="profile"&&<section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {ranking.length} o‘quvchi</p></div></section>}
- {["rank","profile"].includes(tab)&&<><h2 className="block-title">O‘quvchilar reytingi</h2><p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 5 soniyada yangilanadi"}</p><Leaderboard board={ranking}/></>}
+ {["rank","profile"].includes(tab)&&<><h2 className="block-title">O‘quvchilar reytingi</h2><p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 5 soniyada yangilanadi"}</p><Leaderboard board={ranking} preview={user.impersonating} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/></>}
  {tab==='editor'&&<><h2 className="block-title">Kod muharriri</h2><Editor storageKey={`editor:${me.name}`}/></>}
  {tab==='cert'&&<Graduation courses={courses} data={data} refresh={onNewsRead} preview={user.impersonating}/>}
  <nav className="student-dock"  aria-label="Asosiy navigatsiya">{tabs.map(([id,label,Icon])=><button key={id} aria-current={tab===id} onClick={()=>{setTab(id);window.scrollTo(0,0)}}><Icon/><span>{label}</span></button>)}</nav>

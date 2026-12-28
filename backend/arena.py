@@ -1,5 +1,6 @@
 """Timed output challenges. The server never executes student code."""
 import json,secrets,random
+from services import ai_provider
 from datetime import datetime,timedelta
 from flask import abort,request,jsonify
 
@@ -35,7 +36,7 @@ def register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify):
             # Only show enabled capabilities. No user data, credentials or costs.
             row("SELECT count(*) n FROM contests")
             return jsonify(categories=CATEGORIES,github=bool(os.getenv("GITHUB_CLIENT_ID") and os.getenv("GITHUB_CLIENT_SECRET")),
-                ai=bool(os.getenv("OPENAI_API_KEY")),telegram=bool(os.getenv("TELEGRAM_BOT_TOKEN")))
+                ai=bool(ai_provider()),telegram=bool(os.getenv("TELEGRAM_BOT_TOKEN")))
         d=body()
         if d.get('op')=='start' and d.get('category') in CATEGORIES:
             seed=secrets.randbits(64)

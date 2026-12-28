@@ -17,6 +17,13 @@ CREATE INDEX IF NOT EXISTS ai_day ON ai_meter(day,phone);
 """
 ORIGIN='https://saikoedu.vercel.app'
 CALLBACK=ORIGIN+'/api/github/return'
+def ai_provider():
+    account=env('CLOUDFLARE_ACCOUNT_ID')
+    token=env('CLOUDFLARE_API_TOKEN')
+    if account or token:
+        return 'Cloudflare Workers AI' if token and re.fullmatch('[a-fA-F0-9]{32}',account) else ''
+    return 'OpenAI' if env('OPENAI_API_KEY') else ''
+
 def b64(b):return base64.urlsafe_b64encode(b).decode().rstrip('=')
 def env(k):return os.getenv(k,'').strip()
 def keypair(row,run):
@@ -54,7 +61,7 @@ def notifier(row,rows,run,now):
 def register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,exams):
     def config():
         kv={r['k']:int(r['v']) for r in rows("SELECT * FROM service_config WHERE k IN ('daily','global_limit')")}
-        return dict(ai=bool(env('OPENAI_API_KEY')),github=bool(env('GITHUB_CLIENT_ID') and env('GITHUB_CLIENT_SECRET')),
+        return dict(ai=bool(ai_provider()),provider=ai_provider(),github=bool(env('GITHUB_CLIENT_ID') and env('GITHUB_CLIENT_SECRET')),
            telegram=bool(env('TELEGRAM_BOT_TOKEN')),daily=kv.get('daily',5),global_limit=kv.get('global_limit',40))
     @app.route('/api/admin/services',methods=['GET','POST'])
     def dashboard():
@@ -122,16 +129,28 @@ def register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,exa
             return jsonify(error='So‘rov limiti. Keyinroq urinib ko‘ring.'),429
         mid=run('INSERT INTO ai_meter(phone,day,created) VALUES(?,?,?)',p,today(),now()).lastrowid
         try:
-            r=requests.post('https://api.openai.com/v1/responses',headers={'Authorization':'Bearer '+env('OPENAI_API_KEY')},timeout=24,
-                json={'model':env('SAIKO_AI_MODEL') or 'gpt-4.1-mini','max_output_tokens':600,'store':False,
-                      'instructions':'Sen SAIKO EDU ustozisan. O‘zbekcha, qisqa, darajaga mos tushuntir. Kodni tahlil qil, xatoni ko‘rsat, o‘xshash kichik misol va keyingi qadam ber. Vazifa yoki imtihonning tayyor javobini berma. Shaxsiy ma’lumot so‘rama.',
-                      'input':str(d.get('level',''))[:40]+'\n'+q})
+            prompt='Sen SAIKO EDU ustozisan. O‘zbekcha, qisqa, darajaga mos tushuntir. Kodni tahlil qil, xatoni ko‘rsat, o‘xshash kichik misol va keyingi qadam ber. Vazifa yoki imtihonning tayyor javobini berma. Shaxsiy ma’lumot so‘rama.'
+            question=str(d.get('level',''))[:40]+'\n'+q
+            cf=cfg['provider']=='Cloudflare Workers AI'
+            if cf:
+                url='https://api.cloudflare.com/client/v4/accounts/'+env('CLOUDFLARE_ACCOUNT_ID')+'/ai/v1/chat/completions'
+                secret=env('CLOUDFLARE_API_TOKEN')
+                payload={'model':env('CLOUDFLARE_AI_MODEL') or '@cf/google/gemma-4-26b-a4b-it',
+                    'max_tokens':600,'messages':[{'role':'system','content':prompt},{'role':'user','content':question}]}
+            else:
+                url='https://api.openai.com/v1/responses'
+                secret=env('OPENAI_API_KEY')
+                payload={'model':env('SAIKO_AI_MODEL') or 'gpt-4.1-mini','max_output_tokens':600,
+                         'store':False,'instructions':prompt,'input':question}
+            r=requests.post(url,headers={'Authorization':'Bearer '+secret},json=payload,timeout=24,allow_redirects=False)
+            if r.status_code==429:return jsonify(error='AI xizmatining limiti tugadi. Keyinroq urinib ko‘ring.'),429
+            if r.status_code in (401,403):return jsonify(error='AI ulanishi rad etildi. Admin token va ruxsatlarni tekshirsin.'),503
             r.raise_for_status()
             response=r.json()
-            text='\n'.join(o['text'] for item in response['output'] for o in item.get('content',[]) if o.get('type')=='output_text')
-            if not text:raise ValueError()
+            text=response['choices'][0]['message']['content'] if cf else '\n'.join(o['text'] for item in response['output'] for o in item.get('content',[]) if o.get('type')=='output_text')
+            if not isinstance(text,str) or not text.strip():raise ValueError()
         except Exception:return jsonify(error='AI javob bermadi. Admin kalit, model va balansni tekshirsin.'),503
-        run('UPDATE ai_meter SET tokens=? WHERE id=?',response.get('usage',{}).get('total_tokens',0),mid)
+        run('UPDATE ai_meter SET tokens=? WHERE id=?',(response.get('usage') or {}).get('total_tokens',0),mid)
         return jsonify(answer=text)
 
     @app.post('/api/github')

@@ -4,17 +4,18 @@ import { api } from "./api.js";
 import { STUDENT_COURSES as COURSES } from "./catalog";
 import {Garland,Greeting} from "./Festival"
 import Login from "./Login.jsx";
-import Site from "./Site.jsx";
+import Loading from "./Loading"
+const Site=lazy(()=>import('./Site.jsx'))
 import CoursePage from "./CoursePage.jsx";
 import SectionPage from "./SectionPage.jsx";
-import Lesson from "./Lesson.jsx";
+const Lesson=lazy(()=>import('./Lesson.jsx'))
 import {lazy,Suspense} from "react";
 import Recovery from "./Recovery";
 const Admin=lazy(()=>import("./Admin.jsx"));
 
 const HOME = { page: "home" };
 
-export default function Account(){
+export default function Account({sessionCheck}){
   const guard=useRef(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,8 +23,8 @@ export default function Account(){
   const [data, setData] = useState(null); // o'quvchi holati: mavzular, XP, reyting
 
   useEffect(() => {
-    api("me")
-      .then(authenticated)
+    (sessionCheck||api("me"))
+      .then(u=>{if(u)authenticated(u)})
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
@@ -94,7 +95,7 @@ export default function Account(){
     history.replaceState(HOME,"",dest)
     setUser(account)
   }
-  if (loading) return <div className="auth">Yuklanmoqda…</div>;
+  if (loading) return <Loading label="Hisob tekshirilmoqda…"/>;
 
   if (!user) {
     return (
@@ -119,9 +120,10 @@ export default function Account(){
   }
 
   if (user.role === "admin" && !user.impersonating) {
-    return <Suspense fallback="Yuklanmoqda…"><Admin user={user} onLogout={logout} onEnterAs={enterAs} /></Suspense>;
+    return <Suspense fallback={<Loading label="Admin panel ochilmoqda…"/>}><Admin user={user} onLogout={logout} onEnterAs={enterAs} /></Suspense>;
   }
 
+  if (!data&&!stateError) return <Loading label="Kurslar yuklanmoqda…"/>;
   if (!data) return <div className="auth"><div className="panel" role="status">{stateError||"Kurslar yuklanmoqda…"}{stateError&&<><button className="btn" onClick={refresh}>Qayta urinish</button><button className="btn" onClick={user.impersonating?leaveStudent:logout}>Chiqish</button></>}</div></div>;
   if (data?.expired) return <div className="site"><main className="site-main"><div className="panel"><h1>Foydalanish muddati tugagan yoki hali boshlanmagan</h1><p>Natijalaringiz saqlangan. Administrator bilan bog‘laning.</p><a className="btn" href={ADMIN_URL} target="_blank" rel="noopener noreferrer">Admin bilan bog‘lanish</a><button className="btn" onClick={logout}>Chiqish</button></div></main><Footer/></div>;
   const course = courses.find((c) => c.id === view.courseId);

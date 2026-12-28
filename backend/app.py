@@ -168,27 +168,43 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus
-        con.executescript(SCHEMA + arena.SCHEMA + services.SCHEMA + campus.SCHEMA + (FILE_SCHEMA if DB_REMOTE else ""))
-        con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
-        con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
-        for field in ("audio","video"):
-            con.execute(f"CREATE INDEX IF NOT EXISTS lesson_{field} ON lessons(json_extract(data,'$.{field}'))")
-        cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
-        for field in ("photo","mentor"):
-            if field not in cols:con.execute(f"ALTER TABLE users ADD COLUMN {field} TEXT DEFAULT ''")
-        if "test_skipped" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
-            con.execute("ALTER TABLE topic_state ADD COLUMN test_skipped INTEGER NOT NULL DEFAULT 0")
-        if "started" not in {r[1] for r in con.execute("PRAGMA table_info(sessions_test)")}:
-            con.execute("ALTER TABLE sessions_test ADD COLUMN started INTEGER DEFAULT 0")
-        if "runs" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
-            con.execute("ALTER TABLE topic_state ADD COLUMN runs INTEGER DEFAULT 0")
-            con.execute("UPDATE topic_state SET runs=attempts")
-        if "coins" not in {r[1] for r in con.execute("PRAGMA table_info(submissions)")}:
-            con.execute("ALTER TABLE submissions ADD COLUMN coins INTEGER")
-            con.execute("UPDATE submissions SET coins=score WHERE status='approved'")
-        for col in ("access_start","access_end"):
-            if col not in cols: con.execute(f"ALTER TABLE users ADD COLUMN {col} INTEGER")
-        con.commit()
+        schema=SCHEMA+arena.SCHEMA+services.SCHEMA+campus.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        # Avoid replaying dozens of remote DDL statements on every serverless cold start.
+        # Re-apply if either the application schema or actual database schema changes.
+        import hashlib
+        def schema_stamp():
+            objects=[tuple(r) for r in con.execute("SELECT name,sql FROM sqlite_master WHERE type IN ('table','index') ORDER BY name")]
+            digest=hashlib.sha256(('migration-1'+schema+repr(objects)).encode()).hexdigest()
+            return digest,any(n=='service_config' for n,_ in objects)
+        ready=False
+        if DB_REMOTE:
+            digest,available=schema_stamp()
+            ready=available and con.execute("SELECT 1 FROM service_config WHERE k='schema_stamp' AND v=?",(digest,)).fetchone()
+        if not ready:
+            con.executescript(schema)
+            con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
+            con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
+            for field in ("audio","video"):
+                con.execute(f"CREATE INDEX IF NOT EXISTS lesson_{field} ON lessons(json_extract(data,'$.{field}'))")
+            cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
+            for field in ("photo","mentor"):
+                if field not in cols:con.execute(f"ALTER TABLE users ADD COLUMN {field} TEXT DEFAULT ''")
+            if "test_skipped" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
+                con.execute("ALTER TABLE topic_state ADD COLUMN test_skipped INTEGER NOT NULL DEFAULT 0")
+            if "started" not in {r[1] for r in con.execute("PRAGMA table_info(sessions_test)")}:
+                con.execute("ALTER TABLE sessions_test ADD COLUMN started INTEGER DEFAULT 0")
+            if "runs" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
+                con.execute("ALTER TABLE topic_state ADD COLUMN runs INTEGER DEFAULT 0")
+                con.execute("UPDATE topic_state SET runs=attempts")
+            if "coins" not in {r[1] for r in con.execute("PRAGMA table_info(submissions)")}:
+                con.execute("ALTER TABLE submissions ADD COLUMN coins INTEGER")
+                con.execute("UPDATE submissions SET coins=score WHERE status='approved'")
+            for col in ("access_start","access_end"):
+                if col not in cols: con.execute(f"ALTER TABLE users ADD COLUMN {col} INTEGER")
+            con.commit()
+            if DB_REMOTE:
+                con.execute("INSERT OR REPLACE INTO service_config(k,v) VALUES('schema_stamp',?)",(schema_stamp()[0],))
+                con.commit()
         # Only seed missing lesson IDs. Small batches avoid hundreds of remote round trips.
         # Every batch commits independently; startup can resume without overwriting anything.
         existing={r[0] for r in con.execute("SELECT topic FROM lessons")}
@@ -380,8 +396,8 @@ def validate_session():
     return actor
 
 def current():
-    validate_session()
-    u = row("SELECT * FROM users WHERE phone=?", session.get("phone"))
+    actor=validate_session()
+    u = actor if not session.get("admin") else row("SELECT * FROM users WHERE phone=?", session.get("phone"))
     if not u or (u["blocked"] and not session.get("admin")):
         session.clear()
         abort(401)
@@ -514,11 +530,18 @@ def leaderboard(limit=-1):
 
 def standings(phone):
     board=leaderboard()
+    public={x['phone']:x for x in rows("SELECT p.phone,p.handle,p.nickname,o.avatar IS NOT NULL has_avatar FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone WHERE p.visible=1")}
     for i,b in enumerate(board):
+        card=public.get(b['phone'])
+        b['has_avatar']=bool(card and card['has_avatar'])
+        b['handle']=card['handle'] if card else None
         b["name"]=label(b)
         b["me"]=b.pop("phone")==phone
+        if not b["me"]:
+            b['name']=card['nickname'] if card else 'O‘quvchi'
+            for private in ('tests','works','done','mentor','photo'):b.pop(private,None)
         b["rank"]=i+1
-        b["mentor"]=b["mentor"] or "Saidbek · Saiko"
+        if b["me"]:b["mentor"]=b["mentor"] or "Saidbek · Saiko"
     return board
 
 @app.get("/api/standings")
@@ -1485,7 +1508,7 @@ def learner():
     u=current()
     if session.get("admin") or u["role"]!="user":abort(403)
     return u["phone"]
-campus.register(app,current,require_admin,body,run,rows,row,now,db,notify)
+campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS)
 arena.register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify)
 services.register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,EXAMS)
 

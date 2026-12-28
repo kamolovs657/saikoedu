@@ -103,7 +103,7 @@ function Round({game,msg,busy,send,close}){
 function Manage({d,load}){
  const [msg,say]=useState('')
  return <><p>{['ai','github','telegram'].map(k=>k.toUpperCase()+' '+(d[k]?'sozlangan':'kalit yo‘q')).join(' · ')}</p>
- <p>Bugun {d.calls} so‘rov · {d.tokens} token</p>
+ <p>SAIKO AI · {d.provider||"Ulanmagan"}</p><p>Bugun {d.calls} so‘rov · {d.tokens} token</p>
  <form onSubmit={async e=>{e.preventDefault();const v=fields(e.currentTarget);if(await load({daily:+v.daily,global_limit:+v.global_limit}))say('Limitlar saqlandi.')}}>
  <label>Bir o‘quvchiga kunlik so‘rov<input type="number" required name="daily" min="0" max="1000" defaultValue={d.daily}/></label>
  <label>Jami kunlik so‘rov<input type="number" required name="global_limit" min="0" max="1000" defaultValue={d.global_limit}/></label>
@@ -112,7 +112,7 @@ function Manage({d,load}){
 function Tutor({d}){
  const [answer,set]=useState(''),[busy,wait]=useState(false)
  if(!d.ai)return <p>SAIKO AI hali ulanmagan. Ustozga Profil → Ustoz orqali yozishingiz mumkin.</p>
- return <><p>Kuniga {d.daily} so‘rovgacha. Savol va kod OpenAI xizmatiga yuboriladi. Parol yoki shaxsiy ma’lumot kiritmang.</p>
+ return <><p>Kuniga {d.daily} so‘rovgacha. Savol va kod {d.provider} xizmatiga yuboriladi. Parol yoki shaxsiy ma’lumot kiritmang.</p>
  <form onSubmit={async e=>{e.preventDefault();wait(true);set('');try{set((await api('tutor',fields(e.currentTarget))).answer)}catch(x){set(x.message)}finally{wait(false)}}}>
  <select name="level"><option>Boshlang‘ich</option><option>O‘rta</option><option>Ilg‘or</option></select>
  <textarea name="question" placeholder="Savol yoki kodingiz" maxLength={3200} required rows={6}/>

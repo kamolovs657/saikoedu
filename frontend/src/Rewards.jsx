@@ -1,5 +1,7 @@
 import { FiZap, FiAward, FiCornerUpLeft } from "react-icons/fi";
-import { useEffect, useRef } from "react";
+import {createPortal} from "react-dom"
+import {PublicCard} from "./Campus"
+import { useState, useEffect, useRef } from "react";
 import { api } from "./api.js";
 import { STUDENT_COURSES as COURSES } from "./catalog";
 
@@ -64,16 +66,33 @@ export function LevelCard({ data }) {
 
 export function Portrait({person,size=42}){
  const props={className:"portrait",style:{width:size,height:size}}
+ if(person.handle&&person.has_avatar)return <img {...props} loading="lazy" src={'/api/portfolio/'+person.handle+'/image/avatar'} alt=""/>
  return person.photo?<img {...props} loading="lazy" src={"/api/avatar/"+person.photo} alt=""/>:<span {...props}>{person.name?.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase()}</span>
 }
-export function Leaderboard({board=[]}){
- return <div className="ranks">{board.map((b,i)=><div key={i} className={b.me?"mine":""}>
- <strong>#{i+1}</strong><Portrait person={b}/>
- <div><b>{b.name}{b.me?" (siz)":""}</b><small>{b.tests} test · {b.works} amaliy ish · {b.done} dars</small><small>Ustoz · {b.mentor}</small></div>
- <strong>{b.xp} Coin</strong>
- </div>)}</div>
+function RankProfile({student,close,edit,preview}){
+ const ref=useRef()
+ useEffect(()=>{const el=ref.current;el.showModal();return()=>el.close()},[])
+ return createPortal(<dialog className="grad rank-sheet" aria-label="O‘quvchi profili" ref={ref} onCancel={close} onClick={e=>{if(e.target===ref.current)close()}}>
+ <div><header><b>#{student.rank} · {student.xp} Coin</b><button onClick={close}>Yopish</button></header>
+ {student.handle?<PublicCard handle={student.handle} interactive={!preview}/>:<p>Profil yopiq. O‘quvchi ochiq profil yaratganda ma’lumotlari shu yerda ko‘rinadi.</p>}
+ {student.me&&!preview&&<button onClick={()=>{close();edit()}}>Profilimni sozlash</button>}
+ </div></dialog>,document.body)
 }
-
+export function Leaderboard({board=[],edit,preview}){
+ const [selected,pick]=useState(null)
+ const [query,search]=useState('')
+ const shown=board.filter(b=>(b.name+' '+(b.handle||'')).toLowerCase().includes(query.toLowerCase().trim().replace(/^@/,'')))
+ return <section className="chart-board">
+ <input type="search" aria-label="Reytingdan izlash" placeholder="Ism yoki @username" value={query} onChange={e=>search(e.target.value)}/>
+ {!shown.length&&<p>O‘quvchi topilmadi.</p>}
+ {shown.map(b=><button key={b.rank} className={'chart-row '+(b.me?'its-me':'')} onClick={()=>pick(b)}>
+ <b>#{b.rank}</b><Portrait person={b}/>
+ <span><strong>{b.name}{b.me?' (siz)':''}</strong><small>{b.handle?'@'+b.handle:b.me?'Profilimni sozlash':'Yopiq profil'}</small></span>
+ <span><strong>{b.xp}</strong><small>Coin</small></span><span aria-hidden="true">›</span>
+ </button>)}
+ {selected&&<RankProfile student={selected} close={()=>pick(null)} edit={edit} preview={preview}/>}
+ </section>
+}
 /* ---------- Admin ishni tekshirgach chiqadigan oyna ---------- */
 export function NewsModal({ news, onClose }) {
   if (!news?.length) return null;

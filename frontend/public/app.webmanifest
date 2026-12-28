@@ -1,1 +1,10 @@
-{"id":"/","name":"SAIKO EDU","short_name":"SAIKO EDU","lang":"uz","start_url":"/login","scope":"/","display":"standalone","background_color":"#10131f","theme_color":"#10131f","icons":[{"src":"/saiko.png","sizes":"1254x1254","type":"image/png"},{"src":"/saiko.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+ "id":"/","name":"SAIKO EDU","short_name":"SAIKO EDU","lang":"uz",
+ "start_url":"/login","scope":"/","display":"standalone",
+ "background_color":"#081429","theme_color":"#081429",
+ "icons":[
+  {"src":"/icons/app-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+  {"src":"/icons/app-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+  {"src":"/icons/maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}

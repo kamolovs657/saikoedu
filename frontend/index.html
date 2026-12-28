@@ -4,12 +4,36 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/saiko.png" />
-    <meta name="theme-color" content="#10131f" />
-    <link rel="manifest" href="/app.webmanifest" /><link rel="apple-touch-icon" href="/saiko.png" />
+    <meta name="theme-color" content="#081429" />
+    <link rel="manifest" href="/app.webmanifest" /><link rel="apple-touch-icon" href="/icons/apple-180.png" />
+    <link rel="preload" href="/saiko.png" as="image" fetchpriority="high"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-title" content="SAIKO EDU"/>
+    <style>
+    html,body{margin:0;background:#081429}
+    .saiko-start{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 39%,#143773 0%,#0b2041 34%,#081429 72%);color:white;font:16px system-ui,sans-serif}
+    .saiko-start .splash-core{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+    .splash-mark{width:116px;height:116px;display:grid;place-items:center;position:relative;border-radius:35px;background:#84bdff0a;box-shadow:0 14px 50px #0257ec42}
+    .splash-mark:before{content:"";inset:0;position:absolute;border-radius:inherit;border:1px solid #8fbfff52;animation:saiko-ring 1.8s ease-out infinite}
+    .splash-mark img{border-radius:24px;width:88px;height:88px;display:block}
+    .saiko-start strong{font-size:23px;letter-spacing:4px;line-height:1.2}
+    .saiko-start strong span{color:#8edaff}
+    .saiko-start small{font-size:14px;color:#c1d7f5;letter-spacing:.2px}
+    .saiko-start i{display:block;width:148px;height:3px;border-radius:9px;overflow:hidden;background:#8ebafa33}
+    .saiko-start i:after{display:block;content:"";width:50%;height:100%;background:linear-gradient(90deg,transparent,#82efff,transparent);animation:saiko-slide 1.45s ease-in-out infinite}
+    .saiko-start button{padding:12px 18px;background:#1f55b3;color:white;border-radius:16px;font:inherit;border:1px solid #7fbcff}
+    @keyframes saiko-slide{from{transform:translateX(-100%)}to{transform:translateX(200%)}}
+    @keyframes saiko-ring{to{transform:scale(1.18);opacity:0}}
+    @media(prefers-reduced-motion:reduce){.splash-mark:before,.saiko-start i:after{animation:none}}
+    </style>
     <title>SAIKO EDU</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="saiko-start" role="status"><div class="splash-core">
+      <div class="splash-mark"><img src="/saiko.png" width="88" height="88" alt=""/></div>
+      <strong>SAIKO <span>EDU</span></strong><i></i><small>Yuklanmoqda…</small>
+      <noscript>JavaScript’ni yoqing.</noscript>
+    </div></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
