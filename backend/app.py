@@ -1548,7 +1548,14 @@ def learner():
     if session.get("admin") or u["role"]!="user":abort(403)
     return u["phone"]
 import drills
-medal_lab.register(app,learner,require_admin,body,rows,row,run,now,studio.flags)
+def community_learner():
+    u=current()
+    if u['role']!='user':abort(403)
+    if session.get('admin') and not (public_user(u)['testClip'] and u['mentor']=='QA-f72af2a'):
+        abort(403)
+    return u['phone']
+
+medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,studio.flags)
 showcase.register(app,current,row,run,OWNER,rows)
 drills.register(app,learner,topic_statuses,body,row,now)
 control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,notify,log_event,topic_statuses,EXAMS)

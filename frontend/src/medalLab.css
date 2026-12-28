@@ -34,3 +34,5 @@
 .sk .sk-grid .ml-legend{width:70px;height:72px;grid-row:span 2}
 .sk .ml-legend svg{width:52px;height:54px}
 .sk details>summary{cursor:pointer;padding:10px 0;color:var(--tone)}
+@keyframes phoenixPulse{from{filter:drop-shadow(0 0 5px #ff5f21)}to{filter:drop-shadow(0 0 13px #ff8a24) brightness(1.23)}}
+@media(prefers-reduced-motion:no-preference){.ml-crown svg{animation:phoenixPulse 1.8s ease-in-out infinite alternate}}
