@@ -1,0 +1,14 @@
+.segments,.podium,.summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.segments button,.podium,.summary span,.family{border:1px solid #7097f054;background:#193457a1;color:#e5f4ff;border-radius:16px;padding:12px 15px;overflow-wrap:anywhere}
+.segments button{min-height:44px;font:inherit;font-size:14px;cursor:pointer}
+.segments button[aria-pressed=true]{background:#2653c2;color:white;border-color:#89b6ff}
+.podium b{flex-basis:100%;color:#ffd78f}.podium span{padding:6px;flex:1 1 130px}
+.family{width:min(92%,680px);margin:10vh auto;padding:clamp(16px,5vw,48px);background:linear-gradient(130deg,#152950,#0b1934)}
+.family>strong{letter-spacing:4px;color:#9edcff}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr))}
+.summary span{font-size:13px;display:grid;gap:4px;padding:12px}.summary b{font-size:21px;color:#a9e4ff}
+.control,.control section,.control select,.control input{min-width:0;max-width:100%}.control select{background:#122044;border-radius:12px;padding:10px;color:white;width:100%;min-height:46px}
+.control summary{padding:12px 0;cursor:pointer}.control label{display:block}.control input[type=checkbox]{width:auto}
+.showpic{display:block;width:100%;max-height:460px;object-fit:contain;border-radius:14px;margin:12px 0}
+@media(prefers-reduced-motion:no-preference){.summary span,.podium,.tools article,.control details[open]>section{animation:panel-in .3s ease-out both}@keyframes panel-in{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:500px){.control input,.control select,.control textarea{font-size:16px}.control{overflow-wrap:anywhere}.segments button{flex:1;padding:10px 6px;font-size:13px}}

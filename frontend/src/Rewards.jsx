@@ -13,6 +13,7 @@ const TOPIC_TITLE = Object.fromEntries(
 export function Confetti() {
   const ref = useRef(null);
   useEffect(() => {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const c = ref.current;
     const ctx = c.getContext("2d");
     const dpr = window.devicePixelRatio || 1;
@@ -51,7 +52,7 @@ export function LevelCard({ data }) {
       <div className="level-top">
         <div className="level-badge">{data.level}</div>
         <div className="level-info">
-          <b>{data.level}-daraja</b>
+          <b>{data.level}-daraja · {['Beginner','Junior','Middle','Advanced','SAIKO Master'][Math.max(0,Math.min(4,data.level-1))]}</b>
           <small>{data.xp} Coin · keyingi darajagacha {data.level_xp - inLevel} Coin</small>
         </div>
         <div className="level-chips">

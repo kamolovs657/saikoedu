@@ -1,5 +1,5 @@
 import {useState,useEffect,createContext,useContext} from 'react'
-import {occasion} from './calendar'
+import {occasion,override} from './calendar'
 const Events=createContext(null)
 export function Festival({children}){
  const [event,setEvent]=useState(()=>occasion())
@@ -8,9 +8,11 @@ export function Festival({children}){
      const next=occasion()
      return next[1]===current[1]?current:next
    })
+   const sync=()=>fetch('/api/calendar').then(r=>r.json()).then(r=>{if(r.dates){override(r.dates);refresh()}}).catch(()=>{})
+   sync();window.addEventListener('datesChanged',sync);const renew=setInterval(sync,3600000)
    const id=setInterval(refresh,60000)
    document.addEventListener('visibilitychange',refresh)
-   return ()=>{clearInterval(id);document.removeEventListener('visibilitychange',refresh)}
+   return ()=>{clearInterval(id);clearInterval(renew);window.removeEventListener('datesChanged',sync);document.removeEventListener('visibilitychange',refresh)}
  },[])
  const [name,title,mark,color]=event
  const on=name!=='normal'

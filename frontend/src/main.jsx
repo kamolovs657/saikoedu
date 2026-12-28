@@ -6,6 +6,7 @@ import "./styles.css";
 import "./admin.css";
 
 installErrorReporting();
+try{if(localStorage.getItem("edu-display")==="light")document.documentElement.dataset.mode="light"}catch{}
 createRoot(document.getElementById("root")).render(<Festival><App /></Festival>);
 
 import "./glass.css";

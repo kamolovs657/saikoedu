@@ -1,6 +1,7 @@
 // All dates roll over at midnight in Uzbekistan. Fixed dates repeat each year.
-// If a locally announced Eid differs, list both dates for that year here (MM-DD).
-const officialEids = {}
+// Admin-entered Gregorian dates reflect the announced local holidays.
+let officialEids = {}
+export function override(dates){officialEids=dates}
 const fixed = {
  '01-14':['shield','Vatan himoyachilari kuni','★','#9ce5cf'],
  '03-08':['bloom','Xotin-qizlar bayrami','✿','#ff9cca'],
@@ -23,11 +24,12 @@ function parts(date,calendar){
 export function occasion(date=new Date()){
  const {year,month,day}=parts(date,'gregory')
  const md=month+'-'+day
- if(fixed[md])return fixed[md]
- let lunar={}
- try{lunar=parts(date,'islamic-umalqura')}catch{}
- const eid=officialEids[year]?.[md] ?? (officialEids[year]?null:({'10-01':'Ro‘za','12-10':'Qurbon'})[lunar.month+'-'+lunar.day])
+ 
+ const eid=officialEids[year+"-"+md]
  if(eid)return ['eid',eid+' hayiti muborak!','☾','#ffd27e']
+ if(fixed[md])return fixed[md]
  if(md>='12-15'||md<='01-07')return ['winter','Yangi yil muborak!','❄','#83e4ff']
+ if(month>="06"&&month<="08")return ["summer","Yozgi ta’lim mavsumi","☀","#ffcf73"]
+ if(month>="09"&&month<="11")return ["autumn","Kuzgi ta’lim mavsumi","✦","#ffad72"]
  return ['normal','','','#91baff']
 }

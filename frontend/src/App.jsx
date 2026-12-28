@@ -1,3 +1,4 @@
+const Family=lazy(()=>import('./Control').then(m=>({default:m.Family})))
 import Loading from "./Loading"
 import Landing from "./Landing"
 import {api} from "./api"
@@ -15,6 +16,7 @@ export default function App() {
     addEventListener("pageshow",restore)
     return ()=>removeEventListener("pageshow",restore)
   },[])
+  if(route==="/family")return <Suspense fallback={<Loading/>}><Family/></Suspense>
   if(route==="/battle")return <Suspense fallback={<Loading/>}><PracticeBattle/></Suspense>
   if(route.startsWith("/u/"))return <Suspense fallback={<Loading/>}><Portfolio/></Suspense>
   if(route==='/verify'||route.startsWith('/verify/'))return <Suspense fallback={<Loading/>}><Verify/></Suspense>

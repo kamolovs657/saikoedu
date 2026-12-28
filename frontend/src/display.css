@@ -1,0 +1,28 @@
+.switch-mode{min-height:44px;padding:10px 16px;border-radius:18px;background:#183960;color:white;border:1px solid #80b1ff73;cursor:pointer}
+html[data-mode=light] :is(.site,.ax){background:linear-gradient(130deg,#e1efff,#f6faff 60%,#e4edff)!important;color:#142b51;--muted:#4d6484;--gold-light:#184e93;--gold:#1e5bba;--text:#18395d}
+html[data-mode=light] :is(.site,.ax) :is(.panel,.bcard,.myProfile,.jr-box,.dash-stat,.level,.chart-row,.ax-card,.ax-stat,.ax-hello,.ax-row,.ax-title,.grad,.ax-input,.tools article,.tools details,.ax-student,.ax-feed,.nav-menu){background:#ffffffed!important;color:#142d56!important;border-color:#cddef3!important;box-shadow:0 10px 24px #133e7110}
+html[data-mode=light] :is(.site,.ax) :is(.panel,.bcard,.myProfile,.jr-box,.dash-stat,.level,.chart-row,.ax-card,.ax-stat,.ax-hello,.ax-row,.ax-title,.grad,.ax-student,.ax-feed,.nav-menu) :is(p,h1,h2,h3,.level-info,.nav-menu-name,.bcard-title,.bcard-desc,.bcard-progress,.bcard-meta,.jr-task,.ax-shimmer,.nav-menu-phone,summary,label){color:#15396a!important;-webkit-text-fill-color:currentColor}
+html[data-mode=light] :is(.site,.ax) :is(.block-title,.muted,.liveInfo,.chart-row strong,.chart-row small,.dash-stat strong,.dash-stat small,.level-info small,.level-info b,.jr-box>small,.ax-stat b,.ax-stat small,.nav-menu button,.level-chips span){color:#13437b!important;-webkit-text-fill-color:currentColor}
+html[data-mode=light] :is(.site,.ax) :is(.segments button:not([aria-pressed=true]),.podium,.control .summary span,.nav-menu button,.level-chips span){background:#daeaff!important;color:#15396a}
+html[data-mode=light] :is(.podium b,.control .summary b){color:#133b78}
+html[data-mode=light] .site .nav,html[data-mode=light] .ax-head,html[data-mode=light] .footer{background:#101f41!important;color:#fff;--gold-light:#bce4ff;--gold:#a9d6ff}
+html[data-mode=light] .site .learner-welcome{background:linear-gradient(125deg,#102f69,#1858a4)!important;color:white}
+@media(prefers-reduced-motion:no-preference){
+ .earned,.issued,.level-badge{animation:earned-in .48s cubic-bezier(.2,.8,.4,1.4)}
+ .lab .tools article,.site .jr-box{animation:arriving .28s ease-out}
+ .level-bar>div,.bcard-bar>div{transform-origin:left;animation:growbar .6s ease-out}
+ .skeleton{height:80px;border-radius:18px;background:linear-gradient(110deg,#5475a12c 20%,#99beed55 50%,#5475a12c 80%);background-size:200%;animation:shining 1.45s linear infinite}
+ @keyframes shining{to{background-position:-200%}}
+ @keyframes earned-in{from{opacity:.2;transform:scale(.92)}}
+ @keyframes growbar{from{transform:scaleX(0)}}
+ @keyframes arriving{from{opacity:.1;transform:translateY(6px)}}
+}
+html[data-mode=light] .site .student-dock{background:#112750f5!important}
+html[data-mode=light] .site .student-dock button,html[data-mode=light] .site .jr-ring b{color:#fff!important}
+html[data-mode=light] .site .jr-chart button,html[data-mode=light] .site .jr-medals small{color:#315588}
+html[data-mode=light] .site .jr-chart i{background:#326de6}
+html[data-mode=light] .site .jr-chart span{background:#dce8fc}
+html[data-mode=light] .site .jr-box .jr-chart button[aria-pressed=true]{color:#152e62;background:#c9e4ff}
+html[data-mode=light] .site .jr-box h2 svg{color:#276cbb}
+.control details,.tools article{scroll-margin:115px 0 160px}
+.control input,.control textarea,.tools input,.tools textarea{scroll-margin-block:135px 180px}

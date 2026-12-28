@@ -1,3 +1,5 @@
+import {highlight} from './Editor'
+import {Retry} from "./Control"
 import {useState,useEffect,useRef} from 'react'
 import {api} from './api'
 import './certificate.css'
@@ -16,8 +18,8 @@ function Entry({i,send}){
  return <article>
  <a href={'/u/'+i.handle} target="_blank" rel="noreferrer">{i.nickname} · @{i.handle}</a>
  <p><small>{new Date(i.created*1000).toLocaleDateString('uz-UZ')}</small></p>
- <h3>{i.title}</h3><p style={{whiteSpace:'pre-wrap'}}>{i.content}</p>
- {i.code&&<><pre>{i.code}</pre><button onClick={async()=>{try{await navigator.clipboard.writeText(i.code);set('Nusxalandi')}catch{set('Kodni belgilab nusxalang')}}}>{copy}</button></>}
+ <h3>{i.title}</h3>{i.picture&&<img alt={i.title} className="showpic" loading="lazy" src={'/api/project-image/'+i.id}/>}<small>{[i.category,i.stack].filter(Boolean).join(' · ')}</small><p style={{whiteSpace:'pre-wrap'}}>{i.content}</p>
+ {i.code&&<><pre>{highlight(i.code)}</pre><button onClick={async()=>{try{await navigator.clipboard.writeText(i.code);set('Nusxalandi')}catch{set('Kodni belgilab nusxalang')}}}>{copy}</button></>}
  <p><Links links={{GitHub:i.repo,'Live demo':i.demo}}/></p>
  {send&&<>
  <button onClick={()=>act('like',{off:i.liked})}>{i.liked?'♥':'♡'} {i.likes}</button>
@@ -55,7 +57,7 @@ export function PublicCard({handle,interactive=false}){
   }catch(e){if(e.name!=='AbortError')tell(address)}
  }
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
- const projects=data.items.filter(i=>i.repo||i.demo)
+ const projects=data.items.filter(i=>i.repo||i.demo||i.picture)
  return <div className="person">
  <div className="skyline">{x.cover?<img alt="" src={'/api/portfolio/'+handle+'/image/cover'}/>:<span>SAIKO EDU</span>}</div>
  <div className="face">{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
@@ -97,10 +99,14 @@ function Pictures({x,reload}){
 }
 function Community({settings=false}){
  const [data,set]=useState(),[query,q]=useState(''),[message,say]=useState(''),[filter,choose]=useState('all')
- async function load(body,search=query){
+ const ticket=useRef(0)
+ async function load(body,search=query,mode=filter,more=false){
+  const id=++ticket.current
   try{
    if(body)await api('community',body)
-   set(await api('community?q='+encodeURIComponent(search)))
+   const r=await api('community?'+new URLSearchParams({q:search,mode,offset:more?data.items.length:0}))
+   if(id!==ticket.current)return
+   set({...r,more:r.items.length===40,items:more?[...new Map([...data.items,...r.items].map(i=>[i.id,i])).values()]:r.items})
    say(body?.action==='report'?'Shikoyat adminga yuborildi.':body?'Saqlandi.':'')
    return true
   }catch(e){say(e.message);return false}
@@ -125,14 +131,17 @@ function Community({settings=false}){
  {x&&<Pictures x={x} reload={()=>load()}/>}
  {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · @{x.handle} ↗</a></p>
  <details><summary>Loyiha yoki post joylash</summary>
- <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;if(await load({action:'post',...fields(e)},'')){f.reset();q('');choose('all');f.parentElement.open=false}}}>
+ <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const body=new FormData(f);body.set('action','post');if(await load(body,'','all')){f.reset();q('');choose('all');f.parentElement.open=false}}}>
  <input name="title" required maxLength={90} placeholder="Sarlavha"/><textarea required name="content" maxLength={2000} placeholder="Tavsif va texnologiyalar"/>
- <textarea name="code" maxLength={4000} placeholder="Kod namunasi"/><input name="repo" type="url" placeholder="https://github.com/…"/><input name="demo" type="url" placeholder="Live demo · https://…"/>
+ <input name="category" placeholder="Kategoriya · masalan, Web" maxLength={55}/><input name="stack" placeholder="Texnologiyalar" maxLength={150}/>
+ <label>Loyiha rasmi · 3 MB gacha<input type="file" accept="image/jpeg,image/png,image/webp" name="image"/></label>
+ <textarea name="code"  maxLength={4000} placeholder="Kod namunasi"/><input name="repo" type="url" placeholder="https://github.com/…"/><input name="demo" type="url" placeholder="Live demo · https://…"/>
  <button>E’lon qilish</button></form></details></>:<p>Post va izoh yozish uchun ochiq profil kerak.</p>}
  <form onSubmit={e=>{e.preventDefault();load()}}><input placeholder="Loyiha yoki muallif" value={query} onChange={e=>q(e.target.value)}/><button>Qidirish</button>
- <button type="button" onClick={()=>choose(filter==='saved'?'all':'saved')}>{filter==='saved'?'Barchasi':'Saqlanganlar'}</button></form></>}
+ {['all','show','saved'].map((v,j)=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{choose(v);load(null,query,v)}}>{['Barchasi','Showcase','Saqlanganlar'][j]}</button>)}</form></>}
  <p role="status">{message}</p>
- {data?.items.filter(i=>filter==='all'||i.saved).map(i=><Entry i={i} key={i.id} send={load}/>)}
+ {data?.people?.length>0&&<div className="segments">{data.people.map(x=><a key={x.handle} target="_blank" rel="noreferrer" href={'/u/'+x.handle}>{x.nickname} · @{x.handle}</a>)}</div>}
+ {data?.items.map(i=><Entry i={i} key={i.id} send={load}/>)}{data?.more&&<button onClick={()=>load(null,query,filter,true)}>Yana ko‘rsatish</button>}
  </>
 }
 function Notebook(){
@@ -156,11 +165,18 @@ function Notebook(){
  return <><h2>Shaxsiy daftar</h2>
  <form onSubmit={e=>{e.preventDefault();const topic=fields(e).topic.trim();if(topic)edit(data.notes.find(i=>i.topic===topic)||{topic,memo:'',revision:0})}}>
  <input name="topic" required placeholder="Mavzu nomi" maxLength={90}/><button disabled={!data||note?.dirty}>Ochish</button></form>
- {note&&<><h3>{note.topic}</h3><textarea rows="9" value={note.memo} maxLength={12000} onChange={e=>{say('Saqlanmoqda…');edit({...note,memo:e.target.value,dirty:true})}}/></>}
+ {note&&<><h3>{note.topic}</h3>
+ {note.revision>0&&<button disabled={note.dirty} aria-pressed={!!note.starred} onClick={async()=>{
+  const next={...note,starred:!note.starred}
+  try{await api('notebook',{topic:note.topic,favorite:next.starred})
+   set(d=>({...d,notes:d.notes.map(v=>v.topic===note.topic?{...v,starred:next.starred}:v)}))
+   edit(v=>v?.topic===note.topic?{...v,starred:next.starred}:v)
+  }catch(e){say(e.message)}
+ }}>{note.starred?'★ Muhimlardan olish':'☆ Muhim deb belgilash'}</button>}<textarea rows="9" value={note.memo} maxLength={12000} onChange={e=>{say('Saqlanmoqda…');edit({...note,memo:e.target.value,dirty:true})}}/></>}
  <p role="status">{message}</p><input placeholder="Daftardan qidirish" value={q} onChange={e=>search(e.target.value)}/>
- {data?.notes.filter(n=>(n.topic+n.memo).toLowerCase().includes(q.toLowerCase())).map(n=><button disabled={note?.dirty} key={n.topic} onClick={()=>edit(n)}>{n.topic}</button>)}
+ {data?.notes.filter(n=>(n.topic+n.memo).toLowerCase().includes(q.toLowerCase())).map(n=><button disabled={note?.dirty} key={n.topic} onClick={()=>edit(n)}>{n.starred?'★ ':''}{n.topic}</button>)}
  <h3>Testdagi xatolar</h3>
- {data?.mistakes.map(m=><p key={m.topic}>{m.topic} · Savollar {JSON.parse(m.questions).join(', ')}</p>)}
+ {data?.mistakes.length>0&&<Retry mistakes={data.mistakes}/>}
  {data&&!data.mistakes.length&&<p>Hali xatolar qayd etilmagan.</p>}</>
 }
 export function Chat({staff=false}){

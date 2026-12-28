@@ -3,7 +3,7 @@ import './studio.css';
 const HTML_START='<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Document</title>\n</head>\n<body>\n    \n</body>\n</html>';
 const initial={'index.html':HTML_START,'style.css':'/* CSS kodlaringiz */\n','script.js':'// JavaScript kodlaringiz\n','main.py':'print("Salom!")'};
 const snippets={'index.html':['<div></div>','<h1></h1>','<p></p>','<button></button>','<a href=""></a>'],'style.css':['display: flex;','color: ','margin: ','padding: ','@media (max-width: 600px) {}'],'script.js':['console.log()','const ','function () {}','document.querySelector()'],'main.py':['print()','for i in range(5):','def main():','if __name__ == "__main__":']};
-function highlight(code){
+export function highlight(code){
  const chunks=code.split(/(<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n]*|"[^"\n]*"|'[^'\n]*'|<\/?[a-zA-Z][\w:-]*|<!DOCTYPE|\b(?:const|let|var|function|return|if|else|for|while|class|def|import|from|print|console)\b|\b\d+(?:\.\d+)?\b|[<>])/g);
  return chunks.map((x,i)=>{let c=/^(<!--|\/\*|\/\/|#)/.test(x)?'comment':/^["']/.test(x)?'string':/^</.test(x)||x==='>'?'tag':/^\d/.test(x)?'number':/^(const|let|var|function|return|if|else|for|while|class|def|import|from|print|console)$/.test(x)?'keyword':'';return <span key={i} className={c?"studio-token-"+c:undefined}>{x}</span>})
 }
@@ -20,8 +20,8 @@ export default function Editor({storageKey='studio'}){
  }
  function sync(){const a=area.current;if(a){if(color.current){color.current.scrollTop=a.scrollTop;color.current.scrollLeft=a.scrollLeft}if(lines.current)lines.current.scrollTop=a.scrollTop}}
  const [wide,expand]=useState(false),[feedback,tell]=useState('')
- function addFile(){
-  const name=prompt('Fayl yoki papka bilan yo‘l. Masalan, src/app.js')?.trim()
+ function addFile(folder=''){
+  const name=prompt('Fayl yoki papka bilan yo‘l. Masalan, src/app.js',folder)?.trim()
   if(!name)return
   if(!/^(?:[\w-]+\/)*[\w-]+\.(html|js|css|py|txt|json|md)$/.test(name)||name.length>90||name in files){tell('Boshqa nom tanlang. Masalan, src/app.js');return}
   S(v=>({...v,[name]:''}));F(name);M('code');tell('')
@@ -55,11 +55,11 @@ export default function Editor({storageKey='studio'}){
  function execute(e){e.preventDefault();const c=cmd.trim();C('');O(o=>[...o,'~/saiko $ '+c]);if(c==='clear')O([]);else if(c==='help')O(o=>[...o,'help, ls, pwd, cat <file>, clear, python main.py, run']);else if(c==='ls')O(o=>[...o,Object.keys(files).join('  ')]);else if(c==='pwd')O(o=>[...o,'/home/saiko']);else if(c.startsWith('cat '))O(o=>[...o,files[c.slice(4)]??'Fayl topilmadi']);else if(c==='python main.py')python();else if(c==='run')web();else O(o=>[...o,'Bu buyruq virtual terminalda mavjud emas.'])}
  return <section className={"studio v10-studio"+(wide?" studio-expanded":"")} data-view={mobileView}>
   <header><div><strong>SAIKO CODE STUDIO</strong><small>Mahalliy kod muharriri</small></div><button className="studio-run" onClick={()=>file.endsWith('.py')?python():web()} disabled={busy}>▶ Run</button></header>
-  <div className="studio-actions"><button onClick={addFile}>+ Fayl</button><button onClick={()=>expand(!wide)}>{wide?'Kichraytirish':'To‘liq ekran'}</button>
+  <div className="studio-actions"><button onClick={()=>addFile()}>+ Fayl</button><button onClick={()=>{const folder=prompt('Papka nomi')?.trim();if(folder&&/^[a-zA-Z0-9_-]+$/.test(folder))addFile(folder+'/');else if(folder)tell('Papka nomini tekshiring')}}>+ Papka</button><button onClick={()=>expand(!wide)}>{wide?'Kichraytirish':'To‘liq ekran'}</button>
   <button onClick={async()=>{try{await navigator.clipboard.writeText(files[file]);tell('Nusxalandi')}catch{tell('Kodni qo‘lda nusxalang')}}}>Nusxa</button><button onClick={download}>ZIP yuklash</button><small>{feedback}</small></div>
   <nav className="studio-file-nav">{Object.keys(files).map(k=><button key={k} aria-pressed={file===k} onClick={()=>{F(k);M('code')}}>{k}</button>)}</nav>
   <div className="studio-mobile-tabs">{[['code','Kod'],['preview','Natija'],['terminal','Terminal']].map(([id,label])=><button key={id} aria-pressed={mobileView===id} onClick={()=>M(id)}>{label}</button>)}</div>
-  <div className="studio-grid"><div className="studio-edit"><div className="studio-tools"><button className="studio-template" onClick={()=>boilerplate()} title="HTML5 boshlang‘ich shablon">! HTML5</button><span>! + Enter / Tab</span></div><div className="studio-keys">{['  ','<','>','/','=','(',')','{','}',':',';','"',...(snippets[file]||[])].map((k,i)=><button key={i} onClick={()=>insert(k)}>{k==='  '?'Tab':k}</button>)}</div>
+  <div className="studio-grid"><div className="studio-edit"><div className="studio-tools"><button className="studio-template" onClick={()=>boilerplate()} title="HTML5 boshlang‘ich shablon">! HTML5</button><span>! + Enter / Tab</span></div><div className="studio-keys">{['  ','<','>','/','=','(',')','{','}','[',']',"'",':',';','"',...(snippets[file]||[])].map((k,i)=><button key={i} onClick={()=>insert(k)}>{k==='  '?'Tab':k}</button>)}</div>
    <div className="studio-code"><pre ref={lines} aria-hidden="true" className="studio-lines">{files[file].split('\n').map((_,i)=>i+1).join('\n')}</pre><div className="editor-layer"><pre ref={color} aria-hidden="true" className="studio-highlight">{highlight(files[file])}{'\n'}</pre><textarea ref={area} aria-label={file+" kod muharriri"} spellCheck={false} autoCapitalize="off" autoCorrect="off" value={files[file]} onScroll={sync} onChange={e=>S(f=>({...f,[file]:e.target.value}))} onKeyDown={key}/></div></div>
   <div className="studio-status"><span>{file} · UTF-8</span><span>{files[file].split('\n').length} qator · Saqlanadi</span></div></div>
    <div className="studio-preview"><div className="studio-preview-head">Web natija {!preview&&<small>Run bosing</small>}</div><iframe ref={frame} title="Web natija" sandbox="allow-scripts" srcDoc={preview}/></div></div>

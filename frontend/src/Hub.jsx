@@ -1,5 +1,7 @@
+import {Display} from './Display'
 import {useState,useEffect,useRef} from 'react'
 import {FiZap,FiGithub,FiBell,FiCpu,FiLayers} from 'react-icons/fi'
+import {Control} from './Control'
 import {api} from './api'
 import './hub.css'
 const fields=f=>Object.fromEntries(new FormData(f))
@@ -7,7 +9,7 @@ const time=t=>new Date(t*1000).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent'}
 const githubResult=new URLSearchParams(location.search).get('github')
 export default function Hub({staff=false,unread=0,refresh}){
  const [page,open]=useState(!staff&&githubResult?'GitHub':''),[data,set]=useState(null),[error,err]=useState('')
- const pages=staff?[['Coding Battle',FiZap],['AI va ulanishlar',FiCpu]]:[['Coding Battle',FiZap],['SAIKO AI',FiCpu],['GitHub',FiGithub],['Xabarlar',FiBell],['Loyihalar',FiLayers]]
+ const pages=staff?[['Coding Battle',FiZap],['Boshqaruv',FiCpu]]:[['Coding Battle',FiZap],['GitHub',FiGithub],['Xabarlar',FiBell],['Loyihalar',FiLayers]]
  async function load(body){
   try{
    err('')
@@ -22,7 +24,7 @@ export default function Hub({staff=false,unread=0,refresh}){
  return <div className="lab">
  <div className="lab-menu">{pages.map(([k,Icon])=><button aria-pressed={page===k} key={k} onClick={()=>{err('');open(k===page?'':k)}}><Icon/><span>{k}</span>{k==='Xabarlar'&&unread>0&&<b>{unread}</b>}</button>)}</div>
  {page&&<section className="grad tools"><h2>{page}</h2>{error&&<p role="alert">{error}</p>}
- {page==='Coding Battle'?<Battle staff={staff}/>:page==='Loyihalar'?<Projects/>:!data?(!error&&'Yuklanmoqda…'):staff?<Manage d={data} load={load}/>:page==='SAIKO AI'?<Tutor d={data}/>:page==='GitHub'?<Git d={data} load={load}/>:<Alerts d={data} load={load}/>}
+ {page==='Coding Battle'?<Battle staff={staff}/>:page==='Loyihalar'?<Projects/>:!data?(!error&&<div role="status" className="skeleton">Yuklanmoqda…</div>):staff?<Manage d={data} load={load}/>:page==='GitHub'?<Git d={data} load={load}/>:<Alerts d={data} load={load}/>}
  </section>}</div>
 }
 function Battle({staff}){
@@ -100,23 +102,8 @@ function Round({game,msg,busy,send,close}){
  {msg&&<p role="alert">{msg}</p>}
  {left?<button disabled={busy}>Javoblarni topshirish</button>:<button type="button" onClick={close}>Ro‘yxatga qaytish</button>}</form>
 }
-function Manage({d,load}){
- const [msg,say]=useState('')
- return <><p>{['ai','github','telegram'].map(k=>k.toUpperCase()+' '+(d[k]?'sozlangan':'kalit yo‘q')).join(' · ')}</p>
- <p>SAIKO AI · {d.provider||"Ulanmagan"}</p><p>Bugun {d.calls} so‘rov · {d.tokens} token</p>
- <form onSubmit={async e=>{e.preventDefault();const v=fields(e.currentTarget);if(await load({daily:+v.daily,global_limit:+v.global_limit}))say('Limitlar saqlandi.')}}>
- <label>Bir o‘quvchiga kunlik so‘rov<input type="number" required name="daily" min="0" max="1000" defaultValue={d.daily}/></label>
- <label>Jami kunlik so‘rov<input type="number" required name="global_limit" min="0" max="1000" defaultValue={d.global_limit}/></label>
- <p>0 qo‘ysangiz AI o‘chadi. Har javob 600 tokengacha.</p><button>Limitni saqlash</button>{msg}</form></>
-}
-function Tutor({d}){
- const [answer,set]=useState(''),[busy,wait]=useState(false)
- if(!d.ai)return <p>SAIKO AI hali ulanmagan. Ustozga Profil → Ustoz orqali yozishingiz mumkin.</p>
- return <><p>Kuniga {d.daily} so‘rovgacha. Savol va kod {d.provider} xizmatiga yuboriladi. Parol yoki shaxsiy ma’lumot kiritmang.</p>
- <form onSubmit={async e=>{e.preventDefault();wait(true);set('');try{set((await api('tutor',fields(e.currentTarget))).answer)}catch(x){set(x.message)}finally{wait(false)}}}>
- <select name="level"><option>Boshlang‘ich</option><option>O‘rta</option><option>Ilg‘or</option></select>
- <textarea name="question" placeholder="Savol yoki kodingiz" maxLength={3200} required rows={6}/>
- <button disabled={busy}>{busy?'Tahlil qilinmoqda…':'Ustozdan so‘rash'}</button></form>{answer&&<pre>{answer}</pre>}</>
+function Manage({d}){
+ return <><p>GitHub OAuth · {d.github?'Sozlangan':'Kalit kiritilmagan'}</p><p>Telegram · {d.telegram?'Sozlangan':'Kalit kiritilmagan'}</p><Display/><Control/></>
 }
 function Git({d,load}){
  const [items,set]=useState([]),[msg,say]=useState(githubResult==='error'?'GitHub tasdiqlanmadi.':''),[item,pick]=useState(null),[readme,read]=useState(''),[busy,wait]=useState(false)

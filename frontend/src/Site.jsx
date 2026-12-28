@@ -1,3 +1,4 @@
+import {Counter} from "./Display"
 import Hub from "./Hub"
 import Campus from "./Campus"
 import Graduation from "./Graduation"
@@ -13,6 +14,7 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  const [settings,configure]=useState(0)
  const [tab,setTab]=useState('home'); const [clock,setClock]=useState(new Date());
  useEffect(()=>{const t=setInterval(()=>setClock(new Date()),30000);return()=>clearInterval(t)},[]);
+ const [period,periodSet]=useState('all')
  const [board,setBoard]=useState(null)
  const [offline,setOffline]=useState(false)
  useEffect(()=>{
@@ -20,13 +22,13 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
    let active=true
    async function update(){
      if(document.hidden)return
-     try{const r=await api("standings");if(active){setBoard(r.board);setOffline(false)}}catch{if(active)setOffline(true)}
+     try{const r=await api("standings?period="+period);if(active){setBoard(r.board);setOffline(false)}}catch{if(active)setOffline(true)}
    }
    update();const id=setInterval(update,5000)
    return ()=>{active=false;clearInterval(id)}
- },[tab])
- const ranking=board||data?.board||[]
- const me=ranking.find(b=>b.me)||data?.profile||user
+ },[tab,period])
+ const ranking=board||(period==='all'?data?.board:[])||[]
+ const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
  const topics=courses.flatMap(c=>c.sections.flatMap(s=>s.topics));
  const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['rank','Reyting',FiAward],['editor','Kod',FiCode],['cert','Sertifikat',FiCheckCircle],['profile','Profil',FiUser]];
  return <Page openProfile={()=>setTab("profile")} user={{...user,...data?.profile}} onLogout={onLogout}>
@@ -34,10 +36,12 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  {tab==="home"&&!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
  {tab==="profile"&&!user.impersonating&&<Campus key={settings} settings={!!settings}/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating}/>}
- {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong>{data?.xp??0}</strong><small>Coin</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
+ {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>Coin</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
  {(tab==='home'||tab==='courses')&&<><h2 className="block-title">Mening kurslarim</h2>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<img src={"/course-icons/"+c.id+".png"} alt=""/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
- {tab==="profile"&&<section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {ranking.length} o‘quvchi</p></div></section>}
- {["rank","profile"].includes(tab)&&<><h2 className="block-title">O‘quvchilar reytingi</h2><p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 5 soniyada yangilanadi"}</p><Leaderboard board={ranking} preview={user.impersonating} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/></>}
+ {tab==="profile"&&<section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>}
+ {["rank","profile"].includes(tab)&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
+ {period==='month'&&ranking.some(i=>i.xp>0)&&<div className="podium"><b>Oyning yetakchilari</b>{ranking.filter(i=>i.xp>0).slice(0,3).map(i=><span key={i.rank}>#{i.rank} · {i.name} · {i.xp} Coin</span>)}</div>}
+ <p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 5 soniyada yangilanadi"}</p><Leaderboard board={ranking} preview={user.impersonating} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/></>}
  {tab==='editor'&&<><h2 className="block-title">Kod muharriri</h2><Editor storageKey={`editor:${me.name}`}/></>}
  {tab==='cert'&&<Graduation courses={courses} data={data} refresh={onNewsRead} preview={user.impersonating}/>}
  <nav className="student-dock"  aria-label="Asosiy navigatsiya">{tabs.map(([id,label,Icon])=><button key={id} aria-current={tab===id} onClick={()=>{setTab(id);window.scrollTo(0,0)}}><Icon/><span>{label}</span></button>)}</nav>

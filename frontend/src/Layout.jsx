@@ -1,3 +1,4 @@
+import {Display} from "./Display"
 import {Garland} from "./Festival"
 import { FiInstagram, FiHelpCircle, FiUser, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { FaTelegramPlane } from "react-icons/fa";
@@ -38,6 +39,7 @@ export function Navbar({ user, onLogout, onBack, openProfile }) {
           <div className="nav-menu">
             <div className="nav-menu-name">{name}</div>
             {user?.phone && <div className="nav-menu-phone">{user.phone}</div>}
+            <Display/>
             {openProfile&&<button onClick={()=>{setOpen(false);openProfile()}}>Profilim</button>}<button onClick={onLogout}>Chiqish</button>
           </div>
         )}
