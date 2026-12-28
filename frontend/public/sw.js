@@ -8,3 +8,10 @@ self.addEventListener('fetch',e=>{
  '<meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="text-align:center;padding:12vh 18px;background:#10131f;color:white;font:18px Arial"><img src="/saiko.png" width="82"><h1>SAIKO EDU</h1><p>Internet aloqasi uzildi. Ulanishni tekshiring.</p><button style="padding:14px" onclick="location.reload()">Qayta urinish</button>',
  {headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-store'}})))
 })
+self.addEventListener('push',e=>{
+ e.waitUntil(self.registration.showNotification('SAIKO EDU',{body:'Kabinetda yangi xabar bor.',icon:'/saiko.png',tag:'saiko-inbox'}))
+})
+self.addEventListener('notificationclick',e=>{
+ e.notification.close()
+ e.waitUntil(clients.openWindow('/student'))
+})

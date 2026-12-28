@@ -42,3 +42,8 @@
 .v10-studio .studio-keys,.v10-studio .editor-layer textarea,.v10-studio .studio-file-nav{scrollbar-color:#5b708f #111a2b;scrollbar-width:thin}
 .v10-studio .studio-highlight{scrollbar-width:none;overflow:hidden!important}
 .v10-studio .editor-layer textarea:focus{box-shadow:none}
+.studio-actions{display:flex;flex-wrap:wrap;gap:6px;padding:9px;align-items:center;background:#111c30;color:#b4ebff}
+.studio-actions button{min-height:44px;padding:8px 10px;border-radius:10px;background:#243954;color:#ecfaff;cursor:pointer;border:0}
+.studio.studio-expanded{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;background:#0a1421;overflow:auto!important;z-index:9999;margin:0!important;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+.studio .studio-file-nav{overflow-x:auto}
+.studio .studio-file-nav button{flex-shrink:0}

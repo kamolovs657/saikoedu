@@ -1,3 +1,4 @@
+import Hub from "./Hub"
 import {Chat,Reports} from "./Campus"
 import {FiAward,FiMessageSquare,FiFlag,FiArrowRight,FiArrowLeft} from "react-icons/fi"
 import "./adminNav.css"
@@ -265,7 +266,7 @@ function Home({ ov, go, user }) {
   if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
   return (
     <>
-      <div className="ax-hello ax-rise"><Satellites/><Greeting/>
+      <Hub staff/><div className="ax-hello ax-rise"><Satellites/><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0

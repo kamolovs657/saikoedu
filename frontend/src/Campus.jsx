@@ -105,10 +105,10 @@ function Notebook(){
 export function Chat({staff=false}){
  const [person,pick]=useState(null),[items,set]=useState([]),[error,err]=useState('')
  const latest=useRef(0)
- async function load(content){
+ async function load(content,attachment){
   const id=++latest.current
   try{
-   const r=await api('mentor',{content,...(staff?{student:person?.student||''}:{})})
+   const r=await api('mentor',{content,...attachment,...(staff?{student:person?.student||''}:{})})
    if(id===latest.current){set(r.items);err('')}
    return true
   }catch(e){err(e.message);return false}
@@ -123,9 +123,17 @@ export function Chat({staff=false}){
  <p>{error}</p>
  {staff&&!person?items.length?items.map(i=><button key={i.student} onClick={()=>select(i)}>{i.name} · {i.unread} yangi</button>):<p>Xabar yo‘q.</p>:<>
  {staff&&<button onClick={()=>select(null)}>Barcha chatlar</button>}
- <form key={person?.student} onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,d=fields(e);if(await load(d.content)&&f.elements.content.value===d.content)f.reset()}}>
- <textarea required name="content" placeholder="Xabar yoki kod" maxLength={4000}/><button>Yuborish</button></form>
- {items.map(i=><article key={i.id}><b>{i.teacher?'Ustoz':'O‘quvchi'} · {new Date(i.created*1000).toLocaleString('uz-UZ')}</b><pre>{i.content}</pre>{!!i.seen&&'O‘qildi'}</article>)}</>}
+ <form key={person?.student} onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,d=fields(e);let attachment
+ if(d.file?.size){
+  if(d.file.size>524288){err('Fayl 512 KB dan kichik bo‘lsin.');return}
+  const file=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>resolve(null);r.readAsDataURL(d.file)})
+  if(!file){err('Fayl o‘qilmadi.');return}
+  attachment={file,filename:d.file.name}
+ }
+ if(!attachment&&!d.content.trim())return
+ if(await load(d.content.trim()||'Fayl',attachment)&&f.elements.content.value===d.content)f.reset()}}>
+ <label>Rasm, PDF yoki matn · 512 KB gacha<input type="file" name="file" accept=".jpg,.jpeg,.png,.webp,.txt,.pdf,.md"/></label><textarea name="content" placeholder="Xabar yoki kod" maxLength={4000}/><button>Yuborish</button></form>
+ {items.map(i=><article key={i.id}><b>{i.teacher?'Ustoz':'O‘quvchi'} · {new Date(i.created*1000).toLocaleString('uz-UZ')}</b><pre>{i.content}</pre>{i.filename&&<p><a download href={'/api/chat-file/'+i.id}>{i.filename}</a></p>}{!!i.seen&&'O‘qildi'}</article>)}</>}
  </>
 }
 export function Reports(){

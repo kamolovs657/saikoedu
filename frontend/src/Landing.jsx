@@ -69,6 +69,7 @@ export default function Landing(){
        </article>})}</div>
       {!courses.length&&<p>Bu nomda kurs topilmadi. Boshqa so‘z bilan qidiring.</p>}
     </section>
+    <section className="v10-cta"><div><h2>Coding Battle</h2><p>5 savolga 3 daqiqada javob bering. Oltita yo‘nalishdan birini tanlang.</p></div><a href="/battle">Mashqni boshlash <FiArrowRight/></a></section>
     <section id="videos" className="v10-section">
       <div className="section-head"><div><h2>SAIKO EDU bilan tanishing</h2><p>Uchta qisqa video — imkoniyatlar, o‘quv jarayoni va kurslar narxi.</p></div><a className="all-courses" href={IG} target="_blank" rel="noopener noreferrer">@saikoedu <FiArrowUpRight/></a></div>
       <div className="v10-reels">{promos.map(r=><Promo key={r.id} r={r} active={active===r.id} onOpen={()=>A(active===r.id?null:r.id)}/>)}</div>

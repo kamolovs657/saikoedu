@@ -1,0 +1,13 @@
+.lab{margin:16px auto;max-width:960px;width:100%;min-width:0}
+.lab-menu{display:flex;gap:8px;flex-wrap:wrap}
+.lab-menu button{display:flex;min-height:53px;align-items:center;justify-content:center;gap:8px;flex:1 1 120px;color:#ecf5ff;background:linear-gradient(135deg,#213f70,#122549);border:1px solid #9bcfff40;border-radius:16px;font:600 14px system-ui;cursor:pointer;padding:10px}
+.lab-menu button[aria-pressed=true]{background:#bfe7ff;color:#0c2655}
+.lab-menu button svg{font-size:20px;flex:none;color:#74dcff}
+.lab-menu button[aria-pressed=true] svg{color:#113d84}
+.lab-menu b{background:#cc384c;color:white;border-radius:12px;padding:2px 6px}
+.lab select{display:block;width:100%;border:1px solid #789ed1;border-radius:12px;background:#071931;color:white;min-height:46px;font-size:16px;padding:9px}
+.lab .tools label{line-height:1.5;white-space:pre-wrap}
+.lab .countdown{display:block;position:sticky;top:78px;background:#134070;z-index:2;padding:10px;border-radius:12px}
+.lab li{margin-left:20px}
+.lab .grad button{min-height:46px}
+@media(max-width:600px){.lab-menu button{flex:1 1 42%;font-size:14px;gap:6px;padding:8px 4px}.lab .tools{padding:14px}}

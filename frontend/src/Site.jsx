@@ -1,3 +1,4 @@
+import Hub from "./Hub"
 import Campus from "./Campus"
 import Graduation from "./Graduation"
 import Journey from "./Journey"
@@ -29,6 +30,7 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['rank','Reyting',FiAward],['editor','Kod',FiCode],['cert','Sertifikat',FiCheckCircle],['profile','Profil',FiUser]];
  return <Page openProfile={()=>setTab("profile")} user={{...user,...data?.profile}} onLogout={onLogout}>
  {tab==="home"&&<section className="hero learner-welcome"><Satellites/><Greeting/><div className="dash-clock"><FiClock/> Toshkent · {clock.toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})}</div><h1>Salom, <span>{me.name}</span></h1><p>Bugungi rejangiz va o‘quv natijalaringiz</p></section>}
+ {tab==="home"&&!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
  {tab==="profile"&&!user.impersonating&&<Campus/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating}/>}
  {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong>{data?.xp??0}</strong><small>Coin</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
