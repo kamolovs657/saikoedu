@@ -52,8 +52,8 @@ export function LevelCard({ data }) {
       <div className="level-top">
         <div className="level-badge">{data.level}</div>
         <div className="level-info">
-          <b>{data.level}-daraja · {['Beginner','Junior','Middle','Advanced','SAIKO Master'][Math.max(0,Math.min(4,data.level-1))]}</b>
-          <small>{data.xp} Coin · keyingi darajagacha {data.level_xp - inLevel} Coin</small>
+          <b>{data.level}-daraja · {['Newbie','Junior Developer','Developer','Senior Developer','Architect','Master','Legendary Developer'][Math.max(0,Math.min(6,data.level-1))]}</b>
+          <small>{data.xp} XP · keyingi darajagacha {data.level_xp - inLevel} XP</small>
         </div>
         <div className="level-chips">
           <span title="Ketma-ket kunlar"><FiZap/> {data.streak}</span>

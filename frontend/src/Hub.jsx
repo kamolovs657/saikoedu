@@ -1,6 +1,6 @@
 import {Display} from './Display'
 import {useState,useEffect} from 'react'
-import {FiGithub,FiBell,FiCpu,FiLayers} from 'react-icons/fi'
+import {FiGithub,FiBell,FiSettings,FiLayers} from 'react-icons/fi'
 import {Control} from './Control'
 import {api} from './api'
 import './hub.css'
@@ -9,7 +9,7 @@ const time=t=>new Date(t*1000).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent'}
 const githubResult=new URLSearchParams(location.search).get('github')
 export default function Hub({staff=false,unread=0,refresh}){
  const [page,open]=useState(!staff&&githubResult?'GitHub':''),[data,set]=useState(null),[error,err]=useState('')
- const pages=staff?[['Boshqaruv',FiCpu]]:[['GitHub',FiGithub],['Xabarlar',FiBell],['Loyihalar',FiLayers]]
+ const pages=staff?[['Sozlamalar',FiSettings]]:[['GitHub',FiGithub],['Xabarlar',FiBell],['Loyihalar',FiLayers]]
  async function load(body){
   try{
    err('')

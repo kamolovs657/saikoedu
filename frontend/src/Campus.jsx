@@ -1,3 +1,4 @@
+import {Studio,Cover,Username} from './Studio'
 import {Reels,Paint,ReelReports} from './Reels'
 import {highlight} from './Editor'
 import {Retry} from "./Control"
@@ -33,6 +34,9 @@ function Entry({i,send}){
  </article>
 }
 export function PublicCard({handle,interactive=false}){
+ return <Member key={handle} handle={handle.toLowerCase()} interactive={interactive}/>
+}
+function Member({handle,interactive}){
  const [data,set]=useState(),[error,err]=useState(''),[rel,link]=useState(null),[message,tell]=useState(''),[busy,wait]=useState(false)
  const [section,select]=useState('all'),[more,mark]=useState(true)
  const url='/u/'+encodeURIComponent(handle)
@@ -61,9 +65,9 @@ export function PublicCard({handle,interactive=false}){
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
  const projects=data.items.filter(i=>i.repo||i.demo||i.picture||i.category||i.stack)
  return <div className="person" style={x.color?{"--ink":x.color}:undefined}>
- <div className="skyline">{x.cover?<img alt="" src={'/api/portfolio/'+handle+'/image/cover'}/>:<span>SAIKO EDU</span>}</div>
- <div className="face">{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
- <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer">@{x.handle}</a>
+ <Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/>
+ <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
+ <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer"><Username x={x}/></a>
  <p>{x.bio}</p>
  <div className="metrics"><span><b>{x.followers}</b>Obunachi</span><span><b>{x.following}</b>Obuna</span><span><b>{x.projects??projects.length}</b>Loyiha</span></div>
  {rel&&!rel.me&&<button disabled={busy} onClick={follow}>{rel.following?'Obunadan chiqish':'Obuna bo‘lish'}</button>}
@@ -71,7 +75,7 @@ export function PublicCard({handle,interactive=false}){
  {message&&<p role="status">{message}</p>}
  <p><Links links={{GitHub:x.github,Portfolio:x.site}}/></p>
  {skills.length>0&&<div className="talents">{skills.map(v=><span key={v}>{v}</span>)}</div>}
- {x.achievements&&<><h3>{x.level}-daraja · {['Beginner','Junior','Middle','Advanced','SAIKO Master'][Math.max(0,Math.min(4,x.level-1))]}</h3>
+ {x.achievements&&<><h3>{x.level}-daraja · {['Newbie','Junior Developer','Developer','Senior Developer','Architect','Master','Legendary Developer'][Math.max(0,Math.min(6,x.level-1))]}</h3>
  <p>{x.courses.join(' · ')}</p>
  <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.awards.length}</b>Sertifikat</span></div>
  {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title} ↗</a></p>)}</>}</>}
@@ -137,7 +141,7 @@ function Community({page,go,refresh}){
  <label><input type="checkbox" name="visible" defaultChecked={!!x?.visible}/> Profilim va postlarim internetda hammaga ko‘rinsin</label>
  <label><input type="checkbox" name="study" defaultChecked={!!x?.study}/> Darajam, kurslarim, yutuqlarim va sertifikatlarim ochiq profilda ko‘rinsin</label>
  <button disabled={saving}>{saving?'Saqlanmoqda…':'Profilni saqlash'}</button></form></>:<>
- {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · @{x.handle}</a></p>
+ {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · <Username x={x}/></a></p>
  <details open={own}><summary>Loyiha yoki post joylash</summary>
  <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const body=new FormData(f);body.set('action','post');save(true);if(await load(body,'',own?'mine':'all')){f.reset();q('');choose(own?'mine':'all');f.parentElement.open=false}save(false)}}>
  <input name="title" required maxLength={90} placeholder="Sarlavha"/><textarea required name="content" maxLength={2000} placeholder="Tavsif va texnologiyalar"/>
@@ -148,7 +152,7 @@ function Community({page,go,refresh}){
  {!own&&<form onSubmit={e=>{e.preventDefault();load()}}><input placeholder="Loyiha yoki muallif" value={query} onChange={e=>q(e.target.value)}/><button>Qidirish</button>
  {['all','show','saved'].map((v,j)=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{choose(v);load(null,query,v)}}>{['Barchasi','Showcase','Saqlanganlar'][j]}</button>)}</form>}</>}</>}
  <p role="status">{message}</p>
- {data?.people?.length>0&&<div className="segments">{data.people.map(x=><a key={x.handle} target="_blank" rel="noreferrer" href={'/u/'+x.handle}>{x.nickname} · @{x.handle}</a>)}</div>}
+ {data?.people?.length>0&&<div className="segments">{data.people.map(x=><a key={x.handle} target="_blank" rel="noreferrer" href={'/u/'+x.handle}>{x.nickname} · <Username x={x}/></a>)}</div>}
  {data?.items?.map(i=><Entry i={i} key={i.id} send={load}/>)}{data?.more&&<button onClick={()=>load(null,query,filter,true)}>Yana ko‘rsatish</button>}
  </>
 }
@@ -237,7 +241,7 @@ function Circle({kind}){
  {i.avatar&&<img alt="" width="40" height="40" src={'/api/portfolio/'+i.handle+'/image/avatar'}/>}
  <span>{i.nickname}<small>@{i.handle}</small></span>↗</a>)}<small>{list.length?'Faqat ochiq profillar ko‘rsatilgan.':'Hozircha ochiq profil yo‘q.'}</small></div>
 }
-function MyCard({me,courses,edit,go,revision}){
+function MyCard({me,courses,edit,go,revision,refresh}){
  const [data,set]=useState(),[error,err]=useState(''),[circle,see]=useState(''),[message,say]=useState('')
  function load(){err('');api('my-card').then(set).catch(e=>err(e.message))}
  useEffect(load,[revision])
@@ -251,10 +255,10 @@ function MyCard({me,courses,edit,go,revision}){
   catch(e){if(e.name!=='AbortError')say(url)}
  }
  return <section className="person my-card" style={x.color?{"--ink":x.color}:undefined}>
- <div className="skyline">{x.cover?<img alt="" src={'/api/my-card/image/cover?v='+revision}/>:<span>SAIKO EDU</span>}</div>
- <div className="face">{x.avatar?<img alt="" src={'/api/my-card/image/avatar?v='+revision}/>:me.photo?<img alt="" src={'/api/avatar/'+me.photo}/>:(x.nickname||me.name)?.slice(0,1)}</div>
+ <Cover x={x} member path={'/api/my-card/image/cover?v='+revision}/>
+ <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/my-card/image/avatar?v='+revision}/>:me.photo?<img alt="" src={'/api/avatar/'+me.photo}/>:(x.nickname||me.name)?.slice(0,1)}</div>
  <div className="identity"><h2>{x.nickname||me.name}</h2><span>{x.visible?'Ochiq':'Yopiq'}</span></div>
- {x.handle&&<small>@{x.handle}</small>}
+ {x.handle&&<small><Username x={x}/></small>}
  {x.bio&&<p>{x.bio}</p>}
  <div className="talents">{skills.map(i=><span key={i}>{i}</span>)}</div>
  <div className="metrics">{[['followers','Obunachi'],['following','Obuna'],['projects','Loyiha']].map(([key,label])=><button key={key} aria-pressed={circle===key} onClick={()=>key==='projects'?go('Loyihalarim'):see(circle===key?'':key)}><b>{x[key]||0}</b>{label}</button>)}</div>
@@ -262,8 +266,10 @@ function MyCard({me,courses,edit,go,revision}){
  <div className="me-actions"><button onClick={edit}>{x.handle?'Tahrirlash':'Profil yaratish'}</button>
  {url?<button onClick={share}>Ulashish</button>:<button onClick={()=>go('Daftar')}>Daftarim</button>}</div>
  {message&&<p role="status">{message}</p>}
- {url?<a className="view-as" href={url} target="_blank" rel="noreferrer">Portfolio · @{x.handle}</a>:<p className="privacy-note">Profilingizni faqat siz ko‘rasiz. Uni sozlamalarda ochishingiz mumkin.</p>}
- <div className="me-study"><strong>{me.name} · {me.xp} Coin · #{me.rank}</strong>
+ {url?<a className="view-as" href={url} target="_blank" rel="noreferrer">Portfolio · <Username x={x}/></a>:<p className="privacy-note">Profilingizni faqat siz ko‘rasiz. Uni sozlamalarda ochishingiz mumkin.</p>}
+ <p><Links links={{GitHub:x.github,Portfolio:x.site}}/></p>
+ <Studio x={x} reload={load} refresh={refresh}/>
+ <div className="me-study"><strong>{me.name} · {me.xp} XP · #{me.rank}</strong>
  <small>{courses.map(c=>c.title).join(' · ')}</small><small>Ustoz · {me.mentor}</small></div>
  {x.handle&&<Reels own handle={x.handle} setup={edit}/>}
  </section>
@@ -275,7 +281,7 @@ export default function Campus({settings=false,me,courses,refresh}){
  const links=['Profilim','Hamjamiyat','Daftar','Ustoz']
  return <section className="grad tools account-tools">
  <div className="me-tabs">{links.map(k=><button key={k} aria-pressed={page===k} onClick={()=>go(k)}>{k}</button>)}</div>
- {page==='Profilim'?<><MyCard me={me} courses={courses} edit={()=>go('Tahrirlash')} go={go} revision={rev}/>
+ {page==='Profilim'?<><MyCard refresh={refresh} me={me} courses={courses} edit={()=>go('Tahrirlash')} go={go} revision={rev}/>
  <button className="my-work" onClick={()=>go('Loyihalarim')}>Loyihalarim va postlarim →</button></>:
  page==='Daftar'?<Notebook/>:page==='Ustoz'?<Chat/>:
  <Community key={page} page={page} go={go} refresh={()=>{bump(n=>n+1);refresh?.()}}/>}

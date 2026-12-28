@@ -1,3 +1,4 @@
+import {StudioAdmin} from './Studio'
 import Hub from "./Hub"
 import {Chat,Reports} from "./Campus"
 import {FiAward,FiMessageSquare,FiFlag,FiArrowRight,FiArrowLeft} from "react-icons/fi"
@@ -191,7 +192,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
         <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>
         <Slide active={idx===6}><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
         <Slide active={idx===7}>{idx===7&&<AwardDesk/>}</Slide>
-        <Slide active={idx===8}>{idx===8&&<section className="grad tools"><Chat staff/></section>}</Slide>
+        <Slide active={idx===8}>{idx===8&&<section className="grad tools"><StudioAdmin/><Chat staff/></section>}</Slide>
         <Slide active={idx===9}>{idx===9&&<section className="grad tools"><h2>Shikoyatlar</h2><Reports/></section>}</Slide>
       </div>
       <nav className="ax-dock admin-pages" aria-label="Admin bo‘limlari" data-page={second?2:1}>
@@ -272,7 +273,7 @@ function Home({ ov, go, user }) {
  e.currentTarget.disabled=true
  try{await api('admin/qa-reel-check',{action});location.assign(action==='clean'?'/admin':'/student')}catch(e){alert(e.message)}
  }}>{action==='clean'?'Ikkala sinov hisobini o‘chirish':'SAIKO QA '+action}</button>)}</details>}
- <Hub staff/><div className="ax-hello ax-rise"><Satellites/><Greeting/>
+ <div className="ax-hello ax-rise"><Satellites/><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0
@@ -314,6 +315,7 @@ function Home({ ov, go, user }) {
           </div>
         </div>
       </div>
+      <Hub staff/>
     </>
   );
 }

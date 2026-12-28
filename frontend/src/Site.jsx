@@ -1,3 +1,4 @@
+import Channel from './Channel'
 import {Reels} from './Reels'
 import {Counter} from "./Display"
 import Hub from "./Hub"
@@ -7,7 +8,7 @@ import Journey from "./Journey"
 import {Greeting,Satellites} from "./Festival"
 import {api} from "./api";
 import { useEffect, useState } from 'react';
-import { FiFilm, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiClock, FiCheckCircle, FiZap } from 'react-icons/fi';
+import { FiRadio, FiFilm, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiClock, FiCheckCircle, FiZap } from 'react-icons/fi';
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
 import Editor from './Editor.jsx';
@@ -34,11 +35,12 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['rank','Reyting',FiAward],...((!user.impersonating||user.testClip)?[['reels','Reels',FiFilm]]:[]),['editor','Kod',FiCode],['cert','Sertifikat',FiCheckCircle],['profile','Profil',FiUser]];
  return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile}} onLogout={onLogout}>
  {tab==="home"&&<section className="hero learner-welcome"><Satellites/><Greeting/><div className="dash-clock"><FiClock/> Toshkent · {clock.toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})}</div><h1>Salom, <span>{me.name}</span></h1><p>Bugungi rejangiz va o‘quv natijalaringiz</p></section>}
- {tab==="home"&&!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
+ {tab==="home"&&!user.impersonating&&<><button className="channelOpen" onClick={()=>setTab("channel")}><FiRadio/> Yangiliklar ↗</button><Hub unread={data.unread} refresh={onNewsRead}/></>}
+ {tab==="channel"&&!user.impersonating&&<Channel/>}
  {tab==="reels"&&<Reels setup={()=>{configure(x=>x+1);setTab("profile")}}/>}
  {tab==="profile"&&(!user.impersonating||user.testClip)&&<Campus me={me} courses={courses} refresh={onNewsRead} key={settings} settings={!!settings}/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating}/>}
- {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>Coin</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
+ {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>XP</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}
  {(tab==='home'||tab==='courses')&&<><h2 className="block-title">Mening kurslarim</h2>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<img src={"/course-icons/"+c.id+".png"} alt=""/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
  {tab==="profile"&&user.impersonating&&!user.testClip&&<section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>}
  {tab==='rank'&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
