@@ -18,13 +18,14 @@ const HOME = { page: "home" };
 export default function Account({sessionCheck}){
   const guard=useRef(null);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const submitted = useRef(false);
+  const [loading, setLoading] = useState(()=>!/^\/login\/?$/.test(location.pathname));
   const [view, setView] = useState(HOME);
   const [data, setData] = useState(null); // o'quvchi holati: mavzular, XP, reyting
 
   useEffect(() => {
     (sessionCheck||api("me"))
-      .then(u=>{if(u)authenticated(u)})
+      .then(u=>{if(u&&!submitted.current)authenticated(u)})
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
@@ -110,7 +111,7 @@ export default function Account({sessionCheck}){
             </div>
             <div className="art-note"><Greeting/><strong>Har darsda yangi ko‘nikma.</strong><p>Videoni ko‘ring, testni yeching va amalda sinab ko‘ring.</p></div>
           </aside>
-          <section className="entry-form">
+          <section className="entry-form" onSubmitCapture={()=>{submitted.current=true}}>
             <h1>Xush kelibsiz!</h1>
           <Login onLogin={authenticated} /><div className="login-extras"><a href="/" className="returnHome">‹ Bosh sahifa</a></div>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
           </section>
