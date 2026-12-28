@@ -1,3 +1,4 @@
+import AdminCard from './AdminCard'
 import {StudioAdmin} from './Studio'
 import Hub from "./Hub"
 import {Chat,Reports} from "./Campus"
@@ -97,6 +98,7 @@ const PAGES = [
 ];
 
 export default function Admin({ user, onLogout, onEnterAs }) {
+  const [card,setCard]=useState(null)
   const [idx, setIdx] = useState(0);
   const second = idx>=5;
   const [tick, setTick] = useState(0);
@@ -135,7 +137,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
 
   useEffect(() => {
     const key = (e) => {
-      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || sheet) return;
+      if (e.target.closest?.('dialog') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || sheet) return;
       if (e.key === "ArrowRight") goTo(Math.min(PAGES.length - 1, idx + 1));
       if (e.key === "ArrowLeft") goTo(Math.max(0, idx - 1));
     };
@@ -178,13 +180,13 @@ export default function Admin({ user, onLogout, onEnterAs }) {
         </div>
         <Garland/><div className="ax-me">
           <span className="ax-live" title="Jonli ulanish" />{user.owner&&<a className="backup-link" href="/api/admin/backup" download title="Baza va yuklamalarni shaxsiy zaxiralash">Zaxira ZIP</a>}
-          <div className="ax-me-name"><b>{user.name || user.phone}</b><small>{user.phone}</small></div>
+          <AdminCard user={user} ov={ov} card={card} setCard={setCard} say={say}/>
           <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
         </div>
       </header>
 
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
-        <Slide active={idx===0}><Home {...shared} user={user} /></Slide>
+        <Slide active={idx===0}><Home {...shared} user={card?{...user,name:card.name}:user} /></Slide>
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
         <Slide active={idx===2}><Works {...shared} active={idx === 2} /></Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
