@@ -33,6 +33,7 @@ function Entry({i,send}){
 }
 export function PublicCard({handle,interactive=false}){
  const [data,set]=useState(),[error,err]=useState(''),[rel,link]=useState(null),[message,tell]=useState(''),[busy,wait]=useState(false)
+ const [section,select]=useState('all'),[more,mark]=useState(true)
  const url='/u/'+encodeURIComponent(handle)
  useEffect(()=>{
   let active=true
@@ -57,24 +58,25 @@ export function PublicCard({handle,interactive=false}){
   }catch(e){if(e.name!=='AbortError')tell(address)}
  }
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
- const projects=data.items.filter(i=>i.repo||i.demo||i.picture)
+ const projects=data.items.filter(i=>i.repo||i.demo||i.picture||i.category||i.stack)
  return <div className="person">
  <div className="skyline">{x.cover?<img alt="" src={'/api/portfolio/'+handle+'/image/cover'}/>:<span>SAIKO EDU</span>}</div>
  <div className="face">{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div>
  <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer">@{x.handle}</a>
  <p>{x.bio}</p>
- <div className="metrics"><span><b>{x.followers}</b>Obunachi</span><span><b>{x.following}</b>Obuna</span><span><b>{projects.length}</b>Loyiha</span></div>
+ <div className="metrics"><span><b>{x.followers}</b>Obunachi</span><span><b>{x.following}</b>Obuna</span><span><b>{x.projects??projects.length}</b>Loyiha</span></div>
  {rel&&!rel.me&&<button disabled={busy} onClick={follow}>{rel.following?'Obunadan chiqish':'Obuna bo‘lish'}</button>}
  <button onClick={share}>Ulashish</button>
  {message&&<p role="status">{message}</p>}
  <p><Links links={{GitHub:x.github,Portfolio:x.site}}/></p>
  {skills.length>0&&<div className="talents">{skills.map(v=><span key={v}>{v}</span>)}</div>}
- {x.achievements&&<><h3>{x.level}-daraja · Yutuqlar</h3>
+ {x.achievements&&<><h3>{x.level}-daraja · {['Beginner','Junior','Middle','Advanced','SAIKO Master'][Math.max(0,Math.min(4,x.level-1))]}</h3>
  <p>{x.courses.join(' · ')}</p>
- <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.achievements.wins}</b>G‘alaba</span></div>
+ <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.awards.length}</b>Sertifikat</span></div>
  {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title} ↗</a></p>)}</>}</>}
- {data.items.length>0&&<h3>Loyihalar va postlar</h3>}
- {data.items.map(i=><Entry i={i} key={i.id}/>)}</div>
+  {data.items.length>0&&<div className="me-tabs post-filter">{[['all','Barchasi'],['work','Loyihalar'],['posts','Postlar']].map(([k,label])=><button key={k} aria-pressed={section===k} onClick={()=>select(k)}>{label}</button>)}</div>}
+ {data.items.filter(i=>section==='all'||(section==='work')===projects.includes(i)).map(i=><Entry i={i} key={i.id}/>)}
+ {more&&data.items.length>=40&&<button disabled={busy} onClick={async()=>{wait(true);try{const r=await api('portfolio/'+handle+'?offset='+data.items.length);mark(r.items.length===40);set({...data,items:[...data.items,...r.items]})}catch(e){tell(e.message)}finally{wait(false)}}}>Yana ko‘rsatish</button>}</div>
 }
 export function Portfolio(){
  return <main className="verify-page"><section className="grad profile-view"><a href="/">SAIKO EDU</a><PublicCard handle={location.pathname.split('/')[2]}/></section></main>
@@ -97,28 +99,32 @@ function Pictures({x,reload}){
  {!!x[k]&&<button disabled={busy} onClick={()=>save(k,null)}>Rasmni olib tashlash</button>}</div>)}
  <p role="status">{busy?'Yuklanmoqda…':message}</p></details>
 }
-function Community({settings=false}){
- const [data,set]=useState(),[query,q]=useState(''),[message,say]=useState(''),[filter,choose]=useState('all')
+function Community({page,go,refresh}){
+ const settings=page==='Tahrirlash',own=page==='Loyihalarim'
+ const [saving,save]=useState(false)
+ const [data,set]=useState(),[query,q]=useState(''),[message,say]=useState(''),[filter,choose]=useState(own?'mine':'all')
  const ticket=useRef(0)
  async function load(body,search=query,mode=filter,more=false){
   const id=++ticket.current
   try{
    if(body)await api('community',body)
-   const r=await api('community?'+new URLSearchParams({q:search,mode,offset:more?data.items.length:0}))
+   const r=settings?await api('my-card'):await api('community?'+new URLSearchParams({q:search,mode,offset:more?data.items.length:0}))
    if(id!==ticket.current)return
-   set({...r,more:r.items.length===40,items:more?[...new Map([...data.items,...r.items].map(i=>[i.id,i])).values()]:r.items})
+   set({...r,more:r.items?.length===40,items:more?[...new Map([...data.items,...r.items].map(i=>[i.id,i])).values()]:r.items})
    say(body?.action==='report'?'Shikoyat adminga yuborildi.':body?'Saqlandi.':'')
    return true
   }catch(e){say(e.message);return false}
  }
  useEffect(()=>{load()},[])
  const x=data?.profile
- return <><h2>SAIKO Community</h2>
+ return <><h2>{settings?'Profilni tahrirlash':own?'Loyihalarim va postlarim':'SAIKO Community'}</h2>
+ {!data&&!message&&<div className="skeleton">Yuklanmoqda…</div>}
  {data&&<>
- <details open={settings}><summary>Profil va portfolio sozlamalari</summary>
- <form onSubmit={e=>{e.preventDefault();const d=fields(e);load({...d,action:'profile',visible:!!d.visible,study:!!d.study})}}>
- <label>Username · keyin o‘zgarmaydi<input required pattern="[a-z][a-z0-9_]{2,23}" name="handle" readOnly={!!x} defaultValue={x?.handle} placeholder="kamolov"/></label>
- <label>Ochiq ism yoki taxallus<input required name="nickname" maxLength={50} defaultValue={x?.nickname}/></label>
+  {settings?<><button onClick={()=>go('Profilim')}>‹ Profilga qaytish</button>
+ {x?<Pictures x={x} reload={()=>load()}/>:<p>Avval ism va username kiriting. Saqlagach rasm qo‘sha olasiz.</p>}
+ <form onSubmit={async e=>{e.preventDefault();const d=fields(e);save(true);const ok=await load({...d,action:'profile',visible:!!d.visible,study:!!d.study});save(false);if(ok){refresh();go('Profilim')}}}>
+ <label>Username · 3–24 ta kichik lotin harfi, raqam yoki _. Harf bilan boshlang. Keyin o‘zgarmaydi.<input autoCapitalize="none" autoComplete="off" required pattern="[a-z][a-z0-9_]{2,23}" name="handle" readOnly={!!x} defaultValue={x?.handle} placeholder="kamolov"/></label>
+ <label>Ism-familiya yoki taxallus<input required name="nickname" maxLength={50} defaultValue={x?.nickname}/></label>
  <label>Men haqimda<textarea name="bio" maxLength={600} defaultValue={x?.bio}/></label>
  <label>Dasturlash tillari<input name="languages" maxLength={140} defaultValue={x?.languages} placeholder="Python, JavaScript"/></label>
  <label>Ko‘nikmalar<input name="skills" maxLength={180} defaultValue={x?.skills}/></label>
@@ -127,21 +133,20 @@ function Community({settings=false}){
  <p>Telefon, parol va manzilingizni yozmang. Voyaga yetmagan bo‘lsangiz, ota-onangiz bilan kelishing.</p>
  <label><input type="checkbox" name="visible" defaultChecked={!!x?.visible}/> Profilim va postlarim internetda hammaga ko‘rinsin</label>
  <label><input type="checkbox" name="study" defaultChecked={!!x?.study}/> Darajam, kurslarim, yutuqlarim va sertifikatlarim ochiq profilda ko‘rinsin</label>
- <button>Profilni saqlash</button></form></details>
- {x&&<Pictures x={x} reload={()=>load()}/>}
- {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · @{x.handle} ↗</a></p>
- <details><summary>Loyiha yoki post joylash</summary>
- <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const body=new FormData(f);body.set('action','post');if(await load(body,'','all')){f.reset();q('');choose('all');f.parentElement.open=false}}}>
+ <button disabled={saving}>{saving?'Saqlanmoqda…':'Profilni saqlash'}</button></form></>:<>
+ {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · @{x.handle}</a></p>
+ <details open={own}><summary>Loyiha yoki post joylash</summary>
+ <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const body=new FormData(f);body.set('action','post');save(true);if(await load(body,'',own?'mine':'all')){f.reset();q('');choose(own?'mine':'all');f.parentElement.open=false}save(false)}}>
  <input name="title" required maxLength={90} placeholder="Sarlavha"/><textarea required name="content" maxLength={2000} placeholder="Tavsif va texnologiyalar"/>
  <input name="category" placeholder="Kategoriya · masalan, Web" maxLength={55}/><input name="stack" placeholder="Texnologiyalar" maxLength={150}/>
  <label>Loyiha rasmi · 3 MB gacha<input type="file" accept="image/jpeg,image/png,image/webp" name="image"/></label>
  <textarea name="code"  maxLength={4000} placeholder="Kod namunasi"/><input name="repo" type="url" placeholder="https://github.com/…"/><input name="demo" type="url" placeholder="Live demo · https://…"/>
- <button>E’lon qilish</button></form></details></>:<p>Post va izoh yozish uchun ochiq profil kerak.</p>}
- <form onSubmit={e=>{e.preventDefault();load()}}><input placeholder="Loyiha yoki muallif" value={query} onChange={e=>q(e.target.value)}/><button>Qidirish</button>
- {['all','show','saved'].map((v,j)=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{choose(v);load(null,query,v)}}>{['Barchasi','Showcase','Saqlanganlar'][j]}</button>)}</form></>}
+ <button disabled={saving}>E’lon qilish</button></form></details></>:<p>Post va izoh yozish uchun ochiq profil kerak. <button onClick={()=>go('Tahrirlash')}>Sozlash</button></p>}
+ {!own&&<form onSubmit={e=>{e.preventDefault();load()}}><input placeholder="Loyiha yoki muallif" value={query} onChange={e=>q(e.target.value)}/><button>Qidirish</button>
+ {['all','show','saved'].map((v,j)=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{choose(v);load(null,query,v)}}>{['Barchasi','Showcase','Saqlanganlar'][j]}</button>)}</form>}</>}</>}
  <p role="status">{message}</p>
  {data?.people?.length>0&&<div className="segments">{data.people.map(x=><a key={x.handle} target="_blank" rel="noreferrer" href={'/u/'+x.handle}>{x.nickname} · @{x.handle}</a>)}</div>}
- {data?.items.map(i=><Entry i={i} key={i.id} send={load}/>)}{data?.more&&<button onClick={()=>load(null,query,filter,true)}>Yana ko‘rsatish</button>}
+ {data?.items?.map(i=><Entry i={i} key={i.id} send={load}/>)}{data?.more&&<button onClick={()=>load(null,query,filter,true)}>Yana ko‘rsatish</button>}
  </>
 }
 function Notebook(){
@@ -221,8 +226,54 @@ export function Reports(){
  <button onClick={()=>confirm('O‘chirilsinmi?')&&load({id:i.id,remove:true})}>O‘chirish</button>
  <button onClick={()=>load({id:i.id})}>Qoldirish</button></article>)}</>
 }
-export default function Campus({settings=false}){
- const [page,go]=useState(settings?'Hamjamiyat':'')
- const pages={'Hamjamiyat':<Community settings={settings}/>,'Daftar':<Notebook/>,'Ustoz':<Chat/>}
- return <section className="grad tools">{Object.keys(pages).map(k=><button key={k} aria-pressed={k===page} onClick={()=>go(k===page?'':k)}>{k}</button>)}{pages[page]}</section>
+function Circle({kind}){
+ const [list,set]=useState(),[error,err]=useState('')
+ useEffect(()=>{api('my-circle/'+kind).then(r=>set(r.items)).catch(e=>err(e.message))},[kind])
+ if(!list)return <p role="status">{error||'Yuklanmoqda…'}</p>
+ return <div className="circle-links">{list.map(i=><a href={'/u/'+i.handle} key={i.handle} target="_blank" rel="noreferrer">
+ {i.avatar&&<img alt="" width="40" height="40" src={'/api/portfolio/'+i.handle+'/image/avatar'}/>}
+ <span>{i.nickname}<small>@{i.handle}</small></span>↗</a>)}<small>{list.length?'Faqat ochiq profillar ko‘rsatilgan.':'Hozircha ochiq profil yo‘q.'}</small></div>
+}
+function MyCard({me,courses,edit,go,revision}){
+ const [data,set]=useState(),[error,err]=useState(''),[circle,see]=useState(''),[message,say]=useState('')
+ function load(){err('');api('my-card').then(set).catch(e=>err(e.message))}
+ useEffect(load,[revision])
+ if(!data)return error?<p>{error} <button onClick={load}>Qayta urinish</button></p>:<div className="skeleton" role="status">Profil yuklanmoqda…</div>
+ const x=data.profile||{}
+ const skills=[...new Set([x.skills,x.languages].filter(Boolean).join(',').split(/[,;]+/).map(s=>s.trim()).filter(Boolean))]
+ const url=x.visible?location.origin+'/u/'+x.handle:''
+ async function share(){
+  try{if(navigator.share)await navigator.share({title:x.nickname,url})
+   else{await navigator.clipboard.writeText(url);say('Havola nusxalandi.')}}
+  catch(e){if(e.name!=='AbortError')say(url)}
+ }
+ return <section className="person my-card">
+ <div className="skyline">{x.cover?<img alt="" src={'/api/my-card/image/cover?v='+revision}/>:<span>SAIKO EDU</span>}</div>
+ <div className="face">{x.avatar?<img alt="" src={'/api/my-card/image/avatar?v='+revision}/>:me.photo?<img alt="" src={'/api/avatar/'+me.photo}/>:(x.nickname||me.name)?.slice(0,1)}</div>
+ <div className="identity"><h2>{x.nickname||me.name}</h2><span>{x.visible?'Ochiq':'Yopiq'}</span></div>
+ {x.handle&&<small>@{x.handle}</small>}
+ {x.bio&&<p>{x.bio}</p>}
+ <div className="talents">{skills.map(i=><span key={i}>{i}</span>)}</div>
+ <div className="metrics">{[['followers','Obunachi'],['following','Obuna'],['projects','Loyiha']].map(([key,label])=><button key={key} aria-pressed={circle===key} onClick={()=>key==='projects'?go('Loyihalarim'):see(circle===key?'':key)}><b>{x[key]||0}</b>{label}</button>)}</div>
+ {circle&&<Circle key={circle} kind={circle}/>}
+ <div className="me-actions"><button onClick={edit}>{x.handle?'Tahrirlash':'Profil yaratish'}</button>
+ {url?<button onClick={share}>Ulashish</button>:<button onClick={()=>go('Daftar')}>Daftarim</button>}</div>
+ {message&&<p role="status">{message}</p>}
+ {url?<a className="view-as" href={url} target="_blank" rel="noreferrer">Portfolio · @{x.handle}</a>:<p className="privacy-note">Profilingizni faqat siz ko‘rasiz. Uni sozlamalarda ochishingiz mumkin.</p>}
+ <div className="me-study"><strong>{me.name} · {me.xp} Coin · #{me.rank}</strong>
+ <small>{courses.map(c=>c.title).join(' · ')}</small><small>Ustoz · {me.mentor}</small></div>
+ </section>
+}
+export default function Campus({settings=false,me,courses,refresh}){
+ const [page,change]=useState(settings?'Tahrirlash':'Profilim')
+ const [rev,bump]=useState(0)
+ const go=k=>{change(k);window.scrollTo(0,0)}
+ const links=['Profilim','Hamjamiyat','Daftar','Ustoz']
+ return <section className="grad tools account-tools">
+ <div className="me-tabs">{links.map(k=><button key={k} aria-pressed={page===k} onClick={()=>go(k)}>{k}</button>)}</div>
+ {page==='Profilim'?<><MyCard me={me} courses={courses} edit={()=>go('Tahrirlash')} go={go} revision={rev}/>
+ <button className="my-work" onClick={()=>go('Loyihalarim')}>Loyihalarim va postlarim →</button></>:
+ page==='Daftar'?<Notebook/>:page==='Ustoz'?<Chat/>:
+ <Community key={page} page={page} go={go} refresh={()=>{bump(n=>n+1);refresh?.()}}/>}
+ </section>
 }

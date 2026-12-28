@@ -25,3 +25,21 @@ other=next(x for x in c.get('/api/standings').json['board'] if not x['me'])
 assert other['handle'] is None and not any(k in other for k in ('phone','photo','tests','mentor','done','works'))
 assert 'ai' not in b.get('/api/hub').json
 print('PASS private and public profiles, images and following')
+assert b.get('/api/my-card').json['profile']['handle']=='testone'
+assert b.get('/api/my-card/image/avatar').status_code==200
+assert v.get('/api/my-card/image/avatar').status_code==401
+assert c.get('/api/my-card/image/avatar').status_code==404
+assert not c.get('/api/my-circle/following').json['items']
+profile(True,True)
+post(c,'connections/testone',follow=True)
+assert c.get('/api/my-circle/following').json['items'][0]['handle']=='testone'
+assert b.get('/api/my-circle/followers').json['items'][0]['handle']=='testtwo'
+assert 'phone' not in c.get('/api/my-circle/following').json['items'][0]
+post(b,'community',action='post',content='Test',title='Web',stack='React')
+assert b.get('/api/my-card').json['profile']['projects']==1
+assert read()['projects']==1
+assert all(i['mine'] for i in b.get('/api/community?mode=mine').json['items'])
+assert not c.get('/api/community?mode=mine').json['items']
+profile(False)
+assert not c.get('/api/my-circle/following').json['items']
+print('PASS profile privacy, own work, private images and connections')

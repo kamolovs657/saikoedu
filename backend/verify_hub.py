@@ -5,8 +5,9 @@ from unittest.mock import patch,Mock
 import services
 for key in ('TELEGRAM_BOT_TOKEN','GITHUB_CLIENT_ID','GITHUB_CLIENT_SECRET'):os.environ.pop(key,None)
 assert v.get('/api/hub').status_code==401
-assert b.get('/api/arena?staff=1').status_code==403
-assert a.get('/api/arena').status_code==403
+for url in ('/api/arena','/api/practice-battle','/api/arena?staff=1'):
+ assert b.get(url).status_code==a.get(url).status_code==404
+assert v.get('/battle').status_code==302
 assert b.get('/api/hub').json['alerts']
 assert len(b.get('/api/hub').json['publicKey'])==87
 post(b,'hub',400,op='web',subscription={'endpoint':'https://example.org'})
@@ -19,25 +20,6 @@ assert not any(rule.rule=='/api/tutor' for rule in m.app.url_map.iter_rules())
 post(b,'github',503,op='connect')
 with patch.dict(os.environ,GITHUB_CLIENT_ID='demo',GITHUB_CLIENT_SECRET='demo'):
 
- events=b.get('/api/arena').json['events']
- assert len(events)==2
- cid=post(b,'arena',op='create',category='Python')['id']
- post(c,'arena',op='start',id=cid)
- result=post(b,'arena',op='start',id=cid)
- assert 'answers' not in result and len(result['questions'])==5
-
- with m.app.app_context():
-    answers=[item[1] for item in json.loads(m.row('SELECT paper FROM contests WHERE id=?',cid)['paper'])]
- assert post(b,'arena',op='finish',id=cid,answers=answers)['score']==5
- post(c,'arena',op='finish',id=cid,answers=['x']*5)
- post(b,'arena',409,op='finish',id=cid,answers=answers)
- assert post(c,'arena',op='board',id=cid)['board'][0]['prize']==5
- with m.app.app_context():
-    assert m.row('SELECT count(*) n FROM points WHERE reason=?','Coding Battle #'+str(cid))['n']==1
- rid=post(a,'arena?staff=1',op='create',title='Test',category='HTML',hours=2,duration=30,tasks=[['tag','main']])['id']
- post(c,'arena',op='start',id=rid)
- with m.app.app_context():m.run('UPDATE runs_arena SET started=started-31 WHERE contest=?',rid)
- post(c,'arena',409,op='finish',id=rid,answers=['main'])
  def response(data):
     r=Mock(status_code=200)
     r.json.return_value=data
@@ -48,4 +30,4 @@ with patch.dict(os.environ,GITHUB_CLIENT_ID='demo',GITHUB_CLIENT_SECRET='demo'):
     assert b.get('/api/github/return?code=1&state='+state).status_code==302
     assert b.get('/api/hub').json['login']=='octocat'
     assert b.get('/api/github/return?code=1&state='+state).status_code==400
-print('PASS duels, scores, reward replay, timing, private attachments, alerts, mocked OAuth')
+print('PASS retired routes, private attachments, alerts, mocked OAuth')

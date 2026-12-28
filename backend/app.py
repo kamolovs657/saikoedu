@@ -1,4 +1,4 @@
-import arena,services
+import services
 import hmac
 import json
 import os
@@ -168,7 +168,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+arena.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -1501,7 +1501,10 @@ def healthz():
 @app.get("/")
 @app.get("/<path:path>")
 def frontend(path="index.html"):
-    if path.rstrip("/")=="battle" or path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","family","landing.html"): path="index.html"
+    if path.rstrip("/")=="battle":
+        from flask import redirect
+        return redirect("/")
+    if path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","family","landing.html"): path="index.html"
     if path.startswith("api/"): abort(404)
     root=BASE.parent/"frontend"/"dist"
     if re.fullmatch(r"assets/[a-zA-Z0-9_-]+\.(js|css)",path) and request.accept_encodings["gzip"] and (root/(path+".gz")).is_file():
@@ -1521,7 +1524,7 @@ import drills
 drills.register(app,learner,topic_statuses,body,row,now)
 control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,notify,log_event,topic_statuses,EXAMS)
 campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS)
-arena.register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify)
+
 services.register(app,db,row,rows,run,now,learner,require_admin,body,notify)
 
 if __name__ == "__main__":

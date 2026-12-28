@@ -60,9 +60,9 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
           FROM entries e LEFT JOIN entry_details d ON e.id=d.entry JOIN portfolios p ON e.author=p.phone JOIN users u ON u.phone=p.phone
           WHERE p.visible=1 AND u.blocked=0 AND e.parent IS NULL AND (?='' OR p.handle=?)
           AND instr(lower(e.title||' '||e.content||' '||p.handle||' '||p.nickname),lower(?))>0
-          AND (?!='saved' OR saved=1)
-          AND (?!='show' OR length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL)
-          ORDER BY CASE WHEN ?='show' THEN likes ELSE 0 END DESC,e.id DESC LIMIT 40 OFFSET ?""",p,p,p,p,handle,handle,query,mode,mode,mode,offset)
+          AND (?!='mine' OR e.author=?) AND (?!='saved' OR saved=1)
+          AND (?!='show' OR length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL OR length(d.category)>0 OR length(d.stack)>0)
+          ORDER BY CASE WHEN ?='show' THEN likes ELSE 0 END DESC,e.id DESC LIMIT 40 OFFSET ?""",p,p,p,p,handle,handle,query,mode,p,mode,mode,mode,offset)
         if result and p:
             ids=','.join(str(r['id']) for r in result)
             replies=rows("""SELECT e.id,e.parent,p.nickname,e.content,e.author=? mine FROM entries e
@@ -128,13 +128,46 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         if profile.pop('study'):
             stats=row("""SELECT coalesce((SELECT sum(delta) FROM points WHERE phone=?),0) xp,
                 (SELECT count(*) FROM topic_state WHERE phone=? AND done=1) done,
-                (SELECT count(*) FROM submissions WHERE phone=? AND status='approved') works,
-                (SELECT count(*) FROM runs_arena WHERE phone=? AND prize>0) wins""",p,p,p,p)
+                (SELECT count(*) FROM submissions WHERE phone=? AND status='approved') works""",p,p,p)
             profile['level']=max(1,stats.pop('xp')//level_xp+1)
             profile['achievements']=stats
             profile['courses']=[programs[r['course']] for r in rows('SELECT course FROM course_access WHERE phone=?',p) if r['course'] in programs]
             profile['awards']=[dict(title=programs.get(r['course'],r['course']),serial=r['serial']) for r in rows("SELECT course,serial FROM graduation WHERE phone=? AND status='issued'",p)]
-        return jsonify(profile=profile,items=feed('',handle))
+        profile['projects']=project_count(p)
+        return jsonify(profile=profile,items=feed('',handle,offset=max(0,request.args.get('offset',0,type=int))))
+
+    def project_count(p):
+        return row("""SELECT count(*) n FROM entries e LEFT JOIN entry_details d ON d.entry=e.id
+            WHERE e.author=? AND e.parent IS NULL AND (length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL OR length(d.category)>0 OR length(d.stack)>0)""",p)['n']
+
+    @app.get('/api/my-card')
+    def my_card():
+        p=learner()
+        profile=row("""SELECT nickname,handle,bio,skills,github,site,visible,languages,study,
+           avatar IS NOT NULL avatar,cover IS NOT NULL cover,
+           (SELECT count(*) FROM follows WHERE target=?) followers,
+           (SELECT count(*) FROM follows WHERE actor=?) following
+           FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?""",p,p,p)
+        if profile:profile['projects']=project_count(p)
+        return jsonify(profile=profile)
+
+    @app.get('/api/my-card/image/<kind>')
+    def own_image(kind):
+        from flask import Response
+        if kind not in ('avatar','cover'):abort(404)
+        r=row(f'SELECT {kind} picture FROM profile_options WHERE phone=?',learner())
+        if not r or not r['picture']:abort(404)
+        return Response(r['picture'],mimetype='image/webp')
+
+    @app.get('/api/my-circle/<kind>')
+    def my_circle(kind):
+        p=learner()
+        if kind not in ('followers','following'):abort(404)
+        who,other=('actor','target') if kind=='following' else ('target','actor')
+        return jsonify(items=rows(f"""SELECT p.handle,p.nickname,o.avatar IS NOT NULL avatar
+            FROM follows f JOIN portfolios p ON p.phone=f.{other}
+            JOIN users u ON u.phone=p.phone LEFT JOIN profile_options o ON o.phone=p.phone
+            WHERE f.{who}=? AND p.visible=1 AND u.blocked=0 ORDER BY p.nickname""",p))
 
     @app.route('/api/connections/<handle>',methods=['GET','POST'])
     def connections(handle):
