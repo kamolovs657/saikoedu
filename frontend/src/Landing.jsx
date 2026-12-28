@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react"
 import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiBookOpen} from "react-icons/fi"
 const COURSES=__COURSE_SUMMARY__
-import {Garland,Greeting} from "./Festival"
+import {Garland,Greeting,Satellites} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
 const contact="https://t.me/kamolovsaiko"
 const details={
@@ -36,16 +36,16 @@ export default function Landing(){
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses">Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses" onClick={()=>{C("all");Q("")}}>Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <section className="intro v10-intro">
      <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>Kelajagingizni<br/><span>bugun yarating.</span></h1>
       <p>IT, dizayn, 3D va kiberxavfsizlik — o‘zingizga mos kasbni tanlang. Bosqichma-bosqich o‘rganing, amaliy loyihalar yarating.</p>
-      <div className="actions"><a href="#courses">Kurslarni tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
+      <div className="actions"><a href="#courses" onClick={()=>{C("all");Q("")}}>Kurslarni tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
       <div className="hero-checks"><span><FiCheckCircle/> O‘zbek tilida</span><span><FiCheckCircle/> Ustoz nazorati</span><span><FiCheckCircle/> Telefon orqali</span></div>
      </div>
      <div className="hero-platform" aria-label="SAIKO EDU o‘quv yo‘nalishlari">
-       <div className="hero-window">
+       <Satellites/><div className="hero-window">
          <div className="hero-window-head"><img src="/saiko.png" alt="" width="38"/><div><b>SAIKO EDU</b><small>O‘quv platformasi</small></div><span className="hero-live">● ONLAYN</span></div>
          <div className="hero-window-title"><small>O‘RGANISHNI BOSHLANG</small><h3>Qaysi kasb sizniki?</h3></div>
          <div className="hero-mini-grid">{["web","blender","cyber","python"].map(id=><a href="#courses" onClick={()=>{C(id);Q("")}} key={id}><img src={"/course-icons/"+id+".png"} alt=""/><b>{details[id][0]}</b><FiArrowUpRight/></a>)}</div>

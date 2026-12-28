@@ -9,10 +9,19 @@ import { LESSON_DATA, DEFAULT_LESSON } from "./lessonData";
 export default function Lesson({ guard,topic, info, review, section, course, onBack, refresh, onNext }) {
   const [data,setData] = useState(null);
   const [loadError,setLoadError]=useState("");
-  useEffect(()=>{api("lesson/"+topic.id).then(r=>setData(r.lesson||LESSON_DATA[topic.id]||DEFAULT_LESSON)).catch(e=>setLoadError(e.message));},[topic.id]);
   const status = info?.status || topic.status;
-  const noTest = !data?.questions?.length;
   const skipped=Boolean(info?.test_skipped);
+  const noTest = !data?.questions?.length;
+  const practiceAvailable = skipped || status!=="open";
+  const [retry,setRetry]=useState(0)
+  useEffect(()=>{
+    let active=true
+    setLoadError("")
+    api("lesson/"+topic.id).then(r=>{
+      if(active)setData(r.lesson||LESSON_DATA[topic.id]||DEFAULT_LESSON)
+    }).catch(e=>{if(active)setLoadError(e.message)})
+    return ()=>{active=false}
+  },[topic.id,retry,practiceAvailable]);
   const theoryOnly = !data?.requires_practice;
   const passed = noTest || status!=="open";
   const [step,setStep]=useState(1);
@@ -46,9 +55,6 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
     return ()=>{guard.current=null;removeEventListener("beforeunload",warn)}
   },[live,attempt])
   useEffect(()=>{if(skipped&&live){setLive(false);setStep(1);setError("")}},[skipped,live]);
-  useEffect(()=>{
-    if(status==="passed"||skipped)api("lesson/"+topic.id).then(r=>setData(r.lesson)).catch(e=>setError(e.message))
-  },[status,skipped])
   const [file, setFile] = useState(null);
   const [sentNow, setSentNow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -73,7 +79,7 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
     }
   };
 
-  if(!data)return <div className="panel">{loadError||"Yuklanmoqda..."}<button onClick={onBack}>Orqaga</button></div>;
+  if(!data||loadError)return <div className="panel">{loadError||"Yuklanmoqda..."}{loadError&&<button className="btn" onClick={()=>setRetry(n=>n+1)}>Qayta urinish</button>}<button onClick={onBack}>Orqaga</button></div>;
   return (
     <div className="site">
       <header className="nav">

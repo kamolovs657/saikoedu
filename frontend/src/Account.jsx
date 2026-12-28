@@ -29,9 +29,20 @@ export default function Account(){
   }, []);
 
   const isStudent = user && (user.role === "user" || user.impersonating);
-  const refresh = () => api("state").then(setData).catch(() => {});
+  const [stateError,setStateError]=useState("")
+  const revision=useRef(0)
+  const refresh = async () => {
+    const id=++revision.current
+    setStateError("")
+    try {
+      const next=await api("state")
+      if(id===revision.current)setData(next)
+    } catch(err) {
+      if(id===revision.current)setStateError(err.message)
+    }
+  }
   useEffect(() => {
-    if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>clearInterval(t); }
+    if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>{revision.current++;clearInterval(t)}; }
     else setData(null);
   }, [user?.phone, isStudent]);
 
@@ -111,6 +122,7 @@ export default function Account(){
     return <Suspense fallback="Yuklanmoqda…"><Admin user={user} onLogout={logout} onEnterAs={enterAs} /></Suspense>;
   }
 
+  if (!data) return <div className="auth"><div className="panel" role="status">{stateError||"Kurslar yuklanmoqda…"}{stateError&&<><button className="btn" onClick={refresh}>Qayta urinish</button><button className="btn" onClick={user.impersonating?leaveStudent:logout}>Chiqish</button></>}</div></div>;
   if (data?.expired) return <div className="site"><main className="site-main"><div className="panel"><h1>Foydalanish muddati tugagan yoki hali boshlanmagan</h1><p>Natijalaringiz saqlangan. Administrator bilan bog‘laning.</p><a className="btn" href={ADMIN_URL} target="_blank" rel="noopener noreferrer">Admin bilan bog‘lanish</a><button className="btn" onClick={logout}>Chiqish</button></div></main><Footer/></div>;
   const course = courses.find((c) => c.id === view.courseId);
   const section = course?.sections.find((s) => s.id === view.sectionId);

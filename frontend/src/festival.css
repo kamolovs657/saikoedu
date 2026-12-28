@@ -127,3 +127,35 @@
 [data-theme=memory] .occasion-row span{animation:none}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){.occasion-row span{animation:none}}
+.edu-sky{position:absolute;pointer-events:none;z-index:-1;right:0;top:50%;width:260px;height:260px;margin-top:-130px;opacity:.84}
+.edu-sky span{position:absolute;inset:5%;border:1px solid #8ddaff52;border-radius:50%;animation:eduOrbit 38s linear infinite}
+.edu-sky span:nth-child(2){inset:17%;animation-duration:29s;animation-direction:reverse;animation-delay:-14s}
+.edu-sky span:nth-child(3){inset:30%;animation-duration:21s;animation-delay:-7s}
+.edu-sky img{position:absolute;top:50%;right:-16px;width:32px;height:32px;margin-top:-16px;filter:drop-shadow(0 3px 9px #122765aa);animation:eduOrbit linear infinite reverse;animation-duration:inherit;animation-delay:inherit}
+.edu-sky span:nth-child(2) img{animation-direction:normal}
+.campus .hero-platform .edu-sky{inset:50% auto auto 50%;width:110%;height:auto;aspect-ratio:1;margin:0;translate:-50% -50%;opacity:.72}
+.campus .hero-platform .edu-sky span{inset:2%}
+.campus .hero-platform .edu-sky span:nth-child(2){inset:6%}
+.campus .hero-platform .edu-sky span:nth-child(3){inset:10%}
+.campus :is(.learner-welcome,.ax-hello):after{opacity:.25}
+.campus :is(.learner-welcome,.ax-hello) .edu-sky{mask-image:linear-gradient(90deg,transparent,#000 50%)}
+@keyframes eduOrbit{to{transform:rotate(360deg)}}
+@keyframes eduBob{50%{translate:0 -5px;rotate:4deg}}
+@keyframes eduIn{from{opacity:0;translate:0 12px}}
+@media(prefers-reduced-motion:no-preference){
+ .campus:not([data-theme=memory]) :is(.hero-mini-grid,.course-card-top,.dash-stat) :is(img,svg:first-child){animation:eduBob 4s ease-in-out infinite}
+ .campus :is(.hero-mini-grid a,.dash-stat,.v10-course):nth-child(even) :is(img,svg:first-child){animation-delay:-2s}
+ .campus :is(.studentInner,.dash-grid,.myProfile,.site-main .bcard,.ax-sec[open] .ax-tp-act){animation:eduIn .36s ease-out}
+ .campus :is(.student-dock [aria-current=true],.ax-dock button.on) svg{animation:eduIn .28s ease-out}
+ @supports(animation-timeline:view()){
+ .campus .v10-welcome :is(.v10-course,.how-grid article,.v10-reel){animation:eduIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 25%}
+ }
+}
+.campus[data-theme=memory] .edu-sky *{animation:none}
+@media(max-width:720px){
+ .campus :is(.ax-hello,.learner-welcome) .edu-sky{right:-59px;opacity:.36;width:205px;height:205px;margin-top:-102px}
+ .campus .hero-platform .edu-sky{width:100%}
+ .edu-sky img{width:24px;height:24px;margin-top:-12px;right:-12px}
+}
+.studentInner[aria-busy=true] button{opacity:.64;pointer-events:none}
+.campus .v10-section{scroll-margin-top:100px}

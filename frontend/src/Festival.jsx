@@ -71,3 +71,10 @@ export function Garland(){
  {['winter','bloom','spring','joy','freedom','youth','eid'].includes(name)&&<div className="flakes">{flurries.map((style,i)=><span key={i} style={style}>{i%3===0?mark:'•'}</span>)}</div>}
  </div>
 }
+
+// Decorative satellites move on independent paths, outside the interactive layer.
+export function Satellites(){
+ return <div aria-hidden="true" className="edu-sky">
+   {['web','python','blender'].map(id=><span key={id}><img src={'/course-icons/'+id+'.png'} alt=""/></span>)}
+ </div>
+}

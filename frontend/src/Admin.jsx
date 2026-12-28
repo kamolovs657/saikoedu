@@ -1,5 +1,5 @@
 import {uploadLesson} from "./upload.js"
-import {Garland,Greeting} from "./Festival"
+import {Garland,Greeting,Satellites} from "./Festival"
 import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
@@ -255,7 +255,7 @@ function Home({ ov, go, user }) {
   if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
   return (
     <>
-      <div className="ax-hello ax-rise"><Greeting/>
+      <div className="ax-hello ax-rise"><Satellites/><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0
@@ -347,7 +347,12 @@ function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }
             <input className="ax-input" inputMode="numeric" placeholder="90 123 45 67" value={form.number}
               onChange={(e) => setForm({ ...form, number: e.target.value })} required />
           </div>
-          <label className="ax-l">Parol</label><input className="ax-input" type="password" minLength={8} maxLength={128} required value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><select className="ax-input" value={form.role} onChange={e=>setForm({...form,role:e.target.value})}><option value="user">O‘quvchi</option>{owner&&<option value="admin">Admin</option>}</select>{form.role==="user"&&<label className="ax-l">Kirish muddati (kun)<input type="number" min="1" max="3650" className="ax-input" placeholder="Bo‘sh bo‘lsa muddatsiz" value={form.days||""} onChange={e=>setForm({...form,days:e.target.value})}/></label>}<button className="ax-btn big" disabled={busy}>{busy ? "Yaratilmoqda..." : "Login va parol yaratish"}</button>
+          <label className="ax-l" htmlFor="new-account-password">Parol</label>
+          <button className="ax-btn ghost" type="button" onClick={()=>{
+            const bytes=crypto.getRandomValues(new Uint8Array(15))
+            setForm({...form,password:btoa(String.fromCharCode(...bytes))})
+          }}>Tasodifiy parol yaratish</button>
+          <input id="new-account-password" autoComplete="new-password" className="ax-input" type="password" minLength={8} maxLength={128} required value={form.password} onChange={e=>setForm({...form,password:e.target.value})}/><select className="ax-input" value={form.role} onChange={e=>setForm({...form,role:e.target.value})}><option value="user">O‘quvchi</option>{owner&&<option value="admin">Admin</option>}</select>{form.role==="user"&&<label className="ax-l">Kirish muddati (kun)<input type="number" min="1" max="3650" className="ax-input" placeholder="Bo‘sh bo‘lsa muddatsiz" value={form.days||""} onChange={e=>setForm({...form,days:e.target.value})}/></label>}<button className="ax-btn big" disabled={busy}>{busy ? "Yaratilmoqda..." : "Login va parol yaratish"}</button>
         </form>
       )}
 
@@ -399,15 +404,22 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
   }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
   useEffect(() => { load(); }, [load]);
 
+  const [saving,setSaving]=useState(false)
+  const submitting=useRef(false)
   const act = async (path, body = {}, ok) => {
+    if(submitting.current)return
+    submitting.current=true
+    setSaving(true)
     try {
       const r = await api(`${url}/${path}`, body);
       if (ok) say(ok);
       if(path!=="topic") bump();
+      if(path==="topic") await load();
       return r;
     } catch (e) { say(e.message, true); }
+    finally {submitting.current=false;setSaving(false)}
   };
-  const topic = async (t, action, ok) => { if(await act("topic", { topic: t, action }, ok)) await load(); };
+  const topic = (t, action, ok) => act("topic", { topic: t, action }, ok);
 
   async function save(e) {
     e.preventDefault();
@@ -427,7 +439,8 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
 
   return (
     <div className="studentPage" key={selected||phone}>
-      <div className="studentInner">
+      <div className="studentInner" aria-busy={saving}>
+        {loadError&&<div role="alert">{loadError} <button className="ax-btn" onClick={load}>Qayta yuklash</button></div>}
         <button className="ax-btn ghost" onClick={onClose}>‹ {selected?"O‘quvchiga qaytish":"O‘quvchilar"}</button>
         {!selected&&<>
         <div className="ax-sh-head">
@@ -540,7 +553,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
             <>
               <p>Hamma ma'lumoti va yuborgan ishlari o'chadi. Qaytarib bo'lmaydi.</p>
               <button className="ax-btn ghost" onClick={() => setDel(false)}>Bekor qilish</button>
-              <button className="ax-btn red" onClick={async () => { await act("delete", {}, "O'chirildi"); onClose(); }}>Ha, o'chirish</button>
+              <button className="ax-btn red" onClick={async () => { if(await act("delete", {}, "O'chirildi")) onClose(); }}>Ha, o'chirish</button>
             </>
           )}
         </div>
