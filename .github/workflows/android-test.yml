@@ -104,16 +104,17 @@ jobs:
         timeout-minutes: 7
         run: |
           set -eu
-          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager "emulator" "system-images;android-30;google_apis;x86_64" >/dev/null
-          echo no | avdmanager create avd --name saiko --package "system-images;android-30;google_apis;x86_64" --force
+          avdmanager create avd --name saiko --package "system-images;android-30;google_apis;x86_64" --force <<< no
           if [ ! -w /dev/kvm ]; then
-            sudo setfacl -m "u:$(whoami):rw" /dev/kvm
+            sudo chown "$(whoami)" /dev/kvm
           fi
           emulator -avd saiko -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none >/tmp/avd.log 2>&1 &
           trap 'adb emu kill || true; tail -15 /tmp/avd.log' EXIT
           timeout 160 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done'
           adb shell input keyevent 82
+          sleep 5
           adb install packages/SAIKO-EDU-test.apk
           pkg=uz.saikoedu.learn.test12
           start="$pkg/uz.saikoedu.learn.StartActivity"
