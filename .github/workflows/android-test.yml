@@ -31,7 +31,7 @@ jobs:
           mkdir -p android/app/src/main/res/{drawable-nodpi,values}
           java -Djava.awt.headless=true android/RoundIcon.java frontend/public/saiko.png android/app/src/main/res/drawable-nodpi/saiko.png
           mkdir -p android/app/src/debug/res/values
-          echo '<resources><string name="app_name">SAIKO EDU 1.2</string></resources>' > android/app/src/debug/res/values/label.xml
+          echo '<resources><string name="app_name">SAIKO EDU 1.3</string></resources>' > android/app/src/debug/res/values/label.xml
           cd android
           echo 'android.useAndroidX=true' > gradle.properties
           cat > settings.gradle <<'EOF'
@@ -49,29 +49,31 @@ jobs:
                   applicationId 'uz.saikoedu.learn'
                   minSdk 23
                   targetSdk 36
-                  versionCode 3
-                  versionName '1.2'
+                  versionCode 4
+                  versionName '1.3'
               }
-              buildTypes { debug { applicationIdSuffix '.test12' } }
+              buildTypes { debug { applicationIdSuffix '.test13' } }
           }
           dependencies { implementation 'androidx.work:work-runtime:2.10.1'
-                         implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
+                          }
           EOF
           cat > app/src/main/res/values/resources.xml <<'EOF'
           <resources>
               <string name="app_name">SAIKO EDU</string>
               <color name="ink">#081429</color>
-              <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://saikoedu.vercel.app\"}}]</string>
           </resources>
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
             <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-            <queries><intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent></queries>
-            <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="@string/app_name" android:icon="@drawable/saiko" android:roundIcon="@drawable/saiko" android:supportsRtl="true">
-              <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
-              <activity android:name=".StartActivity" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar">
+            <uses-permission android:name="android.permission.CAMERA"/>
+            <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+            <uses-feature android:name="android.hardware.camera" android:required="false"/>
+            <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+            <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+            <application android:enableOnBackInvokedCallback="false" android:allowBackup="false" android:usesCleartextTraffic="false" android:label="@string/app_name" android:icon="@drawable/saiko" android:roundIcon="@drawable/saiko" android:supportsRtl="true">
+              <activity android:name=".StartActivity" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" android:windowSoftInputMode="adjustResize" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
                   <category android:name="android.intent.category.LAUNCHER"/>
@@ -125,7 +127,7 @@ jobs:
           adb shell input keyevent 82
           sleep 5
           adb install packages/SAIKO-EDU-test.apk
-          pkg=uz.saikoedu.learn.test12
+          pkg=uz.saikoedu.learn.test13
           start="$pkg/uz.saikoedu.learn.StartActivity"
           adb logcat -c
           adb shell am start -W -n "$start"
@@ -149,5 +151,40 @@ jobs:
             ! adb logcat -b crash -d | grep -F "$pkg" || exit 1
             adb shell pidof "$pkg" || exit 1
             adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head
-            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -Ei 'chrome|browser|saikoedu|resolver'
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F "$pkg"
+            adb shell uiautomator dump /sdcard/view.xml
+            adb pull /sdcard/view.xml .
+            python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          nodes=ET.parse('view.xml').findall('.//node')
+          print('Visible screen:',[n.get('text')[:85] for n in nodes if n.get('text')][:12])
+          assert any(n.get('class')=='android.webkit.WebView' for n in nodes)
+          PY
           done
+          python3 - <<'PY'
+          import re,subprocess,xml.etree.ElementTree as ET
+          nodes=ET.parse('view.xml').findall('.//node')
+          login=next((n for n in nodes if 'Kirish' in (n.get('text','')+' '+n.get('content-desc',''))),None)
+          if login is not None:
+              x,y,u,v=map(int,re.findall(r'\d+',login.get('bounds')))
+              subprocess.run(['adb','shell','input','tap',str((x+u)//2),str((y+v)//2)],check=True)
+              print('Tapped login link')
+          PY
+          sleep 6
+          adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -F "$pkg"
+          adb shell uiautomator dump /sdcard/login.xml
+          adb pull /sdcard/login.xml .
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          print('Login screen:',[n.get('text')[:65] for n in ET.parse('login.xml').findall('.//node') if n.get('text')][:12])
+          PY
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell am force-stop "$pkg"
+          adb shell am start -W -n "$start"
+          sleep 7
+          adb shell uiautomator dump /sdcard/offline.xml
+          adb pull /sdcard/offline.xml .
+          grep -q 'Qayta urinish' offline.xml || grep -q 'android.webkit.WebView' offline.xml
+          adb shell svc wifi enable
+          adb shell svc data enable
