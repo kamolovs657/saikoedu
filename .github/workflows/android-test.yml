@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/android-test.yml'
+      - 'android/**'
 permissions:
   contents: read
 jobs:
@@ -14,7 +15,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: frontend/public
+          sparse-checkout: |
+            frontend/public
+            android
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -44,12 +47,13 @@ jobs:
                   applicationId 'uz.saikoedu.learn'
                   minSdk 23
                   targetSdk 36
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 2
+                  versionName '1.1'
               }
               buildTypes { debug { applicationIdSuffix '.test' } }
           }
-          dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
+          dependencies { implementation 'androidx.work:work-runtime:2.10.1'
+                         implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
           EOF
           cat > app/src/main/res/values/resources.xml <<'EOF'
           <resources>
@@ -57,15 +61,26 @@ jobs:
               <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://saikoedu.vercel.app\"}}]</string>
           </resources>
           EOF
+          mkdir -p app/src/main/res/xml
+          echo '<paths><files-path name="twa_splash" path="twa_splash/"/></paths>' > app/src/main/res/xml/filepaths.xml
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
             <queries><intent><action android:name="android.support.customtabs.action.CustomTabsService"/></intent></queries>
             <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="SAIKO EDU" android:icon="@drawable/saiko" android:supportsRtl="true">
               <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
-              <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
-                <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://saikoedu.vercel.app/login"/>
+              <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+                <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://saikoedu.vercel.app/"/>
                 <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/ink"/>
+                <meta-data android:name="android.support.customtabs.trusted.SPLASH_IMAGE_DRAWABLE" android:resource="@drawable/saiko"/>
+                <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR" android:resource="@color/ink"/>
+                <meta-data android:name="android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY" android:value="${applicationId}.fileprovider"/>
+              </activity>
+              <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true">
+                <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/filepaths"/>
+              </provider>
+              <activity android:name=".StartActivity" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
                   <category android:name="android.intent.category.LAUNCHER"/>
