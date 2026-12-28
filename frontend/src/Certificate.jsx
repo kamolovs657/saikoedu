@@ -1,36 +1,65 @@
 import {createPortal} from 'react-dom'
-import {useEffect,useRef} from 'react'
+import {useEffect,useRef,useState} from 'react'
+import {api} from './api'
 import './certificate.css'
 
+export const sample={name:'Ism Familiya',serial:'DEMO',date:'28.12.2026',title:'Web Development',sample:true}
 export default function Certificate({award,close}){
- const modal=useRef(null)
- useEffect(()=>{modal.current.showModal()},[])
- const {name,title,serial,date,count,sample}=award
- return createPortal(<dialog ref={modal} className="edu-cert" onCancel={close} aria-label="Kurs sertifikati">
-  <div className="diploma">
-   <div className="gold-edge"/>
-   <div className="paper">
-    <header><img src="/saiko.png" alt=""/>SAIKO EDU</header>
-    <div className="distinction">{sample?'NAMUNA':'KURSNI TAMOMLAGANLIK UCHUN'}</div>
-    <h1>SERTIFIKAT</h1>
-    <div className="flourish">◆</div>
-    <h2 style={{fontSize:(name.length>38?3.2:name.length>26?4.2:5.4)+'cqw'}}>{name}</h2>
-    <p>SAIKO EDU platformasida</p>
-    <strong>{title}</strong>
-    <p>kursining barcha {count} ta mavzusini muvaffaqiyatli yakunladi.</p>
-    <footer>
-     <div><b>{date}</b>BERILGAN SANA</div>
-     <svg viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M28 54L17 98L35 88L46 99L52 58M72 54L83 98L65 88L54 99L48 58" fill="#153698"/>
-      <circle cx="50" cy="42" r="39" fill="#d4ab60"/>
-      <circle cx="50" cy="42" r="34" fill="#112f72" stroke="#fff0c6" strokeWidth="2"/>
-      <circle cx="50" cy="42" r="28" stroke="#d4ab60" fill="none" strokeDasharray="1 3"/>
-      <path fill="#f5d08c" d="M50 21L56 35L72 36L60 47L63 63L50 54L37 63L40 47L28 36L44 35Z"/>
-     </svg>
-     <div><b>{serial}</b>SERTIFIKAT RAQAMI</div>
-    </footer>
-   </div>
-  </div>
-  <div className="print-actions"><button onClick={close}>Yopish</button><button onClick={()=>window.print()}>Chop etish / PDF saqlash</button></div>
+ const canvas=useRef(),modal=useRef()
+ const [file,setFile]=useState({}),[message,say]=useState('Sertifikat tayyorlanmoqda…')
+ useEffect(()=>{
+  const el=modal.current
+  el.showModal?.()
+  if(!el.open)el.setAttribute('open','')
+  let active=true
+  const urls=[]
+  function make(data,type){const url=URL.createObjectURL(new Blob([data],{type}));urls.push(url);return url}
+  async function prepare(){
+   const {paint,pdfBytes,address}=await import('./diploma')
+   const paper=canvas.current
+   if(!active)return
+   await paint(paper,award)
+   if(!active)return
+   const png=await new Promise(resolve=>paper.toBlob(resolve))
+   if(!active||!png)return
+   setFile({png:make(png,'image/png'),url:address(award.serial)})
+   say('PDF tayyorlanmoqda…')
+   const bytes=await pdfBytes(paper)
+   if(active){setFile(prev=>({...prev,pdf:make(bytes,'application/pdf')}));say('')}
+  }
+  prepare().catch(()=>say('Faylni yuklashda xato. Internetni tekshirib, qayta oching.'))
+  return ()=>{active=false;urls.forEach(url=>URL.revokeObjectURL(url))}
+ },[award])
+ async function share(){
+  try{if(navigator.share)await navigator.share({title:'SAIKO EDU',url:file.url})
+   else {await navigator.clipboard.writeText(file.url);say('Havola nusxalandi')}}
+  catch(e){if(e.name!=='AbortError')say(file.url)}
+ }
+ return createPortal(<dialog ref={modal} className="edu-cert" onCancel={close} aria-label="Sertifikat">
+ <canvas ref={canvas} aria-label={award.name+' · '+award.title}/>
+ <div className="print-actions"><button onClick={close}>Yopish</button>
+ {file.pdf&&<a href={file.pdf} download={'SAIKO-'+award.serial+'.pdf'}>PDF yuklash</a>}
+ {file.png&&<a href={file.png} download={'SAIKO-'+award.serial+'.png'}>PNG yuklash</a>}
+ {file.url&&<button onClick={share}>Ulashish</button>}</div>
+ {message&&<p role="status">{message}</p>}
  </dialog>,document.body)
+}
+
+export function Verify(){
+ const code=location.pathname.split('/')[2]?.toUpperCase()||''
+ const [record,set]=useState(null),[error,err]=useState(''),[show,view]=useState(false)
+ useEffect(()=>{
+  if(!code||code==='DEMO')return
+  if(!/^SE-[0-9A-F]{20}$/.test(code)){err('ID shakli noto‘g‘ri.');return}
+  api('verify/'+code).then(set).catch(e=>err(e.message))
+ },[code])
+ return <main className="verify-page"><section>
+ <a href="/"><img width="58" src="/saiko.png" alt="SAIKO EDU"/></a>
+ <h1>Sertifikatni tekshirish</h1>
+ {code==='DEMO'?<><p>Bu namuna. Haqiqiy sertifikat sifatida amal qilmaydi.</p><button onClick={()=>view(true)}>Namunani ochish</button></>:
+ record?<><h2 className={record.status}>{record.status==='issued'?'✓ Tasdiqlangan':'Bekor qilingan'}</h2><p>{record.name} · {record.title}</p><p>{record.date} · {record.serial}</p></>:<p>{error|| (code?'Tekshirilmoqda…':'QR-kodni skanerlang yoki sertifikat ID raqamini kiriting.')}</p>}
+ <form onSubmit={e=>{e.preventDefault();location.assign('/verify/'+encodeURIComponent(e.target.elements.serial.value.trim().toUpperCase()))}}>
+ <input required name="serial" aria-label="Sertifikat ID" placeholder="SE-…" maxLength="23" pattern="[Ss][Ee]-[a-fA-F0-9]{20}" />
+ <button>Tekshirish</button></form><a href="/">Bosh sahifa</a>
+ {show&&<Certificate award={sample} close={()=>view(false)}/>}</section></main>
 }

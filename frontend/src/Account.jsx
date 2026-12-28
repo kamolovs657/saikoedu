@@ -163,7 +163,7 @@ export default function Account(){
 
   if (view.page === "course" && course) {
     return wrap(
-      <CoursePage
+      <CoursePage data={data} refresh={refresh}
         user={user}
         onLogout={logout}
         course={course}

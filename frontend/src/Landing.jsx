@@ -4,6 +4,8 @@ const COURSES=__COURSE_SUMMARY__
 import {Garland,Greeting,Satellites} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
 const contact="https://t.me/kamolovsaiko"
+import './certificate.css'
+const prices={web:100,design:100,literacy:80,python:110,backend:120,blender:120,cyber:130,kali:130}
 const details={
  web:["Veb-dasturlash","Portfolio saytlar, responsive dizayn va interaktiv web ilovalar."],
  python:["Python","Dasturlash, ma’lumotlar, avtomatlashtirish va backend."],
@@ -17,7 +19,7 @@ const details={
 const promos=[
  {id:"advantages",title:"SAIKO EDU afzalliklari",desc:"Nega aynan SAIKO EDU? O‘zbek tilida ta’lim, amaliy mashqlar va ustoz nazorati.",cta:"Afzalliklarni ko‘rish"},
  {id:"platform",title:"Platforma qanday ishlaydi?",desc:"Shaxsiy kabinet, video va yozma darslar, test, kod muharriri va amaliy topshiriqlar.",cta:"O‘quv jarayoni"},
- {id:"courses",title:"Kurslar va narxlar",desc:`${COURSES.length} yo‘nalish, ${COURSES.reduce((n,c)=>n+c.sections,0)} kurs. Kurslar 100 000 so‘mdan — o‘zingizga mosini tanlang.`,cta:"Kursga yozilish"}
+ {id:"courses",title:"Kurslar va narxlar",desc:`${COURSES.length} yo‘nalish, ${COURSES.reduce((n,c)=>n+c.sections,0)} kurs. Kurslar 80 000 so‘mdan — o‘zingizga mosini tanlang.`,cta:"Kursga yozilish"}
 ]
 function Promo({r,active,onOpen}){
  const [failed,F]=useState(false);
@@ -62,7 +64,7 @@ export default function Landing(){
        const count=c.lessons
        return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
-        <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div>
+        <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><strong className="grad-price">{prices[c.id]} 000 so‘m / oy</strong>
         <a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
        </article>})}</div>
       {!courses.length&&<p>Bu nomda kurs topilmadi. Boshqa so‘z bilan qidiring.</p>}
@@ -75,6 +77,6 @@ export default function Landing(){
     {[[ "Yo‘nalishni tanlang","Telegram orqali ustoz bilan bog‘laning. Sizga shaxsiy hisob ochiladi."],["Darsni o‘ting","Video yoki yozma dars, test va amaliyot bilan bilimlaringizni mustahkamlang."],["Natijangizni ko‘ring","Ishingizni yuboring, ustoz fikrini oling, Coin va progressni kuzating."]].map(([t,d],i)=><article key={t}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p></article>)}</div></section>
     <section className="v10-cta"><div><h2>Bir qadamdan boshlang.</h2><p>Sizga mos yo‘nalishni ustoz bilan tanlang.</p></div><a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowRight/></a></section>
   </main>
-  <footer className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><a href="https://t.me/saikoeduuz" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href={IG} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={contact} target="_blank" rel="noopener noreferrer">Kamolov Saiko ↗</a></footer>
+  <footer className="frame"><a href="/verify">Sertifikatni tekshirish</a><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><a href="https://t.me/saikoeduuz" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href={IG} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={contact} target="_blank" rel="noopener noreferrer">Kamolov Saiko ↗</a></footer>
  </div>
 }

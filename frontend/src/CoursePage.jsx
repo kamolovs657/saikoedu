@@ -1,7 +1,7 @@
-import { FiCode } from "react-icons/fi";
+import Graduation from "./Graduation"
 import { Page, BigCarousel, BigCard, progressOf } from "./Layout.jsx";
 
-export default function CoursePage({ user, onLogout, course, onBack, onOpenSection }) {
+export default function CoursePage({ data, refresh, user, onLogout, course, onBack, onOpenSection }) {
   return (
     <Page user={user} onLogout={onLogout} onBack={onBack}>
       <section className="hero">
@@ -23,7 +23,7 @@ export default function CoursePage({ user, onLogout, course, onBack, onOpenSecti
             onClick={() => onOpenSection(s.id)}
           />
         ))}
-      </BigCarousel>
+      </BigCarousel><Graduation data={data} courses={[course]} preview={user.impersonating} refresh={refresh}/>
     </Page>
   );
 }

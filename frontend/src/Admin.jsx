@@ -1,3 +1,4 @@
+import Campus from "./Campus"
 import {uploadLesson} from "./upload.js"
 import {Garland,Greeting,Satellites} from "./Festival"
 import Video from "./Video"
@@ -249,13 +250,14 @@ function Stat({ icon, label, value, hot, onClick, i }) {
   );
 }
 
+import {AwardDesk} from "./Graduation"
 function Home({ ov, go, user }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
   if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
   return (
     <>
-      <div className="ax-hello ax-rise"><Satellites/><Greeting/>
+      <Campus staff/><AwardDesk/><div className="ax-hello ax-rise"><Satellites/><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0

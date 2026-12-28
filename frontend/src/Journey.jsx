@@ -1,14 +1,14 @@
-import {useState,lazy,Suspense} from 'react'
+import {useState} from 'react'
 import {FiAward,FiBookOpen,FiCheckCircle,FiLock,FiArrowRight,FiSun,FiStar,FiTrendingUp,FiZap} from 'react-icons/fi'
 import {api} from './api'
 import './journey.css'
-const Certificate=lazy(()=>import('./Certificate'))
+
 const days=['Ya','Du','Se','Ch','Pa','Ju','Sh']
 const total=d=>d.read+d.test+d.work
-export default function Journey({courses,data,open,refresh,preview,profile}){
+export default function Journey({awards,courses,data,open,refresh,preview,profile}){
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState('')
- const [award,setAward]=useState(null)
+
  const [chosen,select]=useState(null)
  const [goalOverride,setGoal]=useState(null)
  const stats=data.learning
@@ -21,12 +21,19 @@ export default function Journey({courses,data,open,refresh,preview,profile}){
  const sections=courses.flatMap(c=>c.sections.map(s=>({...s,course:c.id,done:s.topics.filter(t=>t.status==='done').length})))
  const all=sections.flatMap(s=>s.topics.map(t=>({...t,section:s})))
  const available=all.filter(t=>t.status!=='locked')
- const last=available.find(t=>t.id===last_topic)
+ const last=available.find(t=>t.id===last_topic&&['passed','open'].includes(t.status))
  const next=available.find(t=>['open','passed'].includes(t.status))
- const topic=last||next||available[0]
+ const topic=last||next
  const done=available.filter(t=>t.status==='done').length
- const complete=sections.filter(s=>s.done===s.topics.length&&s.done)
+ const progress=courses.map(c=>{
+  const units=sections.filter(s=>s.course===c.id)
+  const total=units.reduce((sum,s)=>sum+s.topics.length,0)
+  const done=units.reduce((sum,s)=>sum+s.done,0)
+  return {id:c.id,title:c.title,done,total,units:units.length,finished:units.filter(s=>s.done===s.topics.length).length}
+ })
+ const complete=progress.filter(c=>data.graduation?.[c.id]?.status==='issued')
  const medals=[
+  ...[7,15,30,100].map(n=>[FiZap,n+' kun',data.streak||0,n,'kun']),
   [FiStar,'Ilk qadam',done,1,'dars'],
   [FiZap,'Marom',data.streak,3,'ketma-ket kun'],
   [FiBookOpen,'Bilimdon',done,10,'dars'],
@@ -38,7 +45,7 @@ export default function Journey({courses,data,open,refresh,preview,profile}){
   try{
    const result=await api(path,body)
    if(path==='learning'){setGoal(result.goal);await refresh();setGoal(null)}
-   else setAward({...result,title:complete.find(s=>s.id===body.section).title})
+
   }catch(e){setError(e.message)}finally{setBusy(false)}
  }
  return <div className="journey">
@@ -69,12 +76,11 @@ export default function Journey({courses,data,open,refresh,preview,profile}){
  <div className="jr-medals">{medals.map(([Icon,name,value,target,label])=><div key={name} className={value>=target?'earned':''}>
  <span><Icon/></span><b>{name}</b><small>{Math.min(value,target)}/{target} {label}</small></div>)}</div></section>
  <section className="jr-box"><h2><FiCheckCircle/> Sertifikatlar</h2>
- {complete.map(s=><button key={s.id} className="jr-award" disabled={preview||busy} onClick={()=>save('certificate',{section:s.id})}>{s.title} <FiArrowRight/></button>)}
- {!complete.length&&<><small>Bir kursning barcha mavzularini yakunlang.</small>
- {sections.filter(s=>s.topics.some(t=>t.status!=='locked')).sort((a,b)=>b.done/b.topics.length-a.done/a.topics.length).slice(0,1).map(s=><div key={s.id} className="jr-task"><FiLock/>{s.title}<b>{s.done}/{s.topics.length}</b></div>)}</>}
+ <small>Sertifikat butun yo‘nalishni yakunlaganingizdan keyin beriladi.</small>
+ <button className="jr-award" onClick={awards}>Sertifikat olish <FiArrowRight/></button>
  {preview&&<small>Admin ko‘rinishida maqsadni o‘zgartirish va sertifikat olish yopiq.</small>}
  </section>
  {error&&<p role="alert">{error}</p>}
- {award&&<Suspense fallback="Tayyorlanmoqda…"><Certificate award={award} close={()=>setAward(null)}/></Suspense>}
+
  </div>
 }
