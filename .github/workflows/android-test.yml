@@ -106,12 +106,21 @@ jobs:
           set -eu
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           sdkmanager "emulator" "system-images;android-30;google_apis;x86_64" >/dev/null
-          avdmanager create avd --name saiko --package "system-images;android-30;google_apis;x86_64" --force <<< no
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --name saiko --device pixel_2 --path "$ANDROID_AVD_HOME/saiko.avd" --package "system-images;android-30;google_apis;x86_64" --force <<< no
+          if [ ! -f "$ANDROID_AVD_HOME/saiko.ini" ]; then
+            printf "avd.ini.encoding=UTF-8\npath=%s/saiko.avd\ntarget=android-30\n" "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/saiko.ini"
+          fi
+          test -f "$ANDROID_AVD_HOME/saiko.avd/config.ini"
+          emulator -list-avds
           if [ ! -w /dev/kvm ]; then
             sudo chown "$(whoami)" /dev/kvm
           fi
           emulator -avd saiko -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none >/tmp/avd.log 2>&1 &
           trap 'adb emu kill || true; tail -15 /tmp/avd.log' EXIT
+          sleep 5
+          kill -0 $!
           timeout 160 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done'
           adb shell input keyevent 82
           sleep 5
