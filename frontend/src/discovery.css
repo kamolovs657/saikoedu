@@ -22,11 +22,6 @@
 .lab-palette button:last-child{margin-left:auto}
 .lab-palette button[aria-pressed]:after{content:"";width:19px;height:19px;background:var(--swatch);border-radius:50%}
 .lab-palette button[aria-pressed=true]:after{outline:2px solid white;outline-offset:3px}
-.goal-list{display:flex;gap:8px;flex-wrap:wrap}
-.goal-list button{background:#13203b;color:#d0ddfe;border:1px solid #b1c3ff35;padding:10px 16px;min-height:44px;font-size:14px;border-radius:30px;cursor:pointer}
-.goal-list button:hover{border-color:#86b5ff}
-.goal-list button[aria-pressed=true]{color:white;background:#2959d9}
-.result-count{display:block;margin:19px 0;color:#9edeff;font-size:14px}
 .discovery #faq details{border-bottom:1px solid #bad3ff30}
 .discovery #faq summary{padding:20px 0;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
 .discovery #faq summary:after{content:"+";color:#95bbff;font:22px monospace}
@@ -42,7 +37,6 @@
  .discovery .v10-intro .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .discovery .v10-intro .actions a{font-size:13px;justify-content:center;padding:12px 5px}
  .discovery header nav{display:none}
- .goal-list button{font-size:13px;padding:8px 12px}
  .lab-tools{padding:14px 14px 6px}
  .lab-bar{padding:13px 15px}
  .lab-line{font-size:13px;padding:0 8px}.discovery .lab-line input{font-size:16px}
@@ -50,3 +44,76 @@
 }
 @media(max-width:480px){.discovery .v10-course-grid{grid-template-columns:1fr}.discovery #courses .v10-course p{min-height:0;font-size:14px!important}.discovery #courses .v10-course h3{font-size:20px}.discovery #courses .v10-course a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.discovery .lab-output svg{transition:none}.campus .discovery .intro-copy>*{animation:none}}
+
+/* Public, local-only student preview */
+.discovery .tour-link,.tour-intro button,#campus-demo h3,.tour-line,.tour-intro,.tour-tones,.tour-badges,.tour-podium{display:flex;align-items:center;gap:8px}
+.discovery .tour-link{display:inline-flex;color:#a6ddff;font-size:14px;font-weight:650;min-height:44px;margin-top:10px}
+.discovery .tour-link:hover{text-decoration:underline}
+.discovery .tour-link+.hero-checks{margin-top:6px}
+#campus-demo{color:#c3d3ed;font-size:14px;line-height:1.45}
+#campus-demo :is(h2,h3,strong){color:#f4f7ff}
+#campus-demo h3{margin:0;font-size:18px;letter-spacing:-.025em}
+#campus-demo h3 svg{color:#85c5ff;font-size:21px}
+#campus-demo button{font:inherit;border:1px solid #afccff33;background:#21375e;color:#eef6ff;border-radius:12px;cursor:pointer;min-height:44px;padding:8px 13px}
+#campus-demo button:disabled{cursor:default}
+#campus-demo button:hover:not(:disabled){border-color:#b1d5ff}
+#campus-demo button:focus-visible{outline:2px solid white;outline-offset:2px}
+.tour-intro,.tour-line,.tour-badges{justify-content:space-between}
+.tour-intro{flex-wrap:wrap}
+.tour-note{margin:12px 0 20px;font-size:13px;color:#9fb6d9}
+.tour-grid,.tour-extra,.tour-stack{display:grid;gap:16px}
+.tour-grid,.tour-extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tour-grid>div:not(.tour-stack),.tour-stack>div{border-radius:23px;background:linear-gradient(135deg,#1a2b4c,#0e1a32);border:1px solid #98baff38;overflow:hidden}
+.tour-inside,.tour-stack>div,.tour-rank,.tour-extra>div{padding:22px}
+.tour-cover{padding:18px 22px;height:112px;display:flex;justify-content:space-between;font-size:18px;background:repeating-radial-gradient(ellipse at 85% 140%,transparent 0 11px,#fff2 12px 13px),linear-gradient(115deg,#101b46,var(--tone));overflow:hidden}
+.tour-cover svg{font-size:98px;transform:rotate(-12deg);color:#fff9}
+.tour-avatar{margin:-62px 0 12px;display:grid;place-items:center;border-radius:50%;width:80px;height:80px;background:#101933;color:var(--tone);font-size:36px;border:4px solid var(--tone);box-shadow:0 0 0 4px #101933}
+.tour-avatar[data-frame=true]{border-color:#ffd469;box-shadow:0 0 0 3px #975314,0 0 25px #ffbd3d88}
+.tour-line strong{font-size:19px}
+.tour-line b,#campus-demo [role=status]{color:#85ead7;font-size:13px}
+#campus-demo .tour-tones button{width:44px;padding:0;background:none;border:0;display:grid;place-items:center}
+.tour-tones button:after{content:"";width:21px;height:21px;background:var(--dot);border-radius:50%}
+.tour-tones button[aria-pressed=true]:after{outline:2px solid white;outline-offset:3px}
+.tour-inside h3,.tour-rank p+h3{margin-top:19px!important;border-top:1px solid #ffffff1f;padding-top:16px}
+.tour-badges{margin:14px 0;gap:3px}
+#campus-demo .tour-badges button{padding:0;width:15%;background:linear-gradient(145deg,#304364,#0c162f);border-radius:50% 50% 46% 46%;color:var(--metal);border:2px solid var(--metal);height:46px;display:grid;place-items:center;font-size:21px}
+#campus-demo .tour-badges button[aria-pressed=true]{color:#11203c;background:var(--metal);box-shadow:0 0 15px color-mix(in srgb,var(--metal) 45%,transparent)}
+#campus-demo .tour-grid p,#campus-demo .tour-extra p{font-size:14px;line-height:1.5;margin:9px 0 0;color:#b6c9e8}
+.tour-stack h3+.tour-line{margin-top:12px}
+.tour-stack progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:#64f8ce}
+.tour-quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0 9px}
+#campus-demo .tour-quiz button{font:15px monospace}
+#campus-demo .tour-quiz [aria-pressed=true]{background:#894257}
+#campus-demo .tour-quiz [aria-pressed=true]:disabled{background:#126855}
+#campus-demo .tour-coins{color:#ffda77;font-size:16px}
+#campus-demo .tour-buy{width:100%;margin-top:15px;background:#ffd57a;color:#302109;font-weight:700}
+#campus-demo .tour-buy:disabled{color:#ffdc96;background:#ffca5412;border-color:#ffca5455}
+.tour-podium{margin:23px 0 15px;align-items:end;text-align:center;background:radial-gradient(ellipse at 50% 100%,#4455b377,transparent 70%)}
+.tour-podium div{flex:1;display:grid;gap:5px}
+.tour-podium div:first-child{order:2;--height:124px;--place:#ffce62}
+.tour-podium div:nth-child(2){order:1;--height:90px;--place:#a8cdfa}
+.tour-podium div:last-child{order:3;--height:58px;--place:#f6a079}
+.tour-podium [data-me=true] b{color:#79f3d3}
+#campus-demo .tour-podium strong{height:var(--height);background:linear-gradient(color-mix(in srgb,var(--place) 32%,transparent),transparent);border-top:3px solid var(--place);border-radius:13px 13px 0 0;color:var(--place);font-size:28px;padding-top:6px}
+.tour-extra{margin-top:16px;border:1px solid #87baff30;border-radius:22px;background:#12234580}
+@media(max-width:1040px){
+ .tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tour-rank{grid-column:1/-1}
+ .tour-podium{max-width:360px;margin-inline:auto}
+ .discovery header nav{gap:16px;font-size:14px}
+}
+@media(max-width:700px){
+ .tour-grid,.tour-extra{grid-template-columns:minmax(0,1fr)}
+ .tour-grid,.tour-stack{gap:12px}
+ .tour-inside,.tour-stack>div,.tour-rank,.tour-extra>div{padding:17px}
+ .tour-extra{gap:0}
+ .tour-extra>div+div{border-top:1px solid #ffffff1c}
+ .tour-intro button{margin-top:5px}
+ .tour-tones{gap:0}
+ .tour-badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #campus-demo .tour-badges button{width:100%;max-width:48px;justify-self:center}
+}
+@media(max-width:355px){.tour-badges{grid-template-columns:repeat(3,1fr)}}
+
+#demo-profile{scroll-margin-top:115px}
+.discovery .tour-return{display:block;padding:12px 0 0;color:#a5deff;text-align:center}
