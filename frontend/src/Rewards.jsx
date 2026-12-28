@@ -1,7 +1,7 @@
 import { FiZap, FiAward, FiCornerUpLeft } from "react-icons/fi";
 import { useEffect, useRef } from "react";
 import { api } from "./api.js";
-import { COURSES } from "./courses";
+import { STUDENT_COURSES as COURSES } from "./catalog";
 
 const TOPIC_TITLE = Object.fromEntries(
   COURSES.flatMap((c) => c.sections.flatMap((s) => s.topics)).map((t) => [t.id, t.title])

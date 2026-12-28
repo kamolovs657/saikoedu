@@ -7,14 +7,8 @@
 }
 .campus .ax-head{position:relative}
 .campus .welcome-tools,.login-extras{display:flex;align-items:center;gap:12px}
-.campus button.effects-switch{display:grid;place-items:center;width:40px;height:40px;flex:none;cursor:pointer;
- border-radius:50%;border:1px solid #9acfff50;background:#91c5ff12;color:var(--fest);font-size:22px;
- transition:transform .28s,background .28s}
-.campus button.effects-switch:hover{transform:rotate(20deg);background:#84cbff28}
-.campus button.effects-switch[aria-pressed=false]{opacity:.8}
 .campus .login-extras{justify-content:center;margin-top:18px}
 .login-extras .returnHome{margin:0}
-.campus .entry-form button.effects-switch{color:#1856bf;background:#eef6ff;border-color:#d1e3fb}
 .campus .festival-trim{position:absolute;top:100%;left:0;right:0;z-index:2;overflow:hidden;pointer-events:none;user-select:none;height:148px}
 .campus .academy-art .festival-trim{top:0}
 .lights{display:flex;justify-content:center;filter:drop-shadow(0 1px 2px #02102780)}
@@ -95,7 +89,7 @@
  .campus .ax-head{padding-inline:10px;gap:5px}
  .campus .site .nav-user{gap:6px}
  .campus .nav-name{display:none}
- .campus .ax-head :is(.effects-switch,.ax-icon){width:36px;height:38px}
+ .campus .ax-head .ax-icon{width:36px;height:38px}
  .campus .greeting{font-size:13px;margin-bottom:11px}
  .campus .ax-dock{padding-inline:4px}
  .campus .ax-ind{left:4px;width:calc((100% - 8px)/7)}
@@ -113,7 +107,6 @@
  .campus *,.campus *:before,.campus *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .campus .flakes{display:none}
 }
-.campus.calm *,.campus.calm *:before,.campus.calm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .campus .v10-welcome{overflow-x:clip}
 .campus .ax-dock button.on,.campus .ax-dock button.on svg,.campus .ax-dock button.on span{color:#102854!important}
 .campus .site-main .short-work :is(p,li){font-size:16px;line-height:1.55}
@@ -126,3 +119,11 @@
 .campus:is([data-theme=eid],[data-theme=teacher],[data-theme=joy]) .v10-welcome{background:radial-gradient(ellipse at 70% 4%,#4c3e2e,transparent 32%),#0b1427}
 .campus[data-theme=memory] .v10-welcome{background:#121b29}
 .campus[data-theme=memory] :is(.hero-orbit,.hero-float,.v10-intro:before,.intro-copy h1 span){animation:none}
+.occasion-row{display:flex;align-items:start;justify-content:center;background:linear-gradient(90deg,transparent,var(--fest),transparent) top/100% 1px no-repeat;color:var(--fest)}
+.occasion-row span{flex:none;width:84px;display:grid;justify-items:center;transform-origin:top;animation:sway 5s ease-in-out infinite alternate;font:600 16px/20px Georgia,serif}
+.occasion-row span:nth-child(even){animation-delay:-4s}
+.occasion-row span:before{content:"";width:1px;height:5px;background:currentColor}
+.occasion-row svg{filter:drop-shadow(0 2px 3px #06173588)}
+[data-theme=memory] .occasion-row span{animation:none}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.occasion-row span{animation:none}}

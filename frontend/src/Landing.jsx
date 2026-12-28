@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react"
 import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiBookOpen} from "react-icons/fi"
-import {STUDENT_COURSES as COURSES} from "./catalog"
-import {Garland,Greeting,EffectsSwitch} from "./Festival"
+const COURSES=__COURSE_SUMMARY__
+import {Garland,Greeting} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
 const contact="https://t.me/kamolovsaiko"
 const details={
@@ -17,7 +17,7 @@ const details={
 const promos=[
  {id:"advantages",title:"SAIKO EDU afzalliklari",desc:"Nega aynan SAIKO EDU? O‘zbek tilida ta’lim, amaliy mashqlar va ustoz nazorati.",cta:"Afzalliklarni ko‘rish"},
  {id:"platform",title:"Platforma qanday ishlaydi?",desc:"Shaxsiy kabinet, video va yozma darslar, test, kod muharriri va amaliy topshiriqlar.",cta:"O‘quv jarayoni"},
- {id:"courses",title:"Kurslar va narxlar",desc:`${COURSES.length} yo‘nalish, ${COURSES.reduce((n,c)=>n+c.sections.length,0)} kurs. Kurslar 100 000 so‘mdan — o‘zingizga mosini tanlang.`,cta:"Kursga yozilish"}
+ {id:"courses",title:"Kurslar va narxlar",desc:`${COURSES.length} yo‘nalish, ${COURSES.reduce((n,c)=>n+c.sections,0)} kurs. Kurslar 100 000 so‘mdan — o‘zingizga mosini tanlang.`,cta:"Kursga yozilish"}
 ]
 function Promo({r,active,onOpen}){
  const [failed,F]=useState(false);
@@ -33,10 +33,10 @@ function Promo({r,active,onOpen}){
 export default function Landing(){
  const [query,Q]=useState(""),[active,A]=useState(null),[chosen,C]=useState("all")
  const courses=useMemo(()=>COURSES.filter(c=>(chosen==="all"||chosen===c.id)&&[c.title,c.desc,details[c.id]?.join(" ")].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query,chosen])
- const lessons=COURSES.reduce((n,c)=>n+c.sections.reduce((m,s)=>m+s.topics.filter(t=>!t.is_final).length,0),0)
- const sections=COURSES.reduce((n,c)=>n+c.sections.length,0)
+ const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
+ const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses">Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><div className="welcome-tools"><EffectsSwitch/><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses">Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <section className="intro v10-intro">
      <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>Kelajagingizni<br/><span>bugun yarating.</span></h1>
@@ -59,10 +59,10 @@ export default function Landing(){
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value);C("all")}}/></label></div>
       {chosen!=="all"&&<button className="all-courses" onClick={()=>C("all")}>← Barcha kurslar</button>}
       <div className="v10-course-grid">{courses.map(c=>{
-       const count=c.sections.reduce((n,s)=>n+s.topics.filter(t=>!t.is_final).length,0)
+       const count=c.lessons
        return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
-        <div className="course-meta">{c.sections.length} bo‘lim · Bosqichma-bosqich</div>
+        <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div>
         <a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
        </article>})}</div>
       {!courses.length&&<p>Bu nomda kurs topilmadi. Boshqa so‘z bilan qidiring.</p>}

@@ -1,4 +1,4 @@
-import {Garland,EffectsSwitch} from "./Festival"
+import {Garland} from "./Festival"
 import { FiInstagram, FiHelpCircle, FiUser, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { FaTelegramPlane } from "react-icons/fa";
 import { useRef, useState } from "react";
@@ -29,7 +29,7 @@ export function Navbar({ user, onLogout, onBack, openProfile }) {
         )}
         <div className="nav-logo"><img src="/saiko.png" alt=""/>SAIKO <span>EDU</span></div>
       </div>
-      <Garland/><div className="nav-user"><EffectsSwitch/>
+      <Garland/><div className="nav-user">
         <span className="nav-name">{name}</span>
         <button className="nav-avatar" onClick={() => setOpen(!open)} aria-label="Profil">
           {user.photo?<img className="portrait" width="36" height="36" src={"/api/avatar/"+user.photo} alt=""/>:<FiUser size={22}/>}

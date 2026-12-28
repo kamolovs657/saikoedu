@@ -1,12 +1,12 @@
 import {uploadLesson} from "./upload.js"
-import {Garland,Greeting,EffectsSwitch} from "./Festival"
+import {Garland,Greeting} from "./Festival"
 import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import { FiBookOpen, FiLock, FiUnlock, FiRefreshCw, FiPlus, FiMinus, FiUsers, FiClipboard, FiCheckCircle, FiClock, FiPaperclip } from "react-icons/fi";
-import { COURSES } from "./courses";
+import { STUDENT_COURSES as COURSES } from "./catalog";
 
 /* ======================= yordamchilar ======================= */
 
@@ -120,7 +120,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     return () => clearInterval(t);
   }, [bump]);
 
-  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || rail.current.closest(".calm") ? "auto":"smooth" });
+  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth" });
   const onScroll = (e) => {
     const i = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
     if (i !== idx) setIdx(i);
@@ -169,7 +169,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
             <small>SAIKO EDU</small>
           </div>
         </div>
-        <Garland/><div className="ax-me"><EffectsSwitch/>
+        <Garland/><div className="ax-me">
           <span className="ax-live" title="Jonli ulanish" />{user.owner&&<a className="backup-link" href="/api/admin/backup" download title="Baza va yuklamalarni shaxsiy zaxiralash">Zaxira ZIP</a>}
           <div className="ax-me-name"><b>{user.name || user.phone}</b><small>{user.phone}</small></div>
           <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
@@ -389,9 +389,11 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
   const [edit, setEdit] = useState(null);
   const [del, setDel] = useState(false);
   const [courseTab, setCourseTab] = useState(false);
-  const url = `admin/student/${encodeURIComponent(phone)}`;
+  const url = `admin/student/${phone.replace(/[^0-9]/g,"")}`;
 
-  const load = useCallback(() => { setLoadError(""); return api(`admin/student-detail?phone=${phone.replace(/[^0-9]/g,"")}`).then((r) => {
+  const revisionId=useRef(0);
+  const load = useCallback(() => { const id=++revisionId.current; setLoadError(""); return api(`admin/student-detail?phone=${phone.replace(/[^0-9]/g,"")}`).then((r) => {
+    if(id!==revisionId.current)return;
     setD(r);
     setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
   }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
@@ -401,18 +403,19 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
     try {
       const r = await api(`${url}/${path}`, body);
       if (ok) say(ok);
-      bump();
+      if(path!=="topic") bump();
       return r;
     } catch (e) { say(e.message, true); }
   };
-  const topic = async (t, action, ok) => { await act("topic", { topic: t, action }, ok); load(); };
+  const topic = async (t, action, ok) => { if(await act("topic", { topic: t, action }, ok)) await load(); };
 
   async function save(e) {
     e.preventDefault();
     const digits = edit.number.replace(/\D/g, "");
-    const code = digits.startsWith("998") ? "998" : "";
+    const code = digits.startsWith("998") || (phone.startsWith("+998") && digits.length===9) ? "998" : "";
     const r = await act("update", { name: edit.name, code, number: digits }, "Saqlandi ✓");
-    if (r && r.phone !== phone) onClose();
+    if (!r) return;
+    if (r.phone !== phone) onClose();
     else load();
   }
 
@@ -443,7 +446,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
 
         <form key={s.photo+s.mentor} className="profileForm" onSubmit={async e=>{
           e.preventDefault();const f=new FormData(e.currentTarget)
-          if(e.nativeEvent.submitter.value==="remove"){f.delete("photo");f.set("remove","1")}
+          if(e.nativeEvent.submitter?.value==="remove"){f.delete("photo");f.set("remove","1")}
           await act("profile",f,"Profil saqlandi");load()
         }}>
           <label>Mas’ul ustoz<input className="ax-input" name="mentor" defaultValue={s.mentor||"Saidbek · Saiko"} required/></label>
@@ -760,7 +763,7 @@ function Errors({ active, tick, say, bump }) {
   }, [active, tick]); // eslint-disable-line
   return (
     <>
-      <Title sub="Sayt va serverdagi barcha xatolar shu yerga tushadi" right={
+      <Title sub="Brauzer diagnostikasi qizil hisoblagichga kirmaydi" right={
         list?.length > 0 && <button className="ax-btn ghost" onClick={async () => { await api("admin/errors/clear", {}); setList([]); bump(); say("Tozalandi"); }}>Tozalash</button>}>
         Xatolar</Title>
       {h && (
@@ -771,10 +774,10 @@ function Errors({ active, tick, say, bump }) {
           <div><b>{h.python}</b><small>Python</small></div>
         </div>
       )}
-      {!list ? <Skeleton /> : list.map((e) => (
+      {!list ? <Skeleton /> : [...list].sort((a,b)=>Number(!!a.diagnostic)-Number(!!b.diagnostic)).map((e) => (
         <button key={e.id} className="ax-err ax-gl" onClick={() => setOpen(open === e.id ? null : e.id)}>
           <div className="ax-err-top">
-            <em className={"ax-chip " + (e.source === "backend" ? "bad" : "wait")}>{e.source === "backend" ? "server" : "sayt"}</em>
+            <em className={"ax-chip " + (e.source === "backend" ? "bad" : "wait")}>{e.diagnostic || (e.source === "backend" ? "server" : "sayt")}</em>
             <small>{ago(e.created)}</small>
           </div>
           <b>{e.message}</b>

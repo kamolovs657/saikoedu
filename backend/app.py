@@ -51,6 +51,7 @@ if not DB_REMOTE: UPLOADS.mkdir(exist_ok=True)
 STARTED = time.time()
 TZ = timezone(timedelta(hours=5))  # Toshkent
 
+SECTIONS = {k:v for k,v in SECTIONS.items() if k != 'WEB-INTRO'}
 TOPICS = [t for ids in SECTIONS.values() for t in ids]
 # Active catalog is separate from historical SQLite rows. No retired data is deleted.
 ACTIVE_TOPICS_JSON = json.dumps(TOPICS)
@@ -293,6 +294,15 @@ def recent_fails(key):
     return failed[key]
 
 
+@app.url_value_preprocessor
+def student_phone(endpoint, values):
+    # Accept digits across rewrites and retain old links, including a double-encoded +.
+    if values and "phone" in values and request.path.startswith("/api/admin/student/"):
+        match = re.fullmatch(r"(?:[+ ]|%2[Bb])?([0-9]{8,15})", values["phone"])
+        if match:
+            values["phone"] = "+" + match[1]
+
+
 @app.before_request
 def check_csrf():
     if request.method == "POST" and request.headers.get("X-Requested-With") != "saiko":
@@ -424,7 +434,7 @@ def logout():
 
 # ---------------------------------------------------------------- o'quvchi
 
-COURSE_SECTIONS = {'web': ('WEB-INTRO', 'WEB-HTML', 'WEB-CSS', 'WEB-JS', 'WEB-BS', 'WEB-REACT', 'WEB-GIT', 'WEB-HOST', 'WEB-PORT'), 'python': ('PY-BASIC', 'PY-LOGIC', 'PY-DATA', 'PY-FUNC', 'PY-OOP', 'PY-FILE', 'PY-API', 'PY-DB', 'PY-BACKEND', 'PY-PROJECT'), 'design': ('GD-BASIC', 'GD-COLOR', 'GD-COMP', 'GD-TYPE', 'GD-PS', 'GD-AI', 'GD-FIGMA', 'GD-UIUX', 'GD-BRAND', 'GD-PORT'), 'literacy': ('CL-BASIC', 'CL-WIN', 'CL-FILE', 'CL-KEY', 'CL-WORD', 'CL-EXCEL', 'CL-PPT', 'CL-NET', 'CL-MAIL', 'CL-SEC', 'CL-AI')}
+COURSE_SECTIONS = {'web': ('WEB-HTML', 'WEB-CSS', 'WEB-JS', 'WEB-BS', 'WEB-REACT', 'WEB-GIT', 'WEB-HOST', 'WEB-PORT'), 'python': ('PY-BASIC', 'PY-LOGIC', 'PY-DATA', 'PY-FUNC', 'PY-OOP', 'PY-FILE', 'PY-API', 'PY-DB', 'PY-BACKEND', 'PY-PROJECT'), 'design': ('GD-BASIC', 'GD-COLOR', 'GD-COMP', 'GD-TYPE', 'GD-PS', 'GD-AI', 'GD-FIGMA', 'GD-UIUX', 'GD-BRAND', 'GD-PORT'), 'literacy': ('CL-BASIC', 'CL-WIN', 'CL-FILE', 'CL-KEY', 'CL-WORD', 'CL-EXCEL', 'CL-PPT', 'CL-NET', 'CL-MAIL', 'CL-SEC', 'CL-AI')}
 
 COURSE_SECTIONS["backend"] = ("WEB-BACKEND",)
 COURSE_SECTIONS.update({k: tuple(v) for k,v in V10["courses"].items()})
@@ -432,16 +442,19 @@ COURSE_SECTIONS.update({k: tuple(v) for k,v in V10["courses"].items()})
 def assigned_courses(phone):
     return [r['course'] for r in rows('SELECT course FROM course_access WHERE phone=?', phone) if r['course'] in COURSE_SECTIONS]
 
-def topic_statuses(phone):
-    allowed = {sec for c in assigned_courses(phone) for sec in COURSE_SECTIONS.get(c, ())}
-    st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
+def topic_statuses(phone, courses=None, st=None):
+    compact = courses is not None
+    allowed = {sec for c in (courses if compact else assigned_courses(phone)) for sec in COURSE_SECTIONS.get(c, ())}
+    if st is None:
+        st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
     pending = {r["topic"] for r in rows("SELECT topic FROM submissions WHERE phone=? AND status='pending'", phone)}
     out = {}
 
     for sec, ids in SECTIONS.items():
+        if compact and sec not in allowed: continue
         for i, t in enumerate(ids):
             r = st.get(t)
-            if sec == "WEB-INTRO" or sec not in allowed or (r and r["unlocked"] == -1):
+            if sec not in allowed or (r and r["unlocked"] == -1):
                 s = "locked"
             elif r and r["done"]:
                 s = "done"
@@ -613,7 +626,7 @@ def submit_work():
     u = current()
     topic = request.form.get("topic", "")
     f = request.files.get("file")
-    if topic not in TASKS or not f or not f.filename:
+    if topic not in TOPICS or topic not in TASKS or not f or not f.filename:
         abort(400)
     info = topic_statuses(u["phone"])[topic]
     if info["status"] not in ("open", "passed") or (info["has_test"] and info["status"] != "passed"):
@@ -692,26 +705,34 @@ def body():
     return d
 
 
+# Keep opaque reports available, without counting them as identified application errors.
+DIAGNOSTIC = """CASE
+ WHEN source='frontend' AND agent LIKE '%HiBrowser/%'
+ AND message IN ('Uncaught ReferenceError: WebViewJavascriptBridge is not defined','WebViewJavascriptBridge is not defined')
+ AND detail LIKE '%<anonymous>:1:%' AND detail NOT LIKE '%/assets/%' THEN 'HiBrowser'
+ WHEN source='frontend' AND message='Script error.' AND trim(detail, char(10)||char(13)||' ')=':0:0'
+ THEN 'Manbasi noma’lum' END"""
+
+
 @app.get("/api/admin/overview")
 def overview():
     require_admin()
     since = now() - 7 * 86400
-    series = []
-    for i in range(6, -1, -1):
-        day = (datetime.now(TZ).date() - timedelta(days=i)).isoformat()
-        active = row("SELECT COUNT(*) c FROM days WHERE day=?", day)["c"]
-        works = row("""SELECT COUNT(*) c FROM submissions
-                       WHERE date(created+18000,'unixepoch')=? AND topic IN (SELECT value FROM json_each(?))""", day, ACTIVE_TOPICS_JSON)["c"]
-        series.append({"day": day[5:], "active": active, "works": works})
+    days = [(datetime.now(TZ).date()-timedelta(days=i)).isoformat() for i in range(6,-1,-1)]
+    active = {r["day"]:r["c"] for r in rows("SELECT day, COUNT(*) c FROM days WHERE day>=? GROUP BY day",days[0])}
+    works = {r["day"]:r["c"] for r in rows("""SELECT date(created+18000,'unixepoch') day, COUNT(*) c
+            FROM submissions WHERE created>=strftime('%s',?)-18000
+            AND topic IN (SELECT value FROM json_each(?)) GROUP BY day""",days[0],ACTIVE_TOPICS_JSON)}
+    series = [dict(day=d[5:],active=active.get(d,0),works=works.get(d,0)) for d in days]
     feed = rows("""SELECT e.kind,e.text,e.created,e.phone,u.name FROM events e
                    LEFT JOIN users u ON u.phone=e.phone ORDER BY e.id DESC LIMIT 25""")
     for f in feed:
         f["who"] = label({"name": f.pop("name") or "", "phone": f["phone"] or ""})
     return jsonify(
         students=row("SELECT COUNT(*) c FROM users WHERE role='user'")["c"],
-        active_today=row("SELECT COUNT(*) c FROM days WHERE day=?", today())["c"],
+        active_today=series[-1]["active"],
         pending=row("SELECT COUNT(*) c FROM submissions WHERE status='pending' AND topic IN (SELECT value FROM json_each(?))", ACTIVE_TOPICS_JSON)["c"],
-        errors_24h=row("SELECT COUNT(*) c FROM errors WHERE created>?", now() - 86400)["c"],
+        errors_24h=row(f"SELECT COUNT(*) c FROM errors WHERE created>? AND ({DIAGNOSTIC}) IS NULL", now() - 86400)["c"],
         tests=row("SELECT COUNT(*) c FROM events WHERE kind='test' AND created>?", since)["c"],
         series=series, feed=feed,
         board=[{"name": label(b), "xp": b["xp"], "phone": b["phone"]} for b in leaderboard(5)],
@@ -777,12 +798,13 @@ def student_detail(phone=None):
     # A proxy may decode the leading plus sign in a query parameter as a space.
     if re.fullmatch(r" ?[0-9]{8,15}",phone): phone="+"+phone.strip()
     s = student_or_404(phone)
+    courses = assigned_courses(phone)
     st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
     topics = {t: {**v, "attempts": st.get(t, {}).get("attempts", 0), "unlocked": st.get(t, {}).get("unlocked", 0)}
-              for t, v in topic_statuses(phone).items()}
+              for t, v in topic_statuses(phone, courses, st).items()}
     return jsonify(
         student={**{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
-        courses=assigned_courses(phone), xp=xp_of(phone), streak=streak_of(phone), topics=topics, max_tries=MAX_TRIES,
+        courses=courses, xp=xp_of(phone), streak=streak_of(phone), topics=topics, max_tries=MAX_TRIES,
         points=rows("SELECT delta,reason,created FROM points WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
         subs=rows("SELECT id,topic,filename,status,score,created FROM submissions WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 15", phone, ACTIVE_TOPICS_JSON),
     )
@@ -1042,7 +1064,7 @@ def unimpersonate():
 @app.get("/api/admin/errors")
 def errors():
     require_admin()
-    return jsonify(errors=rows("""SELECT e.*,u.name FROM errors e LEFT JOIN users u ON u.phone=e.phone
+    return jsonify(errors=rows(f"""SELECT e.*,u.name,({DIAGNOSTIC}) diagnostic FROM errors e LEFT JOIN users u ON u.phone=e.phone
                                   ORDER BY e.id DESC LIMIT 80"""))
 
 
@@ -1071,7 +1093,8 @@ def lesson_answers(topic):
 def lesson_get(topic):
     u = current()
     if topic not in TOPICS: abort(404)
-    status=topic_statuses(u["phone"]).get(topic,{}).get("status","locked")
+    info=topic_statuses(u["phone"])[topic]
+    status=info["status"]
     if u["role"]!="admin" and status=="locked": abort(403)
     r = row("SELECT data FROM lessons WHERE topic=?", topic)
     if not r: return jsonify(lesson=None)
@@ -1082,7 +1105,7 @@ def lesson_get(topic):
     d["upload_limit_mb"]=20 if DB_REMOTE else 200
     d["requires_practice"]=topic in TASKS
     d["is_final"]=topic in EXAMS
-    d["test_skipped"]=bool(topic_statuses(u["phone"]).get(topic,{}).get("test_skipped"))
+    d["test_skipped"]=bool(info["test_skipped"])
     if topic in TASKS:
         if not QUIZ.get(topic) or status in ("passed","submitted","done"):
             d["practice"]=[brief(topic,TASKS[topic])]
