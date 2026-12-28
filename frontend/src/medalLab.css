@@ -25,14 +25,9 @@
 .ml-crown div{display:grid;gap:3px}
 .ml-crown div strong{color:#ffe497!important;font:bold clamp(20px,4vw,30px)/1.1 system-ui;letter-spacing:.1em}
 .ml-crown div :is(span,small){font-size:12px;color:#ffe8c4;letter-spacing:.05em}
-.ml-crown:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,#fff6cb26,transparent 64%);pointer-events:none;animation:mlSweep 5s ease-in-out infinite}
-@keyframes mlSweep{0%,20%{transform:translateX(-110%)}70%,100%{transform:translateX(110%)}}
-@media(prefers-reduced-motion:reduce){.ml-crown:after{animation:none}}
 .sk .ml-links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .sk .ml-links>*{border-radius:10px;padding:6px 10px;background:#24324c;color:#d2e7ff}
 .sk .ml-cover{width:calc(100% + 32px);max-width:none;height:160px;object-fit:cover;display:block;margin:-16px -16px 0}
 .sk .sk-grid .ml-legend{width:70px;height:72px;grid-row:span 2}
 .sk .ml-legend svg{width:52px;height:54px}
 .sk details>summary{cursor:pointer;padding:10px 0;color:var(--tone)}
-@keyframes phoenixPulse{from{filter:drop-shadow(0 0 5px #ff5f21)}to{filter:drop-shadow(0 0 13px #ff8a24) brightness(1.23)}}
-@media(prefers-reduced-motion:no-preference){.ml-crown svg{animation:phoenixPulse 1.8s ease-in-out infinite alternate}}

@@ -9,7 +9,7 @@
 .sk .sk-avatar .sk-overlay{inset:-16%;width:132%;height:132%;max-width:none;border-radius:0;object-fit:contain}
 .sk-avatar[data-ring="1"]{box-shadow:0 0 22px var(--tone)}
 .sk-avatar[data-ring="2"]{outline:6px double var(--tone)}
-.sk-avatar[data-ring="3"]{animation:shine 2s ease-in-out infinite alternate}
+.sk-avatar[data-ring="3"]{animation:saikoAvatarPulse 2s ease-in-out infinite alternate}
 .sk-avatar[data-ring="4"]{outline:4px dotted var(--tone)}
 .sk-avatar[data-ring="5"]{border-radius:30%}
 .sk fieldset{margin:12px 0 0;padding:0;border:none;min-width:0}
@@ -20,7 +20,7 @@
 .sk button:disabled{opacity:.55}
 .sk .sk-grid,.sk .sk-colors{gap:9px;margin:14px 0}
 .sk .sk-grid button{position:relative;display:grid;place-items:center;padding:0;width:44px;height:49px;background:linear-gradient(145deg,#ffffff25,#ffffff04),#18213a;border:1px solid currentColor;border-radius:15px 15px 48% 48%;color:var(--metal);font-size:22px}
-.sk .sk-grid button[data-glow=true]{animation:shine 2.2s ease-in-out infinite alternate}
+.sk .sk-grid button[data-glow=true]{filter:drop-shadow(0 0 4px var(--metal))}
 .sk .sk-colors button{width:29px;height:29px;padding:0;border-radius:50%}
 .sk button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
 .sk-info{background:#ffffff0b;border-radius:14px;padding:12px;margin:12px 0;line-height:1.65}
@@ -31,6 +31,6 @@
 .campus[data-custom=true] .site{background-image:radial-gradient(ellipse at top right,color-mix(in srgb,var(--fest) 22%,transparent),transparent 68%)}
 .campus[data-custom=true] .student-dock button[aria-current=true]{background:var(--fest)!important;color:#111827!important}
 .campus[data-custom=true] .learner-welcome{border-color:var(--fest)}
-@keyframes shine{from{filter:drop-shadow(0 0 2px var(--metal,var(--tone)))}to{filter:drop-shadow(0 0 7px var(--metal,var(--tone)))}}
+@keyframes saikoAvatarPulse{from{filter:drop-shadow(0 0 2px var(--metal,var(--tone)))}to{filter:drop-shadow(0 0 7px var(--metal,var(--tone)))}}
 @media(prefers-reduced-motion:reduce){.sk *,.festival-trim *{animation:none!important}}
 .sk-grid[data-edit=true]{max-height:230px;overflow:auto;padding:8px;align-content:flex-start}
