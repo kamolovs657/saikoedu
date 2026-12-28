@@ -33,6 +33,11 @@ def check():
         data=dict(revision=0,card='0'*16,recipient='Demo',prices={'python':dict(amount=130000,days=30),'web':dict(amount=90000,days=15)})
         assert user.get(settings).status_code==403
         assert assistant.post(settings,json=data).status_code==403
+        qa='/api/admin/qa-reel-check'
+        assert admin.post(qa,json={'action':'1'}).status_code==200
+        demo=admin.get('/api/payments').json
+        assert demo['ready'] and demo['is_test']
+        assert admin.post('/api/unimpersonate').status_code==200
         assert admin.post(settings,json=data).json['revision']==1
         assert admin.post(settings,json=data).status_code==409
         assert admin.get(settings).json['prices']==data['prices']
@@ -89,5 +94,28 @@ def check():
         assert sum(r['total'] for r in stats)==230000
         assert sum(r['today'] for r in stats)==230000
         assert len(admin.get(path+'?state=all').json['items'])==4
+        assert admin.post('/api/admin/impersonate',json={'phone':alice}).status_code==200
+        assert admin.get('/api/payments').status_code==403
+        assert admin.post('/api/unimpersonate').status_code==200
+        p=demo['phone']
+        assert quote(user,'premium',p).status_code==400
+        for plan in ('premium','python'):
+            assert admin.post(qa,json={'action':'1'}).status_code==200
+            assert quote(admin,plan,alice).status_code==400
+            test=quote(admin,plan,p).json
+            assert test['is_test'] and not test['card'] and not test['recipient']
+            assert receipt(admin,test,1).status_code==200
+            assert receipt(admin,test,1).status_code==409
+            assert admin.get('/api/payments').json['history'][0]['is_test']
+            assert admin.post('/api/unimpersonate').status_code==200
+            assert pending()['is_test'] and admin.get('/api/admin/overview').json['receipts']['n']==1
+            assert accept(pending()['id'],p).status_code==200
+            assert admin.get(path).json['stats']==stats
+        assert admin.post(qa,json={'action':'1'}).status_code==200
+        assert state(admin)['premium_end']>=start+7*DAY
+        assert state(admin)['deadlines']['python']>=start+30*DAY
+        assert admin.post('/api/unimpersonate').status_code==200
+        assert admin.post(qa,json={'action':'clean'}).status_code==200
+        assert admin.get(path).json['stats']==stats
         print('Billing checks passed')
 if __name__=='__main__':check()

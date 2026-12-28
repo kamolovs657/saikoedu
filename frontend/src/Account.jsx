@@ -136,7 +136,7 @@ export default function Account({sessionCheck}){
 
   if (!data&&!stateError) return <Loading label="Kurslar yuklanmoqda…"/>;
   if (!data) return <div className="auth"><div className="panel" role="status">{stateError||"Kurslar yuklanmoqda…"}{stateError&&<><button className="btn" onClick={refresh}>Qayta urinish</button><button className="btn" onClick={user.impersonating?leaveStudent:logout}>Chiqish</button></>}</div></div>;
-  if (data?.expired) return <Locked data={data} preview={user.impersonating} refresh={refresh} exit={user.impersonating?leaveStudent:logout}/>
+  if (data?.expired) return <Locked data={data} admin={user.impersonating} preview={user.impersonating&&!user.testClip} refresh={refresh} exit={user.impersonating?leaveStudent:logout}/>
   const course = courses.find((c) => c.id === view.courseId);
   const section = course?.sections.find((s) => s.id === view.sectionId);
   const topic = section?.topics.find((t) => t.id === view.topicId);

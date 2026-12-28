@@ -1,6 +1,7 @@
 """Owner-reviewed bank transfers. A receipt alone never grants access."""
 import base64
 import hashlib
+import secrets
 import json
 import re
 from datetime import datetime
@@ -29,7 +30,7 @@ CREATE TABLE IF NOT EXISTS transfers(
  target TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE SET NULL,
  product TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, last4 TEXT NOT NULL,
  created INTEGER NOT NULL, state TEXT NOT NULL DEFAULT 'pending',
- digest TEXT NOT NULL, picture BLOB, reviewed INTEGER, reason TEXT, expires INTEGER,
+ is_test INTEGER NOT NULL DEFAULT 0, digest TEXT NOT NULL, picture BLOB, reviewed INTEGER, reason TEXT, expires INTEGER,
  CHECK(state IN ('pending','approved','rejected')));
 CREATE UNIQUE INDEX IF NOT EXISTS transfer_digest ON transfers(digest) WHERE state!='rejected';
 CREATE UNIQUE INDEX IF NOT EXISTS transfer_wait ON transfers(payer,target,product) WHERE state='pending';
@@ -80,9 +81,14 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
     def require_owner():
         if admin()['phone']!=owner:abort(403)
 
+    def sandbox(u):
+        return u['phone'] in ('qa-reel-f72af2a-1','qa-reel-f72af2a-2') and u['mentor']=='QA-f72af2a'
+
     def student():
         u=current()
-        if u['role']!='user' or session.get('admin') or u['phone'].startswith('qa-'):abort(403)
+        if u['role']!='user':abort(403)
+        if session.get('admin') or u['phone'].startswith('qa-'):
+            if session.get('admin')!=owner or not sandbox(u):abort(403)
         return u
 
     def settings():
@@ -90,6 +96,14 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
         if not saved:return dict(card='',recipient='',prices={},revision=0)
         return dict(card=vault.decrypt(saved['card']).decode(),recipient=saved['recipient'],
                     prices=json.loads(saved['prices']),revision=saved['revision'])
+
+    def checkout(u):
+        cfg=settings()
+        if sandbox(u):
+            prices={k:dict(amount=100000,days=30) for k in programs}
+            prices.update(cfg['prices'])
+            return dict(card='',recipient='',prices=prices)
+        return cfg
 
     def products(cfg):
         return dict(cfg['prices'],premium=dict(amount=benefits.PRICE,days=7))
@@ -126,11 +140,11 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
     @app.get('/api/payments')
     def payments():
         u=student()
-        cfg=settings()
-        history=rows("""SELECT id,product,amount,days,created,state,reason,reviewed,expires,
+        cfg=checkout(u)
+        history=rows("""SELECT id,is_test,product,amount,days,created,state,reason,reviewed,expires,
           CASE WHEN payer=? THEN target ELSE NULL END target FROM transfers
           WHERE payer=? OR target=? ORDER BY id DESC LIMIT 50""",u['phone'],u['phone'],u['phone'])
-        return jsonify(ready=bool(cfg['card']),phone=u['phone'],prices=products(cfg),programs=programs,
+        return jsonify(is_test=sandbox(u),ready=sandbox(u) or bool(cfg['card']),phone=u['phone'],prices=products(cfg),programs=programs,
                        deadlines=deadlines(u),premium=benefits.expiry(row,u['phone']),history=history)
 
     @app.post('/api/payments/quote')
@@ -138,13 +152,19 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
         u=student()
         d=body()
         digits=re.sub(r'[ +()-]','',str(d.get('phone','')))
-        if len(digits)==9:digits='998'+digits
-        if not re.fullmatch('[0-9]{8,15}',digits):return jsonify(error='Telefon raqamini tekshiring.'),400
-        p='+'+digits
+        if sandbox(u):
+            p=d.get('phone')
+            if p not in ('qa-reel-f72af2a-1','qa-reel-f72af2a-2'):abort(400)
+        else:
+            if len(digits)==9:digits='998'+digits
+            if not re.fullmatch('[0-9]{8,15}',digits):return jsonify(error='Telefon raqamini tekshiring.'),400
+            p='+'+digits
         choice=d.get('product')
-        cfg=settings()
-        if not cfg['card'] or not isinstance(choice,str) or choice not in products(cfg):abort(400)
+        cfg=checkout(u)
+        if (not sandbox(u) and not cfg['card']) or not isinstance(choice,str) or choice not in products(cfg):abort(400)
         other=row(ACCOUNT,p)
+        if sandbox(u) and (not other or not sandbox(other)):
+            return jsonify(error='Avval admin panelida ikkinchi sinov hisobini ham oching.'),400
         if not other or other['blocked'] or other['role']!='user':
             return jsonify(error='Bu raqam uchun to‘lov qilib bo‘lmaydi. Raqamni tekshiring.'),400
         if choice=='premium':
@@ -152,7 +172,7 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
         elif deadlines(other).get(choice,False) is None:
             return jsonify(error='Bu kurs allaqachon muddatsiz ochiq.'),409
         terms=products(cfg)[choice]
-        offer=dict(payer=u['phone'],target=p,product=choice,last4=cfg['card'][-4:],**terms)
+        offer=dict(is_test=sandbox(u),payer=u['phone'],target=p,product=choice,last4=cfg['card'][-4:],**terms)
         return jsonify(**offer,card=cfg['card'],recipient=cfg['recipient'],token=ticket.dumps(offer))
 
     @app.post('/api/payments/receipt')
@@ -161,15 +181,15 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
         if (request.content_length or 0)>3400000:abort(413)
         try:offer=ticket.loads(request.form.get('token',''),max_age=86400)
         except BadSignature:return jsonify(error='To‘lov ma’lumotlarini qayta oching.'),400
-        if offer['payer']!=u['phone']:abort(403)
+        if offer['payer']!=u['phone'] or offer.get('is_test',False)!=sandbox(u):abort(403)
         raw=receipt()
-        digest=hashlib.sha256(raw).hexdigest()
+        digest='test-'+secrets.token_hex(20) if sandbox(u) else hashlib.sha256(raw).hexdigest()
         t=now()
-        inserted=run("""INSERT OR IGNORE INTO transfers(payer,target,product,amount,days,last4,created,digest,picture)
-          SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM users WHERE phone=? AND role='user' AND blocked=0)
+        inserted=run("""INSERT OR IGNORE INTO transfers(payer,target,product,amount,days,last4,created,digest,picture,is_test)
+          SELECT ?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM users WHERE phone=? AND role='user' AND blocked=0)
           AND (SELECT COUNT(*) FROM transfers WHERE payer=? AND created>?)<10""",
           u['phone'],offer['target'],offer['product'],offer['amount'],offer['days'],offer['last4'],t,digest,
-          vault.encrypt(raw),offer['target'],u['phone'],t-3600)
+          vault.encrypt(raw),int(sandbox(u)),offer['target'],u['phone'],t-3600)
         if not inserted.rowcount:
             return jsonify(error='Chek takrorlangan, ariza tekshiruvda yoki limitga yetdingiz. Tarixni tekshiring.'),409
         return jsonify(ok=True)
@@ -187,7 +207,7 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
         status=request.args.get('state','pending')
         if status not in ('pending','approved','rejected','all'):abort(400)
         before=request.args.get('before',0,type=int)
-        records=rows("""SELECT t.id,t.payer,t.target,t.created,t.state,t.product,t.amount,t.days,t.last4,
+        records=rows("""SELECT t.id,t.is_test,t.payer,t.target,t.created,t.state,t.product,t.amount,t.days,t.last4,
           t.reviewed,t.reason,t.expires,u.name, t.picture IS NOT NULL has_receipt FROM transfers t
           LEFT JOIN users u ON u.phone=t.target WHERE (?='all' OR t.state=?) AND (?=0 OR t.id<?)
           ORDER BY t.id DESC LIMIT 31""",status,status,before,before)
@@ -195,7 +215,7 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
         stats=rows("""SELECT product,count(*) n,sum(amount) total,
            sum(CASE WHEN reviewed>=? THEN amount ELSE 0 END) today,
            sum(CASE WHEN reviewed>=? THEN amount ELSE 0 END) month FROM transfers
-           WHERE state='approved' GROUP BY product ORDER BY total DESC""",
+           WHERE state='approved' AND is_test=0 GROUP BY product ORDER BY total DESC""",
            int(day.timestamp()),int(day.replace(day=1).timestamp()))
         return jsonify(items=records[:30],more=len(records)>30,stats=stats,programs=programs)
 
@@ -219,13 +239,13 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
             end=None
             if state=='approved':
                 user=row(ACCOUNT,p)
-                if not user or user['blocked'] or user['role']!='user' or d.get('target')!=p:
+                if not user or sandbox(user)!=bool(item['is_test']) or user['blocked'] or user['role']!='user' or d.get('target')!=p:
                     return jsonify(error='Hisob o‘zgargan yoki bloklangan. Arizani qayta tekshiring.'),409
                 if course=='premium':
                     benefits.grant(con,p,t)
                     end=benefits.expiry(row,p)
                     con.execute("""INSERT INTO pass_orders(ref,phone,source,created,state,paid)
-                        VALUES(?,?,'receipt',?,'paid',?)""",('receipt-'+str(ident),p,item['created'],t))
+                        VALUES(?,?,?,?,'paid',?)""",('receipt-'+str(ident),p,'test' if item['is_test'] else 'receipt',item['created'],t))
                 else:
                     ends=deadlines(user)
                     if course not in programs or ends.get(course,False) is None:
@@ -238,7 +258,7 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
                         (state,t,reason,end,ident))
             title=programs.get(course,'Premium')
             for contact in {item['payer'],p}-{None}:
-                message=title+' · '+('To‘lov tasdiqlandi' if state=='approved' else 'Chek rad etildi: '+reason)
+                message=('Sinov · ' if item['is_test'] else '')+title+' · '+('To‘lov tasdiqlandi' if state=='approved' else 'Chek rad etildi: '+reason)
                 con.execute("INSERT OR IGNORE INTO alerts(phone,message,created,tag) VALUES(?,?,?,?)",
                             (contact,message,t,'receipt-'+str(ident)))
             con.commit()

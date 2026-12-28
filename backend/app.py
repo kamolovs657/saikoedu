@@ -190,6 +190,8 @@ def init_db():
             ready=available and con.execute("SELECT 1 FROM service_config WHERE k='schema_stamp' AND v=?",(digest,)).fetchone()
         if not ready:
             con.executescript(schema)
+            if "is_test" not in {r[1] for r in con.execute("PRAGMA table_info(transfers)")}:
+                con.execute("ALTER TABLE transfers ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0")
             con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
             con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
             for field in ("audio","video"):
@@ -802,7 +804,9 @@ def state():
     phone = u["phone"]
     ends=billing.deadlines(u)
     if expired(u):return jsonify(expired=True,courses=[],topics={},deadlines=ends,access_start=u['access_start'],access_end=u['access_end'])
-    premium_end=benefits.expiry(row,phone)
+    payment=row("""SELECT COALESCE((SELECT expires FROM passes WHERE phone=?),0) premium_end,
+        (SELECT state FROM transfers WHERE payer=? ORDER BY id DESC LIMIT 1) latest_payment""",phone,phone)
+    premium_end=payment['premium_end']
     if not session.get("admin"): run("INSERT OR IGNORE INTO days VALUES(?,?)", phone, today())
     xp = xp_of(phone)
     board = standings(phone)
@@ -824,7 +828,7 @@ def state():
         unread=row('SELECT count(*) n FROM alerts WHERE phone=? AND seen=0',phone)['n'],
         graduation={c:diploma_progress(phone,c,states,records.get(c,{})) for c in courses},
         learning=learning_summary(phone),
-        deadlines=ends,premium_end=premium_end,access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
+        deadlines=ends,latest_payment=payment["latest_payment"],premium_end=premium_end,access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
         streak=streak, rank=rank, subs=subs,
         news=[s for s in subs if s["status"] != "pending" and not s["seen"]],
         board=board,profile={"name":u["name"],"photo":u["photo"],"mentor":u["mentor"] or "Saidbek · Saiko"},

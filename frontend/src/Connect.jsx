@@ -62,7 +62,7 @@ function Pass({preview}){
  <strong>10 000 so‘m / 7 kun</strong>
  <p>Profilga 30 tagacha sayt va sertifikat qo‘shing. Oltin belgi va animatsiyali ramka ochiladi.</p>
  <p>Oddiy profilga 3 ta ish sig‘adi. Muddat tugaganda ishlaringiz saqlanadi.</p>
- {preview?<p>Sinov rejimida to‘lov o‘chirilgan.</p>:<Checkout initial="premium"/>}</div>
+ {preview?<p>Admin ko‘rish rejimida to‘lov o‘chirilgan.</p>:<Checkout initial="premium"/>}</div>
 }
 export default function Connect({staff=false,preview=false,qa=false}){
  const [tab,open]=useState('')
@@ -71,7 +71,7 @@ export default function Connect({staff=false,preview=false,qa=false}){
  {!staff&&<><button onClick={()=>open('Admin bilan chat')}><FiHeadphones/> Admin bilan chat</button>
  <button onClick={()=>open('Premium')}><FiStar/> Premium</button></>}
  {tab&&<Dialog title={tab} close={()=>open('')}>
- {tab==='Qidiruv'?<People staff={staff} preview={preview}/>:tab==='Premium'?<Pass preview={preview||qa}/>:preview?<p>Bu amal o‘quvchining o‘z hisobida ishlaydi.</p>:<Chat/>}
+ {tab==='Qidiruv'?<People staff={staff} preview={preview}/>:tab==='Premium'?<Pass preview={preview}/>:preview?<p>Bu amal o‘quvchining o‘z hisobida ishlaydi.</p>:<Chat/>}
  </Dialog>}</div>
 }
 export function Gifts({phone,name,say}){
@@ -96,6 +96,6 @@ export function Gifts({phone,name,say}){
  <select className="ax-input" aria-label="Sovg‘a turi" value={choice} onChange={e=>choose(e.target.value)}>
  <option value="premium">Premium · 7 kun</option>{data?.medals.map(m=><option key={m.id} value={m.id}>{m.track} · {m.name}</option>)}</select>
  <button type="button" className="ax-btn" disabled={!phone} onClick={send}>Sovg‘a yuborish</button>
- <details><summary>Premium tarixi</summary>{data?.history.map((i,k)=><p key={k}>{i.name} · {i.source==='gift'?'Sovg‘a':i.source==='receipt'?'Chek':'Click'} · {date(i.paid)}</p>)}</details>
+ <details><summary>Premium tarixi</summary>{data?.history.map((i,k)=><p key={k}>{i.name} · {i.source==='gift'?'Sovg‘a':i.source==='test'?'Sinov':i.source==='receipt'?'Chek':'Click'} · {date(i.paid)}</p>)}</details>
  </fieldset>
 }
