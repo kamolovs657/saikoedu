@@ -1,3 +1,4 @@
+import Milestones from './Milestones'
 import {useState,useEffect} from 'react'
 import {api} from './api'
 import Certificate from './Certificate'
@@ -61,7 +62,7 @@ function Program({course,state:g,refresh,preview}){
  </article>
 }
 export default function Graduation({courses,data,...rest}){
- return <section className="grad"><h2>Sertifikat olish</h2>
+ return <section className="grad"><h2>Sertifikatlar</h2><Milestones courses={courses} preview={rest.preview}/><h3>Yo‘nalish diplomi</h3>
  <p>Barcha bo‘limlarni tugating. Yakuniy imtihonda 30 daqiqada 40 savoldan kamida 32 tasiga to‘g‘ri javob bering. Ustoz loyihangizni tasdiqlagach, sertifikatni yuklab olasiz.</p>
  <a href="/verify/DEMO" target="_blank" rel="noreferrer">Sertifikat namunasi ↗</a>
  {!courses.length&&<p>Hozircha kurs biriktirilmagan.</p>}

@@ -1,0 +1,11 @@
+.project-box{margin:12px 0;text-align:left;min-width:0;overflow-wrap:anywhere}
+.project-box pre{background:#071429;color:#c1ffdf;white-space:pre;overflow:auto;max-width:100%;max-height:48vh;padding:15px;border-radius:14px;font:14px/1.65 monospace;tab-size:2}
+.project-box textarea{font:15px/1.5 monospace;min-height:128px}
+.project-box button{margin:4px 6px 4px 0;min-height:44px}
+.project-box input{max-width:100%}
+.project-box [role=status]{font-size:14px;color:#9ee6fa}
+.profile-view article{min-width:0;overflow:hidden;text-align:left}
+.profile-view .showpic{max-width:100%;height:auto;border-radius:15px}
+.account-tools>div.me-tabs:first-child{display:flex;flex-wrap:wrap;gap:6px}
+.account-tools>div.me-tabs:first-child button{flex:1 1 88px;min-height:44px}
+.account-tools>button.my-work{margin:10px 0;width:100%}

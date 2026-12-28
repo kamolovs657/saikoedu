@@ -1,0 +1,9 @@
+.mini-awards{background:linear-gradient(130deg,#15315b,#111d38);color:#f4f8ff;border:1px solid #75baff44;padding:18px;border-radius:20px;margin:16px auto;max-width:680px;text-align:left;overflow-wrap:anywhere}
+.mini-awards :is(summary,button){cursor:pointer;padding:12px 0;font-weight:650}
+.mini-awards :is(input,button,progress,small){display:block;width:100%;margin:8px 0}
+.mini-awards input,.mini-awards button{padding:12px;border:1px solid #6993ff55;background:#0a1932;color:white;border-radius:12px;min-height:44px;font-size:16px}
+.mini-awards button{background:#235acf}
+.mini-awards progress{height:10px;accent-color:#6ce6c6}
+.mini-awards small{color:#c2d5ed;line-height:1.5}
+.mini-awards div{margin:14px 0}
+.edu-cert:has(canvas[data-mini]){width:min(96vw,770px)}

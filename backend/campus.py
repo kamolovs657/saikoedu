@@ -64,7 +64,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         return url
     def feed(p,handle='',query='',mode='all',offset=0):
         # Never return internal keys or private profile fields.
-        result=rows("""SELECT e.id,e.title,e.content,e.code,e.repo,e.demo,e.created,p.handle,p.nickname,d.category,d.stack,d.picture IS NOT NULL picture,
+        result=rows("""SELECT e.id,e.title,e.content,length(e.code)>0 code,length(e.code)>0 extended,e.repo,e.demo,e.created,p.handle,p.nickname,d.category,d.stack,d.picture IS NOT NULL picture,
           (e.author=?) mine,(SELECT count(*) FROM reactions WHERE entry=e.id AND kind='like') likes,
           EXISTS(SELECT 1 FROM reactions WHERE actor=? AND entry=e.id AND kind='like') liked,
           EXISTS(SELECT 1 FROM reactions WHERE actor=? AND entry=e.id AND kind='save') saved,
@@ -73,7 +73,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
           WHERE p.visible=1 AND u.blocked=0 AND e.parent IS NULL AND (?='' OR p.handle=?)
           AND instr(lower(e.title||' '||e.content||' '||p.handle||' '||p.nickname),lower(?))>0
           AND (?!='mine' OR e.author=?) AND (?!='saved' OR saved=1)
-          AND (?!='show' OR length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL OR length(d.category)>0 OR length(d.stack)>0)
+          AND (?!='show' OR length(e.code)>0 OR length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL OR length(d.category)>0 OR length(d.stack)>0)
           ORDER BY CASE WHEN ?='show' THEN likes ELSE 0 END DESC,e.id DESC LIMIT 40 OFFSET ?""",p,p,p,p,handle,handle,query,mode,p,mode,mode,mode,offset)
         if result and p:
             ids=','.join(str(r['id']) for r in result)
@@ -82,6 +82,16 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
                 WHERE p.visible=1 AND u.blocked=0 AND e.parent IN ("""+ids+") ORDER BY e.id DESC LIMIT 200",p)
             for r in result:r['replies']=[a for a in replies if a['parent']==r['id']][::-1]
         return result
+    @app.get('/api/gallery/<int:eid>')
+    def gallery_project(eid):
+        item=row("""SELECT e.id,e.title,e.content,e.code,e.repo,e.demo,e.created,p.handle,p.nickname,
+            d.category,d.stack,d.picture IS NOT NULL picture
+            FROM entries e JOIN portfolios p ON e.author=p.phone JOIN users u ON p.phone=u.phone
+            LEFT JOIN entry_details d ON d.entry=e.id
+            WHERE e.id=? AND e.parent IS NULL AND p.visible=1 AND u.blocked=0""",eid)
+        if not item:abort(404)
+        return jsonify(item=item)
+
     @app.get('/api/project-image/<int:eid>')
     def picture(eid):
         from flask import Response
@@ -146,13 +156,14 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
             profile['achievements']=stats
             profile['courses']=[programs[r['course']] for r in rows('SELECT course FROM course_access WHERE phone=?',p) if r['course'] in programs]
             profile['awards']=[dict(title=programs.get(r['course'],r['course']),serial=r['serial']) for r in rows("SELECT course,serial FROM graduation WHERE phone=? AND status='issued'",p)]
+            profile['awards'].extend(rows("SELECT title,serial,completed,total FROM section_awards WHERE phone=? ORDER BY issued DESC",p))
         profile['projects']=project_count(p);profile['color']=(row('SELECT color FROM profile_paint WHERE phone=?',p) or {}).get('color')
         if profile:profile["outfit"]=studio.outfit(rows,p)
         return jsonify(profile=profile,items=feed('',handle,offset=max(0,request.args.get('offset',0,type=int))))
 
     def project_count(p):
         return row("""SELECT count(*) n FROM entries e LEFT JOIN entry_details d ON d.entry=e.id
-            WHERE e.author=? AND e.parent IS NULL AND (length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL OR length(d.category)>0 OR length(d.stack)>0)""",p)['n']
+            WHERE e.author=? AND e.parent IS NULL AND (length(e.code)>0 OR length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL OR length(d.category)>0 OR length(d.stack)>0)""",p)['n']
 
     @app.get('/api/my-card')
     def my_card():
@@ -252,6 +263,9 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
             if not row('SELECT 1 FROM portfolios WHERE phone=? AND visible=1',p):
                 return jsonify(error='Avval ochiq profil yarating.'),403
             if row('SELECT count(*) n FROM entries WHERE author=? AND created>?',p,now()-60)['n']>=6:abort(429)
+            code=d.get('code','')
+            if not isinstance(code,str) or len(code)>32768 or '\x00' in code:abort(400)
+            if len(code.encode('utf-8'))>32768:return jsonify(error='Kod 32 KB dan oshmasin.'),400
             text=field(d,'content')
             if not text:abort(400)
             if action=='reply':
@@ -260,7 +274,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
                 if target['author']!=p:notify(target['author'],'Postingizga izoh yozildi.')
             else:
                 cur=db().execute('INSERT INTO entries(author,title,content,code,repo,demo,created) VALUES(?,?,?,?,?,?,?)',
-                    (p,field(d,'title',90),text,field(d,'code',4000),link(d,'repo'),link(d,'demo'),now()))
+                    (p,field(d,'title',90),text,code,link(d,'repo'),link(d,'demo'),now()))
                 run('INSERT INTO entry_details VALUES(?,?,?,?)',cur.lastrowid,field(d,'category',55),field(d,'stack',150),pic)
         elif action in ('save','like','report'):
             if d.get('off') and action!='report':run('DELETE FROM reactions WHERE actor=? AND entry=? AND kind=?',p,eid,action)

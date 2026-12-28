@@ -1,7 +1,7 @@
 import Showcase from './Showcase'
 import {Studio,Cover,Username} from './Studio'
 import {Paint,ReelReports} from './Reels'
-import {highlight} from './Editor'
+import {ProjectActions,SourceInput,SharedProject} from './Gallery'
 import {Retry} from "./Control"
 import {useState,useEffect,useRef} from 'react'
 import {api} from './api'
@@ -12,7 +12,7 @@ function Links({links}){
  return Object.entries(links).map(([name,url])=>url?<a key={name} href={url} rel="noreferrer nofollow" target="_blank">{name} ↗ </a>:null)
 }
 function Entry({i,send}){
- const [copy,set]=useState('Koddan nusxa olish')
+
  const act=(action,other={})=>send({id:i.id,action,...other})
  function manage(x){
   return x.mine?<button onClick={()=>confirm('Izohlar bilan o‘chirilsinmi?')&&send({action:'delete',id:x.id})}>O‘chirish</button>:
@@ -22,7 +22,7 @@ function Entry({i,send}){
  <a href={'/u/'+i.handle} target="_blank" rel="noreferrer">{i.nickname} · @{i.handle}</a>
  <p><small>{new Date(i.created*1000).toLocaleDateString('uz-UZ')}</small></p>
  <h3>{i.title}</h3>{i.picture&&<img alt={i.title} className="showpic" loading="lazy" src={'/api/project-image/'+i.id}/>}<small>{[i.category,i.stack].filter(Boolean).join(' · ')}</small><p style={{whiteSpace:'pre-wrap'}}>{i.content}</p>
- {i.code&&<><pre>{highlight(i.code)}</pre><button onClick={async()=>{try{await navigator.clipboard.writeText(i.code);set('Nusxalandi')}catch{set('Kodni belgilab nusxalang')}}}>{copy}</button></>}
+ {(i.code||i.repo||i.demo||i.picture||i.category||i.stack)&&<ProjectActions item={i}/>}
  <p><Links links={{GitHub:i.repo,'Live demo':i.demo}}/></p>
  {send&&<>
  <button onClick={()=>act('like',{off:i.liked})}>{i.liked?'♥':'♡'} {i.likes}</button>
@@ -64,7 +64,7 @@ function Member({handle,interactive,showcase}){
   }catch(e){if(e.name!=='AbortError')tell(address)}
  }
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
- const projects=data.items.filter(i=>i.repo||i.demo||i.picture||i.category||i.stack)
+ const projects=data.items.filter(i=>i.code||i.repo||i.demo||i.picture||i.category||i.stack)
  return <div className="person" style={x.color?{"--ink":x.color}:undefined}>
 {interactive||showcase?<Showcase who={'@'+handle} avatar={x.avatar?'/api/portfolio/'+handle+'/image/avatar':null} name={x.nickname}><Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/></Showcase>:<>  <Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/>
  <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div></>}
@@ -79,14 +79,16 @@ function Member({handle,interactive,showcase}){
  {x.achievements&&<><h3>{x.level}-daraja · {['Newbie','Junior Developer','Developer','Senior Developer','Architect','Master','Legendary Developer'][Math.max(0,Math.min(6,x.level-1))]}</h3>
  <p>{x.courses.join(' · ')}</p>
  <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.awards.length}</b>Sertifikat</span></div>
- {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title} ↗</a></p>)}</>}</>}
+ {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title}{a.total?" · "+(100*a.completed/a.total).toFixed(1)+"%":""} ↗</a></p>)}</>}</>}
 
   {data.items.length>0&&<div className="me-tabs post-filter">{[['all','Barchasi'],['work','Loyihalar'],['posts','Postlar']].map(([k,label])=><button key={k} aria-pressed={section===k} onClick={()=>select(k)}>{label}</button>)}</div>}
  {data.items.filter(i=>section==='all'||(section==='work')===projects.includes(i)).map(i=><Entry i={i} key={i.id}/>)}
  {more&&data.items.length>=40&&<button disabled={busy} onClick={async()=>{wait(true);try{const r=await api('portfolio/'+handle+'?offset='+data.items.length);mark(r.items.length===40);set({...data,items:[...data.items,...r.items]})}catch(e){tell(e.message)}finally{wait(false)}}}>Yana ko‘rsatish</button>}</div>
 }
 export function Portfolio(){
- return <main className="verify-page"><section className="grad profile-view"><a href="/">SAIKO EDU</a><PublicCard handle={location.pathname.split('/')[2]}/></section></main>
+ const id=new URLSearchParams(location.search).get('project')
+ const handle=(location.pathname.split('/')[2]||'').toLowerCase()
+ return <main className="verify-page"><section className="grad profile-view"><a href="/">SAIKO EDU</a>{id?<SharedProject handle={handle} id={id} Entry={Entry}/>:<PublicCard handle={handle}/>}</section></main>
 }
 function Pictures({x,reload}){
  const [message,say]=useState(''),[busy,wait]=useState(false)
@@ -107,9 +109,9 @@ function Pictures({x,reload}){
  <p role="status">{busy?'Yuklanmoqda…':message}</p></details>
 }
 function Community({page,go,refresh}){
- const settings=page==='Tahrirlash',own=page==='Loyihalarim'
- const [saving,save]=useState(false)
- const [data,set]=useState(),[query,q]=useState(''),[message,say]=useState(''),[filter,choose]=useState(own?'mine':'all')
+ const settings=page==='Tahrirlash',own=page==='Loyihalarim',gallery=page==='Project Gallery'
+ const [saving,save]=useState(false),[revision,resetCode]=useState(0)
+ const [data,set]=useState(),[query,q]=useState(''),[message,say]=useState(''),[filter,choose]=useState(own?'mine':gallery?'show':'all')
  const ticket=useRef(0)
  async function load(body,search=query,mode=filter,more=false){
   const id=++ticket.current
@@ -124,7 +126,7 @@ function Community({page,go,refresh}){
  }
  useEffect(()=>{load()},[])
  const x=data?.profile
- return <><h2>{settings?'Profilni tahrirlash':own?'Loyihalarim va postlarim':'SAIKO Community'}</h2>
+ return <><h2>{settings?'Profilni tahrirlash':own?'Loyihalarim va postlarim':gallery?'Project Gallery':'SAIKO Community'}</h2>
  {!data&&!message&&<div className="skeleton">Yuklanmoqda…</div>}
  {data&&<>
   {settings?<><button onClick={()=>go('Profilim')}>‹ Profilga qaytish</button>
@@ -143,17 +145,18 @@ function Community({page,go,refresh}){
  <label><input type="checkbox" name="study" defaultChecked={!!x?.study}/> Darajam, kurslarim, yutuqlarim va sertifikatlarim ochiq profilda ko‘rinsin</label>
  <button disabled={saving}>{saving?'Saqlanmoqda…':'Profilni saqlash'}</button></form></>:<>
  {x?.visible?<><p><a href={'/u/'+x.handle} target="_blank" rel="noreferrer">Portfolio · <Username x={x}/></a></p>
- <details open={own}><summary>Loyiha yoki post joylash</summary>
- <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const body=new FormData(f);body.set('action','post');save(true);if(await load(body,'',own?'mine':'all')){f.reset();q('');choose(own?'mine':'all');f.parentElement.open=false}save(false)}}>
+ <details open={own}><summary>+ Loyiha yoki post joylash</summary>
+ <form onSubmit={async e=>{e.preventDefault();const f=e.currentTarget;const body=new FormData(f);body.set('action','post');save(true);if(await load(body,'',own?'mine':gallery?'show':'all')){f.reset();resetCode(v=>v+1);q('');choose(own?'mine':gallery?'show':'all');f.parentElement.open=false}save(false)}}>
  <input name="title" required maxLength={90} placeholder="Sarlavha"/><textarea required name="content" maxLength={2000} placeholder="Tavsif va texnologiyalar"/>
  <input name="category" placeholder="Kategoriya · masalan, Web" maxLength={55}/><input name="stack" placeholder="Texnologiyalar" maxLength={150}/>
  <label>Loyiha rasmi · 3 MB gacha<input type="file" accept="image/jpeg,image/png,image/webp" name="image"/></label>
- <textarea name="code"  maxLength={4000} placeholder="Kod namunasi"/><input name="repo" type="url" placeholder="https://github.com/…"/><input name="demo" type="url" placeholder="Live demo · https://…"/>
+ <SourceInput key={revision}/><input name="repo" type="url" placeholder="https://github.com/…"/><input name="demo" type="url" placeholder="Live demo · https://…"/>
  <button disabled={saving}>E’lon qilish</button></form></details></>:<p>Post va izoh yozish uchun ochiq profil kerak. <button onClick={()=>go('Tahrirlash')}>Sozlash</button></p>}
  {!own&&<form onSubmit={e=>{e.preventDefault();load()}}><input placeholder="Loyiha yoki muallif" value={query} onChange={e=>q(e.target.value)}/><button>Qidirish</button>
- {['all','show','saved'].map((v,j)=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{choose(v);load(null,query,v)}}>{['Barchasi','Showcase','Saqlanganlar'][j]}</button>)}</form>}</>}</>}
+ {['all','show','saved'].map((v,j)=><button type="button" key={v} aria-pressed={filter===v} onClick={()=>{choose(v);load(null,query,v)}}>{['Barchasi','Project Gallery','Saqlanganlar'][j]}</button>)}</form>}</>}</>}
  <p role="status">{message}</p>
  {data?.people?.length>0&&<div className="segments">{data.people.map(x=><a key={x.handle} target="_blank" rel="noreferrer" href={'/u/'+x.handle}>{x.nickname} · <Username x={x}/></a>)}</div>}
+ {data?.items?.length===0&&!settings&&<p>Hozircha hech narsa topilmadi.</p>}
  {data?.items?.map(i=><Entry i={i} key={i.id} send={load}/>)}{data?.more&&<button onClick={()=>load(null,query,filter,true)}>Yana ko‘rsatish</button>}
  </>
 }
@@ -279,13 +282,14 @@ export default function Campus({settings=false,me,courses,refresh}){
  const [rev,bump]=useState(0)
  const [design,customize]=useState(0)
  const go=k=>{customize(0);change(k);window.scrollTo(0,0)}
- const links=['Profilim','Hamjamiyat','Daftar','Ustoz']
+ const links=['Profilim','Project Gallery','Hamjamiyat','Daftar','Ustoz']
  return <section className="grad tools account-tools">
  <div className="me-tabs">{links.map(k=><button key={k} aria-pressed={page===k} onClick={()=>go(k)}>{k}</button>)}</div>
  {page==='Profilim'?<><div className="profile-actions">
  <button onClick={()=>go('Tahrirlash')}>Profilni tahrirlash</button>
  <button onClick={()=>customize(n=>n+1)}>Dizayn va ramka</button>
  </div><MyCard design={design} refresh={refresh} me={me} courses={courses} edit={()=>go('Tahrirlash')} go={go} revision={rev}/>
+ <button className="my-work" onClick={()=>go('Project Gallery')}>Project Gallery · Kod ulashish →</button>
  <button className="my-work" onClick={()=>go('Loyihalarim')}>Loyihalarim va postlarim →</button></>:
  page==='Daftar'?<Notebook/>:page==='Ustoz'?<Chat/>:
  <Community key={page} page={page} go={go} refresh={()=>{bump(n=>n+1);refresh?.()}}/>}

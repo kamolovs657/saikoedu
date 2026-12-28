@@ -1,3 +1,4 @@
+import MobileNews from './MobileNews'
 import MedalLab from './MedalLab'
 import {useState,useEffect} from 'react'
 import {api} from './api'
@@ -17,7 +18,7 @@ export function StudioAdmin(){
  <div className="plusGrid">{Object.entries(flags).map(([feature,on])=>
  <button key={feature} disabled={busy} aria-pressed={on} onClick={()=>load({feature,on:!on})}>{labels[feature]} · {on?'Yoqilgan':'O‘chiq'}</button>)}</div>
  {error&&<p role="alert">{error}</p>}
- {flags.channel&&<Channel staff/>}</section>
+ <MobileNews/>{flags.channel&&<Channel staff/>}</section>
 }
 export function Cover({x,member,path}){
  const [failed,set]=useState(false)

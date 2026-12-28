@@ -58,7 +58,7 @@ export function Verify(){
  <a href="/"><img width="58" src="/saiko.png" alt="SAIKO EDU"/></a>
  <h1>Sertifikatni tekshirish</h1>
  {code===founderId?<><h2 className="issued">SAIKO EDU asoschisi</h2><p>Saidbek K. · Founder &amp; CEO</p><p>28.12.2026 · {founderId}</p><p>SAIKO EDU platformasini yaratganlik uchun berilgan e’tirof sertifikati.</p></>:code==='DEMO-ALL-2026'?<><h2>8 yo‘nalish · Namuna</h2><p>Bu namuna kurslar bitirilganini tasdiqlamaydi.</p></>:code==='DEMO'?<><p>Bu namuna. Haqiqiy sertifikat sifatida amal qilmaydi.</p><button onClick={()=>view(true)}>Namunani ochish</button></>:
- record?<><h2 className={record.status}>{record.status==='issued'?'✓ Tasdiqlangan':'Bekor qilingan'}</h2><p>{record.name} · {record.title}</p><p>{record.date} · {record.serial}</p></>:<p>{error|| (code?'Tekshirilmoqda…':'QR-kodni skanerlang yoki sertifikat ID raqamini kiriting.')}</p>}
+ record?<><h2 className={record.status}>{record.status==='issued'?'✓ Tasdiqlangan':'Bekor qilingan'}</h2><p>{record.name} · {record.title}</p><p>{record.date} · {record.serial}</p>{record.section&&<p>Bo‘lim sertifikati · {record.program} · {record.completed}/{record.total} dars ({record.percent}%)</p>}</>:<p>{error|| (code?'Tekshirilmoqda…':'QR-kodni skanerlang yoki sertifikat ID raqamini kiriting.')}</p>}
  <form onSubmit={e=>{e.preventDefault();location.assign('/verify/'+encodeURIComponent(e.target.elements.serial.value.trim().toUpperCase()))}}>
  <input required name="serial" aria-label="Sertifikat ID" placeholder="SE-…" maxLength="23" pattern="[Ss][Ee]-[a-fA-F0-9]{20}" />
  <button>Tekshirish</button></form><a href="/">Bosh sahifa</a>

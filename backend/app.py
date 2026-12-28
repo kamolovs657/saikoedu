@@ -1,4 +1,5 @@
 import billing
+import milestones
 import benefits
 import student_rooms
 import showcase
@@ -176,7 +177,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -793,6 +794,9 @@ def certificate():
 def verify_award(serial):
     if not re.fullmatch("SE-[A-F0-9]{20}",serial):abort(404)
     rec=row("SELECT serial,course,recipient,issued,status FROM graduation WHERE serial=?",serial)
+    if not rec:
+        part=row("SELECT * FROM section_awards WHERE serial=?",serial)
+        if part:return jsonify(milestones.record(part,PROGRAMS,public=True))
     if not rec or rec['status'] not in ('issued','revoked'):abort(404)
     parts=rec['recipient'].split()
     return jsonify(**award_data(rec),status=rec['status'],name=parts[0]+" "+parts[1][0]+".")
@@ -1583,6 +1587,7 @@ def community_learner():
         abort(403)
     return u['phone']
 
+milestones.register(app,row,rows,run,learner,require_admin,body,today,assigned_courses,topic_statuses,COURSE_SECTIONS,SECTIONS,EXAMS,PROGRAMS)
 billing.register(app,current,require_admin,OWNER,row,rows,db,run,now,body,PROGRAMS,TZ)
 benefits.register(app,learner,require_admin,OWNER,row,rows,run,db,now,body)
 student_rooms.register(app,current,community_learner,require_admin,row,rows,run,db,now,body,OWNER,FILES)

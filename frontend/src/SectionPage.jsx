@@ -1,3 +1,4 @@
+import Milestones from './Milestones'
 import { FiCode, FiLock, FiPlay, FiFileText, FiClock, FiCheck } from "react-icons/fi";
 import { useState } from "react";
 import { Page } from "./Layout.jsx";
@@ -31,6 +32,7 @@ export default function SectionPage({ user, onLogout, course, section, onBack, o
         <p>{section.desc}</p>
       </section>
 
+      <Milestones courses={[course]} section={section} preview={user.impersonating}/>
       <h2 className="block-title">Mavzular</h2>
       <div className="topics">
         {section.topics.map((t, i) => {
