@@ -39,6 +39,8 @@ CREATE INDEX IF NOT EXISTS inbox_student ON mentoring(student,id);
 import reels
 import studio
 import channel
+import admin_card
+SCHEMA+=admin_card.SCHEMA
 SCHEMA+=channel.SCHEMA
 SCHEMA+=reels.SCHEMA+studio.SCHEMA
 
@@ -50,6 +52,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
     reels.register(app,learner,require_admin,body,run,rows,row,now,db)
     studio.register(app,learner,require_admin,body,run,rows,row,now,db)
     channel.register(app,learner,require_admin,body,run,rows,row,now,db)
+    admin_card.register(app,require_admin,row,run)
     def field(d,key,size=2000):
         val=d.get(key,'')
         if not isinstance(val,str) or len(val)>size:abort(400)
