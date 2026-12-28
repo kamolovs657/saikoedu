@@ -141,12 +141,43 @@ for _ in range(2):post(student,'learning',dict(topic=t,read=True))
 stats=student.get('/api/state').json['learning']
 assert len(stats['week'])==7 and stats['goal']==3 and stats['last_topic']==t
 assert stats['week'][-1]==dict(day=m.today(),read=1,test=3,work=1),stats
-post(student,'certificate',dict(section='WEB-HTML'),409)
+post(student,'certificate',dict(section='WEB-HTML'),400)
 for topic in m.SECTIONS['WEB-HTML']:post(owner,base+'topic',dict(topic=topic,action='done'))
-award=post(student,'certificate',dict(section='WEB-HTML'))
-assert award['count']==35 and award==post(student,'certificate',dict(section='WEB-HTML'))
+post(student,'certificate',dict(course='web'),409)
+web=[t for sec in m.COURSE_SECTIONS['web'] for t in m.SECTIONS[sec]]
+assert len(web)==260 and web[0]=='WEB-HTML-001'
+with m.app.app_context():
+ m.db().executemany("INSERT OR REPLACE INTO topic_state(phone,topic,done) VALUES(?,?,1)",[('+998922222222',topic) for topic in web[:-1]])
+ m.db().commit()
+post(student,'certificate',dict(course='web'),409)
+post(owner,base+'topic',dict(topic=web[-1],action='done'))
+post(student,'certificate',dict(course='web'),409)
+final=dict(course="web",action="start")
+exam=post(student,"graduation",final)
+assert len(exam["questions"])==40 and all(set(q)=={"q","o"} for q in exam["questions"])
+assert post(student,"graduation",final)["token"]==exam["token"]
+with m.app.app_context():
+ correct=[q["answer"] for q in m.json.loads(m.graduation("+998922222222","web")["paper"])]
+finish=dict(course="web",action="finish",token=exam["token"],answers=correct)
+assert post(student,"graduation",finish)["score"]==40
+post(student,"graduation",finish,409)
+post(student,'certificate',dict(course='web'),409)
+project='https://example.org/demo'
+post(student,"graduation",dict(course="web",action="submit",project=project))
+decision=dict(course="web",action="approve",project=project,phone="+998922222222")
+post(student,"admin/graduation",decision,403)
+post(owner,"admin/graduation",decision)
+award=post(student,"certificate",dict(course="web"))
+assert award==post(student,"certificate",dict(course="web"))
+link='/api/verify/'+award['serial']
+public=client.get(link).json
+assert public['status']=='issued' and public['name']!=award['name'] and 'phone' not in public
+post(owner,'admin/graduation',{**decision,'serial':award["serial"],'action':'revoke'})
+assert client.get(link).json['status']=='revoked'
+post(student,'certificate',dict(course='web'),409)
+post(student,'certificate',dict(course='python'),409)
 post(owner,'admin/impersonate',dict(phone='+998922222222'))
 post(owner,'learning',dict(goal=1),403)
-post(owner,'certificate',dict(section='WEB-HTML'),403)
+post(owner,'certificate',dict(course='web'),403)
 post(owner,'unimpersonate',{})
 print("Learning history, goal, certificate eligibility, stable serial and admin isolation OK")

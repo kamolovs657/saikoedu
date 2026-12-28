@@ -1,0 +1,157 @@
+"""Opt-in portfolios, cohort feed and private learner tools."""
+import re
+from flask import request,session,abort,jsonify
+
+SCHEMA="""
+CREATE TABLE IF NOT EXISTS portfolios(
+ phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ handle TEXT UNIQUE NOT NULL, nickname TEXT, bio TEXT, skills TEXT, github TEXT, site TEXT, visible INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS entries(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, author TEXT REFERENCES portfolios(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ parent INTEGER REFERENCES entries(id) ON DELETE CASCADE, title TEXT, content TEXT, code TEXT, repo TEXT, demo TEXT, created INTEGER);
+CREATE INDEX IF NOT EXISTS entry_author ON entries(author,created);
+CREATE TABLE IF NOT EXISTS reactions(
+ actor TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ entry INTEGER REFERENCES entries(id) ON DELETE CASCADE, kind TEXT, PRIMARY KEY(actor,entry,kind));
+CREATE TABLE IF NOT EXISTS follows(
+ actor TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ target TEXT REFERENCES portfolios(phone) ON UPDATE CASCADE ON DELETE CASCADE,PRIMARY KEY(actor,target));
+CREATE TABLE IF NOT EXISTS notebook(
+ phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ topic TEXT, memo TEXT, revision INTEGER, PRIMARY KEY(phone,topic));
+CREATE TABLE IF NOT EXISTS mistakes(
+ phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ topic TEXT, questions TEXT, PRIMARY KEY(phone,topic));
+CREATE TABLE IF NOT EXISTS mentoring(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, student TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ teacher INTEGER, content TEXT, created INTEGER, seen INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS inbox_student ON mentoring(student,id);
+"""
+def register(app,current,require_admin,body,run,rows,row,now,db):
+    def learner():
+        u=current()
+        if session.get('admin') or u['role']!='user':abort(403)
+        return u['phone']
+    def field(d,key,size=2000):
+        val=d.get(key,'')
+        if not isinstance(val,str) or len(val)>size:abort(400)
+        return val.strip()
+    def link(d,key):
+        url=field(d,key,400)
+        if url and not re.fullmatch(r'https://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(/[^\s]*)?',url):abort(400)
+        if key in ('github','repo') and url and not url.startswith('https://github.com/'):abort(400)
+        return url
+    def feed(p,handle='',query=''):
+        # Never return internal keys or private profile fields.
+        result=rows("""SELECT e.id,e.title,e.content,e.code,e.repo,e.demo,e.created,p.handle,p.nickname,
+          (e.author=?) mine,(SELECT count(*) FROM reactions WHERE entry=e.id AND kind='like') likes,
+          EXISTS(SELECT 1 FROM reactions WHERE actor=? AND entry=e.id AND kind='like') liked,
+          EXISTS(SELECT 1 FROM reactions WHERE actor=? AND entry=e.id AND kind='save') saved,
+          EXISTS(SELECT 1 FROM follows WHERE actor=? AND target=e.author) following
+          FROM entries e JOIN portfolios p ON e.author=p.phone JOIN users u ON u.phone=p.phone
+          WHERE p.visible=1 AND u.blocked=0 AND e.parent IS NULL AND (?='' OR p.handle=?)
+          AND instr(lower(e.title||' '||e.content||' '||p.handle||' '||p.nickname),lower(?))>0
+          ORDER BY e.id DESC LIMIT 40""",p,p,p,p,handle,handle,query)
+        if result and p:
+            ids=','.join(str(r['id']) for r in result)
+            replies=rows("""SELECT e.id,e.parent,p.nickname,e.content,e.author=? mine FROM entries e
+                JOIN portfolios p ON p.phone=e.author JOIN users u ON u.phone=p.phone
+                WHERE p.visible=1 AND u.blocked=0 AND e.parent IN ("""+ids+") ORDER BY e.id DESC LIMIT 200",p)
+            for r in result:r['replies']=[a for a in replies if a['parent']==r['id']][::-1]
+        return result
+    @app.get('/api/portfolio/<handle>')
+    def public_profile(handle):
+        profile=row("""SELECT handle,nickname,bio,skills,github,site,
+          (SELECT count(*) FROM follows WHERE target=p.phone) followers,
+          (SELECT count(*) FROM follows WHERE actor=p.phone) following
+          FROM portfolios p JOIN users u ON u.phone=p.phone WHERE p.handle=? AND visible=1 AND u.blocked=0""",handle)
+        if not profile:abort(404)
+        return jsonify(profile=profile,items=feed('',handle))
+    @app.route('/api/community',methods=['GET','POST'])
+    def community():
+        p=learner()
+        if request.method=='GET':
+            return jsonify(profile=row('SELECT nickname,handle,bio,skills,github,site,visible FROM portfolios WHERE phone=?',p),
+                           items=feed(p,query=request.args.get('q','')[:80]))
+        d=body()
+        action=field(d,'action',16)
+        if action=='profile':
+            handle=field(d,'handle',24).lower()
+            nick=field(d,'nickname',50)
+            if not re.fullmatch('[a-z][a-z0-9_]{2,23}',handle) or not nick or re.search(r'\d{6}',nick+handle):abort(400)
+            db().execute('BEGIN IMMEDIATE')
+            if row('SELECT 1 FROM portfolios WHERE handle=? AND phone!=?',handle,p):return jsonify(error='Username band.'),409
+            run("""INSERT INTO portfolios VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(phone) DO UPDATE SET
+                nickname=excluded.nickname,bio=excluded.bio,skills=excluded.skills,github=excluded.github,site=excluded.site,visible=excluded.visible""",
+                p,handle,nick,field(d,'bio',600),field(d,'skills',180),link(d,'github'),link(d,'site'),int(d.get('visible') is True))
+            return jsonify(ok=True)
+        eid=d.get('id')
+        if action=='delete':
+            run('DELETE FROM entries WHERE id=? AND author=?',eid,p)
+            return jsonify(ok=True)
+        db().execute('BEGIN IMMEDIATE')
+        if action!='post':
+            target=row("""SELECT e.author,e.parent FROM entries e JOIN portfolios p ON p.phone=e.author
+                WHERE e.id=? AND p.visible=1""",eid)
+            if not target:abort(404)
+        if action in ('post','reply'):
+            if not row('SELECT 1 FROM portfolios WHERE phone=? AND visible=1',p):
+                return jsonify(error='Avval ochiq profil yarating.'),403
+            if row('SELECT count(*) n FROM entries WHERE author=? AND created>?',p,now()-60)['n']>=6:abort(429)
+            text=field(d,'content')
+            if not text:abort(400)
+            if action=='reply':
+                if target['parent']:abort(400)
+                run('INSERT INTO entries(author,parent,content,created) VALUES(?,?,?,?)',p,eid,text,now())
+            else:
+                run('INSERT INTO entries(author,title,content,code,repo,demo,created) VALUES(?,?,?,?,?,?,?)',
+                    p,field(d,'title',90),text,field(d,'code',4000),link(d,'repo'),link(d,'demo'),now())
+        elif action in ('save','like','report'):
+            if d.get('off') and action!='report':run('DELETE FROM reactions WHERE actor=? AND entry=? AND kind=?',p,eid,action)
+            else:run('INSERT OR IGNORE INTO reactions VALUES(?,?,?)',p,eid,action)
+        elif action=='follow' and target['author']!=p:
+            run('DELETE FROM follows WHERE actor=? AND target=?' if d.get('off') else 'INSERT OR IGNORE INTO follows VALUES(?,?)',p,target['author'])
+        else:abort(400)
+        return jsonify(ok=True)
+    @app.route('/api/admin/reports',methods=['GET','POST'])
+    def reports():
+        require_admin()
+        if request.method=='POST':
+            d=body()
+            if d.get('remove'):run('DELETE FROM entries WHERE id=?',d.get('id'))
+            else:run("DELETE FROM reactions WHERE kind='report' AND entry=?",d.get('id'))
+        return jsonify(items=rows("""SELECT DISTINCT e.* FROM entries e JOIN reactions r ON r.entry=e.id WHERE r.kind='report' LIMIT 100"""))
+    @app.route('/api/notebook',methods=['GET','POST'])
+    def notes():
+        p=learner()
+        if request.method=='GET':
+            return jsonify(notes=rows('SELECT topic,memo,revision FROM notebook WHERE phone=? ORDER BY rowid DESC',p),
+                mistakes=rows('SELECT topic,questions FROM mistakes WHERE phone=?',p))
+        d=body()
+        topic=field(d,'topic',90)
+        memo=d.get('memo')
+        rev=d.get('revision')
+        if not topic or type(rev)!=int or not isinstance(memo,str) or len(memo)>12000:abort(400)
+        if rev==0:cur=run('INSERT OR IGNORE INTO notebook VALUES(?,?,?,1)',p,topic,memo)
+        else:cur=run('UPDATE notebook SET memo=?,revision=revision+1 WHERE phone=? AND topic=? AND revision=?',memo,p,topic,rev)
+        if not cur.rowcount:return jsonify(error='Boshqa oynada o‘zgargan. Matnni nusxalang va sahifani yangilang.'),409
+        return jsonify(revision=rev+1)
+    @app.post('/api/mentor')
+    def mentoring():
+        d=body()
+        staff='student' in d
+        if staff:
+            require_admin()
+            p=d['student']
+            if not p:return jsonify(items=rows("""SELECT m.student,u.name,max(m.id) last_id,sum(CASE WHEN m.teacher=0 AND m.seen=0 THEN 1 ELSE 0 END) unread
+                FROM mentoring m JOIN users u ON u.phone=m.student GROUP BY m.student ORDER BY last_id DESC"""))
+            if not row("SELECT 1 FROM users WHERE phone=? AND role='user'",p):abort(404)
+        else:p=learner()
+        msg=field(d,'content',4000)
+        if msg:
+            if row('SELECT count(*) n FROM mentoring WHERE student=? AND created>?',p,now()-60)['n']>=40:abort(429)
+            run('INSERT INTO mentoring(student,teacher,content,created) VALUES(?,?,?,?)',p,int(staff),msg,now())
+        items=rows('SELECT id,teacher,content,created,seen FROM mentoring WHERE student=? ORDER BY id DESC LIMIT 100',p)
+        if any(x['teacher']!=staff and not x['seen'] for x in items):
+            run('UPDATE mentoring SET seen=1 WHERE student=? AND teacher!=? AND id<=?',p,int(staff),items[0]['id'])
+        return jsonify(items=items)

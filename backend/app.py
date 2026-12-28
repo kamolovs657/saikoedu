@@ -97,6 +97,11 @@ CREATE TABLE IF NOT EXISTS learning_preferences(
 CREATE TABLE IF NOT EXISTS reading_log(
   phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
   day TEXT NOT NULL, topic TEXT NOT NULL, PRIMARY KEY(phone,day,topic));
+CREATE TABLE IF NOT EXISTS graduation(
+ phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE, course TEXT NOT NULL,
+ status TEXT DEFAULT '', token TEXT, until INTEGER DEFAULT 0, paper TEXT, score INTEGER DEFAULT 0,
+ project TEXT DEFAULT '', note TEXT DEFAULT '', recipient TEXT, serial TEXT UNIQUE, issued TEXT,
+ PRIMARY KEY(phone,course));
 CREATE TABLE IF NOT EXISTS course_awards(
   phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
   section TEXT NOT NULL, serial TEXT UNIQUE NOT NULL, issued TEXT NOT NULL,
@@ -161,7 +166,8 @@ def init_db():
                 raise RuntimeError("Existing Turso database/owner not found. Check URL; refusing to initialize a replacement.")
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
-        con.executescript(SCHEMA + (FILE_SCHEMA if DB_REMOTE else ""))
+        import campus
+        con.executescript(SCHEMA + campus.SCHEMA + (FILE_SCHEMA if DB_REMOTE else ""))
         con.execute("CREATE INDEX IF NOT EXISTS sub_phone ON submissions(phone,topic,status)")
         con.execute("CREATE INDEX IF NOT EXISTS point_phone ON points(phone)")
         for field in ("audio","video"):
@@ -589,6 +595,8 @@ def learning():
     if topic not in TOPICS or topic_statuses(phone)[topic]["status"]=="locked": abort(403)
     if d.get("read") is True:
         day=today()
+        if topic not in TASKS and not QUIZ.get(topic):
+            db().execute("INSERT INTO topic_state(phone,topic,done) VALUES(?,?,1) ON CONFLICT(phone,topic) DO UPDATE SET done=1",(phone,topic))
         run("INSERT OR IGNORE INTO reading_log(phone,day,topic) VALUES(?,?,?)",phone,day,topic)
         return jsonify(day=day)
     run("""INSERT INTO learning_preferences(phone,last_topic) VALUES(?,?)
@@ -596,23 +604,153 @@ def learning():
     return jsonify(last_topic=topic)
 
 
+# Graduation is independent of historical module certificates and topic unlocks.
+from final_bank import BANK, questions as bank_questions
+from urllib.parse import urlsplit
+PROGRAMS={"web":"Web Development","python":"Python Programming","design":"Graphic Design",
+          "literacy":"Computer Literacy","backend":"Backend Development","blender":"Blender 3D",
+          "cyber":"Cybersecurity","kali":"Kali Linux"}
+def program_ids(course):
+    return [t for section in COURSE_SECTIONS[course] for t in SECTIONS[section]]
+
+def graduation(phone,course):
+    return row("SELECT * FROM graduation WHERE phone=? AND course=?",phone,course) or {}
+
+def diploma_progress(phone,course,states,record):
+    ids=program_ids(course)
+    left=[t for t in ids if states.get(t,{}).get("status")!="done"]
+    finals=[t for t in ids if t in EXAMS]
+    score=record.get("score",0)
+    if finals and not any(states.get(t,{}).get("test_skipped") for t in finals):
+        score=min((states.get(t,{}).get("best",0) if not states.get(t,{}).get("test_skipped") else 0) for t in finals)
+    return dict(left=len(left),tasks=sum(t in TASKS for t in left),score=score,external=bool(finals and score>=32),
+                project=record.get("project",""),status=record.get("status",""),serial=record.get("serial"),
+                note=record.get("note",""),until=record.get("until",0))
+
+def graduation_user(data):
+    u=current()
+    if session.get("admin") or u["role"]!="user":abort(403)
+    course=data.get('course')
+    if not isinstance(course,str) or course not in PROGRAMS:abort(400)
+    if course not in assigned_courses(u["phone"]):abort(403)
+    return u,course
+
+def paper(course):
+    rng=secrets.SystemRandom()
+    finals=[t for t in program_ids(course) if t in EXAMS]
+    if finals:
+        pool=json.loads(row("SELECT data FROM lessons WHERE topic=?",finals[0])["data"])["questions"]
+    elif course in BANK:
+        pool=bank_questions(course)
+    else:
+        pool=[]
+        # Load only questions, never send answer keys to clients.
+        subset=[]
+        for section in COURSE_SECTIONS[course]:
+            candidates=[t for t in SECTIONS[section] if QUIZ.get(t)]
+            subset.extend(rng.sample(candidates,min(10,len(candidates))))
+        for r in rows("SELECT json_extract(data,'$.questions') items FROM lessons WHERE topic IN (SELECT value FROM json_each(?))",json.dumps(subset)):
+            pool.extend(json.loads(r["items"] or '[]'))
+    pool=list({q['q']:q for q in pool if len(q.get('o',[]))==4 and q.get('answer') in range(4)}.values())
+    if len(pool)<40:return None
+    result=[]
+    for q in rng.sample(pool,40):
+        order=rng.sample(range(4),4)
+        result.append(dict(q=q['q'],o=[q['o'][i] for i in order],answer=order.index(q['answer'])))
+    return result
+
+@app.post("/api/graduation")
+def graduate():
+    d=body()
+    u,c=graduation_user(d)
+    p=u["phone"]
+    action=d.get("action")
+    if action not in ("start","finish","submit"):abort(400)
+    db().execute("BEGIN IMMEDIATE")
+    rec=graduation(p,c)
+    prog=diploma_progress(p,c,topic_statuses(p,[c]),rec)
+    if prog["left"]:return jsonify(error="Barcha mavzularni yakunlang."),409
+    if rec.get("status") in ("issued","revoked","pending"):abort(409)
+    if action=="submit":
+        if prog["score"]<32:abort(409)
+        link=d.get("project","")
+        if not isinstance(link,str) or not re.fullmatch(r"https://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/[^\s]{1,460}",link):
+            return jsonify(error="Loyihaning to‘liq HTTPS havolasini kiriting."),400
+        run("""INSERT INTO graduation(phone,course,project,status) VALUES(?,?,?,'pending')
+            ON CONFLICT(phone,course) DO UPDATE SET project=excluded.project,status='pending',note=''""",p,c,link)
+        return jsonify(ok=True)
+    if prog["external"] or prog["score"]>=32:abort(409)
+    if action=="start":
+        if rec.get("until",0)>now() and rec.get("paper"):
+            qs=json.loads(rec['paper'])
+            token,until=rec['token'],rec['until']
+        else:
+            qs=paper(c)
+            if not qs:return jsonify(error="Yakuniy savollar yetarli emas. Ustozga yozing."),409
+            token,until=secrets.token_hex(16),now()+1800
+            run("""INSERT INTO graduation(phone,course,token,until,paper) VALUES(?,?,?,?,?)
+                ON CONFLICT(phone,course) DO UPDATE SET token=excluded.token,until=excluded.until,paper=excluded.paper""",
+                p,c,token,until,json.dumps(qs))
+        return jsonify(token=token,seconds=max(0,until-now()),questions=[dict(q=q["q"],o=q["o"]) for q in qs])
+    if not rec.get('token') or rec["token"]!=d.get("token") or rec["until"]<=now():
+        return jsonify(error="Urinish yakunlangan yoki vaqt tugagan."),409
+    answers=d.get("answers")
+    if not isinstance(answers,list) or len(answers)!=40 or any(type(i)!=int or i not in range(4) for i in answers):abort(400)
+    score=sum(a==q["answer"] for a,q in zip(answers,json.loads(rec["paper"])))
+    run("UPDATE graduation SET score=?,paper=NULL,token=NULL,until=0 WHERE phone=? AND course=?",score,p,c)
+    return jsonify(score=score)
+
+@app.get("/api/admin/graduation")
+def award_list():
+    require_admin()
+    return jsonify(items=rows("""SELECT g.course,g.project,g.status,g.serial,g.score,g.phone,u.name FROM graduation g
+        JOIN users u ON u.phone=g.phone WHERE g.status IN ('pending','issued','revoked') ORDER BY (g.status='pending') DESC,g.rowid DESC"""))
+
+@app.post("/api/admin/graduation")
+def award_decision():
+    actor=require_admin()
+    d=body()
+    p,c,action=d.get("phone"),d.get("course"),d.get("action")
+    if not isinstance(p,str) or not isinstance(c,str) or c not in PROGRAMS:abort(400)
+    db().execute("BEGIN IMMEDIATE")
+    rec=graduation(p,c)
+    if not rec or not rec['project']:abort(409)
+    if action=='revoke' and rec['status']=='issued' and rec['serial']==d.get('serial'):
+        db().execute("UPDATE graduation SET status='revoked' WHERE phone=? AND course=?",(p,c))
+    elif rec['status']=='pending' and rec['project']==d.get('project'):
+        if action=='approve':
+            if c not in assigned_courses(p):abort(409)
+            prog=diploma_progress(p,c,topic_statuses(p,[c]),rec)
+            if prog['left'] or prog['score']<32:abort(409)
+            name=student_or_404(p)['name'].strip()
+            if len(name.split())<2 or any(x.isdigit() for x in name):
+                return jsonify(error="Avval ism va familiyani to‘liq yozing."),409
+            db().execute("""UPDATE graduation SET status='issued',recipient=?,serial=?,issued=?,score=?
+                         WHERE phone=? AND course=?""",(name,'SE-'+secrets.token_hex(10).upper(),today(),prog['score'],p,c))
+        elif action=='reject' and str(d.get('note','')).strip():
+            db().execute("UPDATE graduation SET status='returned',note=? WHERE phone=? AND course=?",(str(d['note'])[:500],p,c))
+        else:abort(400)
+    else:abort(409)
+    log_event("admin",p,f"{c} sertifikat {action} · {actor['name']}")
+    return jsonify(ok=True)
+
+def award_data(rec):
+    return dict(serial=rec['serial'],title=PROGRAMS[rec['course']],date=datetime.fromisoformat(rec['issued']).strftime('%d.%m.%Y'))
+
 @app.post("/api/certificate")
 def certificate():
-    u=current()
-    if u["role"]!="user" or session.get("admin"): abort(403)
-    phone=u["phone"]
-    section=body().get("section")
-    if not isinstance(section,str) or section not in SECTIONS: abort(400)
-    db().execute("BEGIN IMMEDIATE")
-    statuses=topic_statuses(phone)
-    ids=SECTIONS[section]
-    if not ids or any(statuses[t]["status"]!="done" for t in ids):
-        return jsonify(error="Avval kursning barcha mavzularini yakunlang."),409
-    run("""INSERT OR IGNORE INTO course_awards(phone,section,serial,issued)
-           VALUES(?,?,?,?)""",phone,section,"SE-"+uuid.uuid4().hex[:12].upper(),today())
-    award=row("SELECT serial,issued FROM course_awards WHERE phone=? AND section=?",phone,section)
-    return jsonify(name=u["name"],serial=award["serial"],count=len(ids),
-        date=datetime.fromisoformat(award["issued"]).strftime("%d.%m.%Y"))
+    u,c=graduation_user(body())
+    rec=graduation(u["phone"],c)
+    if rec.get('status')!='issued':return jsonify(error="Tasdiqlangan sertifikat mavjud emas."),409
+    return jsonify(**award_data(rec),name=rec['recipient'])
+
+@app.get("/api/verify/<serial>")
+def verify_award(serial):
+    if not re.fullmatch("SE-[A-F0-9]{20}",serial):abort(404)
+    rec=row("SELECT serial,course,recipient,issued,status FROM graduation WHERE serial=?",serial)
+    if not rec or rec['status'] not in ('issued','revoked'):abort(404)
+    parts=rec['recipient'].split()
+    return jsonify(**award_data(rec),status=rec['status'],name=parts[0]+" "+parts[1][0]+".")
 
 
 @app.get("/api/state")
@@ -626,9 +764,13 @@ def state():
     rank = next((i + 1 for i, b in enumerate(board) if b["me"]), None)
     subs = rows("""SELECT id,topic,status,score,coins,comment,created,seen FROM submissions
                    WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 50""", phone, ACTIVE_TOPICS_JSON)
+    courses=assigned_courses(phone)
+    states=topic_statuses(phone,courses)
+    records={r["course"]:r for r in rows("SELECT course,status,score,project,note,serial,until FROM graduation WHERE phone=?",phone)}
     return jsonify(
+        graduation={c:diploma_progress(phone,c,states,records.get(c,{})) for c in courses},
         learning=learning_summary(phone),
-        access_end=u["access_end"], courses=assigned_courses(phone), topics={t:v for t,v in topic_statuses(phone).items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
+        access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
         streak=streak_of(phone), rank=rank, subs=subs,
         news=[s for s in subs if s["status"] != "pending" and not s["seen"]],
         board=board,profile={"name":u["name"],"photo":u["photo"],"mentor":u["mentor"] or "Saidbek · Saiko"},
@@ -678,6 +820,10 @@ def take_test():
         return jsonify(error="Test vaqti tugadi. Jon sarflandi. Qayta boshlang."),409
     db().execute("DELETE FROM sessions_test WHERE phone=? AND topic=? AND token=?", (u["phone"],topic,data.get("token")))
     wrong = [i for i, (a, b) in enumerate(zip(given, right)) if a != b]
+    if wrong:
+        db().execute("INSERT OR REPLACE INTO mistakes VALUES(?,?,?)",(u["phone"],topic,json.dumps([i+1 for i in wrong])))
+    else:
+        db().execute("DELETE FROM mistakes WHERE phone=? AND topic=?",(u["phone"],topic))
     score = len(right) - len(wrong)
     passed = score * 100 >= len(right) * 80
     was = row("SELECT passed,runs FROM topic_state WHERE phone=? AND topic=?", u["phone"], topic)
@@ -1310,7 +1456,7 @@ def healthz():
 @app.get("/")
 @app.get("/<path:path>")
 def frontend(path="index.html"):
-    if path.rstrip("/") in ("admin","login","student","landing.html"): path="index.html"
+    if path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","landing.html"): path="index.html"
     if path.startswith("api/"): abort(404)
     root=BASE.parent/"frontend"/"dist"
     if re.fullmatch(r"assets/[a-zA-Z0-9_-]+\.(js|css)",path) and request.accept_encodings["gzip"] and (root/(path+".gz")).is_file():
@@ -1319,6 +1465,9 @@ def frontend(path="index.html"):
         resp.vary.add("Accept-Encoding")
         return resp
     return send_from_directory(root,path,max_age=31536000 if path.startswith("assets/") else 0)
+
+import campus
+campus.register(app,current,require_admin,body,run,rows,row,now,db)
 
 if __name__ == "__main__":
     if os.getenv("OPEN_BROWSER")=="1":
