@@ -1,4 +1,5 @@
-import { Footer, ADMIN_URL } from "./Layout.jsx";
+import {Locked} from "./Billing"
+import { Footer } from "./Layout.jsx";
 import { useRef,useEffect, useState } from "react";
 import { api } from "./api.js";
 import { STUDENT_COURSES as COURSES } from "./catalog";
@@ -47,6 +48,15 @@ export default function Account({sessionCheck}){
     if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>{revision.current++;clearInterval(t)}; }
     else setData(null);
   }, [user?.phone, isStudent]);
+
+  useEffect(()=>{
+    if(!isStudent)return
+    const visible=()=>{if(!document.hidden)refresh()}
+    document.addEventListener('visibilitychange',visible)
+    const times=Object.values(data?.deadlines||{}).concat(data?.access_end,data?.access_start).map(v=>v*1000-Date.now()).filter(v=>v>0&&v<=30000)
+    const timer=times.length?setTimeout(visible,Math.min(...times)+250):null
+    return ()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',visible)}
+  },[data,isStudent])
 
   // Brauzer / telefon "orqaga" tugmasi
   useEffect(() => {
@@ -126,7 +136,7 @@ export default function Account({sessionCheck}){
 
   if (!data&&!stateError) return <Loading label="Kurslar yuklanmoqda…"/>;
   if (!data) return <div className="auth"><div className="panel" role="status">{stateError||"Kurslar yuklanmoqda…"}{stateError&&<><button className="btn" onClick={refresh}>Qayta urinish</button><button className="btn" onClick={user.impersonating?leaveStudent:logout}>Chiqish</button></>}</div></div>;
-  if (data?.expired) return <div className="site"><main className="site-main"><div className="panel"><h1>Foydalanish muddati tugagan yoki hali boshlanmagan</h1><p>Natijalaringiz saqlangan. Administrator bilan bog‘laning.</p><a className="btn" href={ADMIN_URL} target="_blank" rel="noopener noreferrer">Admin bilan bog‘lanish</a><button className="btn" onClick={logout}>Chiqish</button></div></main><Footer/></div>;
+  if (data?.expired) return <Locked data={data} preview={user.impersonating} refresh={refresh} exit={user.impersonating?leaveStudent:logout}/>
   const course = courses.find((c) => c.id === view.courseId);
   const section = course?.sections.find((s) => s.id === view.sectionId);
   const topic = section?.topics.find((t) => t.id === view.topicId);

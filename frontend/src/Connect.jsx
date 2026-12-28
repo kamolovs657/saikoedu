@@ -1,3 +1,4 @@
+import {Checkout} from './Billing'
 import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {FiSearch,FiStar,FiSend,FiX,FiChevronRight,FiArrowLeft,FiHeadphones} from 'react-icons/fi'
@@ -57,15 +58,11 @@ function People({staff,preview}){
  {matches?.length===0&&<p>Boshqa profil topilmadi.</p>}</>
 }
 function Pass({preview}){
- const [data,set]=useState(),[error,say]=useState(''),[busy,wait]=useState(false)
- useEffect(()=>{if(!preview)api('premium').then(set).catch(e=>say(e.message))},[preview])
- const active=data?.expires*1000>Date.now()
- return <div className="sc-pass"><FiStar size={30}/><h2>{active?'Premium faol':'Saiko Premium'}</h2>
- {active&&<p>{date(data.expires)} gacha</p>}<strong>10 000 so‘m / 7 kun</strong>
+ return <div className="sc-pass"><FiStar size={30}/><h2>Saiko Premium</h2>
+ <strong>10 000 so‘m / 7 kun</strong>
  <p>Profilga 30 tagacha sayt va sertifikat qo‘shing. Oltin belgi va animatsiyali ramka ochiladi.</p>
  <p>Oddiy profilga 3 ta ish sig‘adi. Muddat tugaganda ishlaringiz saqlanadi.</p>
- <button disabled={!data?.ready||busy} onClick={async()=>{wait(true);try{location.assign((await api('premium/order',{})).url)}catch(e){say(e.message);wait(false)}}}>{busy?'Kutilmoqda…':active?'Click orqali uzaytirish':'Click orqali to‘lash'}</button>
- {preview&&<p>Sinov rejimida to‘lov o‘chirilgan.</p>}{data&&!data.ready&&<p>Click hozircha ulanmagan.</p>}{error&&<p role="alert">{error}</p>}</div>
+ {preview?<p>Sinov rejimida to‘lov o‘chirilgan.</p>:<Checkout initial="premium"/>}</div>
 }
 export default function Connect({staff=false,preview=false,qa=false}){
  const [tab,open]=useState('')
@@ -99,6 +96,6 @@ export function Gifts({phone,name,say}){
  <select className="ax-input" aria-label="Sovg‘a turi" value={choice} onChange={e=>choose(e.target.value)}>
  <option value="premium">Premium · 7 kun</option>{data?.medals.map(m=><option key={m.id} value={m.id}>{m.track} · {m.name}</option>)}</select>
  <button type="button" className="ax-btn" disabled={!phone} onClick={send}>Sovg‘a yuborish</button>
- <details><summary>Premium tarixi</summary>{data?.history.map((i,k)=><p key={k}>{i.name} · {i.source==='gift'?'Sovg‘a':'Click'} · {date(i.paid)}</p>)}</details>
+ <details><summary>Premium tarixi</summary>{data?.history.map((i,k)=><p key={k}>{i.name} · {i.source==='gift'?'Sovg‘a':i.source==='receipt'?'Chek':'Click'} · {date(i.paid)}</p>)}</details>
  </fieldset>
 }

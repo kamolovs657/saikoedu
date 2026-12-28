@@ -1,3 +1,4 @@
+import billing
 import benefits
 import student_rooms
 import showcase
@@ -175,7 +176,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -386,7 +387,7 @@ def public_user(u):
 
 
 def expired(u):
-    return u["role"] == "user" and ((u["access_start"] is not None and now() < u["access_start"]) or (u["access_end"] is not None and now() >= u["access_end"]))
+    return billing.expired(u,now())
 
 def local_input(ts):
     return datetime.fromtimestamp(ts, TZ).strftime("%Y-%m-%dT%H:%M") if ts is not None else ""
@@ -397,7 +398,7 @@ def stamp(u):
 
 def validate_session():
     if not session.get("phone"):abort(401)
-    actor=row("SELECT * FROM users WHERE phone=?",session.get("admin") or session.get("phone"))
+    actor=row(billing.ACCOUNT,session.get("admin") or session.get("phone"))
     if not actor or actor["blocked"] or session.get("stamp")!=stamp(actor) or (session.get("admin") and actor["role"]!="admin"):
         session.clear()
         abort(401)
@@ -405,11 +406,11 @@ def validate_session():
 
 def current():
     actor=validate_session()
-    u = actor if not session.get("admin") else row("SELECT * FROM users WHERE phone=?", session.get("phone"))
+    u = actor if not session.get("admin") else row(billing.ACCOUNT, session.get("phone"))
     if not u or (u["blocked"] and not session.get("admin")):
         session.clear()
         abort(401)
-    if expired(u) and request.endpoint not in ("state", "me", "logout", "unimpersonate"):
+    if expired(u) and request.endpoint not in ("state", "me", "logout", "unimpersonate", "payments", "transfer_quote", "submit_transfer"):
         abort(403)
     run("UPDATE users SET last_seen=? WHERE phone=?", now(), u["phone"]) if not session.get("admin") and now()-u["last_seen"]>=60 else None
     return u
@@ -481,7 +482,8 @@ COURSE_SECTIONS["backend"] = ("WEB-BACKEND",)
 COURSE_SECTIONS.update({k: tuple(v) for k,v in V10["courses"].items()})
 
 def assigned_courses(phone):
-    return [r['course'] for r in rows('SELECT course FROM course_access WHERE phone=?', phone) if r['course'] in COURSE_SECTIONS]
+    return [c for c,end in billing.deadlines(row(billing.ACCOUNT,phone) or {}).items()
+            if c in COURSE_SECTIONS and (end is None or end>now())]
 
 def topic_statuses(phone, courses=None, st=None):
     compact = courses is not None
@@ -798,27 +800,31 @@ def verify_award(serial):
 def state():
     u = current()
     phone = u["phone"]
-    if expired(u): return jsonify(expired=True, courses=[], topics={})
+    ends=billing.deadlines(u)
+    if expired(u):return jsonify(expired=True,courses=[],topics={},deadlines=ends,access_start=u['access_start'],access_end=u['access_end'])
+    premium_end=benefits.expiry(row,phone)
     if not session.get("admin"): run("INSERT OR IGNORE INTO days VALUES(?,?)", phone, today())
     xp = xp_of(phone)
     board = standings(phone)
     rank = next((i + 1 for i, b in enumerate(board) if b["me"]), None)
     subs = rows("""SELECT id,topic,status,score,coins,comment,created,seen FROM submissions
                    WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 50""", phone, ACTIVE_TOPICS_JSON)
-    courses=assigned_courses(phone)
+    courses=[c for c,end in ends.items() if c in COURSE_SECTIONS and (end is None or end>now())]
     states=topic_statuses(phone,courses)
     records={r["course"]:r for r in rows("SELECT course,status,score,project,note,serial,until FROM graduation WHERE phone=?",phone)}
     streak=streak_of(phone)
     if not session.get("admin"):
-        if u['access_end'] and 0<u['access_end']-now()<=259200:
-            notify(phone,'Kirish muddati 3 kun ichida tugaydi.',f"expiry-{u['access_end']}")
+        for code,end in {**(ends or {'account':u['access_end']}),'premium':premium_end}.items():
+            if end and 0<end-now()<=259200:
+                label_text=PROGRAMS.get(code,'Premium' if code=='premium' else 'Kirish')
+                notify(phone,label_text+' muddati 3 kun ichida tugaydi.',f"expiry-{code}-{end}")
         if streak in (3,7,15,30,100):notify(phone,f'{streak} kunlik yutuq ochildi!',f'streak-{today()}')
     return jsonify(
         room_invites=row("SELECT count(*) n FROM room_people WHERE phone=? AND state='invited'",phone)['n'],
         unread=row('SELECT count(*) n FROM alerts WHERE phone=? AND seen=0',phone)['n'],
         graduation={c:diploma_progress(phone,c,states,records.get(c,{})) for c in courses},
         learning=learning_summary(phone),
-        access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
+        deadlines=ends,premium_end=premium_end,access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
         streak=streak, rank=rank, subs=subs,
         news=[s for s in subs if s["status"] != "pending" and not s["seen"]],
         board=board,profile={"name":u["name"],"photo":u["photo"],"mentor":u["mentor"] or "Saidbek · Saiko"},
@@ -985,7 +991,7 @@ DIAGNOSTIC = """CASE
 
 @app.get("/api/admin/overview")
 def overview():
-    require_admin()
+    actor=require_admin()
     since = now() - 7 * 86400
     days = [(datetime.now(TZ).date()-timedelta(days=i)).isoformat() for i in range(6,-1,-1)]
     active = {r["day"]:r["c"] for r in rows("SELECT day, COUNT(*) c FROM days WHERE day>=? GROUP BY day",days[0])}
@@ -999,6 +1005,7 @@ def overview():
         f["who"] = label({"name": f.pop("name") or "", "phone": f["phone"] or ""})
     return jsonify(
         students=row("SELECT COUNT(*) c FROM users WHERE role='user'")["c"],
+        receipts=row("SELECT count(*) n, max(id) latest FROM transfers WHERE state='pending'") if actor['phone']==OWNER else None,
         active_today=series[-1]["active"],
         pending=row("SELECT COUNT(*) c FROM submissions WHERE status='pending' AND topic IN (SELECT value FROM json_each(?))", ACTIVE_TOPICS_JSON)["c"],
         errors_24h=row(f"SELECT COUNT(*) c FROM errors WHERE created>? AND ({DIAGNOSTIC}) IS NULL", now() - 86400)["c"],
@@ -1012,12 +1019,15 @@ def overview():
 def students():
     require_admin()
     out = rows("""SELECT u.phone,u.name,u.photo,u.mentor,u.blocked,u.created,u.last_seen,u.access_start,u.access_end,
+                  (SELECT json_group_object(c.course,coalesce(t.expires,u.access_end)) FROM course_access c
+                   LEFT JOIN course_terms t USING(phone,course) WHERE c.phone=u.phone) deadlines,
                   (SELECT MAX(created) FROM submissions WHERE phone=u.phone AND topic IN (SELECT value FROM json_each(?))) latest_work,
                   COALESCE((SELECT SUM(delta) FROM points WHERE phone=u.phone),0) xp,
                   (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
                   (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='pending' AND topic IN (SELECT value FROM json_each(?))) pending,
                   (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status!='pending' AND topic IN (SELECT value FROM json_each(?))) reviewed
                   FROM users u WHERE u.role='user' ORDER BY u.created DESC""", ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON)
+    for item in out:item["deadlines"]=billing.deadlines(item)
     return jsonify(students=out, total_topics=len(TOPICS))
 
 
@@ -1078,6 +1088,7 @@ def student_detail(phone=None):
               for t, v in topic_statuses(phone, courses, st).items()}
     return jsonify(
         student={**{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
+        paid_terms=rows("SELECT course,expires FROM course_terms WHERE phone=?",phone),
         courses=courses, xp=s["balance"], streak=streak_of(phone,set(json.loads(s["dates"]))), topics=topics, max_tries=MAX_TRIES,
         points=rows("SELECT delta,reason,created FROM points WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
         subs=rows("SELECT id,topic,filename,status,score,created FROM submissions WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 15", phone, ACTIVE_TOPICS_JSON),
@@ -1568,6 +1579,7 @@ def community_learner():
         abort(403)
     return u['phone']
 
+billing.register(app,current,require_admin,OWNER,row,rows,db,run,now,body,PROGRAMS,TZ)
 benefits.register(app,learner,require_admin,OWNER,row,rows,run,db,now,body)
 student_rooms.register(app,current,community_learner,require_admin,row,rows,run,db,now,body,OWNER,FILES)
 medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,studio.flags)

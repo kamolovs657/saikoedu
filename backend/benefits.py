@@ -28,11 +28,11 @@ def expiry(row, phone):
 def click_config():
     return [os.getenv('CLICK_'+k,'').strip() for k in ('SERVICE_ID','MERCHANT_ID','SECRET_KEY')]
 
-def register(app, learner, admin, owner, row, rows, run, db, now, body):
-    def grant(con, p, t):
-        con.execute("""INSERT INTO passes(phone,expires) VALUES(?,?)
-        ON CONFLICT(phone) DO UPDATE SET expires=max(expires,?)+?""",(p,t+WEEK,t,WEEK))
+def grant(con, p, t):
+    con.execute("""INSERT INTO passes(phone,expires) VALUES(?,?)
+    ON CONFLICT(phone) DO UPDATE SET expires=max(expires,?)+?""",(p,t+WEEK,t,WEEK))
 
+def register(app, learner, admin, owner, row, rows, run, db, now, body):
     @app.get('/api/premium')
     def pass_status():
         p=learner()

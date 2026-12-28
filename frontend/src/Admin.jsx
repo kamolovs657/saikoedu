@@ -1,3 +1,4 @@
+import {BillingAdmin} from './Billing'
 import Connect,{Gifts} from './Connect'
 import StudentRooms from './StudentRooms'
 import MedalLab from './MedalLab'
@@ -182,6 +183,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
           </div>
         </div>
         <Garland/><div className="ax-me">
+          {user.owner&&<BillingAdmin receipts={ov?.receipts} bump={bump} say={say}/>}
           <span className="ax-live" title="Jonli ulanish" />{user.owner&&<a className="backup-link" href="/api/admin/backup" download title="Baza va yuklamalarni shaxsiy zaxiralash">Zaxira ZIP</a>}
           <AdminCard user={user} ov={ov} card={card} setCard={setCard} say={say}/>
           <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
@@ -506,7 +508,9 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
             {s.blocked ? "Blokdan chiqarish" : "Bloklash"}</button>
         </div>
 
-        <h4 className="ax-h4">Foydalanish muddati · Toshkent</h4>
+        <h4 className="ax-h4">Umumiy muddat · Toshkent</h4>
+        {!!d.paid_terms?.length&&<><p>To‘langan kurslar alohida muddat bilan ishlaydi.</p>
+        {d.paid_terms.map(t=><p key={t.course}>{COURSES.find(c=>c.id===t.course)?.title||t.course} · {new Date(t.expires*1000).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent'})}</p>)}</>}
         <form key={`${s.access_start}-${s.access_end}`} className="ax-edit" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);await act("access",{start:f.get("start"),end:f.get("end")},"Muddat saqlandi");load();}}>
           <label>Boshlanish <input className="ax-input" type="datetime-local" name="start" defaultValue={s.access_start||""}/></label>
           <label>Tugash <input className="ax-input" type="datetime-local" name="end" defaultValue={s.access_end||""}/></label>
@@ -916,6 +920,12 @@ function duration(s){
  const now=Date.now()/1000
  const days=t=>Math.ceil(t/86400)
  if(s.access_start>now)return days(s.access_start-now)+" kundan so‘ng ochiladi"
+ const ends=Object.values(s.deadlines||{})
+ if(ends.length){
+  const live=ends.filter(t=>!t||t>now),limited=live.filter(Boolean)
+  if(!live.length)return "Muddati tugagan"
+  return live.length+"/"+ends.length+" kurs faol · "+(limited.length?days(Math.min(...limited)-now)+" kun qoldi":"Muddatsiz")
+ }
  if(!s.access_end)return "Muddatsiz"
  if(s.access_end<=now)return "Muddati tugagan"
  return days(s.access_end-now)+" kun qoldi · jami "+days(s.access_end-(s.access_start||s.created))+" kun"
