@@ -29,6 +29,15 @@ t='WEB-HTML-001'
 def start():return post(student,'test/start',dict(topic=t))
 def state():return student.get('/api/state').json['topics'][t]['tries_left']
 assert state()==3
+assert student.get('/api/lesson/WEB-INTRO-001').status_code==403
+assert not any(t.startswith('WEB-INTRO-') for t in student.get('/api/state').json['topics'])
+for query in ('%2B998922222222','+998922222222','998922222222'):
+ assert owner.get('/api/admin/student-detail?phone='+query).status_code==200
+from homework import brief
+visible=[brief(k,a) for k,a in m.TASKS.items() if not k.startswith('WEB-INTRO-')]
+assert len(visible)==790
+assert all(t['short'] and 2<=len(t['requirements'])<=3 and t['max_score']==100 and 'admin_only' not in t for t in visible)
+print("790 medium assignments, archived introduction and profile routes OK")
 r=start()
 post(student,'test/leave',dict(topic=t,token=r['token']))
 assert state()==2
@@ -76,7 +85,7 @@ me=student.get('/api/standings').json['board'][0]
 assert 'phone' not in me and me['mentor']=='Ustoz Ali' and me['xp']==13 and me['works']==1
 assert student.get("/api/avatar/"+me["photo"]).status_code==200
 assert m.app.test_client().get("/api/avatar/"+me["photo"]).status_code==401
-for t,wrong_count,expected in [('WEB-HTML-002',0,10),('WEB-INTRO-001',1,9)]:
+for t,wrong_count,expected in [('WEB-HTML-002',0,10),('WEB-JS-001',1,9)]:
  with m.app.app_context(): correct=m.lesson_answers(t)
  for i in range(wrong_count):correct[i]=(correct[i]+1)%4
  assert post(student,'test',dict(topic=t,token=start()['token'],answers=correct))['xp']==expected

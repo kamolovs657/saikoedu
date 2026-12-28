@@ -1,0 +1,128 @@
+/* The garland hangs below the controls. It never captures taps. */
+.campus :is(.v10-welcome>header,.site>.nav,.ax>.ax-head,.ax>.ax-dock,.site .student-dock){
+  background:linear-gradient(120deg,#122543ad,#101b36a6)!important;
+  -webkit-backdrop-filter:blur(34px) saturate(175%)!important;
+  backdrop-filter:blur(34px) saturate(175%)!important;
+  border-color:#c6e7ff30;box-shadow:0 9px 32px #03102b45,inset 0 1px #d4efff1c
+}
+.campus .ax-head{position:relative}
+.campus .welcome-tools,.login-extras{display:flex;align-items:center;gap:12px}
+.campus button.effects-switch{display:grid;place-items:center;width:40px;height:40px;flex:none;cursor:pointer;
+ border-radius:50%;border:1px solid #9acfff50;background:#91c5ff12;color:var(--fest);font-size:22px;
+ transition:transform .28s,background .28s}
+.campus button.effects-switch:hover{transform:rotate(20deg);background:#84cbff28}
+.campus button.effects-switch[aria-pressed=false]{opacity:.8}
+.campus .login-extras{justify-content:center;margin-top:18px}
+.login-extras .returnHome{margin:0}
+.campus .entry-form button.effects-switch{color:#1856bf;background:#eef6ff;border-color:#d1e3fb}
+.campus .festival-trim{position:absolute;top:100%;left:0;right:0;z-index:2;overflow:hidden;pointer-events:none;user-select:none;height:148px}
+.campus .academy-art .festival-trim{top:0}
+.lights{display:flex;justify-content:center;filter:drop-shadow(0 1px 2px #02102780)}
+.lights svg{flex:none}
+.lights ellipse{filter:drop-shadow(0 0 5px currentColor);animation:glimmer 3.7s ease-in-out infinite}
+.flakes{position:absolute;inset:0;mask-image:linear-gradient(transparent,#000 23%,#0009 58%,transparent);color:var(--fest)}
+.flakes span{position:absolute;top:-14px;animation:snowFall linear infinite}
+[data-theme=winter] .flakes{color:#edfcff}
+[data-theme=winter] .academy-art{padding-top:42px}
+.campus .greeting{display:flex;align-items:center;gap:7px;width:fit-content;
+ color:var(--fest);font-size:14px;line-height:1.4;letter-spacing:.15px;font-weight:650;
+ margin:0 0 14px;white-space:normal}
+.campus .greeting>span{font-size:21px;color:inherit;line-height:1}
+.campus .v10-welcome{background:radial-gradient(ellipse 65% 660px at 82% 7%,#173b72a3,transparent),
+ radial-gradient(ellipse 54% 700px at 2% 10%,#112d57a1,transparent),#080f21}
+.campus .v10-intro{position:relative;isolation:isolate}
+.campus .v10-intro:before{content:"";position:absolute;inset:0 5% 0 0;pointer-events:none;
+ background:radial-gradient(ellipse at 70% 50%,color-mix(in srgb,var(--fest) 18%,transparent),transparent 52%);
+ z-index:-1;animation:aurora 11s ease-in-out infinite alternate}
+.campus .intro-copy>*{animation:liftIn .65s both cubic-bezier(.18,.72,.3,1)}
+.campus .intro-copy>h1{animation-delay:.09s}
+.campus .intro-copy>p{animation-delay:.17s}
+.campus .intro-copy>.actions{animation-delay:.25s}
+.campus .intro-copy>.hero-checks{animation-delay:.33s}
+.campus .intro-copy h1 span{background:linear-gradient(104deg,var(--fest),#8fafff 30%,#b7a4ff 58%,var(--fest)) 0 50%/210% 100%;
+ background-clip:text;-webkit-background-clip:text;animation:prism 9s ease-in-out infinite alternate}
+.campus .hero-window{background:linear-gradient(145deg,#233e6ce6,#101d36de);box-shadow:0 20px 60px #040d2477,inset 0 1px #deefff26}
+.campus .hero-orbit{animation:haloTurn 10s ease-in-out infinite alternate;border-color:#b2ddff48}
+.campus .hero-float{animation:floatBadge 5s ease-in-out infinite}
+.campus .hero-mini-grid a,.campus .actions a,.campus .loginLink,.campus .course-card-top img,.campus .hero-mini-grid img,
+.campus .bcard,.campus .topic,.campus .ax-stat,.campus .ax-st,.campus .ax-dock svg,.campus .student-dock svg{
+ transition:transform .28s ease,border-color .28s,box-shadow .28s,background-color .28s}
+.campus .v10-welcome .loginLink{background:linear-gradient(120deg,#2455d5,#2877fa);box-shadow:0 5px 23px #226fff38}
+.campus .v10-course{background:linear-gradient(155deg,#162947,#101c34);border:1px solid #a5c7ff30}
+.campus .v10-welcome .facts{background:linear-gradient(115deg,#162e50,#131f3bc9);box-shadow:inset 0 1px #ffffff0e}
+.campus .site-main .hero.learner-welcome,.campus .ax-hello{
+ padding:clamp(20px,3vw,34px);border-radius:24px;position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #c1dcff36;box-shadow:inset 0 1px #ffffff18,0 12px 32px #05112c40;
+ background:radial-gradient(ellipse at 90% 20%,#2284b870,transparent 58%),linear-gradient(117deg,#123469,#1b46a3 70%,#1a60be)}
+.campus .ax-hello:after{content:"";position:absolute;pointer-events:none;right:-85px;top:-65px;width:310px;height:310px;z-index:-1;
+ background:repeating-radial-gradient(ellipse at 43% 45%,transparent 0 16px,#ffffff26 16px 17px);border-radius:50%;animation:revolve 44s linear infinite}
+.campus .ax-hello :is(p,small){color:#deedff}
+.campus .ax-hello h1{font-size:clamp(24px,3vw,38px);overflow-wrap:anywhere;letter-spacing:-.8px}
+.campus .ax .ax-stat,.campus .ax .ax-card,.campus .ax .ax-work,.campus .ax .ax-st{background:linear-gradient(135deg,#1a3050db,#14223dea);border:1px solid #adcaff25;box-shadow:0 8px 22px #02091527}
+.campus .ax .ax-stat.hot{border-color:#efb57d78}
+.campus .ax .ax-ind{background:linear-gradient(130deg,#d8f4ff,#91bfff);box-shadow:0 4px 16px #387eff41}
+.campus .ax-dock .on svg,.campus .student-dock [aria-current=true] svg{transform:translateY(-2px) scale(1.06)}
+.campus .ax-slide[aria-current=true] .ax-in,.campus .site .topics,.campus .site-main .btrack{animation:liftIn .38s ease-out both}
+.campus .ax-hello .greeting,.campus .learner-welcome .greeting{margin:0 0 10px}
+.campus[data-theme=winter] :is(.site-main,.ax-in){padding-top:34px}
+.campus .ax-dock button{overflow-wrap:anywhere}
+.campus .site .topic.open{border-color:#619aff8a;background:linear-gradient(112deg,#1f4073,#172b52)}
+.campus .tasks .short-work{background:linear-gradient(145deg,#19325999,#10234466);border:1px solid #7ab4ff45;padding:clamp(15px,3vw,26px);border-radius:18px;white-space:normal}
+.short-work h2{font-size:clamp(21px,3vw,27px);line-height:1.2;margin:12px 0 16px}
+.short-work ol li{margin-bottom:10px;padding-left:5px}
+.short-work ol li::marker{font-weight:750;color:#95dbff}
+.short-work .deliver{border-top:1px solid #adcaff30;margin-top:18px;padding-top:14px;color:#cee6ff}
+.short-work details{margin-top:10px;color:#cfdaef}
+.short-work details pre,.short-work .sample{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#0e1932;border-radius:12px}
+@keyframes liftIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes aurora{to{transform:translate(-15%,6%) scale(.93)}}
+@keyframes glimmer{0%,100%{opacity:.62}45%{opacity:1}}
+@keyframes snowFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--wind),170px) rotate(150deg)}}
+@keyframes haloTurn{to{transform:rotate(-8deg) scale(.95)}}
+@keyframes floatBadge{50%{transform:translateY(-7px)}}
+@keyframes prism{to{background-position:100% 50%}}
+@media(hover:hover){
+ .campus :is(.v10-course,.hero-mini-grid a):hover img{transform:translateY(-3px) rotate(-6deg) scale(1.05)}
+ .campus :is(.hero-mini-grid a,.actions a,.loginLink,.ax-stat,.ax-st,.topic:not(.locked),.bcard):hover{transform:translateY(-3px);border-color:var(--fest);box-shadow:0 9px 28px #04112c36}
+}
+@media(max-width:740px){
+ .campus .welcome-tools{gap:7px}
+ .campus .welcome-tools .loginLink{padding:11px 13px}
+ .campus .ax-head .ax-brand b{font-size:13px;letter-spacing:1.1px}
+ .campus .ax-head .ax-brand small{letter-spacing:2px}
+ .campus .ax-head .ax-mark{width:32px;height:32px}
+ .campus .ax-head .ax-live,.flakes span:nth-child(even){display:none}
+ .campus .ax-head{padding-inline:10px;gap:5px}
+ .campus .site .nav-user{gap:6px}
+ .campus .nav-name{display:none}
+ .campus .ax-head :is(.effects-switch,.ax-icon){width:36px;height:38px}
+ .campus .greeting{font-size:13px;margin-bottom:11px}
+ .campus .ax-dock{padding-inline:4px}
+ .campus .ax-ind{left:4px;width:calc((100% - 8px)/7)}
+ .campus .hero-float{animation:none}
+ .campus .festival-trim{height:114px}
+ .campus .academy-art .festival-trim{height:42px}
+ .campus .v10-intro{padding-top:44px}
+}
+@media(max-width:370px){
+ .campus .ax-head .ax-mark{display:none}
+ .campus .nav .nav-logo{font-size:14px;letter-spacing:1px}
+ .campus .welcome-tools .loginLink svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .campus *,.campus *:before,.campus *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .campus .flakes{display:none}
+}
+.campus.calm *,.campus.calm *:before,.campus.calm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.campus .v10-welcome{overflow-x:clip}
+.campus .ax-dock button.on,.campus .ax-dock button.on svg,.campus .ax-dock button.on span{color:#102854!important}
+.campus .site-main .short-work :is(p,li){font-size:16px;line-height:1.55}
+.campus .short-work summary{color:#a5d8ff}
+.campus .short-work summary:focus-visible{outline:2px solid #9bddf8}
+.campus:not([data-theme=normal]) .hero-window{border-color:color-mix(in srgb,var(--fest) 38%,transparent)}
+.campus:not([data-theme=normal]) .hero-window-head .hero-live{color:var(--fest)}
+.campus:is([data-theme=spring],[data-theme=flag]) .v10-welcome{background:radial-gradient(ellipse at 70% 4%,#11534e,transparent 32%),#091626}
+.campus:is([data-theme=bloom],[data-theme=youth]) .v10-welcome{background:radial-gradient(ellipse at 70% 4%,#483575,transparent 32%),#0d1428}
+.campus:is([data-theme=eid],[data-theme=teacher],[data-theme=joy]) .v10-welcome{background:radial-gradient(ellipse at 70% 4%,#4c3e2e,transparent 32%),#0b1427}
+.campus[data-theme=memory] .v10-welcome{background:#121b29}
+.campus[data-theme=memory] :is(.hero-orbit,.hero-float,.v10-intro:before,.intro-copy h1 span){animation:none}

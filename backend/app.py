@@ -20,6 +20,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from curriculum import ANSWERS, LEVEL_XP, MAX_TRIES, PASS_SCORE, SECTIONS
 from contextlib import closing
 from db_adapter import config, connect as open_database, RemoteDatabaseError
+from homework import brief
 from persistent_files import FileStore, SCHEMA as FILE_SCHEMA, CLOUD_MAX
 
 DB_REMOTE, TURSO_URL, TURSO_TOKEN = config()
@@ -440,7 +441,7 @@ def topic_statuses(phone):
     for sec, ids in SECTIONS.items():
         for i, t in enumerate(ids):
             r = st.get(t)
-            if sec not in allowed or (r and r["unlocked"] == -1):
+            if sec == "WEB-INTRO" or sec not in allowed or (r and r["unlocked"] == -1):
                 s = "locked"
             elif r and r["done"]:
                 s = "done"
@@ -773,6 +774,8 @@ def student_or_404(phone):
 def student_detail(phone=None):
     require_admin()
     phone = phone if phone is not None else request.args.get("phone", "")
+    # A proxy may decode the leading plus sign in a query parameter as a space.
+    if re.fullmatch(r" ?[0-9]{8,15}",phone): phone="+"+phone.strip()
     s = student_or_404(phone)
     st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
     topics = {t: {**v, "attempts": st.get(t, {}).get("attempts", 0), "unlocked": st.get(t, {}).get("unlocked", 0)}
@@ -948,7 +951,14 @@ def submissions():
 @app.get("/api/admin/answers/<topic>")
 def solutions(topic):
     require_admin()
-    return jsonify(items=[a["admin_only"] for a in (TASKS.get(topic),PROJECTS.get(topic)) if a])
+    items=[]
+    if topic in TASKS:
+        task=brief(topic,TASKS[topic])
+        items.append({"Hozirgi uy vazifasi":task["requirements"],
+                      "Topshirish":task["submission_instructions"],
+                      "Baholash": ["Asosiy vazifa bajarilgan — 60 ball", "Natija to‘g‘ri ishlaydi — 30 ball", "Ish tushunarli — 10 ball"]})
+    if topic in PROJECTS: items.append(PROJECTS[topic]["admin_only"])
+    return jsonify(items=items,previous=TASKS.get(topic,{}).get("admin_only"))
 
 @app.get("/api/admin/team")
 def team():
@@ -1075,7 +1085,9 @@ def lesson_get(topic):
     d["test_skipped"]=bool(topic_statuses(u["phone"]).get(topic,{}).get("test_skipped"))
     if topic in TASKS:
         if not QUIZ.get(topic) or status in ("passed","submitted","done"):
-            d["practice"]=[{k:v for k,v in a.items() if k!="admin_only"} for a in (TASKS[topic],PROJECTS.get(topic)) if a]
+            d["practice"]=[brief(topic,TASKS[topic])]
+            if topic in PROJECTS:
+                d["practice"].append({k:v for k,v in PROJECTS[topic].items() if k!="admin_only"})
     return jsonify(lesson=d)
 
 from lesson_media import register as register_media, MAX_MB

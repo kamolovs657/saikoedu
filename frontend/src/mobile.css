@@ -23,7 +23,7 @@ summary{cursor:pointer;padding:12px 0}
 .ax-st-body small,.ax-st-body b{white-space:normal}
 @media(max-width:720px){
  body:before,.ax:after,.ax-gl:before{display:none}
- .ax *,.site *{backdrop-filter:none!important;animation-duration:0s!important}
+ .ax *,.site *{backdrop-filter:none!important}
  .ax-dock,.student-dock,.nav,.ax-head,.nav-menu{background:#192239!important}
  .ax-in,.site-main{width:100%;padding-inline:14px}
  .site-main .panel,.ax-card,.ax-work,.ax-st{padding:15px;border-radius:18px}

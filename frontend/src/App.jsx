@@ -2,7 +2,8 @@ import Landing from "./Landing";
 import { Footer, ADMIN_URL } from "./Layout.jsx";
 import { useRef,useEffect, useState } from "react";
 import { api } from "./api.js";
-import { COURSES } from "./courses";
+import { STUDENT_COURSES as COURSES } from "./catalog";
+import {Garland,Greeting,EffectsSwitch} from "./Festival"
 import Login from "./Login.jsx";
 import Site from "./Site.jsx";
 import CoursePage from "./CoursePage.jsx";
@@ -99,18 +100,18 @@ function Account(){
     return (
       <div className="auth academy">
         <main className="gateway">
-          <aside className="academy-art">
+          <aside className="academy-art"><Garland/>
             <a className="academy-brand" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a>
             <div className="orbit" aria-hidden="true">
               <i/><i/><i/>
               <img className="core" src="/saiko.png" alt=""/>
               {["web","python","design","blender"].map((name,i)=><img key={name} className={"sat s"+i} src={"/course-icons/"+name+".png"} alt=""/>)}
             </div>
-            <div className="art-note"><strong>Har darsda yangi ko‘nikma.</strong><p>Videoni ko‘ring, testni yeching va amalda sinab ko‘ring.</p></div>
+            <div className="art-note"><Greeting/><strong>Har darsda yangi ko‘nikma.</strong><p>Videoni ko‘ring, testni yeching va amalda sinab ko‘ring.</p></div>
           </aside>
           <section className="entry-form">
             <h1>Xush kelibsiz!</h1>
-          <Login onLogin={authenticated} /><a href="/" className="returnHome">‹ Bosh sahifa</a>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
+          <Login onLogin={authenticated} /><div className="login-extras"><a href="/" className="returnHome">‹ Bosh sahifa</a><EffectsSwitch/></div>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
           </section>
         </main><Footer/>
       </div>

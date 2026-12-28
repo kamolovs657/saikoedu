@@ -1,6 +1,7 @@
 import {useMemo,useState} from "react"
 import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiBookOpen} from "react-icons/fi"
-import {COURSES} from "./courses"
+import {STUDENT_COURSES as COURSES} from "./catalog"
+import {Garland,Greeting,EffectsSwitch} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
 const contact="https://t.me/kamolovsaiko"
 const details={
@@ -35,10 +36,10 @@ export default function Landing(){
  const lessons=COURSES.reduce((n,c)=>n+c.sections.reduce((m,s)=>m+s.topics.filter(t=>!t.is_final).length,0),0)
  const sections=COURSES.reduce((n,c)=>n+c.sections.length,0)
  return <div className="welcome v10-welcome">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses">Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></header>
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses">Kurslar</a><a href="#videos">Videolar</a><a href="#how">O‘quv jarayoni</a></nav><div className="welcome-tools"><EffectsSwitch/><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <section className="intro v10-intro">
-     <div className="intro-copy"><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>Kelajagingizni<br/><span>bugun yarating.</span></h1>
+     <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>Kelajagingizni<br/><span>bugun yarating.</span></h1>
       <p>IT, dizayn, 3D va kiberxavfsizlik — o‘zingizga mos kasbni tanlang. Bosqichma-bosqich o‘rganing, amaliy loyihalar yarating.</p>
       <div className="actions"><a href="#courses">Kurslarni tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
       <div className="hero-checks"><span><FiCheckCircle/> O‘zbek tilida</span><span><FiCheckCircle/> Ustoz nazorati</span><span><FiCheckCircle/> Telefon orqali</span></div>
@@ -53,7 +54,7 @@ export default function Landing(){
        <div className="hero-orbit"/><div className="hero-float"><FiCheckCircle/><div><b>O‘z sur’atingizda</b><small>Istalgan joydan</small></div></div>
      </div>
     </section>
-    <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[lessons.toLocaleString("uz-UZ"),"dars"],[799,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
+    <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[lessons.toLocaleString("uz-UZ"),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
     <section id="courses" className="v10-section">
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value);C("all")}}/></label></div>
       {chosen!=="all"&&<button className="all-courses" onClick={()=>C("all")}>← Barcha kurslar</button>}

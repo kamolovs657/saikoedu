@@ -1,4 +1,5 @@
 import {uploadLesson} from "./upload.js"
+import {Garland,Greeting,EffectsSwitch} from "./Festival"
 import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
@@ -119,7 +120,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     return () => clearInterval(t);
   }, [bump]);
 
-  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: "smooth" });
+  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || rail.current.closest(".calm") ? "auto":"smooth" });
   const onScroll = (e) => {
     const i = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
     if (i !== idx) setIdx(i);
@@ -168,7 +169,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
             <small>SAIKO EDU</small>
           </div>
         </div>
-        <div className="ax-me">
+        <Garland/><div className="ax-me"><EffectsSwitch/>
           <span className="ax-live" title="Jonli ulanish" />{user.owner&&<a className="backup-link" href="/api/admin/backup" download title="Baza va yuklamalarni shaxsiy zaxiralash">Zaxira ZIP</a>}
           <div className="ax-me-name"><b>{user.name || user.phone}</b><small>{user.phone}</small></div>
           <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
@@ -176,19 +177,19 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       </header>
 
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
-        <Slide><Home {...shared} user={user} /></Slide>
-        <Slide><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
-        <Slide><Works {...shared} active={idx === 2} /></Slide>
-        <Slide><Points active={idx===3} {...shared} /></Slide>
-        <Slide><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
-        <Slide><Errors {...shared} active={idx === 5} /></Slide>
-        <Slide><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
+        <Slide active={idx===0}><Home {...shared} user={user} /></Slide>
+        <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
+        <Slide active={idx===2}><Works {...shared} active={idx === 2} /></Slide>
+        <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
+        <Slide active={idx===4}><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
+        <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>
+        <Slide active={idx===6}><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
       </div>
 
       <nav className="ax-dock" aria-label="Bo'limlar">
         <div className="ax-ind" style={{ transform: `translateX(${idx * 100}%)` }} />
         {PAGES.map(([icon, name], i) => (
-          <button key={icon} className={i === idx ? "on" : ""} onClick={() => goTo(i)}>
+          <button key={icon} aria-current={i===idx?"page":undefined} className={i === idx ? "on" : ""} onClick={() => goTo(i)}>
             <I n={icon} s={21} />
             <span>{name}</span>
             {badge[i] > 0 && <em>{badge[i] > 99 ? "99+" : badge[i]}</em>}
@@ -206,7 +207,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
   );
 }
 
-const Slide = ({ children }) => <section className="ax-slide"><div className="ax-in">{children}<Footer/></div></section>;
+const Slide = ({ children,active }) => <section className="ax-slide" aria-current={active}><div className="ax-in">{children}<Footer/></div></section>;
 
 /* ======================= Bosh ======================= */
 
@@ -254,7 +255,7 @@ function Home({ ov, go, user }) {
   if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
   return (
     <>
-      <div className="ax-hello ax-rise">
+      <div className="ax-hello ax-rise"><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0
@@ -390,7 +391,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
   const [courseTab, setCourseTab] = useState(false);
   const url = `admin/student/${encodeURIComponent(phone)}`;
 
-  const load = useCallback(() => { setLoadError(""); return api(`admin/student-detail?phone=${encodeURIComponent(phone)}`).then((r) => {
+  const load = useCallback(() => { setLoadError(""); return api(`admin/student-detail?phone=${phone.replace(/[^0-9]/g,"")}`).then((r) => {
     setD(r);
     setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
   }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
@@ -886,6 +887,7 @@ function Team({tick,say,bump}){
 }
 function Solutions({topic}){
  const [items,set]=useState(null)
- return <details className="tasks" onToggle={e=>{if(e.currentTarget.open&&!items)api("admin/answers/"+topic).then(r=>set(r.items)).catch(e=>set([e.message]))}}>
- <summary>Admin uchun yechim va tekshiruv</summary><Value v={items||"Yuklanmoqda…"}/></details>
+ const [previous,setPrevious]=useState(null)
+ return <details className="tasks" onToggle={e=>{if(e.currentTarget.open&&!items)api("admin/answers/"+topic).then(r=>{set(r.items);setPrevious(r.previous)}).catch(e=>set([e.message]))}}>
+ <summary>Admin uchun yechim va tekshiruv</summary><Value v={items||"Yuklanmoqda…"}/>{previous&&<details><summary>Avvalgi topshiriq yechimi</summary><Value v={previous}/></details>}</details>
 }
