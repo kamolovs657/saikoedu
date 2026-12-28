@@ -3,6 +3,8 @@ import {signatures} from './signatures'
 
 export const address=id=>'https://saikoedu.vercel.app/verify/'+id
 export async function paint(paper,a){
+ if(a.founder)paper.dataset.title='Founder Recognition'
+ if(a.sample)paper.dataset.title='Sample Certificate'
  paper.width=3508;paper.height=2480
  const x=paper.getContext('2d')
  x.scale(3508/1400,2480/990)
@@ -31,9 +33,9 @@ export async function paint(paper,a){
  await logo.decode()
  x.drawImage(logo,89,80,69,69)
  text('SAIKO EDU',177,125,32,navy,'bold','Arial',330,2.5)
- text(a.sample?'NAMUNA   /   SAMPLE':'ACADEMIC RECORD',752,118,15,gold,'bold','Arial',258,2.4)
+ text(a.founder?'FOUNDER   /   SAIKO EDU':a.sample?'NAMUNA   /   SAMPLE':'ACADEMIC RECORD',752,118,15,gold,'bold','Arial',258,2.4)
  text('CERTIFICATE',86,294,110,navy,'normal','Georgia, serif',900,3)
- text('OF COMPLETION',93,351,32,gold,'600','Arial',880,10)
+ text(a.founder?'OF RECOGNITION':'OF COMPLETION',93,351,32,gold,'600','Arial',880,10)
  rect(94,399,85,4,gold)
  text('This certificate is awarded to',93,461,25,ink,'normal')
  const name=a.name.trim()
@@ -41,9 +43,19 @@ export async function paint(paper,a){
  while(size>25){x.font='italic '+size+'px Georgia, serif';if(x.measureText(name).width<900)break;size--}
  text(name,89,550,size,blue,'italic','Georgia, serif',910)
  rect(94,573,885,1,'#bfcde0')
+ if(a.founder){
+  text('in recognition of the creation and leadership of',93,631,24,ink,'normal')
+  text('SAIKO EDU',91,690,48,navy,'bold','Georgia, serif',904)
+  text('an online academy for technology and digital skills.',93,736,24,ink,'normal')
+ }else if(a.allPrograms){
+  text('for completion of all eight SAIKO EDU programs',93,630,33,navy,'bold','Georgia, serif')
+  text('Web Development  •  Python  •  Graphic Design  •  Computer Literacy',93,685,24,ink,'normal')
+  text('Backend Development  •  Blender 3D  •  Cybersecurity  •  Kali Linux',93,725,24,ink,'normal')
+ }else{
  text('for successfully completing all modules of',93,631,24,ink,'normal')
  text(a.title+' — Full Course',91,690,43,navy,'bold','Georgia, serif',904)
  text('and passing the final examination and project review.',93,736,24,ink,'normal')
+ }
  x.save();x.translate(84,777);x.scale(.73,.73);x.lineJoin='round';x.lineCap='round'
  stroke(signatures[0],'#123988',2.6);x.restore()
  rect(94,864,298,1,gold)
@@ -72,7 +84,7 @@ export async function paint(paper,a){
 export async function pdfBytes(canvas){
  const {PDFDocument}=await import('pdf-lib')
  const doc=await PDFDocument.create()
- doc.setTitle('SAIKO EDU — Certificate of Completion')
+ doc.setTitle('SAIKO EDU — '+(canvas.dataset.title||'Certificate of Completion'))
  const img=await doc.embedJpg(canvas.toDataURL('image/jpeg',.97))
  const page=doc.addPage([841.89,595.28])
  page.drawImage(img,{x:0,y:0,width:841.89,height:595.28})

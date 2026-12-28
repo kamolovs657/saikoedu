@@ -45,18 +45,19 @@ export default function Certificate({award,close}){
  </dialog>,document.body)
 }
 
+const founderId='SE-D05B7E48C011B5C26EF3'
 export function Verify(){
  const code=location.pathname.split('/')[2]?.toUpperCase()||''
  const [record,set]=useState(null),[error,err]=useState(''),[show,view]=useState(false)
  useEffect(()=>{
-  if(!code||code==='DEMO')return
+  if(!code||code==='DEMO'||code==='DEMO-ALL-2026'||code===founderId)return
   if(!/^SE-[0-9A-F]{20}$/.test(code)){err('ID shakli noto‘g‘ri.');return}
   api('verify/'+code).then(set).catch(e=>err(e.message))
  },[code])
  return <main className="verify-page"><section>
  <a href="/"><img width="58" src="/saiko.png" alt="SAIKO EDU"/></a>
  <h1>Sertifikatni tekshirish</h1>
- {code==='DEMO'?<><p>Bu namuna. Haqiqiy sertifikat sifatida amal qilmaydi.</p><button onClick={()=>view(true)}>Namunani ochish</button></>:
+ {code===founderId?<><h2 className="issued">SAIKO EDU asoschisi</h2><p>Saidbek K. · Founder &amp; CEO</p><p>28.12.2026 · {founderId}</p><p>SAIKO EDU platformasini yaratganlik uchun berilgan e’tirof sertifikati.</p></>:code==='DEMO-ALL-2026'?<><h2>8 yo‘nalish · Namuna</h2><p>Bu namuna kurslar bitirilganini tasdiqlamaydi.</p></>:code==='DEMO'?<><p>Bu namuna. Haqiqiy sertifikat sifatida amal qilmaydi.</p><button onClick={()=>view(true)}>Namunani ochish</button></>:
  record?<><h2 className={record.status}>{record.status==='issued'?'✓ Tasdiqlangan':'Bekor qilingan'}</h2><p>{record.name} · {record.title}</p><p>{record.date} · {record.serial}</p></>:<p>{error|| (code?'Tekshirilmoqda…':'QR-kodni skanerlang yoki sertifikat ID raqamini kiriting.')}</p>}
  <form onSubmit={e=>{e.preventDefault();location.assign('/verify/'+encodeURIComponent(e.target.elements.serial.value.trim().toUpperCase()))}}>
  <input required name="serial" aria-label="Sertifikat ID" placeholder="SE-…" maxLength="23" pattern="[Ss][Ee]-[a-fA-F0-9]{20}" />

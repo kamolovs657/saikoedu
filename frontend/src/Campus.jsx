@@ -102,7 +102,7 @@ function Notebook(){
  {data?.mistakes.map(m=><p key={m.topic}>{m.topic} · Savollar {JSON.parse(m.questions).join(', ')}</p>)}
  {data&&!data.mistakes.length&&<p>Hali xatolar qayd etilmagan.</p>}</>
 }
-function Chat({staff=false}){
+export function Chat({staff=false}){
  const [person,pick]=useState(null),[items,set]=useState([]),[error,err]=useState('')
  const latest=useRef(0)
  async function load(content){
@@ -128,7 +128,7 @@ function Chat({staff=false}){
  {items.map(i=><article key={i.id}><b>{i.teacher?'Ustoz':'O‘quvchi'} · {new Date(i.created*1000).toLocaleString('uz-UZ')}</b><pre>{i.content}</pre>{!!i.seen&&'O‘qildi'}</article>)}</>}
  </>
 }
-function Reports(){
+export function Reports(){
  const [list,set]=useState([]),[error,err]=useState('')
  async function load(body){try{set((await api('admin/reports',body)).items)}catch(e){err(e.message)}}
  useEffect(()=>{load()},[])
@@ -136,8 +136,8 @@ function Reports(){
  <button onClick={()=>confirm('O‘chirilsinmi?')&&load({id:i.id,remove:true})}>O‘chirish</button>
  <button onClick={()=>load({id:i.id})}>Qoldirish</button></article>)}</>
 }
-export default function Campus({staff=false}){
+export default function Campus(){
  const [page,go]=useState('')
- const pages=staff?{'Xabarlar':<Chat staff/>,'Shikoyatlar':<Reports/>}:{'Hamjamiyat':<Community/>,'Daftar':<Notebook/>,'Ustoz':<Chat/>}
+ const pages={'Hamjamiyat':<Community/>,'Daftar':<Notebook/>,'Ustoz':<Chat/>}
  return <section className="grad tools">{Object.keys(pages).map(k=><button key={k} aria-pressed={k===page} onClick={()=>go(k===page?'':k)}>{k}</button>)}{pages[page]}</section>
 }

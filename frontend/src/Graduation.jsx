@@ -82,6 +82,7 @@ export function AwardDesk(){
    set((await api('admin/graduation')).items)
   }catch(e){err(e.message)}finally{wait(false)}
  }
+ useEffect(()=>{load()},[])
  return <section className="grad"><h2>Bitiruv loyihalari</h2>
  <button disabled={busy} onClick={()=>load()}>Sertifikatlarni tekshirish</button>
  {list?.length===0&&<p>Hozircha loyihalar yo‘q.</p>}

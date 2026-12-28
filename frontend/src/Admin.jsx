@@ -1,4 +1,6 @@
-import Campus from "./Campus"
+import {Chat,Reports} from "./Campus"
+import {FiAward,FiMessageSquare,FiFlag,FiArrowRight,FiArrowLeft} from "react-icons/fi"
+import "./adminNav.css"
 import {uploadLesson} from "./upload.js"
 import {Garland,Greeting,Satellites} from "./Festival"
 import Video from "./Video"
@@ -89,10 +91,12 @@ const Title = ({ children, sub, right }) => (
 const PAGES = [
   ["home", "Bosh"], ["users", "O'quvchilar"], ["check", "Ishlar"],
   ["star", "Coin"], ["key", "Kirish"], ["bug", "Xatolar"], ["plus", "Darslar"],
+  [FiAward,"Bitiruv loyihalari"],[FiMessageSquare,"Xabarlar"],[FiFlag,"Shikoyatlar"],
 ];
 
 export default function Admin({ user, onLogout, onEnterAs }) {
   const [idx, setIdx] = useState(0);
+  const second = idx>=5;
   const [tick, setTick] = useState(0);
   const [students, setStudents] = useState([]);
   const [ov, setOv] = useState(null);
@@ -121,7 +125,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     return () => clearInterval(t);
   }, [bump]);
 
-  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth" });
+  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: Math.abs(idx-i)>1?"instant":matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth" });
   const onScroll = (e) => {
     const i = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
     if (i !== idx) setIdx(i);
@@ -185,17 +189,21 @@ export default function Admin({ user, onLogout, onEnterAs }) {
         <Slide active={idx===4}><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>
         <Slide active={idx===6}><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
+        <Slide active={idx===7}>{idx===7&&<AwardDesk/>}</Slide>
+        <Slide active={idx===8}>{idx===8&&<section className="grad tools"><Chat staff/></section>}</Slide>
+        <Slide active={idx===9}>{idx===9&&<section className="grad tools"><h2>Shikoyatlar</h2><Reports/></section>}</Slide>
       </div>
-
-      <nav className="ax-dock" aria-label="Bo'limlar">
-        <div className="ax-ind" style={{ transform: `translateX(${idx * 100}%)` }} />
-        {PAGES.map(([icon, name], i) => (
-          <button key={icon} aria-current={i===idx?"page":undefined} className={i === idx ? "on" : ""} onClick={() => goTo(i)}>
-            <I n={icon} s={21} />
+      <nav className="ax-dock admin-pages" aria-label="Admin bo‘limlari" data-page={second?2:1}>
+        {PAGES.map(([Icon,name],i)=>(
+          <button key={name} data-group={i<5?1:2} aria-current={i===idx?"page":undefined} className={i===idx?"on":""} onClick={()=>goTo(i)}>
+            {typeof Icon==="string"?<I n={Icon} s={22}/>:<Icon size={22}/>}
             <span>{name}</span>
-            {badge[i] > 0 && <em>{badge[i] > 99 ? "99+" : badge[i]}</em>}
+            {badge[i]>0&&<em>{badge[i]>99?"99+":badge[i]}</em>}
           </button>
         ))}
+        <button className="step-page" onClick={()=>goTo(second?0:7)}>
+         {second?<FiArrowLeft size={23}/>:<FiArrowRight size={23}/>}<span>{second?'Oldingi':'Keyingi'}</span>
+        </button>
       </nav>
 
       {sheet && (
@@ -257,7 +265,7 @@ function Home({ ov, go, user }) {
   if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
   return (
     <>
-      <Campus staff/><AwardDesk/><div className="ax-hello ax-rise"><Satellites/><Greeting/>
+      <div className="ax-hello ax-rise"><Satellites/><Greeting/>
         <small>{hello},</small>
         <h1>{user.name || "Admin"} <span>👋</span></h1>
         <p>{ov.pending > 0

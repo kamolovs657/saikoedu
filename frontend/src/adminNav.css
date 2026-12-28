@@ -1,0 +1,16 @@
+.ax .admin-pages{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:min(1150px,97vw);gap:3px;box-sizing:border-box}
+.ax .admin-pages button{justify-content:center;min-height:56px;padding:5px 1px;gap:4px;border-radius:16px;color:#dae7ff}
+.ax .admin-pages button span{font-size:13px;line-height:1.13;letter-spacing:0;white-space:normal}
+.ax .admin-pages button.on{background:linear-gradient(125deg,#dff6ff,#9fc1ff);color:#0b2447}
+.ax .admin-pages .step-page{display:none;background:#244585;color:#fff}
+@media(max-width:960px){
+ .ax .admin-pages{grid-template-columns:repeat(6,minmax(0,1fr));width:min(98vw,800px);left:50%;transform:translateX(-50%);padding:5px 5px max(5px,env(safe-area-inset-bottom));bottom:0;border-radius:23px 23px 0 0}
+ .ax .admin-pages .step-page{display:flex}
+ .ax .admin-pages[data-page="1"] [data-group="2"],.ax .admin-pages[data-page="2"] [data-group="1"]{display:none}
+}
+@media(max-width:620px){
+ .ax .admin-pages{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ax .admin-pages button span{font-size:clamp(13px,3.7vw,15px)}
+ .ax .ax-slide .ax-in{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+ .ax .ax-slide{scroll-padding-bottom:156px}
+}
