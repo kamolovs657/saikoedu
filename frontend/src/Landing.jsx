@@ -1,5 +1,6 @@
 import {useMemo,useState} from "react"
-import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotateCcw,FiAward,FiFeather,FiZap,FiGlobe,FiLayers,FiSun,FiStar,FiTarget,FiShoppingBag,FiTrendingUp,FiFlag,FiUsers,FiBell,FiBriefcase} from "react-icons/fi"
+import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotateCcw,FiAward,FiTarget,FiShoppingBag,FiTrendingUp,FiFlag,FiUsers,FiBell,FiBriefcase} from "react-icons/fi"
+import Showcase,{profileThemes} from './Showcase'
 const COURSES=__COURSE_SUMMARY__
 import {Garland,Greeting} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
@@ -80,22 +81,34 @@ function MiniStudio(){
  </div>
 }
 
-const medals=[
- ["Nihol",FiFeather,"#bcdfed"],["Uchqun",FiZap,"#72f2bf"],
- ["Marvarid",FiGlobe,"#76baff"],["Zumrad",FiLayers,"#c098ff"],
- ["Samoviy",FiSun,"#ffab76"],["Abadiy",FiStar,"#ffdf83"]
-]
-const themes=[["Moviy","#65afff"],["Binafsha","#c097ff"],["Yashil","#56e7bb"]]
+// Published examples from backend/medal_lab.py. No student records or API calls.
+const demoCatalog={
+ 0: {"name": "Hello Python", "track": "Python", "condition": "Ism va tug‘ilgan yilni olib salomlashuv hamda shu yilgi yoshni chiqaring. Kelajak yilini rad eting.", "level": 0, "reputation": 10, "rarity": "Nihol", "constellation": "Orion"},
+ 8: {"name": "Flex Artist", "track": "HTML va CSS", "condition": "Flexbox bilan narx kartalarini tekislang. Tor ekranda bitta ustun qoldiring.", "level": 1, "reputation": 20, "rarity": "Uchqun", "constellation": "Vega"},
+ 16: {"name": "DOM Weaver", "track": "JavaScript", "condition": "Ro‘yxatga vazifa qo‘shish, belgilash va o‘chirishni yozing. Foydalanuvchi matnini oddiy matn sifatida chiqaring.", "level": 2, "reputation": 30, "rarity": "Marvarid", "constellation": "Sirius"},
+ 24: {"name": "Form Guardian", "track": "React", "condition": "React formasida email va takror parolni tekshiring. Birinchi xatoli maydonga fokus bering.", "level": 3, "reputation": 40, "rarity": "Zumrad", "constellation": "Atlas"},
+ 32: {"name": "Queue Master", "track": "Backend", "condition": "Fon vazifalari navbatini yarating. Xato bo‘lsa uch martagacha qayta urinib yakuniy holatni saqlang.", "level": 4, "reputation": 50, "rarity": "Samoviy", "constellation": "Nova"},
+ 40: {"name": "Index Tuner", "track": "SQL", "condition": "Sana va muallif bo‘yicha filter uchun qo‘shma indeks yarating. EXPLAIN QUERY PLAN natijasini izohlang.", "level": 5, "reputation": 60, "rarity": "Abadiy", "constellation": "Titan"}
+}
+const pins=Object.keys(demoCatalog).map(Number)
+const demoCard={
+ catalog:demoCatalog,pins,unlocked:pins,total:pins.length,
+ reputation:pins.reduce((sum,i)=>sum+demoCatalog[i].reputation,0),
+ tier:Math.max(...pins.map(i=>demoCatalog[i].level)),
+ specialty:"Frontend · React",goal:"Portfolio saytimni yaratish"
+}
 
 function CampusPreview(){
  const [theme,setTheme]=useState(0)
- const [medal,setMedal]=useState(1)
+ const [version,restart]=useState(0)
+ const [,banner,ring,color]=profileThemes[theme]
  const [answer,choose]=useState("")
  const [frame,wear]=useState(false)
  const done=answer==="h1"
  const points=done?130:110
+ const coins=10+(done?20:0)-(frame?30:0)
  const board=[["Aziza",140],["Siz",points],["Bek",120]].sort((a,b)=>b[1]-a[1])
- function reset(){setTheme(0);setMedal(1);choose("");wear(false)}
+ function reset(){setTheme(0);restart(v=>v+1);choose("");wear(false)}
  return <section id="campus-demo" className="v10-section" aria-labelledby="demo-title">
   <div className="tour-intro">
    <div><h2 id="demo-title">O‘quvchi kabinetini sinab ko‘ring</h2>
@@ -104,19 +117,11 @@ function CampusPreview(){
   </div>
   <div className="tour-note">Namuna · Ismlar va ballar shartli. Natijalar hisobga yozilmaydi.</div>
   <div className="tour-grid">
-   <div id="demo-profile" className="tour-profile" style={{'--tone':themes[theme][1]}}>
-    <div className="tour-cover"><strong>Profil</strong><FiCode/></div>
-    <div className="tour-inside">
-     <div className="tour-avatar" data-frame={frame}><FiCode/></div>
-     <div className="tour-line"><strong>@dev_siz</strong><b>{points} XP</b></div>
-     <div className="tour-line">Profil rangi
-      <div className="tour-tones">{themes.map(([label,color],i)=><button key={label} aria-label={label} aria-pressed={theme===i} style={{'--dot':color}} onClick={()=>setTheme(i)}/>)}</div>
-     </div>
-     <h3><FiAward/> Medallar</h3>
-     <div className="tour-badges">{medals.map(([name,Icon,color],i)=>
-      <button key={name} title={name} aria-label={name} aria-pressed={medal===i} onClick={()=>setMedal(i)} style={{'--metal':color}}><Icon/></button>)}</div>
-     <div aria-live="polite">{medal+1}/6 · <b>{medals[medal][0]}</b> darajasi</div>
-     <p>Kod topshiriqlarini bajaring va olgan medallaringizni profilingizga joylang.</p>
+   <div id="demo-profile" className="tour-profile">
+    <Showcase key={version} who="guest" name="Sardor · Namuna"
+     preview={{...demoCard,coins,banner,ring:frame?2:ring,color:frame?"#ffd469":color,title:"Medalni bosib, olish shartini ko‘ring."}}/>
+    <div className="tour-themes" role="group" aria-label="Profil dizayni">
+     {profileThemes.map(([label,,,tone],i)=><button key={label} aria-pressed={theme===i} style={{'--dot':tone}} onClick={()=>setTheme(i)}>{label}</button>)}
     </div>
    </div>
    <div className="tour-stack">
@@ -129,7 +134,7 @@ function CampusPreview(){
      <div role="status">{done?"To‘g‘ri! Siz 2-o‘ringa ko‘tarildingiz.":answer?(answer==="p"?"Bu paragraf.":"Bu rasm tegi.")+" Yana urinib ko‘ring.":"Javoblardan birini tanlang."}</div>
     </div>
     <div>
-     <div className="tour-line"><h3><FiShoppingBag/> Do‘kon</h3><strong className="tour-coins">{10+(done?20:0)-(frame?30:0)} Coin</strong></div>
+     <div className="tour-line"><h3><FiShoppingBag/> Do‘kon</h3><strong className="tour-coins">{coins} Coin</strong></div>
      <p>Missiyalarda yig‘gan Coin bilan profilingizni bezang.</p>
      <button className="tour-buy" disabled={!done||frame} onClick={()=>wear(true)}>{frame?"Oltin ramka qo‘yildi ✓":"Oltin ramka · 30 Coin"}</button>
      {frame&&<a className="tour-return" href="#demo-profile">Profilga qaytish ↑</a>}
@@ -160,7 +165,7 @@ export default function Landing(){
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome discovery">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#courses" onClick={()=>{Q("")}}>Kurslar</a><a href="#campus-demo">Imkoniyatlar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={()=>{Q("")}}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <section className="intro v10-intro">
      <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>IT’ni amalda<br/><span>o‘rganing.</span></h1>
@@ -172,6 +177,7 @@ export default function Landing(){
      <MiniStudio/>
     </section>
     <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[lessons.toLocaleString("uz-UZ"),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
+    <CampusPreview/>
     <section id="courses" className="v10-section">
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
       <div className="v10-course-grid">{courses.map(c=>{
@@ -183,7 +189,6 @@ export default function Landing(){
        </article>})}</div>
       {!courses.length&&<p>Bu nomda kurs topilmadi. Boshqa so‘z bilan qidiring.</p>}
     </section>
-    <CampusPreview/>
     <section id="videos" className="v10-section">
       <div className="section-head"><div><h2>SAIKO EDU bilan tanishing</h2><p>Uchta qisqa video — imkoniyatlar, o‘quv jarayoni va kurslar narxi.</p></div><a className="all-courses" href={IG} target="_blank" rel="noopener noreferrer">@saikoedu <FiArrowUpRight/></a></div>
       <div className="v10-reels">{promos.map(r=><Promo key={r.id} r={r} active={active===r.id} onOpen={()=>A(active===r.id?null:r.id)}/>)}</div>
@@ -198,4 +203,3 @@ export default function Landing(){
   <footer className="frame"><a href="/verify">Sertifikatni tekshirish</a><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><a href="https://t.me/saikoeduuz" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href={IG} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={contact} target="_blank" rel="noopener noreferrer">Kamolov Saiko ↗</a></footer>
  </div>
 }
-

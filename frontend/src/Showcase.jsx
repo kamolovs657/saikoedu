@@ -13,15 +13,18 @@ const backgrounds=['','linear-gradient(125deg,#17142e,var(--tone),#251a52)','rad
 const styles=['Asl','Ipak','Shafaq','Orbita','Chiziqlar','Quyosh','Prizma','Tuman','Neon','Qirra']
 const rings=['Oddiy','Nur','Egizak','Puls','Nuqta','Kristall']
 
-export default function Showcase({who='self',name,avatar,children,design=0}){
+export const profileThemes=[['Osmon',1,1,'#92caff'],['Zumrad',6,2,'#5eeadc'],['Shafaq',5,5,'#ff9693']]
+
+export default function Showcase({who='self',name,avatar,children,design=0,preview=null}){
  const [card,set]=useState(null),[draft,change]=useState(null),[files,upload]=useState({})
  const [error,say]=useState(''),[busy,wait]=useState(false),[focus,select]=useState(null)
- const own=who==='self', path='showcase/'+who
+ const own=!preview&&who==='self', path='showcase/'+who
  useEffect(()=>{
+  if(preview)return
   let active=true
   api(path).then(v=>{if(active)set(v)}).catch(e=>{if(active)say(e.message)})
   return ()=>{active=false}
- },[path])
+ },[path,!!preview])
  const opened=useRef(0),panel=useRef(null)
  useEffect(()=>{
   if(!design||!card||!own||opened.current===design)return
@@ -29,7 +32,7 @@ export default function Showcase({who='self',name,avatar,children,design=0}){
   if(!draft){change(card);select(null)}
   panel.current?.scrollIntoView({block:'start'})
  },[design,card,own,draft])
- const c=draft||card
+ const c=preview||draft||card
  if(!c)return <>{children}{error&&<p role="alert">{error}</p>}</>
  const extra=c.catalog[focus]
  const src=k=>c[k]?'/api/'+path+'/'+k+'?v='+c.revision:''
@@ -71,11 +74,11 @@ export default function Showcase({who='self',name,avatar,children,design=0}){
  {c.specialty&&<p><b>Yo‘nalish</b> · {c.specialty}</p>}
  {c.goal&&<p><b>Hozirgi maqsad</b> · {c.goal}</p>}
  {c.creator&&<Crown/>}
- {!draft&&<WorkShelf own={own} path={path} card={c} update={set}/>}
+ {!preview&&!draft&&<WorkShelf own={own} path={path} card={c} update={set}/>}
  {c.title&&<p>{c.title}</p>}{c.creator&&c.bio&&<p>{c.bio}</p>}
  {draft&&<fieldset className="profile-themes" disabled={busy}>
  <legend>{c.premium?'Premium':'Standart'} · Profil dizayni</legend>
- <div>{[['Osmon',1,1,'#92caff'],['Zumrad',6,2,'#5eeadc'],['Shafaq',5,5,'#ff9693']].map(([n,banner,ring,color])=>
+ <div>{profileThemes.map(([n,banner,ring,color])=>
  <button key={n} type="button" aria-pressed={c.banner===banner&&c.ring===ring&&c.color===color} onClick={()=>patch({banner,ring,color})}>
  <span style={{background:backgrounds[banner],'--tone':color}}/>{n}</button>)}</div>
  {c.premium?<label>Premium effekti<select value={c.effect||'gold'} onChange={e=>patch({effect:e.target.value})}><option value="gold">Oltin nur</option><option value="aurora">Qutb yog‘dusi</option><option value="ocean">Okean</option><option value="still">Animatsiyasiz</option></select></label>:<small>Standartda rang, fon, ramka va medallarni o‘zgartiring. Premium bilan qo‘shimcha animatsiyalar ochiladi.</small>}
@@ -92,7 +95,7 @@ export default function Showcase({who='self',name,avatar,children,design=0}){
  })}</div>
  {extra&&<div className="sk-info"><b>{extra.name} · {extra.constellation} · +{extra.reputation} obro‘</b>
  <div>{extra.condition}</div>
- {focus!==76&&<small>{extra.track} · {extra.percent}% o‘quvchi olgan</small>}
+ {focus!==76&&<small>{extra.track}{preview?(" · "+extra.rarity):<> · {extra.percent}% o‘quvchi olgan</>}</small>}
  {draft&&focus!==76&&(c.unlocked.includes(focus)?<button type="button" disabled={!c.pins.includes(focus)&&c.pins.length>=6} onClick={()=>toggle(focus)}>{c.pins.includes(focus)?'Olib tashlash':c.pins.length>=6?'Avval joy bo‘shating':'Profilga qo‘shish'}</button>:<small>Asosiy → Medal orqali kod topshiring.</small>)}</div>}
  {c.creator&&!draft&&<details><summary>Barcha medallar · {all.length}</summary>
  <div className="ml-links">{all.map(i=><button type="button" key={i} onClick={()=>select(i)}>{c.catalog[i].name}</button>)}</div>
