@@ -79,7 +79,7 @@ export default function Account({sessionCheck}){
     setUser(u);
   };
   const leaveStudent = async () => {
-    try { enterAs(await api("unimpersonate", {})); } catch { logout(); }
+    try { enterAs(await api("unimpersonate", {}));history.replaceState(HOME,"","/admin") } catch (e) { window.alert(e.message); }
   };
 
   // Server holatini (qulf, tugagan mavzular) kurslar ro'yxatiga qo'shamiz

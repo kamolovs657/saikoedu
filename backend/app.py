@@ -78,6 +78,8 @@ if DB_REMOTE and len(os.environ.get("SECRET_KEY", "")) < 32:
 app = Flask(__name__)
 app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY") or load_secret_key(),
+    # Read-only polling responses must not restore a stale impersonation cookie.
+    SESSION_REFRESH_EACH_REQUEST=False,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1",

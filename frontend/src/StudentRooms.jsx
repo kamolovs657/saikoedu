@@ -37,30 +37,32 @@ function Inbox({contact,close}){
  const [creating,create]=useState(!!contact)
  const [profile,show]=useState()
  const [noticeText,report]=useState('')
- const revision=useRef(0)
- async function reload(){
+ const revision=useRef(0),fetching=useRef(false)
+ async function reload(force=false){
+  if(fetching.current&&!force)return
+  fetching.current=true
   const n=++revision.current
-  try{const d=await api('rooms');if(n===revision.current)set(d)}
-  catch(e){if(n===revision.current)say(e.message)}
+  try{const d=await api('rooms');if(n===revision.current){set(d);say('')}}
+  catch(e){if(n===revision.current)say(e.message)}finally{if(n===revision.current)fetching.current=false}
  }
  useEffect(()=>{
   const el=dialog.current
   el.showModal()
-  reload()
+  reload(true)
   return ()=>{revision.current++;el.close()}
  },[])
  useEffect(()=>{
-  if(room||busy)return
+  if(room||busy||!data)return
   const id=setInterval(()=>{if(!document.hidden)reload()},15000)
   return ()=>clearInterval(id)
- },[room,busy])
+ },[room,busy,!!data])
  async function change(action,id){
   wait(true);say('')
   try{
    await api('rooms',{action,room:id,title,people:selected})
    report(['create','invite'].includes(action)?'Taklif yuborildi.':'')
    create(false);select([]);search('');name('');open(null)
-   await reload()
+   await reload(true)
    if(action==='accept')open(id)
   }catch(e){say(e.message)}finally{wait(false)}
  }
