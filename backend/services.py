@@ -12,18 +12,9 @@ CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY AUTOINCREMENT,phone TEX
 CREATE INDEX IF NOT EXISTS alert_owner ON alerts(phone,id);
 CREATE TABLE IF NOT EXISTS receivers(phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,kind TEXT,payload TEXT UNIQUE,PRIMARY KEY(phone,kind));
 CREATE TABLE IF NOT EXISTS github_link(phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,login TEXT,account INTEGER UNIQUE);
-CREATE TABLE IF NOT EXISTS ai_meter(id INTEGER PRIMARY KEY AUTOINCREMENT,phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,day TEXT,created INTEGER,tokens INTEGER DEFAULT 0);
-CREATE INDEX IF NOT EXISTS ai_day ON ai_meter(day,phone);
 """
 ORIGIN='https://saikoedu.vercel.app'
 CALLBACK=ORIGIN+'/api/github/return'
-def ai_provider():
-    account=env('CLOUDFLARE_ACCOUNT_ID')
-    token=env('CLOUDFLARE_API_TOKEN')
-    if account or token:
-        return 'Cloudflare Workers AI' if token and re.fullmatch('[a-fA-F0-9]{32}',account) else ''
-    return 'OpenAI' if env('OPENAI_API_KEY') else ''
-
 def b64(b):return base64.urlsafe_b64encode(b).decode().rstrip('=')
 def env(k):return os.getenv(k,'').strip()
 def keypair(row,run):
@@ -58,22 +49,13 @@ def notifier(row,rows,run,now):
             # A delivery failure must never roll back the underlying grade or enrolment.
             return
     return notify
-def register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,exams):
+def register(app,db,row,rows,run,now,learner,require_admin,body,notify):
     def config():
-        kv={r['k']:int(r['v']) for r in rows("SELECT * FROM service_config WHERE k IN ('daily','global_limit')")}
-        return dict(ai=bool(ai_provider()),provider=ai_provider(),github=bool(env('GITHUB_CLIENT_ID') and env('GITHUB_CLIENT_SECRET')),
-           telegram=bool(env('TELEGRAM_BOT_TOKEN')),daily=kv.get('daily',5),global_limit=kv.get('global_limit',40))
-    @app.route('/api/admin/services',methods=['GET','POST'])
+        return dict(github=bool(env('GITHUB_CLIENT_ID') and env('GITHUB_CLIENT_SECRET')),telegram=bool(env('TELEGRAM_BOT_TOKEN')))
+    @app.get('/api/admin/services')
     def dashboard():
         require_admin()
-        if request.method=='POST':
-            d=body()
-            for k in ('daily','global_limit'):
-                if type(d.get(k))!=int or not 0<=d[k]<=1000:abort(400)
-            for k in ('daily','global_limit'):
-                db().execute('INSERT OR REPLACE INTO service_config VALUES(?,?)',(k,str(d[k])))
-            db().commit()
-        return jsonify(**config(),**row('SELECT count(*) calls,coalesce(sum(tokens),0) tokens FROM ai_meter WHERE day=?',today()))
+        return jsonify(**config())
     @app.route('/api/hub',methods=['GET','POST'])
     def hub():
         p=learner()
@@ -111,48 +93,6 @@ def register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,exa
         return jsonify(**config(),login=rec and rec['login'],publicKey=keypair(row,run)[1],
           channels=[x['kind'] for x in rows('SELECT kind FROM receivers WHERE phone=?',p)],
           alerts=rows('SELECT id,message,created,seen FROM alerts WHERE phone=? ORDER BY id DESC LIMIT 50',p))
-    @app.post('/api/tutor')
-    def tutor():
-        p=learner()
-        cfg=config()
-        if not cfg['ai']:return jsonify(error='AI kaliti ulanmagan.'),503
-        d=body()
-        q=d.get('question')
-        if not isinstance(q,str) or not q.strip() or len(q)>3200:abort(400)
-        db().execute('BEGIN IMMEDIATE')
-        if (row('SELECT 1 FROM graduation WHERE phone=? AND until>?',p,now()) or
-            row('SELECT 1 FROM runs_arena r JOIN contests c ON c.id=r.contest WHERE r.phone=? AND r.finished IS NULL AND c.closes>? AND r.started+c.duration>?',p,now(),now()) or
-            any(a['started']+exams.get(a['topic'],600)>now() for a in rows('SELECT topic,started FROM sessions_test WHERE phone=?',p))):
-            return jsonify(error='Test yoki Battle tugagach yordam olasiz.'),409
-        n=row('SELECT count(*) total,coalesce(sum(phone=?),0) mine,max(CASE WHEN phone=? THEN created END) last FROM ai_meter WHERE day=?',p,p,today())
-        if n['mine']>=cfg['daily'] or n['total']>=cfg['global_limit'] or (n['last'] or 0)>now()-5:
-            return jsonify(error='So‘rov limiti. Keyinroq urinib ko‘ring.'),429
-        mid=run('INSERT INTO ai_meter(phone,day,created) VALUES(?,?,?)',p,today(),now()).lastrowid
-        try:
-            prompt='Sen SAIKO EDU ustozisan. O‘zbekcha, qisqa, darajaga mos tushuntir. Kodni tahlil qil, xatoni ko‘rsat, o‘xshash kichik misol va keyingi qadam ber. Vazifa yoki imtihonning tayyor javobini berma. Shaxsiy ma’lumot so‘rama.'
-            question=str(d.get('level',''))[:40]+'\n'+q
-            cf=cfg['provider']=='Cloudflare Workers AI'
-            if cf:
-                url='https://api.cloudflare.com/client/v4/accounts/'+env('CLOUDFLARE_ACCOUNT_ID')+'/ai/v1/chat/completions'
-                secret=env('CLOUDFLARE_API_TOKEN')
-                payload={'model':env('CLOUDFLARE_AI_MODEL') or '@cf/google/gemma-4-26b-a4b-it',
-                    'max_tokens':600,'messages':[{'role':'system','content':prompt},{'role':'user','content':question}]}
-            else:
-                url='https://api.openai.com/v1/responses'
-                secret=env('OPENAI_API_KEY')
-                payload={'model':env('SAIKO_AI_MODEL') or 'gpt-4.1-mini','max_output_tokens':600,
-                         'store':False,'instructions':prompt,'input':question}
-            r=requests.post(url,headers={'Authorization':'Bearer '+secret},json=payload,timeout=24,allow_redirects=False)
-            if r.status_code==429:return jsonify(error='AI xizmatining limiti tugadi. Keyinroq urinib ko‘ring.'),429
-            if r.status_code in (401,403):return jsonify(error='AI ulanishi rad etildi. Admin token va ruxsatlarni tekshirsin.'),503
-            r.raise_for_status()
-            response=r.json()
-            text=response['choices'][0]['message']['content'] if cf else '\n'.join(o['text'] for item in response['output'] for o in item.get('content',[]) if o.get('type')=='output_text')
-            if not isinstance(text,str) or not text.strip():raise ValueError()
-        except Exception:return jsonify(error='AI javob bermadi. Admin kalit, model va balansni tekshirsin.'),503
-        run('UPDATE ai_meter SET tokens=? WHERE id=?',(response.get('usage') or {}).get('total_tokens',0),mid)
-        return jsonify(answer=text)
-
     @app.post('/api/github')
     def github():
         p=learner()

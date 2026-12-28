@@ -1,6 +1,6 @@
 """Timed output challenges. The server never executes student code."""
 import json,secrets,random
-from services import ai_provider
+
 from datetime import datetime,timedelta
 from flask import abort,request,jsonify
 
@@ -36,7 +36,7 @@ def register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify):
             # Only show enabled capabilities. No user data, credentials or costs.
             row("SELECT count(*) n FROM contests")
             return jsonify(categories=CATEGORIES,github=bool(os.getenv("GITHUB_CLIENT_ID") and os.getenv("GITHUB_CLIENT_SECRET")),
-                ai=bool(ai_provider()),telegram=bool(os.getenv("TELEGRAM_BOT_TOKEN")))
+                telegram=bool(os.getenv("TELEGRAM_BOT_TOKEN")))
         d=body()
         if d.get('op')=='start' and d.get('category') in CATEGORIES:
             seed=secrets.randbits(64)
@@ -114,6 +114,10 @@ def register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify):
             if not staff and row('SELECT 1 FROM runs_arena r JOIN contests c ON c.id=r.contest WHERE r.phone=? AND c.closes>? AND c.settled=0 AND r.finished IS NULL AND (r.started=0 OR r.started+c.duration>?)',p,now(),now()):
                 return jsonify(error='Avval ochiq musobaqangizni tugating.'),409
             cid=db().execute('INSERT INTO contests(title,kind,category,duration,created,closes,paper) VALUES(?,?,?,?,?,?,?)',(title,'custom' if staff else 'duel',category,duration,now(),end,json.dumps(qs))).lastrowid
+            if staff:
+                db().execute("""INSERT OR IGNORE INTO alerts(phone,message,created,tag)
+                  SELECT phone,?,?,? FROM users WHERE role='user' AND blocked=0 AND (access_end IS NULL OR access_end=0 OR access_end>?)""",
+                  ('Coding Battle boshlandi · '+title,now(),'battle-'+str(cid),now()))
             if not staff:db().execute('INSERT INTO runs_arena(contest,phone,started) VALUES(?,?,0)',(cid,p))
             db().commit()
             return jsonify(id=cid)

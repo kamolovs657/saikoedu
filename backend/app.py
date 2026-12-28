@@ -167,8 +167,8 @@ def init_db():
                 raise RuntimeError("Existing Turso database/owner not found. Check URL; refusing to initialize a replacement.")
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
-        import campus
-        schema=SCHEMA+arena.SCHEMA+services.SCHEMA+campus.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        import campus,control
+        schema=SCHEMA+arena.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -389,6 +389,7 @@ def stamp(u):
     return hashlib.sha256(u["password_hash"].encode()).hexdigest()
 
 def validate_session():
+    if not session.get("phone"):abort(401)
     actor=row("SELECT * FROM users WHERE phone=?",session.get("admin") or session.get("phone"))
     if not actor or actor["blocked"] or session.get("stamp")!=stamp(actor) or (session.get("admin") and actor["role"]!="admin"):
         session.clear()
@@ -521,15 +522,17 @@ def streak_of(phone):
     return n
 
 
-def leaderboard(limit=-1):
-    return rows("""SELECT u.phone,u.name,u.photo,u.mentor,COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone),0) xp,
+def leaderboard(limit=-1, start=0):
+    return rows("""SELECT u.phone,u.name,u.photo,u.mentor,COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=?),0) xp,
         (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
         (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='approved' AND topic IN (SELECT value FROM json_each(?))) works,
         (SELECT COUNT(*) FROM points WHERE phone=u.phone AND reason LIKE 'Test: %') tests
-        FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT ?""",ACTIVE_TOPICS_JSON,ACTIVE_TOPICS_JSON,limit)
+        FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT ?""",start,ACTIVE_TOPICS_JSON,ACTIVE_TOPICS_JSON,limit)
 
-def standings(phone):
-    board=leaderboard()
+def standings(phone,period='all'):
+    d=datetime.now(TZ).replace(hour=0,minute=0,second=0,microsecond=0)
+    start={'week':d-timedelta(days=d.weekday()),'month':d.replace(day=1)}.get(period)
+    board=leaderboard(start=int(start.timestamp()) if start else 0)
     public={x['phone']:x for x in rows("SELECT p.phone,p.handle,p.nickname,o.avatar IS NOT NULL has_avatar FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone WHERE p.visible=1")}
     for i,b in enumerate(board):
         card=public.get(b['phone'])
@@ -547,7 +550,7 @@ def standings(phone):
 @app.get("/api/standings")
 def stats():
     actor=current()
-    return jsonify(board=standings(actor["phone"]))
+    return jsonify(board=standings(actor["phone"],request.args.get("period")))
 
 @app.post("/api/admin/student/<phone>/profile")
 def set_profile(phone):
@@ -621,7 +624,10 @@ def learning():
         day=today()
         if topic not in TASKS and not QUIZ.get(topic):
             db().execute("INSERT INTO topic_state(phone,topic,done) VALUES(?,?,1) ON CONFLICT(phone,topic) DO UPDATE SET done=1",(phone,topic))
-        run("INSERT OR IGNORE INTO reading_log(phone,day,topic) VALUES(?,?,?)",phone,day,topic)
+        db().execute("INSERT OR IGNORE INTO reading_log(phone,day,topic) VALUES(?,?,?)",(phone,day,topic))
+        reason='Dars: '+topic
+        gained=run("INSERT INTO points(phone,delta,reason,created) SELECT ?,1,?,? WHERE NOT EXISTS(SELECT 1 FROM points WHERE phone=? AND reason=?)",phone,reason,now(),phone,reason).rowcount
+        if gained:notify(phone,topic+' · Dars o‘qildi. +1 Coin','read-'+topic)
         return jsonify(day=day)
     run("""INSERT INTO learning_preferences(phone,last_topic) VALUES(?,?)
         ON CONFLICT(phone) DO UPDATE SET last_topic=excluded.last_topic""",phone,topic)
@@ -860,7 +866,7 @@ def take_test():
     was = row("SELECT passed,runs FROM topic_state WHERE phone=? AND topic=?", u["phone"], topic)
     db().execute("UPDATE topic_state SET best=max(best,?), passed=?,attempts=max(0,attempts-?) WHERE phone=? AND topic=?",(score,int(passed),int(passed),u["phone"],topic))
     xp_gain = 0
-    if passed and not (was and was["passed"]):
+    if passed and not (was and was["passed"]) and not row("SELECT 1 FROM points WHERE phone=? AND reason=?",u["phone"],f"Test: {topic}"):
         xp_gain = max(1,10-len(wrong)-2*(was["runs"]-1))
         run("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
             u["phone"], xp_gain, f"Test: {topic}", now())
@@ -1287,12 +1293,14 @@ def review(sid):
     score = max(0, min(100, int(d.get("score") or 0))) if approve else None
     coins=score//10 if approve else None
     db().execute("BEGIN IMMEDIATE")
+    if approve and row("SELECT 1 FROM points WHERE phone=? AND reason=?",s['phone'],f"Amaliy ish: {s['topic']}"):
+        coins=0
     if not db().execute("UPDATE submissions SET status=?, score=?, comment=?, reviewed=?,coins=? WHERE id=? AND status='pending'",
         ("approved" if approve else "rejected", score, comment, now(),coins,sid)).rowcount: abort(409)
     if approve:
         db().execute("""INSERT INTO topic_state(phone,topic,passed,done) VALUES(?,?,1,1)
                ON CONFLICT(phone,topic) DO UPDATE SET done=1, passed=1""", (s["phone"], s["topic"]))
-        db().execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
+        if coins:db().execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
             (s["phone"], coins, f"Amaliy ish: {s['topic']}", now()))
     db().commit()
     log_event("review", s["phone"], f"{s['topic']} ishi " + (f"qabul qilindi ({score} ball)" if approve else "qaytarildi"))
@@ -1492,7 +1500,7 @@ def healthz():
 @app.get("/")
 @app.get("/<path:path>")
 def frontend(path="index.html"):
-    if path.rstrip("/")=="battle" or path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","landing.html"): path="index.html"
+    if path.rstrip("/")=="battle" or path.startswith("u/") or path.startswith("verify/") or path=="verify" or path.rstrip("/") in ("admin","login","student","family","landing.html"): path="index.html"
     if path.startswith("api/"): abort(404)
     root=BASE.parent/"frontend"/"dist"
     if re.fullmatch(r"assets/[a-zA-Z0-9_-]+\.(js|css)",path) and request.accept_encodings["gzip"] and (root/(path+".gz")).is_file():
@@ -1502,15 +1510,16 @@ def frontend(path="index.html"):
         return resp
     return send_from_directory(root,path,max_age=31536000 if path.startswith("assets/") else 0)
 
-import campus
+import campus,control
 notify=services.notifier(row,rows,run,now)
 def learner():
     u=current()
     if session.get("admin") or u["role"]!="user":abort(403)
     return u["phone"]
+control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,notify,log_event,topic_statuses,EXAMS)
 campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS)
 arena.register(app,db,row,rows,run,now,TZ,learner,require_admin,body,notify)
-services.register(app,db,row,rows,run,now,today,learner,require_admin,body,notify,EXAMS)
+services.register(app,db,row,rows,run,now,learner,require_admin,body,notify)
 
 if __name__ == "__main__":
     if os.getenv("OPEN_BROWSER")=="1":

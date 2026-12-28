@@ -23,14 +23,5 @@ assert v.get(path).status_code==404 and v.get(path+'/image/avatar').status_code=
 assert c.get('/api/connections/testone').status_code==404
 other=next(x for x in c.get('/api/standings').json['board'] if not x['me'])
 assert other['handle'] is None and not any(k in other for k in ('phone','photo','tests','mentor','done','works'))
-with patch.dict(os.environ,CLOUDFLARE_ACCOUNT_ID='a'*32,CLOUDFLARE_API_TOKEN='mock',OPENAI_API_KEY='no-fallback'):
-    assert b.get('/api/hub').json['provider']=='Cloudflare Workers AI'
-    response=Mock(status_code=200)
-    response.json.return_value={'choices':[{'message':{'content':'Salom'}}],'usage':{'total_tokens':45}}
-    with patch.object(services.requests,'post',return_value=response) as f:
-        assert post(b,'tutor',question='HTML nima?')['answer']=='Salom'
-        assert f.call_args.args[0].startswith('https://api.cloudflare.com/') and f.call_count==1
-        response.status_code=429
-        post(c,'tutor',429,question='CSS?')
-        assert f.call_count==2
-print('PASS private and public profile, images, following, mocked Cloudflare and rate limits')
+assert 'ai' not in b.get('/api/hub').json
+print('PASS private and public profiles, images and following')

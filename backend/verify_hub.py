@@ -3,7 +3,7 @@ from verify_campus import a,b,c,v,post,m
 import os,json,base64
 from unittest.mock import patch,Mock
 import services
-for key in ('OPENAI_API_KEY','TELEGRAM_BOT_TOKEN','GITHUB_CLIENT_ID','GITHUB_CLIENT_SECRET'):os.environ.pop(key,None)
+for key in ('TELEGRAM_BOT_TOKEN','GITHUB_CLIENT_ID','GITHUB_CLIENT_SECRET'):os.environ.pop(key,None)
 assert v.get('/api/hub').status_code==401
 assert b.get('/api/arena?staff=1').status_code==403
 assert a.get('/api/arena').status_code==403
@@ -15,17 +15,17 @@ i=post(b,'mentor')['items'][0]['id']
 assert c.get(f'/api/chat-file/{i}').status_code==404
 assert a.get(f'/api/chat-file/{i}').data==b'sample'
 assert b.get(f'/api/chat-file/{i}').data==b'sample'
-post(b,'tutor',503,question='Hello')
+assert not any(rule.rule=='/api/tutor' for rule in m.app.url_map.iter_rules())
 post(b,'github',503,op='connect')
-with patch.dict(os.environ,OPENAI_API_KEY='test',GITHUB_CLIENT_ID='demo',GITHUB_CLIENT_SECRET='demo'):
- post(a,'admin/services',daily=1,global_limit=2)
+with patch.dict(os.environ,GITHUB_CLIENT_ID='demo',GITHUB_CLIENT_SECRET='demo'):
+
  events=b.get('/api/arena').json['events']
  assert len(events)==2
  cid=post(b,'arena',op='create',category='Python')['id']
  post(c,'arena',op='start',id=cid)
  result=post(b,'arena',op='start',id=cid)
  assert 'answers' not in result and len(result['questions'])==5
- post(b,'tutor',409,question='help')
+
  with m.app.app_context():
     answers=[item[1] for item in json.loads(m.row('SELECT paper FROM contests WHERE id=?',cid)['paper'])]
  assert post(b,'arena',op='finish',id=cid,answers=answers)['score']==5
@@ -42,14 +42,10 @@ with patch.dict(os.environ,OPENAI_API_KEY='test',GITHUB_CLIENT_ID='demo',GITHUB_
     r=Mock(status_code=200)
     r.json.return_value=data
     return r
- with patch.object(services.requests,'post',return_value=response({'output':[{'content':[{'type':'output_text','text':'test'}]}],'usage':{'total_tokens':21}})):
-    assert post(b,'tutor',question='python')['answer']=='test'
-    post(b,'tutor',429,question='python')
- assert a.get('/api/admin/services').json['tokens']==21
  assert 'code_challenge=' in post(b,'github',op='connect')['url']
  with b.session_transaction() as sess:state=sess['gh'][0]
  with patch.object(services.requests,'post',return_value=response({'access_token':'temporary'})),patch.object(services.requests,'get',return_value=response({'login':'octocat','id':123})):
     assert b.get('/api/github/return?code=1&state='+state).status_code==302
     assert b.get('/api/hub').json['login']=='octocat'
     assert b.get('/api/github/return?code=1&state='+state).status_code==400
-print('PASS duels, scores, reward replay, timing, private attachments, alerts, mocked AI + OAuth and limits')
+print('PASS duels, scores, reward replay, timing, private attachments, alerts, mocked OAuth')

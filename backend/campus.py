@@ -12,6 +12,9 @@ CREATE TABLE IF NOT EXISTS profile_options(
 CREATE TABLE IF NOT EXISTS entries(
  id INTEGER PRIMARY KEY AUTOINCREMENT, author TEXT REFERENCES portfolios(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  parent INTEGER REFERENCES entries(id) ON DELETE CASCADE, title TEXT, content TEXT, code TEXT, repo TEXT, demo TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS entry_details(
+ entry INTEGER PRIMARY KEY REFERENCES entries(id) ON DELETE CASCADE,
+ category TEXT, stack TEXT, picture BLOB);
 CREATE INDEX IF NOT EXISTS entry_author ON entries(author,created);
 CREATE TABLE IF NOT EXISTS reactions(
  actor TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
@@ -22,6 +25,8 @@ CREATE TABLE IF NOT EXISTS follows(
 CREATE TABLE IF NOT EXISTS notebook(
  phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  topic TEXT, memo TEXT, revision INTEGER, PRIMARY KEY(phone,topic));
+CREATE TABLE IF NOT EXISTS note_stars(
+ phone TEXT,topic TEXT,PRIMARY KEY(phone,topic),FOREIGN KEY(phone,topic) REFERENCES notebook(phone,topic) ON UPDATE CASCADE ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS mistakes(
  phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  topic TEXT, questions TEXT, PRIMARY KEY(phone,topic));
@@ -45,17 +50,19 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         if url and not re.fullmatch(r'https://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(/[^\s]*)?',url):abort(400)
         if key in ('github','repo') and url and not url.startswith('https://github.com/'):abort(400)
         return url
-    def feed(p,handle='',query=''):
+    def feed(p,handle='',query='',mode='all',offset=0):
         # Never return internal keys or private profile fields.
-        result=rows("""SELECT e.id,e.title,e.content,e.code,e.repo,e.demo,e.created,p.handle,p.nickname,
+        result=rows("""SELECT e.id,e.title,e.content,e.code,e.repo,e.demo,e.created,p.handle,p.nickname,d.category,d.stack,d.picture IS NOT NULL picture,
           (e.author=?) mine,(SELECT count(*) FROM reactions WHERE entry=e.id AND kind='like') likes,
           EXISTS(SELECT 1 FROM reactions WHERE actor=? AND entry=e.id AND kind='like') liked,
           EXISTS(SELECT 1 FROM reactions WHERE actor=? AND entry=e.id AND kind='save') saved,
           EXISTS(SELECT 1 FROM follows WHERE actor=? AND target=e.author) following
-          FROM entries e JOIN portfolios p ON e.author=p.phone JOIN users u ON u.phone=p.phone
+          FROM entries e LEFT JOIN entry_details d ON e.id=d.entry JOIN portfolios p ON e.author=p.phone JOIN users u ON u.phone=p.phone
           WHERE p.visible=1 AND u.blocked=0 AND e.parent IS NULL AND (?='' OR p.handle=?)
           AND instr(lower(e.title||' '||e.content||' '||p.handle||' '||p.nickname),lower(?))>0
-          ORDER BY e.id DESC LIMIT 40""",p,p,p,p,handle,handle,query)
+          AND (?!='saved' OR saved=1)
+          AND (?!='show' OR length(e.repo)>0 OR length(e.demo)>0 OR d.picture IS NOT NULL)
+          ORDER BY CASE WHEN ?='show' THEN likes ELSE 0 END DESC,e.id DESC LIMIT 40 OFFSET ?""",p,p,p,p,handle,handle,query,mode,mode,mode,offset)
         if result and p:
             ids=','.join(str(r['id']) for r in result)
             replies=rows("""SELECT e.id,e.parent,p.nickname,e.content,e.author=? mine FROM entries e
@@ -63,6 +70,14 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
                 WHERE p.visible=1 AND u.blocked=0 AND e.parent IN ("""+ids+") ORDER BY e.id DESC LIMIT 200",p)
             for r in result:r['replies']=[a for a in replies if a['parent']==r['id']][::-1]
         return result
+    @app.get('/api/project-image/<int:eid>')
+    def picture(eid):
+        from flask import Response
+        r=row("""SELECT d.picture FROM entry_details d JOIN entries e ON e.id=d.entry
+            JOIN portfolios p ON p.phone=e.author JOIN users u ON p.phone=u.phone
+            WHERE d.entry=? AND p.visible=1 AND u.blocked=0""",eid)
+        if not r or not r['picture']:abort(404)
+        return Response(r['picture'],mimetype='image/webp')
     @app.get('/api/portfolio/<handle>/image/<kind>')
     def profile_image(handle,kind):
         from flask import send_file
@@ -136,9 +151,29 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
     def community():
         p=learner()
         if request.method=='GET':
-            return jsonify(profile=row('SELECT nickname,handle,bio,skills,github,site,visible,languages,study,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?',p),
-                           items=feed(p,query=request.args.get('q','')[:80]))
-        d=body()
+            query=request.args.get('q','')[:80].strip().lstrip('@')
+            people=rows("SELECT handle,nickname FROM portfolios JOIN users USING(phone) WHERE visible=1 AND blocked=0 AND instr(lower(handle||'  '||nickname),lower(?))>0 ORDER BY handle LIMIT 20",query) if query else []
+            return jsonify(people=people,profile=row('SELECT nickname,handle,bio,skills,github,site,visible,languages,study,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM portfolios LEFT JOIN profile_options USING(phone) WHERE phone=?',p),
+                           items=feed(p,query=query,mode=request.args.get('mode','all'),offset=max(0,min(request.args.get('offset',0,type=int),10000))))
+        d=request.form if request.form else body()
+        pic=None
+        if request.form:
+            if d.get('action')!='post':abort(400)
+            from PIL import Image,ImageOps
+            from io import BytesIO
+            f=request.files.get('image')
+            if f:
+                raw=f.read(3145729)
+                if len(raw)>3145728:return jsonify(error='Rasm 3 MB dan oshmasin.'),400
+                try:
+                    with Image.open(BytesIO(raw),formats=('PNG','WEBP','JPEG')) as im:
+                        if im.width*im.height>16000000:abort(400)
+                        img=ImageOps.exif_transpose(im).convert('RGB')
+                        img.thumbnail((1280,960))
+                        out=BytesIO()
+                        img.save(out,format='WEBP',quality=82)
+                        pic=out.getvalue()
+                except (ValueError,OSError,Image.DecompressionBombError):abort(400)
         action=field(d,'action',16)
         if action=='profile':
             handle=field(d,'handle',24).lower()
@@ -172,8 +207,9 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
                 run('INSERT INTO entries(author,parent,content,created) VALUES(?,?,?,?)',p,eid,text,now())
                 if target['author']!=p:notify(target['author'],'Postingizga izoh yozildi.')
             else:
-                run('INSERT INTO entries(author,title,content,code,repo,demo,created) VALUES(?,?,?,?,?,?,?)',
-                    p,field(d,'title',90),text,field(d,'code',4000),link(d,'repo'),link(d,'demo'),now())
+                cur=db().execute('INSERT INTO entries(author,title,content,code,repo,demo,created) VALUES(?,?,?,?,?,?,?)',
+                    (p,field(d,'title',90),text,field(d,'code',4000),link(d,'repo'),link(d,'demo'),now()))
+                run('INSERT INTO entry_details VALUES(?,?,?,?)',cur.lastrowid,field(d,'category',55),field(d,'stack',150),pic)
         elif action in ('save','like','report'):
             if d.get('off') and action!='report':run('DELETE FROM reactions WHERE actor=? AND entry=? AND kind=?',p,eid,action)
             else:run('INSERT OR IGNORE INTO reactions VALUES(?,?,?)',p,eid,action)
@@ -193,10 +229,14 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
     def notes():
         p=learner()
         if request.method=='GET':
-            return jsonify(notes=rows('SELECT topic,memo,revision FROM notebook WHERE phone=? ORDER BY rowid DESC',p),
+            return jsonify(notes=rows('SELECT n.topic,n.memo,n.revision,s.topic IS NOT NULL starred FROM notebook n LEFT JOIN note_stars s USING(phone,topic) WHERE n.phone=? ORDER BY starred DESC,n.rowid DESC',p),
                 mistakes=rows('SELECT topic,questions FROM mistakes WHERE phone=?',p))
         d=body()
         topic=field(d,'topic',90)
+        if 'favorite' in d:
+            if not row('SELECT 1 FROM notebook WHERE phone=? AND topic=?',p,topic):abort(404)
+            run('INSERT OR IGNORE INTO note_stars VALUES(?,?)' if d['favorite'] is True else 'DELETE FROM note_stars WHERE phone=? AND topic=?',p,topic)
+            return jsonify(ok=True)
         memo=d.get('memo')
         rev=d.get('revision')
         if not topic or type(rev)!=int or not isinstance(memo,str) or len(memo)>12000:abort(400)
