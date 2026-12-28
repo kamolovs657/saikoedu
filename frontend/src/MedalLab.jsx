@@ -82,7 +82,7 @@ export default function MedalLab({admin=false,preview=false}){
  <div className="ml-cards">{visible.map(m=>{
  const s=entries.get(m.id)?.status||'new'
  return <button key={m.id} data-rank={m.level} onClick={()=>{say('');pick(m)}}>
- <small>{m.track} · {m.rarity}</small><strong>{m.name}</strong>
+ <small>{m.track} · {m.constellation} · +{m.reputation} obro‘</small><strong>{m.name}</strong>
  <span>{s==='approved'?<FiCheckCircle/>:s==='pending'?<FiClock/>:<FiCode/>} {states[s]} · {m.percent}% olgan</span></button>
  })}</div></>)}
  </section>

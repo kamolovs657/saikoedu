@@ -124,7 +124,9 @@ def catalog(rows,phone,creator=False):
         r=stats.get(i)
         unlocked=creator or (i!=PHOENIX and bool(r and r['mine']))
         percent=None if i==PHOENIX else round(100*r['n']/r['total'],2) if r and r['total'] else 0
-        result.append(dict(m,percent=percent,unlocked=unlocked))
+        result.append(dict(m,percent=percent,unlocked=unlocked,
+                           reputation=1000 if i==PHOENIX else (m['level']+1)*10,
+                           constellation=['Orion','Vega','Sirius','Atlas','Nova','Titan','Astra','PHOENIX'][m['level']]))
     return result
 
 def register(app,learner,admin,body,rows,row,run,now,enabled):

@@ -4,7 +4,7 @@ import Showcase from './Showcase'
 import Personalize from './Personalize'
 import {lazy,Suspense} from 'react'
 const Channel=lazy(()=>import('./Channel'))
-import {Reels} from './Reels'
+import Connect from './Connect'
 import {Counter} from "./Display"
 import Hub from "./Hub"
 import Campus from "./Campus"
@@ -13,7 +13,7 @@ import Journey from "./Journey"
 import {Greeting,Satellites} from "./Festival"
 import {api} from "./api";
 import { useEffect, useState } from 'react';
-import { FiRadio, FiFilm, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiClock, FiCheckCircle, FiZap } from 'react-icons/fi';
+import { FiRadio, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiClock, FiCheckCircle, FiZap } from 'react-icons/fi';
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
 const Editor=lazy(()=>import('./Editor.jsx'))
@@ -37,16 +37,18 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  const ranking=board||(period==='all'?data?.board:[])||[]
  const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
  const topics=courses.flatMap(c=>c.sections.flatMap(s=>s.topics));
- const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['rank','Reyting',FiAward],...((!user.impersonating||user.testClip)?[['reels','Reels',FiFilm]]:[]),['editor','Kod',FiCode],['cert','Sertifikat',FiCheckCircle],['profile','Profil',FiUser]];
+ const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['rank','Reyting',FiAward],['editor','Kod',FiCode],['cert','Sertifikat',FiCheckCircle],['profile','Profil',FiUser]];
  return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile}} onLogout={onLogout}>
  <Suspense fallback={<p role="status">Yuklanmoqda…</p>}>
  {tab==="home"&&<section className="hero learner-welcome"><Satellites/><Greeting/><div className="dash-clock"><FiClock/> Toshkent · {clock.toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit'})}</div><h1>Salom, <span>{me.name}</span></h1><p>Bugungi rejangiz va o‘quv natijalaringiz</p></section>}
- {tab==="home"&&!user.impersonating&&<><button className="channelOpen" onClick={()=>setTab("channel")}><FiRadio/> Yangiliklar ↗</button><Hub unread={data.unread} refresh={onNewsRead}/></>}
+ {['home','profile'].includes(tab)&&<Connect preview={user.impersonating&&!user.testClip} qa={user.testClip}/>}
+ {tab==="home"&&<><button className="channelOpen" onClick={()=>user.impersonating&&!user.testClip?alert("Yangiliklar o‘quvchining o‘z hisobida ochiladi."):setTab("channel")}><FiRadio/> Yangiliklar ↗</button>{!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}</>}
  {tab==='home'&&(!user.impersonating||user.testClip)&&<button className="ml-open" onClick={()=>{setTab('medals');window.scrollTo(0,0)}}><FiAward size={24}/> Medal <span>Kod topshirish →</span></button>}
+ {tab==='home'&&user.impersonating&&!user.testClip&&<button className="sr-open" onClick={()=>alert('Shaxsiy chatlar faqat o‘quvchining o‘z hisobida ochiladi.')}>Chatlar</button>}
  {tab==='home'&&(!user.impersonating||user.testClip)&&<StudentRooms count={data.room_invites} onChange={onNewsRead}/>}
  {tab==='medals'&&<><button className="btn" onClick={()=>setTab('home')}>‹ Asosiy</button><MedalLab/></>}
- {tab==="channel" &&!user.impersonating&&<Channel/>}
- {tab==="reels"&&<Reels setup={()=>{configure(x=>x+1);setTab("profile")}}/>}
+ {tab==="channel" &&(!user.impersonating||user.testClip)&&<Channel/>}
+
  {tab==="profile"&&(!user.impersonating||user.testClip)&&<Campus me={me} courses={courses} refresh={onNewsRead} key={settings} settings={!!settings}/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating}/>}
  {tab==='home'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>XP</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/><div className="panel"><FiClock/> Foydalanish muddati: {data?.access_end ? new Date(data.access_end*1000).toLocaleString("uz-UZ",{timeZone:"Asia/Tashkent"}) : "Cheklanmagan"}</div></>}

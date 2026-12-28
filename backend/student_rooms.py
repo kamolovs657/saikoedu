@@ -7,6 +7,13 @@ import uuid
 from flask import abort, current_app, jsonify, request, session
 
 SCHEMA="""
+CREATE TABLE IF NOT EXISTS pair_messages(
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ sender TEXT NOT NULL REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ recipient TEXT NOT NULL REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ content TEXT NOT NULL,created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS pair_history ON pair_messages(sender,recipient,id);
+
 CREATE TABLE IF NOT EXISTS student_rooms(
  id INTEGER PRIMARY KEY AUTOINCREMENT, creator TEXT NOT NULL UNIQUE REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  title TEXT NOT NULL, created INTEGER NOT NULL);
@@ -73,6 +80,41 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
     def text(value,limit):
         if not isinstance(value,str) or len(value)>limit or '\x00' in value:abort(400)
         return value.strip()
+
+    def directory(u):
+        staff=u['role']=='admin'
+        qa=u['phone'].startswith('qa-reel-f72af2a-')
+        members=rows("""SELECT u.phone,u.name,p.handle,p.nickname,b.expires,
+           (SELECT MAX(id) FROM pair_messages m WHERE m.sender=u.phone AND m.recipient=?) recent
+           FROM users u LEFT JOIN portfolios p ON p.phone=u.phone AND p.visible=1
+           LEFT JOIN passes b ON b.phone=u.phone
+           WHERE u.role='user' AND u.blocked=0 AND u.phone<>?
+           ORDER BY recent DESC,u.name""",u['phone'],u['phone'])
+        return [(m,dict(key=token(m['phone']),name=(m['name'] if staff else m['nickname']) or
+                    m['handle'] or alias(m),handle=m['handle'],premium=(m['expires'] or 0)>now(),
+                    received=bool(m['recent']) and not session.get("admin")))
+                for m in members if staff or m['phone'].startswith('qa-reel-f72af2a-')==qa]
+
+    @app.get('/api/people')
+    def people():
+        u=current()
+        return jsonify(items=[v for m,v in directory(u)])
+
+    @app.route('/api/people/<key>/messages',methods=['GET','POST'])
+    def messages(key):
+        p=student()
+        other=next((m['phone'] for m in contacts(p) if token(m['phone'])==key),None)
+        if not other or other==owner:abort(404)
+        if request.method=='POST':
+            content=text(body().get('content'),1500)
+            if not content:abort(400)
+            if not run("""INSERT INTO pair_messages(sender,recipient,content,created)
+             SELECT ?,?,?,? WHERE (SELECT count(*) FROM pair_messages WHERE sender=? AND created>?)<30""",
+             p,other,content,now(),p,now()-60).rowcount:abort(429)
+        items=rows("""SELECT id,content,created,sender=? mine FROM pair_messages
+            WHERE (sender=? AND recipient=?) OR (sender=? AND recipient=?) ORDER BY id DESC LIMIT 60""",
+            p,p,other,other,p)
+        return jsonify(items=items[::-1])
 
     @app.get('/api/rooms/member/<key>')
     def summary(key):

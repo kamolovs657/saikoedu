@@ -1,3 +1,4 @@
+import Connect,{Gifts} from './Connect'
 import StudentRooms from './StudentRooms'
 import MedalLab from './MedalLab'
 import AdminCard from './AdminCard'
@@ -95,7 +96,7 @@ const Title = ({ children, sub, right }) => (
 
 const PAGES = [
   ["home", "Bosh"], ["users", "O'quvchilar"], ["check", "Ishlar"],
-  ["star", "Coin"], ["key", "Kirish"], ["bug", "Xatolar"], ["plus", "Darslar"],
+  ["star", "Sovg‘alar"], ["key", "Kirish"], ["bug", "Xatolar"], ["plus", "Darslar"],
   [FiAward,"Bitiruv loyihalari"],[FiMessageSquare,"Xabarlar"],[FiFlag,"Shikoyatlar"],
 ];
 
@@ -167,7 +168,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     addEventListener("popstate",pop)
     return ()=>removeEventListener("popstate",pop)
   },[])
-  const shared={say,bump,tick,students,ov,go:goTo,openStudent:navigate};
+  const shared={owner:user.owner,say,bump,tick,students,ov,go:goTo,openStudent:navigate};
 
 
   return (
@@ -268,9 +269,10 @@ import {AwardDesk} from "./Graduation"
 function Home({ ov, go, user }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
-  if (!ov) return <><Title>{hello}</Title><Skeleton /></>;
+  if (!ov) return <><Title>{hello}</Title><Connect staff/><Skeleton /></>;
   return (
     <>
+      <Connect staff/>
       {user.owner&&<details><summary>SAIKO · sinov hisoblari</summary>
  {['1','2','clean'].map(action=><button key={action} style={{padding:14,margin:6}} onClick={async e=>{
  if(action==='clean'&&!confirm('Faqat SAIKO QA 1 va SAIKO QA 2 hisoblarini o‘chirish?'))return
@@ -388,7 +390,7 @@ function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }
       </div>
       <div className="ax-list">
         {list.map((s, i) => (
-          <button key={s.phone} className="ax-st ax-gl ax-rise" style={{ "--i": Math.min(i, 10) }} onClick={() => filter === "all" ? openStudent(s.phone) : setReviewPhone(s.phone)}>
+          <button key={s.phone} className="ax-st ax-gl" style={{ "--i": Math.min(i, 10) }} onClick={() => filter === "all" ? openStudent(s.phone) : setReviewPhone(s.phone)}>
             <Avatar s={s} />
             <div className="ax-st-body">
               <b>{nameOf(s)}{s.blocked ? <em className="ax-chip bad">bloklangan</em> : null}</b>
@@ -418,14 +420,14 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
   const [edit, setEdit] = useState(null);
   const [del, setDel] = useState(false);
   const [courseTab, setCourseTab] = useState(false);
-  const url = `admin/student/${phone.replace(/[^0-9]/g,"")}`;
+  const url = `admin/student/${encodeURIComponent(phone.replace(/^\+/,""))}`;
 
   const revisionId=useRef(0);
-  const load = useCallback(() => { const id=++revisionId.current; setLoadError(""); return api(`admin/student-detail?phone=${phone.replace(/[^0-9]/g,"")}`).then((r) => {
+  const load = useCallback(() => { const id=++revisionId.current; setLoadError(""); return api(`admin/student-detail?phone=${encodeURIComponent(phone.replace(/^\+/,""))}`).then((r) => {
     if(id!==revisionId.current)return;
     setD(r);
     setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
-  }).catch((e) => { setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
+  }).catch((e) => { if(id!==revisionId.current)return; setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
   useEffect(() => { load(); }, [load]);
 
   const [saving,setSaving]=useState(false)
@@ -455,7 +457,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
     else load();
   }
 
-  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet" onClick={e=>e.stopPropagation()}>{loadError ? <><p role="alert">{loadError}</p><button className="ax-btn" onClick={load}>Qayta urinish</button><button className="ax-btn ghost" onClick={onClose}>Orqaga</button></> : <Skeleton />}</div></div>;
+  if (!d) return <div className="ax-back" onClick={onClose}><div className="ax-sheet" onClick={e=>e.stopPropagation()}>{loadError ? <><p role="alert">{loadError}</p><button className="ax-btn" onClick={load}>Qayta urinish</button><button className="ax-btn ghost" onClick={onClose}>Orqaga</button></> : <div className="sc-loader" role="status"><b>S</b> Profil yuklanmoqda…</div>}</div></div>;
   const s = d.student;
   const course=COURSES.find(c=>c.id===selected&&d.courses.includes(c.id))
   const next=course?.sections.flatMap(x=>x.topics).find(t=>d.topics[t.id]?.status==="locked")
@@ -523,9 +525,10 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
         {course && course.sections.map((sec) => (
           <details key={sec.id} className="ax-sec">
             <summary className="ax-sec-h">{sec.title} · {sec.topics.length} dars</summary>
-            {sec.topics.some(t=>d.topics[t.id].status==="locked")&&<button className="ax-btn ghost" onClick={()=>topic(sec.topics.find(t=>d.topics[t.id].status==="locked").id,"unlock","Dars ochildi")}>Bo‘limdagi keyingi darsni ochish</button>}
+            {sec.topics.some(t=>d.topics[t.id]?.status==="locked")&&<button className="ax-btn ghost" onClick={()=>topic(sec.topics.find(t=>d.topics[t.id]?.status==="locked").id,"unlock","Dars ochildi")}>Bo‘limdagi keyingi darsni ochish</button>}
             {sec.topics.map((t) => {
               const info = d.topics[t.id];
+              if(!info||!STATUS[info.status])return null;
               const [label, cls] = STATUS[info.status];
               return (
                 <div className="ax-tp" key={t.id}>
@@ -690,7 +693,7 @@ function Works({ active, tick, say, bump, phone, initialAll=false }) {
 const DELTAS = [5, 10, 20, 50, -5, -10];
 const REASONS = ["Faollik uchun", "Amaliy ishga bonus", "Testda yordam", "Intizom jarimasi", "Xato uchun"];
 
-function Points({ active,tick,students, say, bump }) {
+function Points({ owner,active,tick,students, say, bump }) {
   const [phone, setPhone] = useState("");
   const [delta, setDelta] = useState(10);
   const [reason, setReason] = useState("");
@@ -719,7 +722,7 @@ function Points({ active,tick,students, say, bump }) {
 
   return (
     <>
-      <Title sub="Test yoki amaliy ishdan keyin Coin qo'shing yoki ayiring">Coin</Title>
+      <Title sub="O‘quvchini tanlang va mukofot yuboring">Sovg‘alar</Title>
       <form className="ax-card ax-gl" onSubmit={send}>
         <label className="ax-l">O'quvchi</label>
         <select className="ax-input" value={phone} onChange={(e) => setPhone(e.target.value)} required>
@@ -727,6 +730,8 @@ function Points({ active,tick,students, say, bump }) {
           {students.map((s) => <option key={s.phone} value={s.phone}>{nameOf(s)} — {s.xp} Coin</option>)}
         </select>
 
+        {owner&&active&&<Gifts phone={phone} name={sel?nameOf(sel):''} say={say}/>}
+        <h3>Coin</h3>
         <div className="ax-delta">
           <button type="button" onClick={() => setDelta((d) => d - 1 || -1)}>−</button>
           <b className={delta > 0 ? "plus" : "minus"}>{delta > 0 ? "+" : ""}{delta}</b>
@@ -773,7 +778,7 @@ function LoginAs({ students, onEnterAs, say }) {
         <input placeholder="Qidirish" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <div className="ax-list">
         {list.map((s, i) => (
-          <div key={s.phone} className="ax-st ax-gl ax-rise" style={{ "--i": Math.min(i, 10) }}>
+          <div key={s.phone} className="ax-st ax-gl" style={{ "--i": Math.min(i, 10) }}>
             <Avatar s={s} />
             <div className="ax-st-body"><b>{nameOf(s)}</b><small>{s.phone}</small></div>
             <button className="ax-btn" onClick={() => enter(s)}><I n="eye" s={17} />Kirish</button>

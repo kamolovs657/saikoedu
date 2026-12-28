@@ -1,3 +1,4 @@
+import benefits
 import student_rooms
 import showcase
 import medal_lab
@@ -174,7 +175,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -344,7 +345,7 @@ def student_phone(endpoint, values):
 
 @app.before_request
 def check_csrf():
-    if request.method == "POST" and request.headers.get("X-Requested-With") != "saiko":
+    if request.endpoint != "click_callback" and request.method == "POST" and request.headers.get("X-Requested-With") != "saiko":
         abort(400)
 
 
@@ -516,8 +517,8 @@ def xp_of(phone):
     return row("SELECT COALESCE(SUM(delta),0) x FROM points WHERE phone=?", phone)["x"]
 
 
-def streak_of(phone):
-    days = {r["day"] for r in rows("SELECT day FROM days WHERE phone=?", phone)}
+def streak_of(phone, days=None):
+    if days is None: days = {r["day"] for r in rows("SELECT day FROM days WHERE phone=?", phone)}
     d = datetime.now(TZ).date()
     if d.isoformat() not in days:
         d -= timedelta(days=1)
@@ -1066,14 +1067,19 @@ def student_detail(phone=None):
     phone = phone if phone is not None else request.args.get("phone", "")
     # A proxy may decode the leading plus sign in a query parameter as a space.
     if re.fullmatch(r" ?[0-9]{8,15}",phone): phone="+"+phone.strip()
-    s = student_or_404(phone)
-    courses = assigned_courses(phone)
+    s = row("""SELECT phone,name,blocked,photo,mentor,created,last_seen,access_start,access_end,
+          (SELECT coalesce(sum(delta),0) FROM points WHERE phone=u.phone) balance,
+          (SELECT json_group_array(day) FROM days WHERE phone=u.phone) dates,
+          (SELECT json_group_array(course) FROM course_access WHERE phone=u.phone) courses
+          FROM users u WHERE phone=? AND role='user'""",phone)
+    if not s:abort(404)
+    courses=[c for c in json.loads(s['courses']) if c in COURSE_SECTIONS]
     st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
     topics = {t: {**v, "attempts": st.get(t, {}).get("attempts", 0), "unlocked": st.get(t, {}).get("unlocked", 0)}
               for t, v in topic_statuses(phone, courses, st).items()}
     return jsonify(
         student={**{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
-        courses=courses, xp=xp_of(phone), streak=streak_of(phone), topics=topics, max_tries=MAX_TRIES,
+        courses=courses, xp=s["balance"], streak=streak_of(phone,set(json.loads(s["dates"]))), topics=topics, max_tries=MAX_TRIES,
         points=rows("SELECT delta,reason,created FROM points WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
         subs=rows("SELECT id,topic,filename,status,score,created FROM submissions WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 15", phone, ACTIVE_TOPICS_JSON),
     )
@@ -1563,6 +1569,7 @@ def community_learner():
         abort(403)
     return u['phone']
 
+benefits.register(app,learner,require_admin,OWNER,row,rows,run,db,now,body)
 student_rooms.register(app,current,community_learner,require_admin,row,rows,run,db,now,body,OWNER,FILES)
 medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,studio.flags)
 showcase.register(app,current,row,run,OWNER,rows)

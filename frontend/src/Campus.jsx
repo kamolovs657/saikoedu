@@ -1,6 +1,6 @@
 import Showcase from './Showcase'
 import {Studio,Cover,Username} from './Studio'
-import {Reels,Paint,ReelReports} from './Reels'
+import {Paint,ReelReports} from './Reels'
 import {highlight} from './Editor'
 import {Retry} from "./Control"
 import {useState,useEffect,useRef} from 'react'
@@ -34,10 +34,10 @@ function Entry({i,send}){
  <input required aria-label="Izoh" name="content" placeholder="Izoh yozing" maxLength={2000}/><button>Izoh yuborish</button></form></>}
  </article>
 }
-export function PublicCard({handle,interactive=false}){
- return <Member key={handle} handle={handle.toLowerCase()} interactive={interactive}/>
+export function PublicCard({handle,interactive=false,showcase=false}){
+ return <Member key={handle} handle={handle.toLowerCase()} showcase={showcase} interactive={interactive}/>
 }
-function Member({handle,interactive}){
+function Member({handle,interactive,showcase}){
  const [data,set]=useState(),[error,err]=useState(''),[rel,link]=useState(null),[message,tell]=useState(''),[busy,wait]=useState(false)
  const [section,select]=useState('all'),[more,mark]=useState(true)
  const url='/u/'+encodeURIComponent(handle)
@@ -66,7 +66,7 @@ function Member({handle,interactive}){
  const skills=[...new Set([x.languages,x.skills].filter(Boolean).join(',').split(/[,;]+/).map(v=>v.trim()).filter(Boolean))]
  const projects=data.items.filter(i=>i.repo||i.demo||i.picture||i.category||i.stack)
  return <div className="person" style={x.color?{"--ink":x.color}:undefined}>
-{interactive?<Showcase who={'@'+handle} avatar={x.avatar?'/api/portfolio/'+handle+'/image/avatar':null} name={x.nickname}><Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/></Showcase>:<>  <Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/>
+{interactive||showcase?<Showcase who={'@'+handle} avatar={x.avatar?'/api/portfolio/'+handle+'/image/avatar':null} name={x.nickname}><Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/></Showcase>:<>  <Cover x={x} member={interactive} path={'/api/portfolio/'+handle+'/image/cover'}/>
  <div className="face" data-frame={x.outfit?.frame}>{x.avatar?<img alt="" src={'/api/portfolio/'+handle+'/image/avatar'}/>:x.nickname.slice(0,1).toUpperCase()}</div></>}
  <h2>{x.nickname}</h2><a href={url} target="_blank" rel="noreferrer"><Username x={x}/></a>
  <p>{x.bio}</p>
@@ -80,7 +80,7 @@ function Member({handle,interactive}){
  <p>{x.courses.join(' · ')}</p>
  <div className="metrics"><span><b>{x.achievements.done}</b>Dars</span><span><b>{x.achievements.works}</b>Amaliy ish</span><span><b>{x.awards.length}</b>Sertifikat</span></div>
  {x.awards.length>0&&<><h3>Sertifikatlar</h3>{x.awards.map(a=><p key={a.serial}><a href={'/verify/'+a.serial} target="_blank" rel="noreferrer">{a.title} ↗</a></p>)}</>}</>}
- {interactive&&<Reels handle={x.handle}/>}
+
   {data.items.length>0&&<div className="me-tabs post-filter">{[['all','Barchasi'],['work','Loyihalar'],['posts','Postlar']].map(([k,label])=><button key={k} aria-pressed={section===k} onClick={()=>select(k)}>{label}</button>)}</div>}
  {data.items.filter(i=>section==='all'||(section==='work')===projects.includes(i)).map(i=><Entry i={i} key={i.id}/>)}
  {more&&data.items.length>=40&&<button disabled={busy} onClick={async()=>{wait(true);try{const r=await api('portfolio/'+handle+'?offset='+data.items.length);mark(r.items.length===40);set({...data,items:[...data.items,...r.items]})}catch(e){tell(e.message)}finally{wait(false)}}}>Yana ko‘rsatish</button>}</div>
@@ -271,7 +271,7 @@ function MyCard({me,courses,edit,go,revision,refresh}){
  <Studio x={x} reload={load} refresh={refresh}/>
  <div className="me-study"><strong>{me.name} · {me.xp} XP · #{me.rank}</strong>
  <small>{courses.map(c=>c.title).join(' · ')}</small><small>Ustoz · {me.mentor}</small></div>
- {x.handle&&<Reels own handle={x.handle} setup={edit}/>}
+
  </section>
 }
 export default function Campus({settings=false,me,courses,refresh}){

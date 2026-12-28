@@ -1,3 +1,4 @@
+import WorkShelf from './WorkShelf'
 import {Crown,Phoenix} from './MedalLab'
 import {useEffect,useState} from 'react'
 import {FiAward,FiLock,FiStar,FiZap,FiFeather,FiSun,FiTarget,FiCompass,FiHexagon,FiLayers,FiGlobe,FiShield,FiTrendingUp} from 'react-icons/fi'
@@ -27,7 +28,7 @@ export default function Showcase({who='self',name,avatar,children}){
  const src=k=>c[k]?'/api/'+path+'/'+k+'?v='+c.revision:''
  const admin=c.identity||{}
  const image=k=>admin[k]?'/api/'+path+'/'+k+'?v='+admin.revision:''
- const displayName=c.creator?admin.name||'SAIKO':name
+ const displayName=c.creator?'Kamolov Saidbek':name
  const tone={gold:'#ffdb8b',ice:'#91ddff',jade:'#72f2cf',violet:'#d6a4ff'}[admin.theme]
  const nameColor={white:'#fff',sky:'#7cd4ff',pink:'#ff9fce',mint:'#83eaba'}[admin.tone]||tone
  const portrait=avatar||image('avatar')||src('portrait')
@@ -48,13 +49,13 @@ export default function Showcase({who='self',name,avatar,children}){
   if(c.pins.includes(i))patch({pins:c.pins.filter(x=>x!==i)})
   else if(c.pins.length<6)patch({pins:[...c.pins,i]})
  }
- return <div className="sk" style={{'--tone':c.revision||draft?c.color:tone||c.color}}>
+ return <div className="sk" data-premium={!!c.premium} style={{'--tone':c.revision||draft?c.color:tone||c.color}}>
  {image('cover')&&!c.banner?<img className="ml-cover" src={image('cover')} alt="Muqova"/>:c.banner===0&&children?children:<div className="sk-banner" style={{background:backgrounds[c.banner||2]}}/>}
  <div className="sk-line">
  <div className="sk-avatar" data-ring={c.ring||({orbit:1,double:2}[admin.frame]||0)}>
  {portrait?<img src={portrait} alt=""/>:(displayName||'S')[0]}
  {c.frame&&<img className="sk-overlay" alt="" src={src('frame')}/>}</div>
- <div><strong style={{color:nameColor}}>{displayName}</strong><br/><span>{c.creator?'✦ ':''}{title} · {c.total} medal · {c.coins} Coin</span></div></div>
+ <div><strong style={{color:nameColor}}>{displayName}</strong>{c.premium&&<small className="sc-star">★ PREMIUM</small>}<br/><span>{c.creator?'✦ ':''}{title} · {c.total} medal · {c.reputation||0} obro‘ · {c.coins} Coin</span></div></div>
  {admin.handle&&<small>@{admin.handle}</small>}
  {admin.bio&&<p>{admin.bio}</p>}
  {admin.skills&&<div className="ml-links">{admin.skills.split(/[,;]+/).filter(x=>x.trim()).map((x,i)=><span key={i}>{x.trim()}</span>)}</div>}
@@ -62,6 +63,7 @@ export default function Showcase({who='self',name,avatar,children}){
  {c.specialty&&<p><b>Yo‘nalish</b> · {c.specialty}</p>}
  {c.goal&&<p><b>Hozirgi maqsad</b> · {c.goal}</p>}
  {c.creator&&<Crown/>}
+ {!draft&&<WorkShelf own={own} path={path} card={c} update={set}/>}
  {c.title&&<p>{c.title}</p>}{c.creator&&c.bio&&<p>{c.bio}</p>}
  <div className="sk-grid" data-edit={!!draft}>{showing.map(i=>{
   const medal=c.catalog[i]
@@ -69,10 +71,10 @@ export default function Showcase({who='self',name,avatar,children}){
   const Icon=i===76?Phoenix:badges[Math.floor(i/7)%badges.length]
   const locked=!c.unlocked.includes(i)
   return <button type="button" key={i} title={medal.name} aria-label={medal.name} aria-pressed={draft?c.pins.includes(i):focus===i}
-   className={i===76?'ml-legend':''} data-glow={medal.level>=4&&!locked} style={{'--metal':hues[Math.min(5,medal.level)]}} onClick={()=>select(i)}>
+   className={i===76?'ml-legend':''} data-glow={medal.level>=4&&!locked} style={{'--metal':hues[Math.min(5,medal.level)],boxShadow:locked?'none':'0 0 '+(4+medal.level*2+(medal.percent||0)/10)+'px var(--metal)'}} onClick={()=>select(i)}>
    {locked?<FiLock/>:<Icon/>}</button>
  })}</div>
- {extra&&<div className="sk-info"><b>{extra.name} · {extra.rarity}</b>
+ {extra&&<div className="sk-info"><b>{extra.name} · {extra.constellation} · +{extra.reputation} obro‘</b>
  <div>{extra.condition}</div>
  {focus!==76&&<small>{extra.track} · {extra.percent}% o‘quvchi olgan</small>}
  {draft&&focus!==76&&(c.unlocked.includes(focus)?<button type="button" disabled={!c.pins.includes(focus)&&c.pins.length>=6} onClick={()=>toggle(focus)}>{c.pins.includes(focus)?'Olib tashlash':c.pins.length>=6?'Avval joy bo‘shating':'Profilga qo‘shish'}</button>:<small>Asosiy → Medal orqali kod topshiring.</small>)}</div>}

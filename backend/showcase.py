@@ -1,11 +1,16 @@
 from medal_lab import catalog as collection, PHOENIX
-import json
+import json, time
+from benefits import expiry
 import re
 from io import BytesIO
 from flask import request, session, jsonify, abort, Response
 from PIL import Image, ImageOps
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS profile_work(
+ id INTEGER PRIMARY KEY AUTOINCREMENT,phone TEXT NOT NULL REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ title TEXT NOT NULL,link TEXT NOT NULL,picture BLOB);
+CREATE INDEX IF NOT EXISTS works_phone ON profile_work(phone);
 CREATE TABLE IF NOT EXISTS showcase (
  phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  details TEXT NOT NULL, frame BLOB, portrait BLOB, revision INTEGER NOT NULL DEFAULT 1);
@@ -53,6 +58,41 @@ def register(app, current, row, run, owner, rows):
             abort(404)
         return person['phone']
 
+    @app.get('/api/showcase/<key>/certificate/<int:cid>')
+    def profile_certificate(key,cid):
+        data=row("SELECT picture FROM profile_work WHERE id=? AND phone=?",cid,target(key))
+        if not data or not data['picture']:abort(404)
+        return Response(data['picture'],mimetype='image/webp')
+
+    @app.post('/api/profile-work')
+    def profile_work():
+        p=target('self')
+        if request.form.get('remove'):
+            run('DELETE FROM profile_work WHERE phone=? AND id=?',p,request.form.get('remove',type=int))
+            return jsonify(ok=True)
+        title=request.form.get('title','').strip()
+        link=request.form.get('link','').strip()
+        picture=None
+        if not 1<=len(title)<=75:abort(400)
+        if link:
+            if len(link)>500 or not re.fullmatch(r'https://[a-zA-Z0-9.-]+(?:[/?#][^\s]*)?',link):abort(400)
+        else:
+            if 'file' not in request.files or (request.content_length or 0)>3200000:abort(400)
+            try:
+                with Image.open(request.files['file'].stream) as img:
+                    if img.format not in ('JPEG','PNG','WEBP') or img.width*img.height>12000000:abort(400)
+                    img.thumbnail((1600,1600))
+                    out=BytesIO()
+                    ImageOps.exif_transpose(img).save(out,'WEBP',quality=85)
+                    picture=out.getvalue()
+                    if len(picture)>900000:abort(413)
+            except (ValueError,OSError,Image.DecompressionBombError):abort(400)
+        cap=30 if p==owner or expiry(row,p)>time.time() else 3
+        if not run("""INSERT INTO profile_work(phone,title,link,picture) SELECT ?,?,?,?
+           WHERE (SELECT count(*) FROM profile_work WHERE phone=?)<?""",p,title,link,picture,p,cap).rowcount:
+            return jsonify(error='Joy tugadi. Avval biror ishni olib tashlang.'),409
+        return jsonify(ok=True)
+
     @app.get('/api/showcase/<key>/<kind>')
     def showcase_image(key, kind):
         if kind in ('avatar','cover') and target(key)==owner:
@@ -72,6 +112,7 @@ def register(app, current, row, run, owner, rows):
         creator = phone == owner and bool(row("SELECT 1 FROM users WHERE phone=? AND role='admin' AND blocked=0",owner))
         if request.method == 'POST' and key != 'self':
             abort(403)
+        premium=creator or expiry(row,phone)>time.time()
         balance=row('SELECT COALESCE(SUM(delta),0) balance FROM points WHERE phone=?',phone)['balance']
         identity={}
         if creator:
@@ -123,11 +164,11 @@ def register(app, current, row, run, owner, rows):
                            json.dumps(data),*changes.values(),phone,rev)
             if not result.rowcount:
                 return jsonify(error='Profil o‘zgargan. Sahifani yangilang.'),409
-            return response(data,rev+1,changes,saved,creator,balance,identity,unlocked,catalog,tier,key)
+            return response(data,rev+1,changes,saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium)
         data={**DEFAULT,**previous}
-        return response(data,saved['revision'],{},saved,creator,balance,identity,unlocked,catalog,tier,key)
+        return response(data,saved['revision'],{},saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium)
 
-    def response(data,revision,changes,saved,creator,balance,identity,unlocked,catalog,tier,key):
+    def response(data,revision,changes,saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium):
         saved['revision']=revision
         for kind,blob in changes.items():
             saved[kind]=bool(blob)
@@ -137,6 +178,7 @@ def register(app, current, row, run, owner, rows):
         data['pins']=([PHOENIX] if creator else [])+[i for i in pins if i in unlocked and i!=PHOENIX]
         data['pins']=data['pins'][:6]
         public={m['id']:m for m in catalog if key=='self' or creator or m['id'] in data['pins']}
-        return jsonify(**data,**saved,creator=creator,coins=balance,identity=identity,
+        work=rows("SELECT id,title,link FROM profile_work WHERE phone=? ORDER BY id DESC",phone)
+        return jsonify(**data,**saved,work=work,premium=premium,reputation=sum(m['reputation'] for m in catalog if m['unlocked']),creator=creator,coins=balance,identity=identity,
                        catalog=public,tier=tier,total=len(unlocked),
                        unlocked=unlocked if key=='self' or creator else data['pins'])
