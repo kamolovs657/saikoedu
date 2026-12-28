@@ -1,3 +1,4 @@
+import MedalLab from './MedalLab'
 import AdminCard from './AdminCard'
 import {StudioAdmin} from './Studio'
 import Hub from "./Hub"
@@ -188,7 +189,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
         <Slide active={idx===0}><Home {...shared} user={card?{...user,name:card.name}:user} /></Slide>
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
-        <Slide active={idx===2}><Works {...shared} active={idx === 2} /></Slide>
+        <Slide active={idx===2}>{idx===2&&<MedalLab admin/>}<Works {...shared} active={idx === 2} /></Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
         <Slide active={idx===4}><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>

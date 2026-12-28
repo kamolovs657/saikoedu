@@ -1,3 +1,4 @@
+import MedalLab from './MedalLab'
 import {useState,useEffect} from 'react'
 import {api} from './api'
 import Channel from './Channel'
@@ -29,19 +30,6 @@ export function Cover({x,member,path}){
 export function Username({x}){
  return <span className="plusName" data-tone={x.outfit?.name}>@{x.handle} {x.outfit?.pin==='binary'?'⌘':x.outfit?.pin==='nova'?'✦':''}</span>
 }
-function Badges({items}){
- const [filter,set]=useState('')
- return <><label>Medallar · {items.filter(i=>i.value>=i.goal).length} / {items.length}
- <select value={filter} onChange={e=>set(e.target.value)}><option value="">Barcha darajalar</option>
- {[...new Set(items.map(i=>i.rarity))].map(r=><option key={r}>{r}</option>)}</select></label>
- <div className="plusGrid">{items.filter(i=>!filter||i.rarity===filter).map(i=>
- <article key={i.id} data-tier={i.rarity}>
- <div className="plusGem" aria-hidden="true">{['≡','✓','⌘','◷','◎','ϟ','▤','↗','✧','♛'][['lessons','tests','works','days','perfect','xp','study','claims','sections','wins'].indexOf(i.id.slice(0,-1))]}</div>
- <small>{i.rarity} · {i.value>=i.goal?'Olindi':'Yopiq'}</small><strong>{i.name}</strong>
- <span>{i.condition} · {Math.min(i.value,i.goal)}/{i.goal}</span>
- <progress value={Math.min(i.value,i.goal)} max={i.goal}/>
- <small>O‘quvchilarning {i.percent}% ida</small></article>)}</div></>
-}
 export function Studio({reload,refresh,x}){
  const [d,set]=useState(),[busy,wait]=useState(false),[message,say]=useState(''),[page,go]=useState('')
  async function load(body){
@@ -64,10 +52,10 @@ export function Studio({reload,refresh,x}){
  <progress value={Math.min(t.value,t.goal)} max={t.goal}/>
  <button disabled={busy||t.claimed||t.value<t.goal} onClick={()=>load({action:'claim',id:t.id,start:t.start})}>{t.claimed?'Olindi':'+'+t.bonus+' Coin va XP'}</button></article>)}
  {d.flags.race&&<details><summary>Haftalik amaliy ishlar kubogi</summary>
- <p>Qabul qilingan ishlar uchun eng ko‘p Coin to‘plang. Tenglikda oxirgi ballni oldin olgan yutadi. G‘olib keyingi hafta 50 Coin, XP va maxfiy medalni olishi mumkin.</p>
+ <p>Qabul qilingan ishlar uchun eng ko‘p Coin to‘plang. Tenglikda oxirgi ballni oldin olgan yutadi. G‘olib keyingi hafta 50 Coin va XP olishi mumkin.</p>
  {['current','previous'].map(k=><div key={k}><h4>{k==='current'?'Bu hafta':'O‘tgan hafta'}</h4>
  {d.race[k].length===0?'Hali natija yo‘q':d.race[k].map((r,n)=><p key={n}>#{n+1} {r.me?'Siz':r.handle?'@'+r.handle:'Yopiq profil'} · {r.score}</p>)}</div>)}</details>}</>}
- {active==='medals'&&<Badges items={d.medals}/>}
+ {active==='medals'&&<MedalLab/>}
  {active==='bag'&&d.flags.video&&<label>Video muqova · faqat a’zolar ko‘radi
  <select disabled={busy} value={x.outfit?.clip||''} onChange={e=>load({action:'cover',clip:Number(e.target.value)||null})}><option value="">Rasm yoki gradient</option>
  {d.clips.map(c=><option key={c.id} value={c.id}>{c.caption||'Klip #'+c.id}</option>)}</select>{!d.clips.length&&<small>Avval Reels bo‘limiga o‘z klipingizni joylang.</small>}</label>}

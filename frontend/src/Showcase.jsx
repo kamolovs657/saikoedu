@@ -1,10 +1,10 @@
+import {Crown,Phoenix} from './MedalLab'
 import {useEffect,useState} from 'react'
 import {FiAward,FiLock,FiStar,FiZap,FiFeather,FiSun,FiTarget,FiCompass,FiHexagon,FiLayers,FiGlobe,FiShield,FiTrendingUp} from 'react-icons/fi'
 import {api} from './api'
 import './showcase.css'
 
 const badges=[FiFeather,FiCompass,FiTarget,FiZap,FiLayers,FiTrendingUp,FiShield,FiStar,FiGlobe,FiSun,FiHexagon,FiAward]
-const names=['Ilk qadam','Izlovchi','Nishon','Uchqun','Bunyodkor','Yuksalish','Himoyachi','Yulduz','Kashfiyotchi','Quyosh','Kristall','Afsona']
 const tiers=['Nihol','Uchqun','Marvarid','Zumrad','Samoviy','Abadiy']
 const hues=['#bcdfed','#72f2bf','#76baff','#c098ff','#ffab76','#ffdf83']
 export const colors=['#92caff','#a4a3ff','#db97ff','#ff91c6','#ff9693','#ffb576','#ffdc86','#c9ef78','#79edb3','#5eeadc','#77e3ff','#ecefff']
@@ -24,13 +24,20 @@ export default function Showcase({who='self',name,avatar,children}){
  const c=draft||card
  if(!c)return <>{children}{error&&<p role="alert">{error}</p>}</>
  const extra=c.catalog[focus]
- const rate=extra?extra.percent:c.rates[focus]
- const patch=v=>change({...c,...v})
  const src=k=>c[k]?'/api/'+path+'/'+k+'?v='+c.revision:''
+ const admin=c.identity||{}
+ const image=k=>admin[k]?'/api/'+path+'/'+k+'?v='+admin.revision:''
+ const displayName=c.creator?admin.name||'SAIKO':name
+ const tone={gold:'#ffdb8b',ice:'#91ddff',jade:'#72f2cf',violet:'#d6a4ff'}[admin.theme]
+ const nameColor={white:'#fff',sky:'#7cd4ff',pink:'#ff9fce',mint:'#83eaba'}[admin.tone]||tone
+ const portrait=avatar||image('avatar')||src('portrait')
+ const all=Object.keys(c.catalog).map(Number).sort((a,b)=>Number(b===76)-Number(a===76)||Number(c.unlocked.includes(b))-Number(c.unlocked.includes(a))||a-b)
+ const showing=draft?all:c.pins
+ const patch=v=>change({...c,...v})
  const title=c.creator?'Yaratuvchi':tiers[c.tier]
  async function save(){
   const body=new FormData()
-  for(const k of ['color','ring','banner','title','bio','revision'])body.set(k,c[k])
+  for(const k of ['color','ring','banner','title','bio','specialty','goal','revision'])body.set(k,c[k])
   for(const i of c.pins)body.append('pins',i)
   for(const [k,v] of Object.entries(files))v?body.set(k,v):body.set('clear_'+k,'1')
   wait(true);say('')
@@ -41,32 +48,47 @@ export default function Showcase({who='self',name,avatar,children}){
   if(c.pins.includes(i))patch({pins:c.pins.filter(x=>x!==i)})
   else if(c.pins.length<6)patch({pins:[...c.pins,i]})
  }
- return <div className="sk" style={{'--tone':c.color}}>
- {c.banner===0&&children?children:<div className="sk-banner" style={{background:backgrounds[c.banner||2]}}/>}
+ return <div className="sk" style={{'--tone':c.revision||draft?c.color:tone||c.color}}>
+ {image('cover')&&!c.banner?<img className="ml-cover" src={image('cover')} alt="Muqova"/>:c.banner===0&&children?children:<div className="sk-banner" style={{background:backgrounds[c.banner||2]}}/>}
  <div className="sk-line">
- <div className="sk-avatar" data-ring={c.ring}>
- {avatar||src('portrait')?<img src={avatar||src('portrait')} alt=""/>:(name||'S')[0]}
+ <div className="sk-avatar" data-ring={c.ring||({orbit:1,double:2}[admin.frame]||0)}>
+ {portrait?<img src={portrait} alt=""/>:(displayName||'S')[0]}
  {c.frame&&<img className="sk-overlay" alt="" src={src('frame')}/>}</div>
- <div><strong>{c.creator?'SAIKO':name}</strong><br/><span>{c.creator?'✦ ':''}{title} · {c.coins} Coin</span></div></div>
+ <div><strong style={{color:nameColor}}>{displayName}</strong><br/><span>{c.creator?'✦ ':''}{title} · {c.total} medal · {c.coins} Coin</span></div></div>
+ {admin.handle&&<small>@{admin.handle}</small>}
+ {admin.bio&&<p>{admin.bio}</p>}
+ {admin.skills&&<div className="ml-links">{admin.skills.split(/[,;]+/).filter(x=>x.trim()).map((x,i)=><span key={i}>{x.trim()}</span>)}</div>}
+ {c.creator&&<div className="ml-links">{[['github','GitHub'],['website','Portfolio']].map(([key,label])=>/^https:\/\//i.test(admin[key]||'')?<a key={key} href={admin[key]} rel="noopener noreferrer" target="_blank">{label} ↗</a>:null)}</div>}
+ {c.specialty&&<p><b>Yo‘nalish</b> · {c.specialty}</p>}
+ {c.goal&&<p><b>Hozirgi maqsad</b> · {c.goal}</p>}
+ {c.creator&&<Crown/>}
  {c.title&&<p>{c.title}</p>}{c.creator&&c.bio&&<p>{c.bio}</p>}
- <div className="sk-grid" data-edit={!!draft}>{(draft?names.map((_,i)=>i).concat(Object.keys(c.catalog).map(Number)):c.pins).map(i=>{
-  const medal=c.catalog[i], label=medal?.name||names[i]
-  const Icon=badges[medal?Math.floor((i-12)/7):i],tier=i===75?5:medal?Math.min(5,(i-12)%7):Math.floor(i/2),locked=!c.unlocked.includes(i)
-  return <button type="button" key={i} title={label} aria-label={label} aria-pressed={draft?c.pins.includes(i):focus===i}
-   data-glow={tier>=4&&!locked} style={{'--metal':hues[tier]}} onClick={()=>select(i)}>
+ <div className="sk-grid" data-edit={!!draft}>{showing.map(i=>{
+  const medal=c.catalog[i]
+  if(!medal)return null
+  const Icon=i===76?Phoenix:badges[Math.floor(i/7)%badges.length]
+  const locked=!c.unlocked.includes(i)
+  return <button type="button" key={i} title={medal.name} aria-label={medal.name} aria-pressed={draft?c.pins.includes(i):focus===i}
+   className={i===76?'ml-legend':''} data-glow={medal.level>=4&&!locked} style={{'--metal':hues[Math.min(5,medal.level)]}} onClick={()=>select(i)}>
    {locked?<FiLock/>:<Icon/>}</button>
  })}</div>
- {focus!==null&&<div className="sk-info"><b>{extra?.name||names[focus]} · {extra?.rarity||tiers[Math.floor(focus/2)]}</b>
- <div>{extra?extra.condition+' · '+extra.goal:c.goals[focus]+' Coin yig‘ish'} · {rate===null?'Statistika yo‘q':rate+'% o‘quvchi olgan'}</div>
- {draft&&(c.unlocked.includes(focus)?<button type="button" disabled={!c.pins.includes(focus)&&c.pins.length>=6} onClick={()=>toggle(focus)}>{c.pins.includes(focus)?'Olib tashlash':c.pins.length>=6?'Avval joy bo‘shating':'Profilga qo‘shish'}</button>:<small>{extra?'Hali ochilmagan':'Yana '+(c.goals[focus]-c.earned)+' Coin kerak'}</small>)}</div>}
+ {extra&&<div className="sk-info"><b>{extra.name} · {extra.rarity}</b>
+ <div>{extra.condition}</div>
+ {focus!==76&&<small>{extra.track} · {extra.percent}% o‘quvchi olgan</small>}
+ {draft&&focus!==76&&(c.unlocked.includes(focus)?<button type="button" disabled={!c.pins.includes(focus)&&c.pins.length>=6} onClick={()=>toggle(focus)}>{c.pins.includes(focus)?'Olib tashlash':c.pins.length>=6?'Avval joy bo‘shating':'Profilga qo‘shish'}</button>:<small>Asosiy → Medal orqali kod topshiring.</small>)}</div>}
+ {c.creator&&!draft&&<details><summary>Barcha medallar · {all.length}</summary>
+ <div className="ml-links">{all.map(i=><button type="button" key={i} onClick={()=>select(i)}>{c.catalog[i].name}</button>)}</div>
+ {extra&&<p>{extra.name} · {extra.condition}</p>}</details>}
  {own&&!draft&&<button type="button" onClick={()=>{change(card);select(null)}}>Bezaklar va medallar</button>}
  {draft&&<fieldset disabled={busy}>
  <small>{c.pins.length}/6 medal · tanlash uchun medalni bosing</small>
+ <label>Yo‘nalish<input maxLength={48} placeholder="Frontend · React" value={c.specialty} onChange={e=>patch({specialty:e.target.value})}/></label>
+ <label>Hozirgi maqsad<input maxLength={110} placeholder="Birinchi mobil ilovamni yaratish" value={c.goal} onChange={e=>patch({goal:e.target.value})}/></label>
  <label>Shaxsiy status<input maxLength={28} value={c.title} placeholder="Masalan, Kod ustasi" onChange={e=>patch({title:e.target.value})}/></label>
  {c.creator&&<label>O‘quvchilarga ko‘rinadigan bio<textarea maxLength={200} value={c.bio} onChange={e=>patch({bio:e.target.value})}/></label>}
  <div className="sk-colors">{colors.map(color=><button type="button" key={color} style={{background:color}} aria-label={color} aria-pressed={color===c.color} onClick={()=>patch({color})}/>)}<input type="color" aria-label="Boshqa rang" value={c.color} onChange={e=>patch({color:e.target.value})}/></div>
  {[[styles,'banner','Banner'],[rings,'ring','Ramka']].map(([list,k,label])=><label key={k}>{label}<select value={c[k]} onChange={e=>patch({[k]:+e.target.value})}>{list.map((v,i)=><option key={v} value={i}>{v}</option>)}</select></label>)}
- {(c.creator?['portrait','frame']:['frame']).map(k=><div key={k}><label>{k==='frame'?'Ramka · oq fon olib tashlanadi':'Ochiq profil rasmi'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{
+ {(c.creator&&!admin.avatar?['portrait','frame']:['frame']).map(k=><div key={k}><label>{k==='frame'?'Ramka · oq fon olib tashlanadi':'Ochiq profil rasmi'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{
  const f=e.target.files[0];if(!f)return
  if(f.size>3*1024*1024){say('Rasm 3 MB dan kichik bo‘lsin');e.target.value='';return}
  say('');upload({...files,[k]:f})

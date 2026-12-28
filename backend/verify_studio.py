@@ -17,8 +17,8 @@ with m.app.app_context():
     for t,n,label in [(m.now(),1,'Dars: CSS'),(last,10,'Amaliy ish: CSS')]:
         m.run('INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)','+998901234567',n,label,t)
 d=studio()
-assert len(d['medals'])==64 and len(set(i['name'] for i in d['medals']))==64
-assert next(i for i in d['medals'] if i['id']=='xp0')['percent']==50
+assert len(d['medals'])==77 and len(set(i['name'] for i in d['medals']))==77
+assert not any(i['unlocked'] for i in d['medals'])
 for task in d['missions']:
     claim=dict(action='claim',id=task['id'],start=task['start'])
     post(b,'studio',409,**{**claim,'start':0})

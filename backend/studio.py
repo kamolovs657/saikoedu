@@ -19,18 +19,7 @@ ITEMS = {
  'mint':('name','Yalpiz',5), 'peach':('name','Marjon',8),
  'binary':('pin','Kod ustasi',25), 'nova':('pin','Yangi yulduz',35)}
 FEATURES = ['store','missions','medals','video','race','channel']
-RARITY = 'Common Uncommon Rare Epic Mythic Legendary Secret'.split()
-TRACKS = [
- ('lessons','O‘qilgan dars','Sahifa',[1,5,15,35,80,150,300]),
- ('tests','Muvaffaqiyatli test','Mantiq',[1,3,10,25,60,100,200]),
- ('works','Qabul qilingan amaliy ish','Ustaxona',[1,3,7,15,30,60,100]),
- ('days','Faol kun','Marom',[1,4,10,21,45,90,180]),
- ('perfect','10 Coin olgan test','Aniqlik',[1,2,5,12,25,50,100]),
- ('xp','Jami XP','Quvvat',[5,25,100,250,500,1000,2500]),
- ('study','Dars o‘qilgan kun','Izlanish',[1,3,7,14,28,60,120]),
- ('claims','Bajarilgan missiya','Safar',[1,4,10,20,40,80,160]),
- ('sections','Bo‘lim sertifikati','Bilim',[1,2,3,5,8,12,20])]
-TITLES = ['uchquni','yo‘lboshchisi','muhandisi','me’mori','dahosi','afsonasi','sirboni']
+from medal_lab import catalog as medals
 TZ=timezone(timedelta(hours=5))
 
 def flags(rows):
@@ -46,29 +35,6 @@ def outfit(rows,p):
         for x in rows('SELECT clip FROM cover_clip JOIN reels ON id=clip WHERE phone=? AND author=? AND ready=1',p,p):
             result['clip']=x['clip']
     return result
-
-def medals(rows,p,*,creator=False):
-    people=rows("""WITH scores AS (
-      SELECT phone,sum(delta) xp,count(distinct CASE WHEN reason LIKE 'Test: %' THEN reason END) tests,
-      count(distinct CASE WHEN reason LIKE 'Test: %' AND delta=10 THEN reason END) perfect
-      FROM points GROUP BY phone),
-      reads AS (SELECT phone,count(distinct topic) lessons,count(distinct day) study FROM reading_log GROUP BY phone)
-      SELECT u.phone,coalesce(xp,0) xp,coalesce(tests,0) tests,coalesce(perfect,0) perfect,
-      coalesce(lessons,0) lessons,coalesce(study,0) study,
-      (SELECT count(distinct topic) FROM submissions WHERE phone=u.phone AND status='approved') works,
-      (SELECT count(*) FROM days WHERE phone=u.phone) days,
-      (SELECT count(*) FROM mission_log WHERE phone=u.phone AND mission!='race') claims,
-      (SELECT count(*) FROM course_awards WHERE phone=u.phone) sections,
-      (SELECT count(*) FROM mission_log WHERE phone=u.phone AND mission='race') wins
-      FROM users u LEFT JOIN scores USING(phone) LEFT JOIN reads USING(phone)
-      WHERE role='user' AND blocked=0""")
-    me=None if creator else next(x for x in people if x['phone']==p)
-    def badge(key,title,goal,r,name):
-        count=sum(x[key]>=goal for x in people)
-        return dict(id=key+str(r),name=name,condition=title,goal=goal,value=goal if creator else me[key],
-                    rarity=RARITY[r],percent=round(100*count/len(people),2) if people else None)
-    return [badge(k,t,g,r,n+' '+TITLES[r]) for k,t,n,goals in TRACKS for r,g in enumerate(goals)]+[
-        badge('wins','Haftalik bellashuv sovrinini olish',1,6,'Kod kubogi')]
 
 def register(app,learner,admin,body,run,rows,row,now,db):
     @app.route('/api/admin/studio',methods=['GET','POST'])

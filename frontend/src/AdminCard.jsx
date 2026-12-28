@@ -34,7 +34,7 @@ function Preview({card,owner,avatar,cover,ov}){
  <div className="ac-row"><div className="ac-portrait" data-frame={card.frame}>
  <div>{avatar?<img src={avatar} alt="Profil rasmi"/>:initial(card.name)}</div>
  {owner&&<span><Crest/></span>}</div>
- <div className="ac-badge">{owner?<Crest/>:<FiShield/>}{owner?'LEGENDARY':'ADMIN'}</div></div>
+ <div className="ac-badge">{owner?<Crest/>:<FiShield/>}{owner?'PHOENIX':'ADMIN'}</div></div>
  <h2>{card.name||'Admin'}</h2>
  <div className="ac-role">{card.handle&&<strong>@{card.handle}</strong>}<span>{owner?'Bosh admin':'Administrator'}</span></div>
  {card.bio&&<p>{card.bio}</p>}
@@ -87,8 +87,8 @@ function CardDialog({card,owner,ov,saved,close}){
  <Preview card={draft} owner={owner} avatar={source('avatar')} cover={source('cover')} ov={ov}/>
  {owner&&!editing&&<section style={{padding:16}}><b>Reytingdagi ochiq profil</b><Showcase/></section>}
  {!editing?<div className="ac-foot"><button className="ac-primary" onClick={()=>edit(true)}><FiEdit3/>Profilni tahrirlash</button>
- <small><FiShield/> Admin kartasi shaxsiy. Reyting uchun alohida profil ishlatiladi.</small></div>:
- <form onSubmit={submit}>
+ <small><FiShield/> {owner?'Ism, rasm, muqova, bio, ko‘nikmalar va havolalar reytingda ko‘rinadi.':'Bu kartani faqat siz ko‘rasiz.'}</small></div>:
+ <form onSubmit={submit}>{owner&&<small>Saqlangan profil reytingda barcha a’zolarga ko‘rinadi. Shaxsiy ma’lumot kiritmang.</small>}
  <fieldset disabled={busy} className="ac-form">
  <div className="ac-upload">{[['avatar','Rasm',FiCamera],['cover','Muqova',FiImage]].map(([k,label,Icon])=><div key={k}>
  <label><Icon/>{label}<input type="file" aria-label={label+' tanlash'} accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f)pick(k,f);e.target.value=''}}/></label>
