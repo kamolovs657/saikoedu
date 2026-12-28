@@ -30,8 +30,6 @@ jobs:
           set -eu
           mkdir -p android/app/src/main/res/{drawable-nodpi,values}
           java -Djava.awt.headless=true android/RoundIcon.java frontend/public/saiko.png android/app/src/main/res/drawable-nodpi/saiko.png
-          mkdir -p android/app/src/debug/res/values
-          echo '<resources><string name="app_name">SAIKO EDU 1.3</string></resources>' > android/app/src/debug/res/values/label.xml
           cd android
           echo 'android.useAndroidX=true' > gradle.properties
           cat > settings.gradle <<'EOF'
@@ -94,6 +92,8 @@ jobs:
           cd packages
           unzip -tq SAIKO-EDU-unsigned.aab
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose SAIKO-EDU-test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging SAIKO-EDU-test.apk > /tmp/saiko-label
+          grep -Fx "application-label:'SAIKO EDU'" /tmp/saiko-label
           sha256sum *.apk *.aab > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
