@@ -6,13 +6,32 @@ import { api } from "./api.js";
 import Practice from "./Practice.jsx";
 import { LESSON_DATA, DEFAULT_LESSON } from "./lessonData";
 
-export default function Lesson({ guard,topic, info, review, section, course, onBack, refresh, onNext }) {
+export default function Lesson({ preview,readToday,onVisit,guard,topic, info, review, section, course, onBack, refresh, onNext }) {
   const [data,setData] = useState(null);
   const [loadError,setLoadError]=useState("");
   const status = info?.status || topic.status;
   const skipped=Boolean(info?.test_skipped);
   const noTest = !data?.questions?.length;
   const practiceAvailable = skipped || status!=="open";
+  const [marking,setMarking]=useState(false)
+  const [readDay,setReadDay]=useState('')
+  const visited=useRef(false)
+  const [saveError,setSaveError]=useState('')
+  useEffect(()=>{
+    if(!data||preview||visited.current)return
+    visited.current=true
+    onVisit(topic.id)
+    api("learning",{topic:topic.id}).catch(()=>setSaveError('Oxirgi darsni serverda saqlab bo‘lmadi.'))
+  },[data,preview,topic.id])
+  async function read(){
+    setMarking(true)
+    try{
+      const result=await api("learning",{topic:topic.id,read:true})
+      setReadDay(result.day)
+      await refresh()
+    }catch(e){setError(e.message)}finally{setMarking(false)}
+  }
+  const marked=readToday||readDay===new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tashkent'}).format(new Date())
   const [retry,setRetry]=useState(0)
   useEffect(()=>{
     let active=true
@@ -107,6 +126,8 @@ export default function Lesson({ guard,topic, info, review, section, course, onB
                 <p key={i} className="lesson-p">{b.text}</p>
               )
             )}
+            {saveError&&<small role="alert">{saveError}</small>}
+            {!preview&&<button className="read-lesson" disabled={marking||marked} onClick={read}>{marked?'✓ Bugun o‘qildi':marking?'Saqlanmoqda…':'Darsni o‘qidim'}<small>Kunlik reja</small></button>}
             {skipped&&<p className="skip-note">Admin bu testni o‘tkazib yubordi. Test balli va Coin berilmagan.</p>}
             {!noTest&&!passed&&<button className="btn" disabled={loadingTest||!info?.tries_left} onClick={start}>{info?.tries_left?"Testga o‘tish "+"❤️".repeat(info.tries_left):"Jon tugadi. Adminga yozing"}</button>}
             {passed&&!theoryOnly&&<button className="btn" disabled={!data.practice} onClick={()=>{setStep(3);window.scrollTo(0,0)}}>Amaliy ishga o‘tish</button>}

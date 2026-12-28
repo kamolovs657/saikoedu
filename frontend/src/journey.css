@@ -1,0 +1,42 @@
+.journey{display:grid;gap:14px;margin:16px 0 24px;text-align:left;color:#f2f7ff;min-width:0;grid-template-columns:minmax(0,1fr)}
+.journey button,.read-lesson{font:inherit;color:inherit;cursor:pointer}
+.journey button:focus-visible,.journey select:focus-visible{outline:3px solid #83eeff}
+.journey .jr-box,.journey .resume{padding:clamp(15px,2vw,24px);border-radius:22px;border:1px solid #b1d7ff30;background:linear-gradient(135deg,#192e54,#101b35);min-width:0}
+.journey .jr-box h2{display:flex;align-items:center;gap:9px;font-size:18px;margin:0 0 14px;color:#fff}
+.jr-box h2 svg{color:#7bdfff}
+.journey small{display:block;font-size:13px;line-height:1.5;color:#b5cbea}
+.journey .resume{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:12px;background:radial-gradient(circle at 96% 20%,#2b78ad88,transparent 45%),linear-gradient(110deg,#1e4482,#1a3072);transition:transform .25s}
+.journey .resume:active{transform:scale(.985)}
+.journey .resume b{display:block;font-size:clamp(18px,2vw,24px);margin:7px 0 12px;line-height:1.25;overflow-wrap:anywhere}
+.journey .resume small{font-size:11px;letter-spacing:1px;color:#c1e6ff}
+.resume span span{display:inline-flex;gap:9px;align-items:center;color:#85f5df;font-weight:bold}
+.resume img{width:clamp(46px,8vw,82px);rotate:8deg;filter:drop-shadow(0 10px 12px #0a173960)}
+.weekly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jr-target,.jr-task{display:flex;align-items:center;gap:12px;margin:12px 0}
+.jr-ring{width:78px;height:78px;flex:none;display:grid;place-items:center;background:conic-gradient(#65eed3 var(--arc),#344a73 0);border-radius:50%}
+.jr-ring b{background:#162747;border-radius:50%;width:64px;text-align:center;line-height:64px;font-size:19px}
+.jr-target label{display:block;color:#bed2ed;font-size:14px;margin-top:3px}
+.jr-target select{font:inherit;padding:9px;background:#12213f;border:1px solid #6282a9;border-radius:10px;color:white}
+.jr-task{font-size:14px;gap:8px;line-height:1.35}
+.jr-task svg{flex:none;color:#95abcc}
+.jr-task b{margin-left:auto}
+.jr-task.hit,.jr-task.hit svg{color:#77f4da}
+.jr-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0}
+.jr-chart button{background:transparent;border:0;display:grid;justify-items:center;gap:9px;align-items:end;padding:9px 0;font-size:13px;border-radius:12px;color:#c3d5f6}
+.jr-chart button[aria-pressed=true]{background:#5d9bff29;color:#91fbe1}
+.jr-chart span{display:flex;align-items:end;width:48%;max-width:23px;height:114px;background:#aacbff12;border-radius:12px}
+.jr-chart i{width:100%;border-radius:10px;background:linear-gradient(#83e6ff,#406bfc);transform-origin:bottom}
+.jr-chart [aria-pressed=true] i{background:#71e4cb}
+.jr-medals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.jr-medals>div{text-align:center;display:grid;justify-items:center;gap:4px;font-size:14px}
+.jr-medals span{display:grid;place-items:center;width:48px;height:48px;background:#243a60;border-radius:50%;font-size:24px;color:#94aacb;border:3px double #6e85ae}
+.jr-medals .earned span{background:linear-gradient(125deg,#ffebad,#eab450);color:#6b3e00;border-color:#fff0ab;box-shadow:0 4px 20px #eab45033}
+.journey .jr-award,.read-lesson{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;background:#184980;color:#ddf3ff;border-radius:12px;border:1px solid #71caf482;padding:13px;margin:10px 0;width:100%}
+.journey :disabled,.read-lesson:disabled{opacity:.76;cursor:default}
+@media(max-width:700px){.weekly{grid-template-columns:minmax(0,1fr)}.jr-medals{grid-template-columns:repeat(2,1fr)}.jr-chart span{height:84px}}
+@media(prefers-reduced-motion:no-preference){.resume img{animation:eduBob 5s ease-in-out infinite}.jr-chart i{animation:growWeek .65s ease-out}}
+@keyframes growWeek{from{transform:scaleY(0)}}
+.jr-task b{white-space:nowrap;flex-shrink:0}
+.jr-target select{width:auto;min-width:76px;min-height:42px;margin-left:4px}
+.jr-medals small{font-size:12px}
+@media(max-width:375px){.jr-target select{display:block;margin:4px 0 0}}

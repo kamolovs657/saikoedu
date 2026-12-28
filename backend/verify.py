@@ -131,3 +131,22 @@ reports=owner.get('/api/admin/errors').json['errors']
 assert [r['diagnostic'] for r in reports[:3]]==[None,'Manbasi noma’lum','HiBrowser']
 assert owner.get('/api/admin/overview').json['errors_24h']==initial+1
 print('Diagnostic classification and badge OK')
+
+post(student,'learning',dict(goal=6),400)
+post(student,'learning',dict(goal=3))
+post(student,'learning',dict(topic='WEB-INTRO-001'),403)
+post(student,'learning',dict(topic='WEB-HTML-035'),403)
+post(student,'learning',dict(topic=t))
+for _ in range(2):post(student,'learning',dict(topic=t,read=True))
+stats=student.get('/api/state').json['learning']
+assert len(stats['week'])==7 and stats['goal']==3 and stats['last_topic']==t
+assert stats['week'][-1]==dict(day=m.today(),read=1,test=3,work=1),stats
+post(student,'certificate',dict(section='WEB-HTML'),409)
+for topic in m.SECTIONS['WEB-HTML']:post(owner,base+'topic',dict(topic=topic,action='done'))
+award=post(student,'certificate',dict(section='WEB-HTML'))
+assert award['count']==35 and award==post(student,'certificate',dict(section='WEB-HTML'))
+post(owner,'admin/impersonate',dict(phone='+998922222222'))
+post(owner,'learning',dict(goal=1),403)
+post(owner,'certificate',dict(section='WEB-HTML'),403)
+post(owner,'unimpersonate',{})
+print("Learning history, goal, certificate eligibility, stable serial and admin isolation OK")

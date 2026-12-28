@@ -139,7 +139,9 @@ export default function Account(){
 
   if (view.page === "lesson" && topic && topic.status !== "locked") {
     return wrap(
-      <Lesson guard={guard} key={topic.id} topic={topic} info={data?.topics?.[topic.id]} review={latest(topic.id)}
+      <Lesson preview={user.impersonating} readToday={data.learning?.read.includes(topic.id)}
+        onVisit={id=>setData(prev=>prev?.learning?{...prev,learning:{...prev.learning,last_topic:id}}:prev)}
+        guard={guard} key={topic.id} topic={topic} info={data?.topics?.[topic.id]} review={latest(topic.id)}
         section={section} course={course} onBack={back} refresh={refresh} onNext={section.topics[section.topics.indexOf(topic)+1]?.status && section.topics[section.topics.indexOf(topic)+1].status!=="locked" ? ()=>go({ ...view, topicId:section.topics[section.topics.indexOf(topic)+1].id }) : null} />
     );
   }
@@ -175,6 +177,7 @@ export default function Account(){
     <Site
       user={user}
       courses={courses}
+      onResume={go}
       data={data}
       onNewsRead={refresh}
       onLogout={logout}

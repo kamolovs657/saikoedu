@@ -91,6 +91,16 @@ CREATE TABLE IF NOT EXISTS users(
   phone TEXT PRIMARY KEY, role TEXT NOT NULL DEFAULT 'user', password_hash TEXT NOT NULL,
   name TEXT NOT NULL DEFAULT '', blocked INTEGER NOT NULL DEFAULT 0,
   created INTEGER NOT NULL, last_seen INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS learning_preferences(
+  phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+  goal INTEGER NOT NULL DEFAULT 2, last_topic TEXT);
+CREATE TABLE IF NOT EXISTS reading_log(
+  phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+  day TEXT NOT NULL, topic TEXT NOT NULL, PRIMARY KEY(phone,day,topic));
+CREATE TABLE IF NOT EXISTS course_awards(
+  phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+  section TEXT NOT NULL, serial TEXT UNIQUE NOT NULL, issued TEXT NOT NULL,
+  PRIMARY KEY(phone,section));
 CREATE TABLE IF NOT EXISTS course_access(phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE, course TEXT NOT NULL, PRIMARY KEY(phone,course));
 CREATE TABLE IF NOT EXISTS topic_state(
   phone TEXT NOT NULL REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
@@ -542,18 +552,82 @@ def avatar(name):
     res.headers["Cache-Control"]="private, max-age=300"
     return res
 
+def learning_summary(phone):
+    end=datetime.now(TZ).date()
+    dates=[(end-timedelta(days=n)).isoformat() for n in range(6,-1,-1)]
+    start=int(datetime.fromisoformat(dates[0]).replace(tzinfo=TZ).timestamp())
+    # One mark per topic, day and activity. Repeated submissions do not inflate the chart.
+    activity=rows("""SELECT day,kind,topic FROM (
+        SELECT day,'read' kind,topic FROM reading_log WHERE phone=? AND day>=?
+        UNION SELECT date(created+18000,'unixepoch'),'test',substr(reason,7)
+          FROM points WHERE phone=? AND created>=? AND reason LIKE 'Test: %' AND delta>0
+        UNION SELECT date(created+18000,'unixepoch'),'work',topic
+          FROM submissions WHERE phone=? AND created>=?
+        ) WHERE topic IN (SELECT value FROM json_each(?))""",
+        phone,dates[0],phone,start,phone,start,ACTIVE_TOPICS_JSON)
+    week={day:dict(day=day,read=0,test=0,work=0) for day in dates}
+    for r in activity:
+        if r['day'] in week: week[r['day']][r['kind']]+=1
+    pref=row("SELECT goal,last_topic FROM learning_preferences WHERE phone=?",phone) or dict(goal=2,last_topic=None)
+    return dict(**pref,week=list(week.values()),
+        read=[r["topic"] for r in activity if r["day"]==dates[-1] and r["kind"]=="read"])
+
+
+@app.post("/api/learning")
+def learning():
+    u=current()
+    if u["role"]!="user" or session.get("admin"): abort(403)
+    phone=u["phone"]
+    d=body()
+    if "goal" in d:
+        goal=d["goal"]
+        if type(goal)!=int or goal not in range(1,6): abort(400)
+        run("""INSERT INTO learning_preferences(phone,goal) VALUES(?,?)
+            ON CONFLICT(phone) DO UPDATE SET goal=excluded.goal""",phone,goal)
+        return jsonify(goal=goal)
+    topic=d.get("topic")
+    if topic not in TOPICS or topic_statuses(phone)[topic]["status"]=="locked": abort(403)
+    if d.get("read") is True:
+        day=today()
+        run("INSERT OR IGNORE INTO reading_log(phone,day,topic) VALUES(?,?,?)",phone,day,topic)
+        return jsonify(day=day)
+    run("""INSERT INTO learning_preferences(phone,last_topic) VALUES(?,?)
+        ON CONFLICT(phone) DO UPDATE SET last_topic=excluded.last_topic""",phone,topic)
+    return jsonify(last_topic=topic)
+
+
+@app.post("/api/certificate")
+def certificate():
+    u=current()
+    if u["role"]!="user" or session.get("admin"): abort(403)
+    phone=u["phone"]
+    section=body().get("section")
+    if not isinstance(section,str) or section not in SECTIONS: abort(400)
+    db().execute("BEGIN IMMEDIATE")
+    statuses=topic_statuses(phone)
+    ids=SECTIONS[section]
+    if not ids or any(statuses[t]["status"]!="done" for t in ids):
+        return jsonify(error="Avval kursning barcha mavzularini yakunlang."),409
+    run("""INSERT OR IGNORE INTO course_awards(phone,section,serial,issued)
+           VALUES(?,?,?,?)""",phone,section,"SE-"+uuid.uuid4().hex[:12].upper(),today())
+    award=row("SELECT serial,issued FROM course_awards WHERE phone=? AND section=?",phone,section)
+    return jsonify(name=u["name"],serial=award["serial"],count=len(ids),
+        date=datetime.fromisoformat(award["issued"]).strftime("%d.%m.%Y"))
+
+
 @app.get("/api/state")
 def state():
     u = current()
     phone = u["phone"]
     if expired(u): return jsonify(expired=True, courses=[], topics={})
-    run("INSERT OR IGNORE INTO days VALUES(?,?)", phone, today())
+    if not session.get("admin"): run("INSERT OR IGNORE INTO days VALUES(?,?)", phone, today())
     xp = xp_of(phone)
     board = standings(phone)
     rank = next((i + 1 for i, b in enumerate(board) if b["me"]), None)
     subs = rows("""SELECT id,topic,status,score,coins,comment,created,seen FROM submissions
                    WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 50""", phone, ACTIVE_TOPICS_JSON)
     return jsonify(
+        learning=learning_summary(phone),
         access_end=u["access_end"], courses=assigned_courses(phone), topics={t:v for t,v in topic_statuses(phone).items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
         streak=streak_of(phone), rank=rank, subs=subs,
         news=[s for s in subs if s["status"] != "pending" and not s["seen"]],
