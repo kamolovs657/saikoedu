@@ -61,5 +61,5 @@ export default function Channel({staff=false}){
  <button disabled={busy} onClick={()=>load()}>Yangilash</button>
  {!items.length&&!busy&&!error&&<p>{off?'Bo‘lim vaqtincha yopiq.':'Hozircha postlar yo‘q.'}</p>}
  {items.map(i=><Story key={i.id} item={i} staff={staff} send={load} busy={busy}/>)}
- {more&&<button disabled={busy} onClick={()=>load(null,items.at(-1).id)}>Avvalgi postlar</button>}</section>
+ {more&&<button disabled={busy} onClick={()=>load(null,items[items.length-1].id)}>Avvalgi postlar</button>}</section>
 }

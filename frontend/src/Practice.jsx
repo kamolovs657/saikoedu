@@ -1,7 +1,7 @@
 const labels={objective:"Maqsad",description:"Vazifa",scenario:"Vaziyat",design_brief:"Dizayn topshirig‘i",requirements:"Talablar",steps:"Ish tartibi",technologies:"Texnologiyalar",tools:"Vositalar",starter_code:"Boshlang‘ich kod",starter_files:"Fayllar",terminal_commands:"Terminal",api_endpoints:"API",database_requirements:"Baza talablari",testing_instructions:"Tekshirish",design_requirements:"Dizayn talablari",export_requirements:"Eksport",sample_data:"Namuna",formula_examples:"Formulalar",file_requirements:"Fayl talablari",functional_requirements:"Funksiyalar",technical_requirements:"Texnik talablar",milestones:"Bosqichlar",deliverables:"Natijalar",database_models:"Modellar",security_requirements:"Xavfsizlik",expected_result:"Kutilgan natija",submission_instructions:"Topshirish",grading_criteria:"Baholash mezonlari"}
 export function Value({v}){
  if(Array.isArray(v))return <ol>{v.map((x,i)=><li key={i}><Value v={x}/></li>)}</ol>
- if(v && typeof v==="object")return Object.entries(v).map(([k,x])=><div key={k}><b>{k.replaceAll("_"," ")}</b> · <Value v={x}/></div>)
+ if(v && typeof v==="object")return Object.entries(v).map(([k,x])=><div key={k}><b>{k.split("_").join(" ")}</b> · <Value v={x}/></div>)
  return String(v??"")
 }
 export default function Practice({items}){

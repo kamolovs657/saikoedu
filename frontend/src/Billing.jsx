@@ -184,7 +184,7 @@ function Desk({count,bump}){
  <div className="pay-stats">{[['today','Bugun'],['month','Shu oy'],['total','Jami']].map(([k,label])=><article key={k}><small>{label}</small><strong>{sum(data.stats.reduce((n,s)=>n+s[k],0))}</strong></article>)}</div>
  {data.stats.map(s=><article key={s.product} className="pay-line"><b>{title(data,s.product)} · {s.n} ta</b><span>{sum(s.total)}</span></article>)}</>:
  <>{!data.items.length&&<p>Bu bo‘limda cheklar yo‘q.</p>}{data.items.map(i=><Review key={i.id} item={i} data={data} reload={async()=>{bump();await load()}}/>)}
- {data.more&&<button onClick={()=>load(data.items.at(-1).id)}>Yana ko‘rsatish</button>}</>}</>}</>
+ {data.more&&<button onClick={()=>load(data.items[data.items.length-1].id)}>Yana ko‘rsatish</button>}</>}</>}</>
 }
 export function BillingAdmin({receipts,bump,say}){
  const [open,toggle]=useState(false)

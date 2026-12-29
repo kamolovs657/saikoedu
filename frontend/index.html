@@ -11,7 +11,7 @@
     <meta name="apple-mobile-web-app-title" content="SAIKO EDU"/>
     <style>
     html,body{margin:0;background:#081429}
-    .saiko-start{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 39%,#143773 0%,#0b2041 34%,#081429 72%);color:white;font:16px system-ui,sans-serif}
+    .saiko-start{position:fixed;z-index:10000;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 39%,#143773 0%,#0b2041 34%,#081429 72%);color:white;font:16px system-ui,sans-serif}
     .saiko-start .splash-core{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
     .splash-mark{width:116px;height:116px;display:grid;place-items:center;position:relative;border-radius:35px;background:#84bdff0a;box-shadow:0 14px 50px #0257ec42}
     .splash-mark:before{content:"";inset:0;position:absolute;border-radius:inherit;border:1px solid #8fbfff52;animation:saiko-ring 1.8s ease-out infinite}
@@ -34,6 +34,17 @@
       <strong>SAIKO <span>EDU</span></strong><i></i><small>Yuklanmoqda…</small>
       <noscript>JavaScript’ni yoqing.</noscript>
     </div></div></div>
+    <script>
+      var initialSplash = document.querySelector('.saiko-start');
+      setTimeout(function () {
+        if (!initialSplash.isConnected) return;
+        initialSplash.querySelector('small').textContent = 'Sahifa ochilmadi. Internetni tekshiring. Muammo takrorlansa, Android System WebView’ni yangilang.';
+        var retry = document.createElement('button');
+        retry.textContent = 'Qayta yuklash';
+        retry.onclick = function () { location.reload(); };
+        initialSplash.querySelector('.splash-core').appendChild(retry);
+      }, 20000);
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

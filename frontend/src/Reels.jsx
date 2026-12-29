@@ -91,7 +91,7 @@ export function Reels({handle='',own=false,setup}){
  {open?<><Upload done={()=>{show(false);load()}}/>{setup&&<button onClick={setup}>Profilni sozlash</button>}</>:<>
  {error?<button onClick={()=>load()}>{error} · Qayta urinish</button>:data===null?<p>Yuklanmoqda…</p>:!data.length?<p>Hozircha video yo‘q.</p>:null}
  {!!data?.length&&<div className="clip-feed">{data.map(i=><Clip key={i.id} item={i} remove={()=>set(d=>d.filter(x=>x.id!==i.id))}/>)}</div>}
- {more&&<button disabled={busy} onClick={()=>load(data?.at(-1)?.id)}>Yana ko‘rsatish</button>}</>}
+ {more&&<button disabled={busy} onClick={()=>load(data?.[data.length-1]?.id)}>Yana ko‘rsatish</button>}</>}
  </section>
 }
 export function ReelReports(){

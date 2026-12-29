@@ -9,6 +9,7 @@ export default defineConfig({
       lessons:sections.reduce((n,s)=>n+s.topics.filter(t=>!t.is_final).length,0)
     })))
   },
+  build: { target: 'chrome76', cssTarget: 'chrome76' },
   plugins: [react()],
   server: { proxy: { "/api": "http://127.0.0.1:5000" } },
 });

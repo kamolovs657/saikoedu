@@ -35,7 +35,7 @@ function Messages({person}){
   async function poll(){if(!document.hidden)await load();if(active)t=setTimeout(poll,8000)}
   poll();return ()=>{active=false;clearTimeout(t)}
  },[busy])
- useEffect(()=>{box.current.scrollTop=box.current.scrollHeight},[items.at(-1)?.id])
+ useEffect(()=>{box.current.scrollTop=box.current.scrollHeight},[items[items.length-1]?.id])
  return <><div className="sc-log" ref={box} role="log">{items.map(m=><p key={m.id} data-me={!!m.mine}>{m.content}<small>{new Date(m.created*1000).toLocaleString('uz-UZ')}</small></p>)}</div>
  <form className="sc-send" onSubmit={async e=>{e.preventDefault();if(!text.trim()||busy)return;wait(true);await load(text.trim());wait(false)}}>
  <input required maxLength={1500} placeholder="Xabar yozing…" aria-label="Xabar" value={text} disabled={busy} onChange={e=>write(e.target.value)}/><button disabled={busy} aria-label="Yuborish"><FiSend/></button></form>
@@ -85,7 +85,8 @@ export function Gifts({phone,name,say}){
   if(!phone||busy||!confirm(name+' uchun '+label+' sovg‘a qilinsinmi?'))return
   wait(true)
   try{
-   ref.current ||= crypto.randomUUID()
+   ref.current ||= crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c =>
+     (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16))
    const d=await api('admin/gifts',{phone,kind:choice==='premium'?choice:'medal',medal:Number(choice),requestId:ref.current})
    ref.current=null
    say(d.expires?'Premium · '+date(d.expires)+' gacha':'Medal berildi ✓');refresh()
