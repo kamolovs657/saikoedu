@@ -24,10 +24,10 @@ export function MemberSummary({person}){
  </section>
 }
 
-export default function StudentRooms({admin=false,count=0,contact,onChange}){
+export default function StudentRooms({admin=false,count=0,contact,onChange,label}){
  const [open,toggle]=useState(false)
  return <><button type="button" className="sr-open" onClick={()=>toggle(true)}><FiMessageCircle/>
- {admin?'O‘quvchilar chatlari':contact?'Chatga taklif qilish':'Chatlar'}{count>0&&<b>{count} taklif</b>}</button>
+ {admin?'O‘quvchilar chatlari':contact?'Chatga taklif qilish':(label||'Chatlar')}{count>0&&<b>{count} taklif</b>}</button>
  {open&&createPortal(<Inbox contact={contact} close={()=>{toggle(false);onChange?.()}}/>,document.body)}</>
 }
 

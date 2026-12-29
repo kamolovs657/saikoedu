@@ -64,12 +64,12 @@ function Pass({preview}){
  <p>Oddiy profilga 3 ta ish sig‘adi. Muddat tugaganda ishlaringiz saqlanadi.</p>
  {preview?<p>Admin ko‘rish rejimida to‘lov o‘chirilgan.</p>:<Checkout initial="premium"/>}</div>
 }
-export default function Connect({staff=false,preview=false,qa=false}){
+export default function Connect({staff=false,preview=false,qa=false,chat=false}){
  const [tab,open]=useState('')
  return <div className="sc-actions">
- <button onClick={()=>open('Qidiruv')}><FiSearch/> Qidiruv</button>
+ <button onClick={()=>open('Qidiruv')}><FiSearch/> {chat?"O‘quvchiga yozish":"Qidiruv"}</button>
  {!staff&&<><button onClick={()=>open('Admin bilan chat')}><FiHeadphones/> Admin bilan chat</button>
- <button onClick={()=>open('Premium')}><FiStar/> Premium</button></>}
+ {!chat&&<button onClick={()=>open('Premium')}><FiStar/> Premium</button>}</>}
  {tab&&<Dialog title={tab} close={()=>open('')}>
  {tab==='Qidiruv'?<People staff={staff} preview={preview}/>:tab==='Premium'?<Pass preview={preview}/>:preview?<p>Bu amal o‘quvchining o‘z hisobida ishlaydi.</p>:<Chat/>}
  </Dialog>}</div>

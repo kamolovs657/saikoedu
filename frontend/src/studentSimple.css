@@ -1,0 +1,44 @@
+.study-head,.study-head button,.study-invite button,.study-invite>div,.study-action{display:flex;align-items:center;gap:8px}
+.study-head{justify-content:space-between;margin:14px 0 18px;gap:12px}
+.study-head h1{margin:0;font-size:clamp(20px,3vw,29px);line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.025em}
+.study-head button,.study-menu button,.study-invite button,.study-action{font:inherit;font-weight:650;color:#eff7ff;border:1px solid #7294c654;background:#172d51;border-radius:15px;min-height:46px;cursor:pointer;padding:10px 15px;justify-content:center}
+.study-head button{font-size:14px;flex:none}
+.study-head svg,.study-menu svg{font-size:20px;color:#90cdff}
+.study-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:20px 0}
+.study-menu button{display:grid;grid-template-columns:32px 1fr 18px;text-align:left;align-items:center;min-height:66px}
+.study-menu button svg:last-child{opacity:.7}
+.study-menu button:last-child{background:linear-gradient(115deg,#193d67,#114d58)}
+.study-menu button:hover,.study-head button:hover,.study-invite button:hover{border-color:#80ceff}
+.study-chat,.study-invite,.study-note{max-width:620px;margin:20px auto;background:#122440;color:#ebf5ff;padding:clamp(16px,4vw,28px);border:1px solid #739cd64a;border-radius:22px;line-height:1.55}
+.study-chat .sc-actions{grid-template-columns:1fr}
+.study-chat .sc-actions button,.study-chat .sc-actions button:last-child:not(:first-child),.study-chat .sr-open{background:#1d365e;color:#eef7ff;font-size:16px;flex-direction:row;min-height:56px;justify-content:flex-start;padding:14px;gap:12px}
+.study-chat .sc-actions button svg{color:#95d6ff}
+.study-invite strong{display:block;user-select:all;letter-spacing:.12em;text-align:center;font:700 clamp(20px,5vw,26px) monospace;color:#a6f6db;background:#0b1a30;padding:16px;border-radius:15px;margin:18px 0 12px}
+.study-invite h2{font-size:21px;margin:0}
+.study-invite>div{flex-wrap:wrap}
+.study-invite button,.study-action{flex:1;background:#215bd1}
+.study-invite form{padding:18px 0;border-top:1px solid #ffffff30}
+.study-invite input{display:block;font:inherit;width:100%;padding:12px;margin:8px 0;border:1px solid #8298bb;border-radius:12px;color:#10254c;background:white;box-sizing:border-box}
+.study-invite small{color:#bbcde8}
+.study-invite [role=status]{color:#b2f7ea}
+.study-invite button:disabled{opacity:.6}
+.study-head b,.study-dock b{background:#b62e4e;color:white;padding:2px 5px;border-radius:12px;font-size:11px}
+.site .student-dock.study-dock{grid-template-columns:repeat(5,minmax(0,1fr))!important;box-sizing:border-box}
+.site .student-dock.study-dock button span{font-size:clamp(11px,3vw,13px)!important}
+.site .study-dock button{position:relative;min-height:48px}
+.study-dock b{position:absolute;right:3px;top:0}
+.site .journey .resume img{animation:none}
+.site .journey .resume span span{padding:10px 14px;background:#e4f4ff;color:#0f3260;border-radius:12px;min-height:44px;box-sizing:border-box}
+@media(max-width:700px){
+ .site .student-dock.study-dock{display:grid;gap:1px;left:7px;right:7px;padding:5px}
+ .site .student-dock.study-dock button{font-size:clamp(10px,2.9vw,12px);padding:6px 0;min-height:51px}
+ .site .student-dock.study-dock button svg{font-size:21px}
+ .study-menu{grid-template-columns:1fr;gap:9px}
+ .study-head button{padding:9px 12px}
+ .site .journey .resume img{width:44px}
+ .site .journey .resume span span{font-size:14px}
+ .study-invite button{padding:10px;font-size:14px}
+}
+@media(max-width:365px){.site .journey .resume img{display:none}}
+html[data-mode=light] .study-head button,html[data-mode=light] .study-menu button{background:#f9fcff;color:#152f55;border-color:#bccfe7}
+html[data-mode=light] .study-head svg,html[data-mode=light] .study-menu svg{color:#195cc1}

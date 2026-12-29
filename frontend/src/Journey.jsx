@@ -51,7 +51,7 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
  return <div className="journey">
  {!profile&&topic&&<button className="resume" onClick={()=>open({page:'lesson',courseId:topic.section.course,sectionId:topic.section.id,topicId:topic.id})}>
    <span><small>{last?'OXIRGI DARS':'NAVBATDAGI DARS'} · {topic.section.id}</small>
-   <b>{topic.title}</b><span>{last?'Davom ettirish':'Darsni boshlash'} <FiArrowRight/></span></span>
+   <b>{topic.title}</b><span>{last?'Darsni davom ettirish':'Darsni boshlash'} <FiArrowRight/></span></span>
    <img src={'/course-icons/'+topic.section.course+'.png'} alt=""/>
  </button>}
  {!profile&&<div className="weekly">
@@ -72,7 +72,7 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
    <small aria-live="polite">{day===today?'Bugun':day.day.slice(5).split('-').reverse().join('.')} · {day.read} dars · {day.test} test · {day.work} amaliy ish</small>
   </section>
  </div>}
- <section className="jr-box"><h2><FiAward/> Yutuqlarim</h2>
+ {profile&&<><section className="jr-box"><h2><FiAward/> Yutuqlarim</h2>
  <div className="jr-medals">{medals.map(([Icon,name,value,target,label])=><div key={name} className={value>=target?'earned':''}>
  <span><Icon/></span><b>{name}</b><small>{Math.min(value,target)}/{target} {label}</small></div>)}</div></section>
  <section className="jr-box"><h2><FiCheckCircle/> Sertifikatlar</h2>
@@ -80,6 +80,7 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
  <button className="jr-award" onClick={awards}>Sertifikat olish <FiArrowRight/></button>
  {preview&&<small>Admin ko‘rinishida maqsadni o‘zgartirish va sertifikat olish yopiq.</small>}
  </section>
+ </>}
  {error&&<p role="alert">{error}</p>}
 
  </div>

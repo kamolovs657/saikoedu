@@ -101,6 +101,14 @@ CREATE TABLE IF NOT EXISTS users(
   phone TEXT PRIMARY KEY, role TEXT NOT NULL DEFAULT 'user', password_hash TEXT NOT NULL,
   name TEXT NOT NULL DEFAULT '', blocked INTEGER NOT NULL DEFAULT 0,
   created INTEGER NOT NULL, last_seen INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS invite_codes(
+  phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+  code TEXT UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS friend_invites(
+  guest TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+  host TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE SET NULL,
+  paid INTEGER NOT NULL DEFAULT 0, CHECK(guest<>host));
+CREATE INDEX IF NOT EXISTS friend_host ON friend_invites(host,paid);
 CREATE TABLE IF NOT EXISTS learning_preferences(
   phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
   goal INTEGER NOT NULL DEFAULT 2, last_topic TEXT);
@@ -1337,6 +1345,7 @@ def review(sid):
                ON CONFLICT(phone,topic) DO UPDATE SET done=1, passed=1""", (s["phone"], s["topic"]))
         if coins:db().execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
             (s["phone"], coins, f"Amaliy ish: {s['topic']}", now()))
+        pay_invite(s["phone"])
     db().commit()
     log_event("review", s["phone"], f"{s['topic']} ishi " + (f"qabul qilindi ({score} ball)" if approve else "qaytarildi"))
     notify(s['phone'],s['topic']+(' · Ish qabul qilindi. +'+str(coins)+' Coin' if approve else ' · Ish qaytarildi. Izohni tekshiring.'))
@@ -1579,6 +1588,46 @@ def learner():
     u=current()
     if session.get("admin") or u["role"]!="user":abort(403)
     return u["phone"]
+INVITE_BONUS = 5
+
+def pay_invite(guest):
+    # Part of the same write transaction as approval.
+    ref=row("""SELECT i.host FROM friend_invites i JOIN users u ON u.phone=i.host
+               WHERE guest=? AND paid=0 AND u.blocked=0 AND u.role='user'""",guest)
+    if ref and db().execute("UPDATE friend_invites SET paid=1 WHERE guest=? AND paid=0",(guest,)).rowcount:
+        db().execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
+                     (ref['host'],INVITE_BONUS,"Do‘st taklifi",now()))
+
+@app.route('/api/friend-invite',methods=['GET','POST'])
+def friend_invite():
+    p=learner()
+    if request.method=='POST':
+        code=str(body().get('code','')).strip().upper()
+        db().execute("BEGIN IMMEDIATE")
+        try:
+            added=db().execute("""INSERT OR IGNORE INTO friend_invites(guest,host)
+                SELECT g.phone,h.phone FROM users g JOIN invite_codes c ON c.code=?
+                JOIN users h ON h.phone=c.phone WHERE g.phone=? AND h.blocked=0 AND h.role='user'
+                AND g.created>h.created AND g.created>=?
+                AND NOT EXISTS(SELECT 1 FROM submissions WHERE phone=g.phone AND status='approved')""",
+                (code,p,now()-7*86400)).rowcount
+            db().commit()
+        except Exception:
+            db().rollback()
+            raise
+        if not added:
+            return jsonify(error="Kod yaroqsiz yoki taklif shartlari bajarilmagan."),400
+    own=row('SELECT code FROM invite_codes WHERE phone=?',p)
+    if not own:
+        run("INSERT OR IGNORE INTO invite_codes(phone,code) VALUES(?,?)",p,secrets.token_hex(5).upper())
+        own=row('SELECT code FROM invite_codes WHERE phone=?',p)
+    info=row("""SELECT COUNT(*) total,COALESCE(SUM(paid),0) rewarded,
+        EXISTS(SELECT 1 FROM friend_invites WHERE guest=?) joined,
+        EXISTS(SELECT 1 FROM users WHERE phone=? AND created>=?) AND
+        NOT EXISTS(SELECT 1 FROM submissions WHERE phone=? AND status='approved') eligible
+        FROM friend_invites WHERE host=?""",p,p,now()-7*86400,p,p)
+    return jsonify(**own,**info,bonus=INVITE_BONUS)
+
 import drills
 def community_learner():
     u=current()
