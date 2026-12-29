@@ -551,10 +551,10 @@ def standings(phone,period='all'):
     for i,b in enumerate(board):
         card=public.get(b['phone'])
         b['member_key']=student_rooms.token(b['phone'])
-        b['alias']=student_rooms.alias(card or b)
+        b['alias']=student_rooms.alias({**b, **(card or {})})
         b['has_avatar']=bool(card and card['has_avatar'])
         b['handle']=card['handle'] if card else None
-        b["name"]=(b.get("name") or "").strip() or b["alias"]
+        b["name"]=b["alias"]
         b["me"]=b.pop("phone")==phone
         if not b["me"]:
             for private in ('tests','works','done','mentor','photo'):b.pop(private,None)

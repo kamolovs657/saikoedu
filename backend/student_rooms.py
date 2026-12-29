@@ -43,9 +43,8 @@ def token(phone):
 
 def alias(user):
     if not user.get('phone'):return 'Sobiq a’zo'
-    if user.get('handle'):return user.get('nickname') or user['handle']
-    if user['phone'].startswith('qa-reel-f72af2a-'):return 'SAIKO QA '+user['phone'][-1]
-    return 'O‘quvchi · '+token(user['phone'])[:6].upper()
+    return ((user.get('nickname') or '').strip() or (user.get('name') or '').strip()
+            or user.get('handle') or 'O‘quvchi')
 
 def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
     def actor():
@@ -90,8 +89,7 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
            LEFT JOIN passes b ON b.phone=u.phone
            WHERE u.role='user' AND u.blocked=0 AND u.phone<>?
            ORDER BY recent DESC,u.name""",u['phone'],u['phone'])
-        return [(m,dict(key=token(m['phone']),name=(m['name'] or '').strip() or m['nickname'] or
-                    m['handle'] or alias(m),handle=m['handle'],premium=(m['expires'] or 0)>now(),
+        return [(m,dict(key=token(m['phone']),name=alias(m),handle=m['handle'],premium=(m['expires'] or 0)>now(),
                     received=bool(m['recent']) and not session.get("admin")))
                 for m in members if staff or m['phone'].startswith('qa-reel-f72af2a-')==qa]
 
@@ -137,10 +135,10 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         u=actor()
         p=u['phone']
         staff=u['role']=='admin'
-        items=rows("""SELECT r.id,r.title,r.creator,m.state,v.handle,v.nickname,r.creator phone,
+        items=rows("""SELECT r.id,r.title,r.creator,m.state,v.handle,v.nickname,u.name,r.creator phone,
             (SELECT count(*) FROM room_people a WHERE a.room=r.id AND a.state='joined') members
             FROM student_rooms r LEFT JOIN room_people m ON m.room=r.id AND m.phone=?
-            LEFT JOIN portfolios v ON v.phone=r.creator AND v.visible=1
+            LEFT JOIN users u ON u.phone=r.creator LEFT JOIN portfolios v ON v.phone=r.creator AND v.visible=1
             WHERE ?=1 OR m.state IN ('invited','joined') ORDER BY r.id DESC""",p,int(staff))
         return jsonify(items=[dict(id=i['id'],title=i['title'],mine=i['creator']==p,by=alias(i),
                         state='joined' if staff else i['state'],members=i['members']) for i in items],
@@ -198,15 +196,15 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
     def history(rid):
         u,g=authorize(rid)
         before=request.args.get('before',0,type=int)
-        people=rows("""SELECT m.phone,m.state,p.nickname,p.handle FROM room_people m
+        people=rows("""SELECT m.phone,m.state,p.nickname,p.handle,u.name FROM room_people m LEFT JOIN users u ON u.phone=m.phone
                      LEFT JOIN portfolios p ON m.phone=p.phone AND p.visible=1
                      WHERE m.room=? AND (m.state='joined' OR ?=1)""",rid,int(g['creator']==u['phone']))
         posts=rows("""SELECT x.id,x.content,x.created,x.filename,x.mime,x.deleted,x.sender phone,
-                     u.role,p.handle,p.nickname FROM room_posts x LEFT JOIN users u ON x.sender=u.phone
+                     u.role,u.name,p.handle,p.nickname FROM room_posts x LEFT JOIN users u ON x.sender=u.phone
                      LEFT JOIN portfolios p ON x.sender=p.phone AND p.visible=1
                      WHERE x.room=? AND x.id>? AND (?=0 OR x.id<?) ORDER BY x.id DESC LIMIT 41""",
                      rid,g['since_id'] or 0,before,before)
-        active=rows("""SELECT c.peer,c.phone,u.role,p.handle,p.nickname FROM room_calls c JOIN users u ON u.phone=c.phone
+        active=rows("""SELECT c.peer,c.phone,u.role,u.name,p.handle,p.nickname FROM room_calls c JOIN users u ON u.phone=c.phone
                     LEFT JOIN portfolios p ON p.phone=c.phone AND p.visible=1 WHERE c.room=? AND c.seen>? AND u.blocked=0""",rid,now()-35)
         messages=[]
         for m in posts[:40]:

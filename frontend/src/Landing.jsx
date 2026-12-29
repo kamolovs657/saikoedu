@@ -107,7 +107,7 @@ function CampusPreview(){
  const done=answer==="h1"
  const points=done?130:110
  const coins=10+(done?20:0)-(frame?30:0)
- const board=[["Aziza",140],["Siz",points],["Bek",120]].sort((a,b)=>b[1]-a[1])
+ const board=[["Profil A",140],["Siz",points],["Profil B",120]].sort((a,b)=>b[1]-a[1])
  function reset(){setTheme(0);restart(v=>v+1);choose("");wear(false)}
  return <section id="campus-demo" className="v10-section" aria-labelledby="demo-title">
   <div className="tour-intro">
@@ -118,7 +118,7 @@ function CampusPreview(){
   <div className="tour-note">Namuna · Ismlar va ballar shartli. Natijalar hisobga yozilmaydi.</div>
   <div className="tour-grid">
    <div id="demo-profile" className="tour-profile">
-    <Showcase key={version} who="guest" name="Sardor · Namuna"
+    <Showcase key={version} who="guest" name="Sizning profilingiz"
      preview={{...demoCard,coins,banner,ring:frame?2:ring,color:frame?"#ffd469":color,title:"Medalni bosib, olish shartini ko‘ring."}}/>
     <div className="tour-themes" role="group" aria-label="Profil dizayni">
      {profileThemes.map(([label,,,tone],i)=><button key={label} aria-pressed={theme===i} style={{'--dot':tone}} onClick={()=>setTheme(i)}>{label}</button>)}
