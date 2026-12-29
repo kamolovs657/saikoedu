@@ -60,7 +60,7 @@ def register(app,connect,db,require_admin,owner,now,tz,row,rows,run):
         if require_admin()['phone']!=owner:abort(403)
 
     @app.get('/api/admin/daily')
-    def history():
+    def daily_backup_history():
         guard()
         return jsonify(today=datetime.fromtimestamp(now(),tz).date().isoformat(),items=rows("""SELECT day,started,finished,size,
             CASE WHEN state='running' AND started<? THEN 'failed' ELSE state END state,
