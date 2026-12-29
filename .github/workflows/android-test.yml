@@ -148,6 +148,7 @@ jobs:
             fi
             sleep 22
             adb exec-out screencap -p > "home-$attempt.png"
+            adb logcat -d -s chromium WebViewFactory | tail -20
             adb logcat -b crash -d
             ! adb logcat -b crash -d | grep -F "$pkg" || exit 1
             adb shell pidof "$pkg" || exit 1
@@ -175,5 +176,8 @@ jobs:
         if: always()
         with:
           name: smoke-screens
-          path: '*.png'
+          path: |
+            home-*.png
+            login.png
+            offline.png
           retention-days: 1
