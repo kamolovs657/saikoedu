@@ -1,3 +1,4 @@
+import MemberPortrait from './MemberPortrait'
 import Showcase from './Showcase'
 import {Portrait,Banner} from './AtelierArt'
 import Ornament from './Ornament'
@@ -204,12 +205,13 @@ function Notebook(){
 }
 export function Chat({staff=false}){
  const [person,pick]=useState(null),[items,set]=useState([]),[error,err]=useState('')
+ const [student,identify]=useState(null)
  const latest=useRef(0)
  async function load(content,attachment){
   const id=++latest.current
   try{
    const r=await api('mentor',{content,...attachment,...(staff?{student:person?.student||''}:{})})
-   if(id===latest.current){set(r.items);err('')}
+   if(id===latest.current){set(r.items);identify(r.student||null);err('')}
    return true
   }catch(e){err(e.message);return false}
  }
@@ -218,10 +220,10 @@ export function Chat({staff=false}){
   const id=setInterval(()=>{if(!document.hidden)load()},12000)
   return ()=>{clearInterval(id);latest.current++}
  },[person])
- const select=x=>{set([]);pick(x)}
- return <><h2>{staff?person?.name||'Yozishmalar':'Ustozga yozish'}</h2>
+ const select=x=>{set([]);identify(null);pick(x)}
+ return <><h2 className="mp-line">{staff&&person&&<MemberPortrait person={student||person} size={54}/>}{staff?person?.name||'Yozishmalar':'Ustozga yozish'}</h2>
  <p>{error}</p>
- {staff&&!person?items.length?items.map(i=><button key={i.student} onClick={()=>select(i)}>{i.name} · {i.unanswered?"Javob kutilmoqda":i.unread+" yangi"}</button>):<p>Xabar yo‘q.</p>:<>
+ {staff&&!person?items.length?items.map(i=><button className="mp-line mp-inbox" key={i.student} onClick={()=>select(i)}><MemberPortrait person={i} size={50}/><span>{i.name} · {i.unanswered?"Javob kutilmoqda":i.unread+" yangi"}</span></button>):<p>Xabar yo‘q.</p>:<>
  {staff&&<button onClick={()=>select(null)}>Barcha chatlar</button>}
  <form key={person?.student} onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,d=fields(e);let attachment
  if(d.file?.size){
@@ -233,7 +235,7 @@ export function Chat({staff=false}){
  if(!attachment&&!d.content.trim())return
  if(await load(d.content.trim()||'Fayl',attachment)&&f.elements.content.value===d.content)f.reset()}}>
  <label>Rasm, PDF yoki matn · 512 KB gacha<input type="file" name="file" accept=".jpg,.jpeg,.png,.webp,.txt,.pdf,.md"/></label><textarea name="content" placeholder="Xabar yoki kod" maxLength={4000}/><button>Yuborish</button></form>
- {items.map(i=><article key={i.id}><b>{i.teacher?'Ustoz':'O‘quvchi'} · {new Date(i.created*1000).toLocaleString('uz-UZ')}</b><pre>{i.content}</pre>{i.filename&&<p><a download href={'/api/chat-file/'+i.id}>{i.filename}</a></p>}{!!i.seen&&'O‘qildi'}</article>)}</>}
+ {items.map(i=><article className="mp-mentor" key={i.id}><b className="mp-line">{!i.teacher&&<MemberPortrait person={student||person||{}} size={42}/>}<span>{i.teacher?'Ustoz':student?.name||'O‘quvchi'} · {new Date(i.created*1000).toLocaleString('uz-UZ')}</span></b><pre>{i.content}</pre>{i.filename&&<p><a download href={'/api/chat-file/'+i.id}>{i.filename}</a></p>}{!!i.seen&&'O‘qildi'}</article>)}</>}
  </>
 }
 export function Reports(){

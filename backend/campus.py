@@ -45,7 +45,7 @@ SCHEMA+=admin_card.SCHEMA
 SCHEMA+=channel.SCHEMA
 SCHEMA+=reels.SCHEMA+studio.SCHEMA
 
-def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,programs):
+def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,programs,owner=None):
     def learner():
         u=current()
         if u['role']!='user' or (session.get('admin') and not (u['phone'] in ('qa-reel-f72af2a-1','qa-reel-f72af2a-2') and u['mentor']=='QA-f72af2a')):abort(403)
@@ -53,7 +53,7 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
     reels.register(app,learner,require_admin,body,run,rows,row,now,db)
     studio.register(app,learner,require_admin,body,run,rows,row,now,db)
     channel.register(app,learner,require_admin,body,run,rows,row,now,db)
-    admin_card.register(app,require_admin,row,run)
+    admin_card.register(app,require_admin,row,run,owner,rows)
     def field(d,key,size=2000):
         val=d.get(key,'')
         if not isinstance(val,str) or len(val)>size:abort(400)
@@ -329,10 +329,15 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         if staff:
             require_admin()
             p=d['student']
-            if not p:return jsonify(items=rows("""SELECT m.student,u.name,max(m.id) last_id,m.teacher=0 unanswered,sum(CASE WHEN m.teacher=0 AND m.seen=0 THEN 1 ELSE 0 END) unread
-                FROM mentoring m JOIN users u ON u.phone=m.student GROUP BY m.student ORDER BY unanswered DESC,last_id DESC"""))
-            if not row("SELECT 1 FROM users WHERE phone=? AND role='user'",p):abort(404)
+            if not p:
+                inbox=rows(f"""SELECT m.student,u.name,{market.BADGE},max(m.id) last_id,m.teacher=0 unanswered,
+                    sum(CASE WHEN m.teacher=0 AND m.seen=0 THEN 1 ELSE 0 END) unread
+                    FROM mentoring m JOIN users u ON u.phone=m.student GROUP BY m.student
+                    ORDER BY unanswered DESC,last_id DESC""")
+                return jsonify(items=[market.dress(i) for i in inbox])
         else:p=learner()
+        profile=row(f"SELECT u.name,{market.BADGE} FROM users u WHERE u.phone=? AND u.role='user'",p)
+        if not profile:abort(404)
         msg=field(d,'content',4000)
         if msg:
             if row('SELECT count(*) n FROM mentoring WHERE student=? AND created>?',p,now()-60)['n']>=40:abort(429)
@@ -352,4 +357,4 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         items=rows('SELECT id,teacher,content,created,seen,(SELECT filename FROM chat_files f WHERE f.id=mentoring.id) filename FROM mentoring WHERE student=? ORDER BY id DESC LIMIT 100',p)
         if any(x['teacher']!=staff and not x['seen'] for x in items):
             run('UPDATE mentoring SET seen=1 WHERE student=? AND teacher!=? AND id<=?',p,int(staff),items[0]['id'])
-        return jsonify(items=items)
+        return jsonify(items=items,student=market.dress(profile))

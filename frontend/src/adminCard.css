@@ -72,3 +72,29 @@ dialog.ac-dialog{color-scheme:dark;background:#101322;color:#f6f6ff;border:1px s
 @media(max-width:560px){dialog.ac-dialog{margin:auto auto 0;max-height:96dvh;width:100%;border-radius:24px 24px 0 0}.ac-foot{padding-bottom:max(26px,env(safe-area-inset-bottom))}.ac-dialog .ac-upload label{padding:9px 5px;font-size:13px}.ac-badge{font-size:10px;letter-spacing:1.2px}.ac-stats div{font-size:11px}.ac-thumb{width:36px}.ac-toolbar{padding-block:5px}}
 @media(max-width:365px){.ax-head:has(.ac-open) .ax-mark{display:none}.ac-upload{flex-wrap:wrap}.ac-upload>div{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.ac-dialog[open],.ac-star,.ac-portrait[data-frame=orbit]:before{animation:none}}
+.ac-entrance{position:relative;isolation:isolate;margin:0 0 16px;border-radius:20px;overflow:hidden;background:#0d1c38 url(/atelier/b1.webp) center/cover}
+.ac-entrance>.at-landscape{position:absolute;inset:0;isolation:auto}
+.ac-entrance>.at-landscape button.at-play{right:12px;top:50%;transform:translateY(-50%);z-index:2}
+.ax .ac-entrance[data-live=true] button.ac-shop{padding-right:60px}
+.ax button.ac-shop{
+ position:relative;z-index:1;
+ display:flex;align-items:center;gap:14px;width:100%;padding:11px 18px;
+ border:1px solid #86cef658;border-radius:20px;margin:0;
+ background:linear-gradient(100deg,#0d1c38 4%,#122443c9 45%,#11183033);
+ text-align:left;color:white;cursor:pointer;font:inherit
+}
+.ax .ac-shop span{flex:1;min-width:0}
+.ax .ac-shop span b{display:block;color:#fff;font-size:17px}
+.ax .ac-shop span small{display:block;color:#d6e9ff;font-size:13px;margin-top:3px}
+.ax .ac-shop>svg{font-size:23px;flex:none}
+.ax button.ac-shop:hover,.ax button.ac-shop:focus-visible{border-color:#73deff}
+.ac-preview .ac-row>.mp-face{margin-top:-11%;z-index:1}
+.ac-land .at-landscape{width:100%;height:100%;position:absolute;inset:0}
+.ac-land .ac-brand{pointer-events:none}
+.ac-land .at-landscape button.at-play{position:absolute;top:10px;right:10px;bottom:auto;display:grid;place-items:center;background:#0b1225bd;color:white}
+.ac-preview .ac-row{position:relative}
+@media(max-width:440px){
+ .ax button.ac-shop{padding:8px 12px;gap:10px}
+ .ax .ac-shop span small{font-size:12px}
+ .ac-preview .ac-row>.mp-face{--mp-size:106px!important}
+}

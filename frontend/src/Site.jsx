@@ -28,6 +28,12 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  const [settings,configure]=useState(0)
  const [tab,setTab]=useState(()=>initialTab||(new URLSearchParams(location.search).has('github')?'more':'home'))
 
+ const [worn,wear]=useState(null)
+ useEffect(()=>{
+  const apply=e=>wear(e.detail)
+  window.addEventListener('saiko-appearance',apply)
+  return ()=>window.removeEventListener('saiko-appearance',apply)
+ },[])
  const [period,periodSet]=useState('all')
  const [board,setBoard]=useState(null)
  const [offline,setOffline]=useState(false)
@@ -43,6 +49,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  },[tab,period])
  const ranking=board||(period==='all'?data?.board:[])||[]
  const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
+ if(worn)me.badge={...me.badge,equipped:worn}
  const topics=courses.flatMap(c=>c.sections.flatMap(s=>s.topics));
  const resume=topics.find(t=>t.id===(data.learning?.last_topic||data.resume_topic)&&['open','passed'].includes(t.status))
    ||topics.find(t=>['open','passed'].includes(t.status))
@@ -69,7 +76,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
    return ()=>clearTimeout(timer)
  },[user.phone,user.impersonating])
  function go(id){configure(0);setTab(id);window.scrollTo(0,0)}
- return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile}} onLogout={onLogout}>
+ return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile,badge:me.badge}} onLogout={onLogout}>
  <Suspense fallback={<p role="status">Yuklanmoqda…</p>}>
  <div className="study-head">
  {extra||tab==='more'?<button onClick={()=>go(extra?'more':'home')}><FiArrowLeft/>{extra?'Boshqa':'Asosiy'}</button>:<h1>{tab==='home'?'Salom, '+(me.name||'o‘quvchi')+'!':tabs.find(t=>t[0]===tab)?.[1]}</h1>}
@@ -110,7 +117,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  <section className="grad tools account-tools"><p>Admin ko‘rish rejimi. Profilni tahrirlash va dizayn tanlash uchun o‘quvchi o‘z hisobidan kiradi.</p>
  {me.member_key&&<MemberSummary person={{key:me.member_key}}/>}</section></>}
  {tab==='rank'&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['day','Bugun'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
- {ranking.length>0&&<div className="sc-top">{ranking.slice(0,3).map(i=><div key={i.rank}><FiAward/> #{i.rank}<strong>{i.name}</strong>{i.xp} Coin</div>)}</div>}
+ {ranking.length>0&&<div className="sc-top">{ranking.slice(0,3).map(i=><div key={i.rank}><Portrait person={i} size={60}/><b>#{i.rank}</b><strong>{i.name}</strong>{i.xp} Coin</div>)}</div>}
  {ranking.filter(i=>i.me).map(i=><strong key={i.rank}>Siz · {i.rank}-o‘rin · {i.xp} Coin</strong>)}
   <p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 20 soniyada yangilanadi"}</p>{!board&&period!=='all'?null:<Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/>}<h2 className="block-title">Admin profili</h2><Showcase who="creator"/></>}
  {tab==='editor'&&<><Editor storageKey={`editor:${me.name}`}/></>}

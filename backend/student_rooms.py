@@ -4,6 +4,7 @@ import json
 import os
 import re
 import uuid
+import market
 from flask import abort, current_app, jsonify, request, session
 
 SCHEMA="""
@@ -62,19 +63,20 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         if not group or (u['role']!='admin' and group['state']!='joined'):abort(403)
         return u,group
 
-    def members():
-        return rows("""SELECT u.phone,u.name,p.handle,p.nickname FROM users u
+    def members(with_art=True):
+        art=','+market.BADGE if with_art else ''
+        return rows(f"""SELECT u.phone,u.name,p.handle,p.nickname{art} FROM users u
                        LEFT JOIN portfolios p ON p.phone=u.phone AND p.visible=1
                        WHERE u.role='user' AND u.blocked=0""")
 
-    def contacts(p):
+    def contacts(p, with_art=True):
         qa=p.startswith('qa-reel-f72af2a-')
-        return [m for m in members() if m['phone']!=p and m['phone'].startswith('qa-reel-f72af2a-')==qa]
+        return [m for m in members(with_art) if m['phone']!=p and m['phone'].startswith('qa-reel-f72af2a-')==qa]
 
     def person(m):
         role='owner' if m.get('phone')==owner and m.get('role')=='admin' else 'admin' if m.get('role')=='admin' else 'student'
         return dict(name={'owner':'PHOENIX','admin':'Admin'}.get(role) or alias(m),
-                    handle=m.get('handle'),role=role,key=token(m['phone']) if m.get('phone') else None)
+                    badge=market.badge(m),handle=m.get('handle'),role=role,key=token(m['phone']) if m.get('phone') else None)
 
     def text(value,limit):
         if not isinstance(value,str) or len(value)>limit or '\x00' in value:abort(400)
@@ -83,25 +85,25 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
     def directory(u):
         staff=u['role']=='admin'
         qa=u['phone'].startswith('qa-reel-f72af2a-')
-        members=rows("""SELECT u.phone,u.name,p.handle,p.nickname,b.expires,
+        members=rows(f"""SELECT u.phone,u.name,p.handle,p.nickname,b.expires,{market.BADGE},
            (SELECT MAX(id) FROM pair_messages m WHERE m.sender=u.phone AND m.recipient=?) recent
            FROM users u LEFT JOIN portfolios p ON p.phone=u.phone AND p.visible=1
            LEFT JOIN passes b ON b.phone=u.phone
            WHERE u.role='user' AND u.blocked=0 AND u.phone<>?
            ORDER BY recent DESC,u.name""",u['phone'],u['phone'])
-        return [(m,dict(key=token(m['phone']),name=alias(m),handle=m['handle'],premium=(m['expires'] or 0)>now(),
+        return [(m,dict(key=token(m['phone']),name=alias(m),badge=market.badge(m),handle=m['handle'],premium=(m['expires'] or 0)>now(),
                     received=bool(m['recent']) and not session.get("admin")))
                 for m in members if staff or m['phone'].startswith('qa-reel-f72af2a-')==qa]
 
     @app.get('/api/people')
     def people():
         u=current()
-        return jsonify(items=[v for m,v in directory(u)])
+        return jsonify(items=[v for m,v in directory(u)],creator=market.creator_badge(row,owner))
 
     @app.route('/api/people/<key>/messages',methods=['GET','POST'])
     def messages(key):
         p=student()
-        other=next((m['phone'] for m in contacts(p) if token(m['phone'])==key),None)
+        other=next((m['phone'] for m in contacts(p,False) if token(m['phone'])==key),None)
         if not other or other==owner:abort(404)
         if request.method=='POST':
             content=text(body().get('content'),1500)
@@ -112,7 +114,9 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         items=rows("""SELECT id,content,created,sender=? mine FROM pair_messages
             WHERE (sender=? AND recipient=?) OR (sender=? AND recipient=?) ORDER BY id DESC LIMIT 60""",
             p,p,other,other,p)
-        return jsonify(items=items[::-1])
+        badges={r['phone']:market.badge(r) for r in rows(
+            f"SELECT u.phone,{market.BADGE} FROM users u WHERE u.phone IN (?,?)",p,other)}
+        return jsonify(items=items[::-1],mine=badges.get(p),peer=badges.get(other))
 
     @app.get('/api/rooms/member/<key>')
     def summary(key):
@@ -135,12 +139,12 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         u=actor()
         p=u['phone']
         staff=u['role']=='admin'
-        items=rows("""SELECT r.id,r.title,r.creator,m.state,v.handle,v.nickname,u.name,r.creator phone,
+        items=rows(f"""SELECT r.id,r.title,r.creator,m.state,v.handle,v.nickname,u.name,r.creator phone,{market.BADGE},
             (SELECT count(*) FROM room_people a WHERE a.room=r.id AND a.state='joined') members
             FROM student_rooms r LEFT JOIN room_people m ON m.room=r.id AND m.phone=?
             LEFT JOIN users u ON u.phone=r.creator LEFT JOIN portfolios v ON v.phone=r.creator AND v.visible=1
             WHERE ?=1 OR m.state IN ('invited','joined') ORDER BY r.id DESC""",p,int(staff))
-        return jsonify(items=[dict(id=i['id'],title=i['title'],mine=i['creator']==p,by=alias(i),
+        return jsonify(items=[dict(id=i['id'],title=i['title'],mine=i['creator']==p,by=alias(i),badge=market.badge(i),
                         state='joined' if staff else i['state'],members=i['members']) for i in items],
                        people=[] if staff else [person(m) for m in contacts(p)],staff=staff)
 
@@ -157,7 +161,7 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         if action in ('create','invite'):
             ids=d.get('people')
             if not isinstance(ids,list) or not 1<=len(ids)<=50 or not all(isinstance(k,str) for k in ids):abort(400)
-            targets={m['phone'] for m in contacts(p) if token(m['phone']) in ids}
+            targets={m['phone'] for m in contacts(p,False) if token(m['phone']) in ids}
             if len(targets)!=len(ids):abort(400)
             con=db()
             con.execute('BEGIN IMMEDIATE')
@@ -196,25 +200,30 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
     def history(rid):
         u,g=authorize(rid)
         before=request.args.get('before',0,type=int)
-        people=rows("""SELECT m.phone,m.state,p.nickname,p.handle,u.name FROM room_people m LEFT JOIN users u ON u.phone=m.phone
+        people=rows(f"""SELECT m.phone,m.state,p.nickname,p.handle,u.name,{market.BADGE} FROM room_people m LEFT JOIN users u ON u.phone=m.phone
                      LEFT JOIN portfolios p ON m.phone=p.phone AND p.visible=1
                      WHERE m.room=? AND (m.state='joined' OR ?=1)""",rid,int(g['creator']==u['phone']))
-        posts=rows("""SELECT x.id,x.content,x.created,x.filename,x.mime,x.deleted,x.sender phone,
-                     u.role,u.name,p.handle,p.nickname FROM room_posts x LEFT JOIN users u ON x.sender=u.phone
+        posts=rows(f"""SELECT x.id,x.content,x.created,x.filename,x.mime,x.deleted,x.sender phone,
+                     u.role,u.name,p.handle,p.nickname,{market.BADGE} FROM room_posts x LEFT JOIN users u ON x.sender=u.phone
                      LEFT JOIN portfolios p ON x.sender=p.phone AND p.visible=1
                      WHERE x.room=? AND x.id>? AND (?=0 OR x.id<?) ORDER BY x.id DESC LIMIT 41""",
                      rid,g['since_id'] or 0,before,before)
-        active=rows("""SELECT c.peer,c.phone,u.role,u.name,p.handle,p.nickname FROM room_calls c JOIN users u ON u.phone=c.phone
+        active=rows(f"""SELECT c.peer,c.phone,u.role,u.name,p.handle,p.nickname,{market.BADGE} FROM room_calls c JOIN users u ON u.phone=c.phone
                     LEFT JOIN portfolios p ON p.phone=c.phone AND p.visible=1 WHERE c.room=? AND c.seen>? AND u.blocked=0""",rid,now()-35)
         messages=[]
+        creator=market.creator_badge(row,owner) if any(m['phone']==owner for m in posts+active) else {}
+        def author(m):
+            result=person(m)
+            if result['role']=='owner':result['badge']=creator
+            return result
         for m in posts[:40]:
-            info=person(m)
+            info=author(m)
             mine=m['phone']==u['phone']
             messages.append(dict(id=m['id'],content=m['content'],created=m['created'],filename=m['filename'],
                             mime=m['mime'],deleted=m['deleted'],author=info,mine=mine))
         return jsonify(messages=messages[::-1],more=len(posts)>40,
                        members=[dict(person(m),state=m['state']) for m in people],
-                       calls=[dict(person(m),peer=m['peer']) for m in active])
+                       calls=[dict(author(m),peer=m['peer']) for m in active])
 
     @app.post('/api/rooms/<int:rid>/send')
     def send(rid):

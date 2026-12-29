@@ -31,7 +31,7 @@ collection('avatar', 'a', [
 ])
 collection('banner', 'b', [
     ('Qutb yog‘dusi', 45, 1), ('Neon shahar', 55, 1), ('Ipak yo‘li', 50, 1), ('Sakura oqshomi', 40, 1),
-    ('Koinot', 15, 0), ('Sirli o‘rmon', 12, 0), ('Qizil oy', 20, 0), ('Moviy orollar', 10, 0),
+    ('Koinot', 15, 1), ('Sirli o‘rmon', 12, 1), ('Qizil oy', 20, 1), ('Moviy orollar', 10, 1),
 ])
 
 SCHEMA = """
@@ -52,6 +52,50 @@ PROFILE_ACTIVE = ACTIVE.replace("phone=?","phone=p.phone")
 def look(raw):
     """Only equipped item identifiers belong on a public profile."""
     return {ITEMS[k][2]: k for k in json.loads(raw or '[]') if k in ITEMS}
+
+
+# Correlate by user on the existing list queries. The badge never contains
+# a phone, private photo key, inventory or a student's transaction history.
+# A closed portfolio can still wear catalog art in the member directory.
+BADGE = """json_object(
+ 'worn',json((SELECT json_group_array(item) FROM market_items WHERE phone=u.phone AND active=1)),
+ 'profile',json((SELECT json_object('handle',p.handle,'image',o.avatar IS NOT NULL,
+      'frame',s.frame IS NOT NULL,'revision',s.revision,
+      'ring',json_extract(s.details,'$.ring'),'color',json_extract(s.details,'$.color'),
+      'still',json_extract(s.details,'$.effect')='still')
+    FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone
+    LEFT JOIN showcase s ON s.phone=p.phone
+    WHERE p.phone=u.phone AND p.visible=1 AND u.blocked=0))
+ ) AS badge_json"""
+
+
+def badge(record):
+    data = json.loads(record.get('badge_json') or '{}')
+    worn = data.get('worn') or []
+    profile = data.get('profile') or {}
+    equipped = {ITEMS[k][2]:k for k in worn if k in ITEMS and ITEMS[k][2] in ('frame','avatar')}
+    return dict(equipped=equipped, **profile)
+
+
+def dress(record):
+    record['badge'] = badge(record)
+    record.pop('badge_json', None)
+    return record
+
+
+def creator_badge(row, owner):
+    # The public creator profile is distinct from other staff's private cards.
+    card = row("""SELECT c.avatar IS NOT NULL image, c.revision, s.frame IS NOT NULL frame,
+        s.portrait IS NOT NULL portrait, s.revision art_revision,
+        json_extract(s.details,'$.effect')='still' AS still,
+        (SELECT json_group_array(substr(sku,9)) FROM wardrobe
+         WHERE phone=u.phone AND slot IN ('creator.avatar','creator.frame')) worn
+        FROM users u LEFT JOIN admin_cards c ON c.phone=u.phone
+        LEFT JOIN showcase s ON s.phone=u.phone
+        WHERE u.phone=? AND u.role='admin' AND u.blocked=0""",owner)
+    if not card:
+        return {}
+    return dict(creator=True, equipped=look(card.pop('worn')), **card)
 
 
 def creator_look(rows, phone):

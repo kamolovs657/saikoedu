@@ -1,5 +1,9 @@
+import MemberPortrait from './MemberPortrait'
 import Showcase from './Showcase'
-import {useEffect,useRef,useState} from 'react'
+import {lazy,Suspense,useEffect,useRef,useState} from 'react'
+import {Banner} from './AtelierArt'
+import {FiChevronRight} from 'react-icons/fi'
+const Market=lazy(()=>import('./Market'))
 import {FiCamera,FiEdit3,FiX,FiCheck,FiGithub,FiGlobe,FiShield,FiImage,FiTrash2,FiChevronDown} from 'react-icons/fi'
 import {api} from './api'
 import './adminCard.css'
@@ -25,15 +29,18 @@ function Constellation(){
  <path d="M596 22l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="white"/>
  </svg>
 }
-function Preview({card,owner,avatar,cover,ov}){
+function Preview({card,owner,avatar,cover,ov,look}){
+ const decorated=look.frame||look.avatar
  const skills=[...new Set(card.skills.split(/[,;]+/).map(s=>s.trim()).filter(Boolean))]
  return <div className="ac-preview">
- <div className="ac-land">{cover?<img src={cover} alt="Muqova"/>:<Constellation/>}
+ <div className="ac-land">{look.banner?<Banner key={look.banner} id={look.banner}/>:cover?<img src={cover} alt="Muqova"/>:<Constellation/>}
  <span className="ac-brand">SAIKO <b>EDU</b></span></div>
  <div className="ac-pad">
- <div className="ac-row"><div className="ac-portrait" data-frame={card.frame}>
+ <div className="ac-row">{decorated?
+ <MemberPortrait person={{name:card.name,badge:{equipped:look}}} source={avatar} size={126}/>:
+ <div className="ac-portrait" data-frame={card.frame}>
  <div>{avatar?<img src={avatar} alt="Profil rasmi"/>:initial(card.name)}</div>
- {owner&&<span><Crest/></span>}</div>
+ {owner&&<span><Crest/></span>}</div>}
  <div className="ac-badge">{owner?<Crest/>:<FiShield/>}{owner?'PHOENIX':'ADMIN'}</div></div>
  <h2>{card.name||'Admin'}</h2>
  <div className="ac-role">{card.handle&&<strong>@{card.handle}</strong>}<span>{owner?'Bosh admin':'Administrator'}</span></div>
@@ -46,7 +53,7 @@ function Preview({card,owner,avatar,cover,ov}){
 function Choices({label,items,value,onChange,colors=false}){
  return <fieldset><legend>{label}</legend><div className="ac-options">{Object.entries(items).map(([k,v])=><button type="button" key={k} aria-pressed={k===value} onClick={()=>onChange(k)}>{colors&&<i style={{background:v[1]||'var(--ac)'}}/>}{colors?v[0]:v}</button>)}</div></fieldset>
 }
-function CardDialog({card,owner,ov,saved,close}){
+function CardDialog({card,owner,ov,saved,close,onEquip}){
  const ref=useRef(null),urls=useRef({})
  const [draft,set]=useState(card),[editing,edit]=useState(false),[files,change]=useState({}),[busy,wait]=useState(false),[error,err]=useState('')
  const dirty=Object.keys(files).length>0||textFields.some(k=>draft[k]!==card[k])
@@ -84,8 +91,8 @@ function CardDialog({card,owner,ov,saved,close}){
  return <dialog ref={ref} className="ac-dialog" style={vars(draft)} aria-labelledby="ac-title" onCancel={e=>{e.preventDefault();dismiss()}} onClick={e=>{if(e.target===ref.current)dismiss()}}>
  <div className="ac-shell"><div className="ac-toolbar"><b id="ac-title">{editing?'Profilni sozlash':'Mening profilim'}</b>
  <button type="button" onClick={dismiss} aria-label="Profilni yopish"><FiX/></button></div>
- <Preview card={draft} owner={owner} avatar={source('avatar')} cover={source('cover')} ov={ov}/>
- {owner&&!editing&&<section style={{padding:16}}><b>Reytingdagi ochiq profil</b><Showcase/></section>}
+ <Preview card={draft} look={editing?{}:card.equipped||{}} owner={owner} avatar={source('avatar')} cover={source('cover')} ov={ov}/>
+ {owner&&!editing&&<section style={{padding:16}}><b>Reytingdagi ochiq profil</b><Showcase onEquip={onEquip} compactBanner/></section>}
  {!editing?<div className="ac-foot"><button className="ac-primary" onClick={()=>edit(true)}><FiEdit3/>Profilni tahrirlash</button>
  <small><FiShield/> {owner?'Ism, rasm, muqova, bio, ko‘nikmalar va havolalar reytingda ko‘rinadi.':'Bu kartani faqat siz ko‘rasiz.'}</small></div>:
  <form onSubmit={submit}>{owner&&<small>Saqlangan profil reytingda barcha a’zolarga ko‘rinadi. Shaxsiy ma’lumot kiritmang.</small>}
@@ -119,7 +126,30 @@ export default function AdminCard({user,ov,card,setCard,say}){
  useEffect(()=>{load()},[])
  const name=card?.name||user.name||'Admin'
  return <><button type="button" aria-label="Mening profilim" title="Mening profilim" className="ac-open" style={vars(card)} onClick={()=>card?open(true):load(true)}>
- <span className="ac-thumb">{card?.avatar?<img src={imgUrl(card,'avatar')} alt=""/>:initial(name)}</span>
+ {card?.equipped?.avatar||card?.equipped?.frame
+  ?<MemberPortrait size={48} source={imgUrl(card,'avatar')} person={{name,badge:{equipped:card.equipped}}}/>
+  :<span className="ac-thumb">{card?.avatar?<img src={imgUrl(card,'avatar')} alt=""/>:initial(name)}</span>}
  <span className="ac-nav"><b>{name}</b><small>{error?'Qayta urinish':'Profilim'} <FiChevronDown/></small></span></button>
- {opened&&card&&<CardDialog card={card} owner={user.owner} ov={ov} close={()=>open(false)} saved={x=>{setCard(x);say('Profil saqlandi')}}/>}</>
+ {opened&&card&&<CardDialog card={card} onEquip={equipped=>setCard(old=>({...old,equipped}))} owner={user.owner} ov={ov} close={()=>open(false)} saved={x=>{setCard(x);say('Profil saqlandi')}}/>}</>
+}
+
+export function OwnerShop({card,setCard}){
+  const [open,toggle]=useState(false)
+  const look=card.equipped||{}
+  const photo=imgUrl(card,'avatar')
+  const cover=imgUrl(card,'cover')
+  return <>
+    <div className="ac-entrance" data-live={!!look.banner}>
+      {look.banner&&<Banner id={look.banner} key={look.banner} still={open}/>}
+      <button type="button" className="ac-shop" onClick={()=>toggle(true)}>
+        <MemberPortrait size={62} source={photo} person={{name:card.name,badge:{equipped:look}}}/>
+        <span><b>Profil do‘koni</b><small>Ramka, avatar va banner</small></span>
+        {!look.banner&&<FiChevronRight/>}
+      </button>
+    </div>
+    {open&&<Suspense fallback={<p role="status">Do‘kon yuklanmoqda…</p>}>
+      <Market name={card.name} photo={photo} cover={cover?<img src={cover} className="ml-cover" alt=""/>:null}
+        onClose={()=>toggle(false)} onChange={equipped=>setCard(old=>({...old,equipped}))}/>
+    </Suspense>}
+  </>
 }

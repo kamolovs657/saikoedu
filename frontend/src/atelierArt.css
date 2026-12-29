@@ -53,3 +53,17 @@
 .at-rim[data-ring-art=f11] :is(.at-paint,.at-glint),.at-rim[data-ring-art=f6] :is(.at-paint,.at-glint){clip-path:inset(0 0 2% 0)}
 .at-rim[data-ring-art=f12] :is(.at-paint,.at-glint){clip-path:polygon(0 0,100% 0,100% 95%,50% 100%,0 95%)}
 .person .at-public{padding-bottom:15px}
+
+/* The first four scenes have a second, near-camera layer. The shelf uses only posters. */
+.at-weather{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.at-weather>i{position:absolute;display:block;top:0;opacity:0;width:4px;height:4px;border-radius:50%;background:#e5ffff;box-shadow:0 0 6px #a4f5ff;animation:at-snow 6s linear infinite}
+.at-weather>i:nth-child(3n){width:2px;height:2px}
+[data-banner=b1] .at-weather:before{content:"";position:absolute;inset:-40% -15% 52%;background:radial-gradient(ellipse at 32% 50%,#4affcf77,transparent 44%),radial-gradient(ellipse at 65% 30%,#30d4ff8a,transparent 39%);animation:at-wind 5s ease-in-out infinite alternate}
+[data-banner=b2] .at-weather>i{width:1px;height:17px;background:linear-gradient(transparent,#d8f8ff99);box-shadow:none;animation-name:at-rain}
+[data-banner=b3] .at-weather>i{top:auto;bottom:0;background:#fff4bc;box-shadow:0 0 7px 2px #ffbb50;animation-name:at-dust}
+[data-banner=b4] .at-weather>i{width:9px;height:6px;background:linear-gradient(120deg,#fff5fc,#ff9fd6);border-radius:80% 0 80% 30%;box-shadow:0 0 4px #ffa7c388;animation-name:at-petal}
+@keyframes at-wind{from{transform:translateX(-9%);opacity:.35}to{transform:translateX(15%) skewX(-15deg);opacity:.94}}
+@keyframes at-snow{0%{top:-4%;transform:translateX(-10px)}26%{opacity:.82;transform:translateX(16px)}70%{opacity:.65;transform:translateX(-6px)}100%{top:105%;transform:translateX(24px)}}
+@keyframes at-rain{0%{top:-15%;transform:translateX(44px) rotate(17deg)}38%,72%{opacity:.86}100%{top:110%;transform:translateX(-35px) rotate(17deg)}}
+@keyframes at-dust{0%{bottom:0;transform:translateX(-29px)}35%,63%{opacity:.84}100%{bottom:86%;transform:translateX(60px)}}
+@keyframes at-petal{0%{top:-8%;transform:translateX(-55px) rotate(90deg)}30%{opacity:.96;transform:translateX(12px) rotate(240deg) scaleY(.3)}65%{opacity:.87;transform:translateX(-6px) rotate(465deg)}100%{top:105%;transform:translateX(79px) rotate(690deg) scaleY(.55)}}

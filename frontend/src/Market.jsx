@@ -37,6 +37,7 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
       set(d)
       if(action){
         onChange?.(d.equipped)
+        if(!d.creator)window.dispatchEvent(new CustomEvent('saiko-appearance',{detail:d.equipped}))
         window.dispatchEvent(new CustomEvent('saiko-wallet',{detail:d.balance}))
       }
       if(action==='remove'){

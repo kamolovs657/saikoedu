@@ -1,6 +1,7 @@
 """Admin-only identity. Independent from login, student profiles and grading."""
 from io import BytesIO
 import json
+import market
 import re
 from urllib.parse import urlsplit
 
@@ -59,7 +60,7 @@ def picture(upload,kind):
         abort(400)
 
 
-def register(app,admin,row,run):
+def register(app,admin,row,run,owner=None,rows=None):
     @app.get('/api/admin/card/<kind>')
     def admin_picture(kind):
         phone=admin()['phone']
@@ -94,6 +95,7 @@ def register(app,admin,row,run):
             if not cursor.rowcount:
                 return jsonify(error='Profil boshqa oynada yangilandi. Sahifani yangilab qayta urinib ko‘ring.'),409
         card=row('SELECT details,revision,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM admin_cards WHERE phone=?',phone)
+        equipped = market.creator_look(rows,phone) if phone==owner else {}
         if not card:
-            return jsonify(**{**DEFAULTS,'name':actor.get('name') or 'Admin'},revision=0,avatar=False,cover=False)
-        return jsonify(**json.loads(card.pop('details')),**card)
+            return jsonify(equipped=equipped,**{**DEFAULTS,'name':actor.get('name') or 'Admin'},revision=0,avatar=False,cover=False)
+        return jsonify(equipped=equipped,**json.loads(card.pop('details')),**card)

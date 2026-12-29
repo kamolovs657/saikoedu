@@ -2,7 +2,7 @@
 import sqlite3
 from io import BytesIO
 from flask import Flask,session,abort,request,send_file
-import student_rooms
+import student_rooms, market, studio, showcase, admin_card
 
 def check():
     app=Flask(__name__)
@@ -17,7 +17,9 @@ def check():
       INSERT INTO portfolios VALUES ('alice','A','alice_test',1),('bob','B','private_b',0),('eve','E','eve_test',1);
       CREATE TABLE points(phone TEXT,delta INTEGER);
       CREATE TABLE medal_entries(phone TEXT,medal INTEGER,status TEXT,id INTEGER);
-    """+student_rooms.SCHEMA)
+      ALTER TABLE users ADD COLUMN name TEXT DEFAULT '';
+      CREATE TABLE profile_options(phone TEXT PRIMARY KEY,avatar BLOB);
+    """+student_rooms.SCHEMA+market.SCHEMA+studio.SCHEMA+showcase.SCHEMA+admin_card.SCHEMA)
     def rows(q,*args):
         return [dict(r) for r in db.execute(q,args)]
     def row(q,*args):

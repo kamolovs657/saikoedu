@@ -711,7 +711,7 @@ def streak_of(phone, days=None):
 
 
 def leaderboard(limit=-1, start=0):
-    return rows("""SELECT u.phone,u.name,u.photo,u.mentor,COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=?),0) xp,
+    return rows(f"""SELECT u.phone,u.name,u.photo,u.mentor,{market.BADGE},COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=?),0) xp,
         (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
         (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='approved' AND topic IN (SELECT value FROM json_each(?))) works,
         (SELECT COUNT(*) FROM points WHERE phone=u.phone AND reason LIKE 'Test: %') tests
@@ -725,6 +725,7 @@ def standings(phone,period='all'):
     board=[b for b in board if b['phone'].startswith('qa-reel-f72af2a-')==qa]
     public={x['phone']:x for x in rows("SELECT p.phone,p.handle,p.nickname,o.avatar IS NOT NULL has_avatar FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone WHERE p.visible=1")}
     for i,b in enumerate(board):
+        market.dress(b)
         card=public.get(b['phone'])
         b['member_key']=student_rooms.token(b['phone'])
         b['alias']=student_rooms.alias({**b, **(card or {})})
@@ -1237,8 +1238,8 @@ def overview():
         receipts=row("SELECT count(*) n, max(id) latest FROM transfers WHERE state='pending'") if actor['phone']==OWNER else None,
         active_today=series[-1]["active"],
         series=series, feed=feed,
-        board=[{"name": label(b), "xp": b["xp"], "phone": b["phone"]} for b in rows("""
-            SELECT u.phone,u.name,COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=0),0) xp
+        board=[{"name": label(b), "xp": b["xp"], "phone": b["phone"], "badge": market.badge(b)} for b in rows(f"""
+            SELECT u.phone,u.name,{market.BADGE},COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=0),0) xp
             FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT 5""")],
     )
 
@@ -1246,7 +1247,7 @@ def overview():
 @app.get("/api/admin/students")
 def students():
     require_admin()
-    out = rows("""SELECT u.phone,u.name,u.photo,u.mentor,u.blocked,u.created,u.last_seen,u.access_start,u.access_end,
+    out = rows(f"""SELECT u.phone,u.name,u.photo,u.mentor,{market.BADGE},u.blocked,u.created,u.last_seen,u.access_start,u.access_end,
                   p.seen live_seen,p.topic live_topic,json_extract(l.data,'$.title') live_title,
                   (SELECT json_group_object(c.course,coalesce(t.expires,u.access_end)) FROM course_access c
                    LEFT JOIN course_terms t USING(phone,course) WHERE c.phone=u.phone) deadlines,
@@ -1257,7 +1258,9 @@ def students():
                   (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status!='pending' AND topic IN (SELECT value FROM json_each(?))) reviewed
                   FROM users u LEFT JOIN student_presence p ON p.phone=u.phone
                   LEFT JOIN lessons l ON l.topic=p.topic WHERE u.role='user' ORDER BY u.created DESC""", ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON)
-    for item in out:item["deadlines"]=billing.deadlines(item)
+    for item in out:
+        market.dress(item)
+        item["deadlines"]=billing.deadlines(item)
     return jsonify(students=out, total_topics=len(TOPICS))
 
 
@@ -1306,7 +1309,7 @@ def student_detail(phone=None):
     phone = phone if phone is not None else request.args.get("phone", "")
     # A proxy may decode the leading plus sign in a query parameter as a space.
     if re.fullmatch(r" ?[0-9]{8,15}",phone): phone="+"+phone.strip()
-    s = row("""SELECT phone,name,blocked,photo,mentor,created,last_seen,access_start,access_end,
+    s = row(f"""SELECT phone,name,blocked,photo,mentor,created,last_seen,access_start,access_end,{market.BADGE},
           (SELECT coalesce(sum(delta),0) FROM points WHERE phone=u.phone) balance,
           (SELECT json_group_array(day) FROM days WHERE phone=u.phone) dates,
           (SELECT json_group_array(course) FROM course_access WHERE phone=u.phone) courses
@@ -1317,7 +1320,7 @@ def student_detail(phone=None):
     topics = {t: {**v, "attempts": st.get(t, {}).get("attempts", 0), "unlocked": st.get(t, {}).get("unlocked", 0)}
               for t, v in topic_statuses(phone, courses, st).items()}
     return jsonify(
-        student={**{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
+        student={"badge":market.badge(s), **{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
         paid_terms=rows("SELECT course,expires FROM course_terms WHERE phone=?",phone),
         courses=courses, xp=s["balance"], streak=streak_of(phone,set(json.loads(s["dates"]))), topics=topics, max_tries=MAX_TRIES,
         points=rows("SELECT delta,reason,created FROM points WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
@@ -1480,10 +1483,11 @@ def submissions():
         conditions.append("s.phone=?")
         params.append(request.args["phone"])
     only = "WHERE " + " AND ".join(conditions) if conditions else ""
-    out = rows(f"""SELECT s.id,s.phone,s.topic,s.filename,s.stored,s.note,s.status,s.score,s.comment,s.created,u.name,u.photo
+    out = rows(f"""SELECT s.id,s.phone,s.topic,s.filename,s.stored,s.note,s.status,s.score,s.comment,s.created,u.name,u.photo,{market.BADGE}
                    FROM submissions s JOIN users u ON u.phone=s.phone {only}
                    ORDER BY (s.status='pending') DESC, s.id DESC LIMIT 60""", *params)
     for s in out:
+        market.dress(s)
         ext = Path(s.pop("stored")).suffix.lower()
         s["kind"] = "image" if ext in IMAGE_EXT else "video" if ext in {".mp4", ".webm"} else "file"
     return jsonify(submissions=out)
@@ -1871,7 +1875,7 @@ medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,stu
 showcase.register(app,current,row,run,OWNER,rows)
 drills.register(app,learner,topic_statuses,body,row,now)
 control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,notify,log_event,topic_statuses,EXAMS)
-campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS)
+campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS,OWNER)
 
 services.register(app,db,row,rows,run,now,learner,require_admin,body,notify)
 daily.register(app,connect,db,require_admin,OWNER,now,TZ,row,rows,run)

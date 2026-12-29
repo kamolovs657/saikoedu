@@ -1,3 +1,4 @@
+import MemberPortrait from './MemberPortrait'
 import {useEffect,useRef,useState,Suspense} from 'react'
 import {createPortal} from 'react-dom'
 import {FiMessageCircle,FiArrowLeft,FiSend,FiPaperclip,FiMic,FiVideo,FiSquare,FiX,FiTrash2,FiPlus,FiRefreshCw} from 'react-icons/fi'
@@ -17,7 +18,7 @@ export function MemberSummary({person}){
  },[person.key])
  if(!data)return <p>{error||'Profil yuklanmoqda…'}</p>
  return <section className="sr-summary">
- <span>{data.name.slice(0,1)}</span><h3>{data.name}</h3>
+ <MemberPortrait person={data} size={94}/><h3>{data.name}</h3>
  <b>{data.coins} Coin · {data.medals.length} medal</b>
  <div>{data.medals.map(n=><small key={n}>✦ {n}</small>)}</div>
  {data.handle?<a href={'/u/'+data.handle} target="_blank" rel="noreferrer">To‘liq profil ↗</a>:<p>Shaxsiy portfolio yopiq.</p>}
@@ -84,15 +85,15 @@ function Inbox({contact,close}){
  {!mine&&<input aria-label="Chat nomi" placeholder="Chat nomi" maxLength={60} value={title} onChange={e=>name(e.target.value)}/>}
  <input type="search" placeholder="Ism yoki @username" aria-label="A’zo izlash" value={filter} onChange={e=>search(e.target.value)}/>
  <div>{data.people.filter(p=>(p.name+' @'+(p.handle||'')).toLowerCase().includes(filter.toLowerCase())).map(p=>
- <label key={p.key}><input type="checkbox" checked={selected.includes(p.key)} onChange={()=>select(old=>old.includes(p.key)?old.filter(k=>k!==p.key):[...old,p.key])}/>{p.name} {p.handle?'@'+p.handle:''}</label>)}</div>
+ <label key={p.key}><input type="checkbox" checked={selected.includes(p.key)} onChange={()=>select(old=>old.includes(p.key)?old.filter(k=>k!==p.key):[...old,p.key])}/><MemberPortrait size={40} person={p}/>{p.name} {p.handle?'@'+p.handle:''}</label>)}</div>
  <button className="sr-primary" disabled={busy||(!mine&&!title.trim())||!selected.length||selected.length>50} onClick={()=>change(mine?'invite':'create',mine?.id)}>Taklif yuborish · {selected.length}</button></section>}</>}
  {data?.items.length===0&&<p>Hozircha chatlar yo‘q.</p>}
  {data?.items.map(r=>r.state==='invited'?<section key={r.id} className="sr-create">
- <b>{r.by} sizni «{r.title}» chatiga taklif qildi. Kirasizmi?</b>
+ <b className="mp-line"><MemberPortrait size={46} person={r}/>{r.by} sizni «{r.title}» chatiga taklif qildi. Kirasizmi?</b>
  <small>Faqat qo‘shilgandan keyingi xabarlarni ko‘rasiz.</small>
  <button className="sr-primary" disabled={busy} onClick={()=>change('accept',r.id)}>Ha, kiraman</button>
  <button disabled={busy} onClick={()=>change('decline',r.id)}>Rad etish</button></section>:
- <button key={r.id} className="sr-room" onClick={()=>{say('');open(r.id)}}><FiMessageCircle/><span>{r.title}<small>{r.mine?'Mening chatim':r.by} · {r.members} a’zo</small></span>›</button>)}
+ <button key={r.id} className="sr-room" onClick={()=>{say('');open(r.id)}}><MemberPortrait size={46} person={r}/><span>{r.title}<small>{r.mine?'Mening chatim':r.by} · {r.members} a’zo</small></span>›</button>)}
  </div>}
  </dialog>
 }
@@ -176,7 +177,7 @@ function Room({info,staff,show,leave}){
  const ready=(data?.members.filter(x=>x.state==='joined').length??info.members)>1
  return <>
  <details className="sr-about"><summary>A’zolar va qoidalar · Adminlar chatni ko‘ra oladi</summary><small>{notice}</small>
- {data?.members.map(m=><button key={m.key} onClick={()=>show(m)}>{m.name} · {({joined:'A’zo',invited:'Taklif yuborildi',declined:'Rad etdi',left:'Chiqdi'})[m.state]}</button>)}
+ {data?.members.map(m=><button key={m.key} className="mp-line" onClick={()=>show(m)}><MemberPortrait person={m} size={42}/>{m.name} · {({joined:'A’zo',invited:'Taklif yuborildi',declined:'Rad etdi',left:'Chiqdi'})[m.state]}</button>)}
  {!info.mine&&!staff&&<button onClick={()=>{if(confirm('Chatdan chiqasizmi?'))leave()}}>Chatdan chiqish</button>}</details>
  {ready&&<Suspense fallback={null}><RoomCall path={path} calls={data?.calls||[]}/></Suspense>}
  {error&&<p role="alert">{error}</p>}
@@ -184,7 +185,7 @@ function Room({info,staff,show,leave}){
  {!data?<p>Yuklanmoqda…</p>:!ready?<p>Yozish uchun taklif qabul qilinishini kuting.</p>:!data.messages.length?<p>Hozircha xabar yo‘q. Suhbatni boshlang.</p>:null}
  {data?.more&&<button onClick={()=>older(data.messages[0].id)}>Avvalgi xabarlar</button>}
  {data?.messages.map(m=><article key={m.id} className={m.mine?'sr-mine':''}>
- {m.author.role==='student'?<button className="sr-author" disabled={!m.author.key} onClick={()=>show(m.author)}>{m.author.name}</button>:m.author.role==='owner'?<strong className="sr-owner"><Phoenix/> PHOENIX · Yaratuvchi</strong>:<strong>Admin</strong>}
+ {m.author.role==='student'?<button className="sr-author" disabled={!m.author.key} onClick={()=>show(m.author)}><MemberPortrait person={m.author} size={42}/>{m.author.name}</button>:m.author.role==='owner'?<strong className="sr-owner mp-line"><MemberPortrait person={m.author} size={42}/><Phoenix/> PHOENIX · Yaratuvchi</strong>:<strong>Admin</strong>}
  {m.deleted?<small>Xabar o‘chirildi</small>:<>{m.content&&<p>{m.content}</p>}{m.filename&&<Attachment m={m} path={path}/>}</>}
  <footer>{new Date(m.created*1000).toLocaleString('uz-UZ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
  {!m.deleted&&(m.mine||staff)&&<button aria-label="Xabarni o‘chirish" onClick={()=>remove(m)}><FiTrash2/></button>}</footer>

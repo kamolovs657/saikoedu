@@ -18,7 +18,7 @@ const rings=['Oddiy','Nur','Egizak','Puls','Nuqta','Kristall']
 
 export const profileThemes=[['Osmon',1,1,'#92caff'],['Zumrad',6,2,'#5eeadc'],['Shafaq',5,5,'#ff9693']]
 
-export default function Showcase({who='self',name,avatar,children,design=0,preview=null}){
+export default function Showcase({who='self',name,avatar,children,design=0,preview=null,onEquip,compactBanner=false}){
  const [card,set]=useState(null),[draft,change]=useState(null),[files,upload]=useState({})
  const [error,say]=useState(''),[busy,wait]=useState(false),[focus,select]=useState(null)
  const [shop,openShop]=useState(false)
@@ -69,11 +69,11 @@ export default function Showcase({who='self',name,avatar,children,design=0,previ
  const customFrame=c.frame?<img className="sk-overlay" alt="" src={src('frame')}/>:null
  function updateLook(equipped){
   const update=old=>old?{...old,equipped,ornament:equipped.ornament}:old
-  set(update);change(update)
+  set(update);change(update);onEquip?.(equipped)
  }
  return <div ref={panel} className="sk" data-art={!!(look.frame||look.avatar||look.banner)}
   data-effect={c.effect||'gold'} data-premium={!!c.premium} style={{'--tone':c.revision||draft?c.color:tone||c.color}}>
- {look.banner?<Banner id={look.banner} key={look.banner} still={c.effect==='still'||shop}/>:cover}
+ {look.banner?<Banner id={look.banner} key={look.banner} still={c.effect==='still'||shop||(compactBanner&&!draft)}/>:cover}
  <div className="sk-line">
  <div className="sk-avatar" data-framed={!!look.frame} data-ring={look.frame?0:c.ring||({orbit:1,double:2}[admin.frame]||0)}>
  <Portrait look={look} src={portrait} name={displayName}>{customFrame}</Portrait></div>

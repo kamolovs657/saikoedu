@@ -1,3 +1,4 @@
+import MemberPortrait from './MemberPortrait'
 import {useEffect,useRef,useState} from 'react'
 import {FiPhone,FiPhoneOff,FiMic,FiMicOff,FiVideo,FiVideoOff} from 'react-icons/fi'
 import {api} from './api'
@@ -110,7 +111,7 @@ export default function RoomCall({path,calls}){
  }
  return <details className="sr-call" open={joined||calls.length>0}>
  <summary><FiPhone/> Ovozli chat · {calls.length}/6 {joined?' · Mikrofon '+(mute?'o‘chiq':'yoqilgan'):''}</summary>
- <small>{calls.map(c=>c.name).join(' · ')}</small>
+ <small>{calls.map(c=><span className="mp-line" key={c.peer}><MemberPortrait person={c} size={36}/>{c.name}</span>)}</small>
  {!joined?<><small>Ulanishda mikrofon yoqiladi. Kamera ixtiyoriy. Bevosita aloqa IP manzilingizni suhbatdoshlarga ko‘rsatishi mumkin.</small>
  <button onClick={join} disabled={busy}>{busy?'Ulanmoqda…':'Ovozli chatga kirish'}</button></>:
  <><button onClick={()=>{live.current.audio.getAudioTracks()[0].enabled=mute;toggle(!mute)}}>{mute?<FiMicOff/>:<FiMic/>} Mikrofon</button>

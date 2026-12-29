@@ -66,11 +66,8 @@ export function LevelCard({ data }) {
   );
 }
 
-export function Portrait({person,size=42}){
- const props={className:"portrait",style:{width:size,height:size}}
- if(person.handle&&person.has_avatar)return <img {...props} loading="lazy" src={'/api/portfolio/'+person.handle+'/image/avatar'} alt=""/>
- return person.photo?<img {...props} loading="lazy" src={"/api/avatar/"+person.photo} alt=""/>:<span {...props}>{person.name?.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase()}</span>
-}
+import Portrait from './MemberPortrait'
+export {Portrait}
 function RankProfile({student,close,edit,preview}){
  const ref=useRef()
  useEffect(()=>{const el=ref.current;el.showModal();return()=>el.close()},[])
@@ -89,7 +86,7 @@ export function Leaderboard({board=[],edit,preview}){
  <input type="search" aria-label="Reytingdan izlash" placeholder="Ism yoki @username" value={query} onChange={e=>search(e.target.value)}/>
  {!shown.length&&<p>O‘quvchi topilmadi.</p>}
  {shown.map(b=><button key={b.rank} className={'chart-row '+(b.me?'its-me':'')} onClick={()=>pick(b)}>
- <b>#{b.rank}</b><Portrait person={b}/>
+ <b>#{b.rank}</b><Portrait person={b} size={54}/>
  <span><strong>{b.name}{b.me?' (siz)':''}</strong><small>{b.handle?'@'+b.handle:b.me?'Profilimni sozlash':'O‘quvchi profili'}</small></span>
  <span><strong>{b.xp}</strong><small>Coin</small></span><span aria-hidden="true">›</span>
  </button>)}

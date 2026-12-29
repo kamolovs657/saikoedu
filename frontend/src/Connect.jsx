@@ -1,3 +1,4 @@
+import MemberPortrait from './MemberPortrait'
 import {Checkout} from './Billing'
 import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
@@ -20,12 +21,13 @@ function Dialog({title,close,children}){
 function Messages({person}){
  const [items,set]=useState([]),[error,say]=useState(''),[busy,wait]=useState(false),[text,write]=useState('')
  const id=useRef(0),box=useRef()
+ const [badges,badgesFor]=useState({})
  async function load(content){
   const seq=++id.current
   try{
    const d=await api('people/'+person.key+'/messages',content?{content}:undefined)
    if(seq!==id.current)return
-   set(d.items);say('')
+   set(d.items);badgesFor({mine:d.mine,peer:d.peer});say('')
    if(content)write('')
   }catch(e){if(seq===id.current)say(e.message)}
  }
@@ -36,24 +38,45 @@ function Messages({person}){
   poll();return ()=>{active=false;clearTimeout(t)}
  },[busy])
  useEffect(()=>{box.current.scrollTop=box.current.scrollHeight},[items[items.length-1]?.id])
- return <><div className="sc-log" ref={box} role="log">{items.map(m=><p key={m.id} data-me={!!m.mine}>{m.content}<small>{new Date(m.created*1000).toLocaleString('uz-UZ')}</small></p>)}</div>
+ const other={...person,badge:badges.peer||person.badge}
+ return <><h3 className="mp-line"><MemberPortrait person={other} size={52}/>{person.name}</h3>
+ <div className="sc-log" ref={box} role="log">{items.map(m=>
+  <div className="mp-line" key={m.id} data-me={!!m.mine}>
+   <MemberPortrait size={40} person={m.mine?{name:'Siz',badge:badges.mine}:other}/>
+   <p>{m.content}<small>{new Date(m.created*1000).toLocaleString('uz-UZ')}</small></p>
+  </div>)}</div>
  <form className="sc-send" onSubmit={async e=>{e.preventDefault();if(!text.trim()||busy)return;wait(true);await load(text.trim());wait(false)}}>
  <input required maxLength={1500} placeholder="Xabar yozing…" aria-label="Xabar" value={text} disabled={busy} onChange={e=>write(e.target.value)}/><button disabled={busy} aria-label="Yuborish"><FiSend/></button></form>
  {error&&<p role="alert">{error}</p>}</>
 }
 function People({staff,preview}){
  const [people,set]=useState(),[q,filter]=useState(''),[person,pick]=useState(),[error,say]=useState('')
- useEffect(()=>{api('people').then(d=>set(d.items)).catch(e=>say(e.message))},[])
+ const [founder,identify]=useState(creator)
+ useEffect(()=>{
+  if(person)return
+  let active=true,timer
+  async function load(){
+   try{
+    if(!document.hidden){
+      const d=await api('people')
+      if(active){set(d.items);identify({...creator,badge:d.creator});say('')}
+    }
+   }catch(e){if(active)say(e.message)}
+   if(active)timer=setTimeout(load,20000)
+  }
+  load()
+  return ()=>{active=false;clearTimeout(timer)}
+ },[person])
  if(person)return <><button className="sc-back" onClick={()=>pick(null)}><FiArrowLeft/> Natijalar</button>
- <h3>{person.name} profili</h3>
- {person===creator?<Showcase who="creator"/>:<>
+ {(person.key===creator.key||staff||preview)&&<h3 className="mp-line"><MemberPortrait size={52} person={person}/>{person.name} profili</h3>}
+ {person.key===creator.key?<Showcase who="creator"/>:<>
  {!staff&&!preview&&<Messages person={person}/>}
  {person.handle?<PublicCard showcase handle={person.handle} interactive={!staff&&!preview}/>:<MemberSummary person={person}/>}</>}</>
  const matches=people?.filter(p=>(p.name+' '+(p.handle||'')).toLowerCase().includes(q.trim().toLowerCase()))
  return <><input autoFocus type="search" placeholder="Ism yoki @username" aria-label="Ism bo‘yicha qidirish" value={q} onChange={e=>filter(e.target.value.replace(/^@/,''))}/>
  {error?<p role="alert">{error}</p>:!people&&<p>Yuklanmoqda…</p>}
- {[creator,...(matches||[])].map(p=><button key={p.key} className="sc-item" onClick={()=>pick(p)}>
- <b>{p.name[0]}</b><span>{p.name}{p.premium&&<FiStar/>}<small>{p===creator?'Yaratuvchi · PHOENIX':p.received?'Xabar kelgan':p.handle?'@'+p.handle:'O‘quvchi'}</small></span><FiChevronRight/></button>)}
+ {[founder,...(matches||[])].map(p=><button key={p.key} className="sc-item" onClick={()=>pick(p)}>
+ <MemberPortrait person={p} size={50}/><span>{p.name}{p.premium&&<FiStar/>}<small>{p.key===creator.key?'Yaratuvchi · PHOENIX':p.received?'Xabar kelgan':p.handle?'@'+p.handle:'O‘quvchi'}</small></span><FiChevronRight/></button>)}
  {!staff&&<small>Ism-familiya reytingda ko‘rinadi. Yopiq portfoliodagi ishlar ko‘rsatilmaydi.</small>}
  {matches?.length===0&&<p>Boshqa profil topilmadi.</p>}</>
 }

@@ -1,10 +1,11 @@
+import MemberPortrait from './MemberPortrait'
 import DailyOverview from './DailyOverview'
 import InviteDesk from './InviteDesk'
 import {BillingAdmin} from './Billing'
 import Connect,{Gifts} from './Connect'
 import StudentRooms from './StudentRooms'
 import MedalLab from './MedalLab'
-import AdminCard from './AdminCard'
+import AdminCard,{OwnerShop} from './AdminCard'
 import {StudioAdmin} from './Studio'
 import Hub from "./Hub"
 import {Chat,Reports} from "./Campus"
@@ -54,8 +55,6 @@ const ago = (t) => {
   return `${Math.floor(s / 86400)} kun oldin`;
 };
 const nameOf = (s) => s.name || s.phone;
-const initials = (s) => (s.name || "?").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
-const hue = (str) => [...str].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 const STATUS = {
   locked: ["Qulf", "lock"], open: ["Ochiq", "open"], passed: ["Test ✓", "pass"],
   submitted: ["Tekshiruvda", "wait"], done: ["Bajarildi", "done"],
@@ -64,16 +63,7 @@ const KIND = { login: "🔑", test: "📝", submit: "📤", review: "✅", point
 
 
 
-const Avatar = ({ s, size = 44 }) => {
-  if(s.photo)return <img className="portrait" src={"/api/avatar/"+s.photo} alt="" width={size} height={size} loading="lazy"/>;
-  const h = hue(s.phone || s.name || "x");
-  return (
-    <span className="ax-av" style={{ width: size, height: size, fontSize: size * 0.38,
-      background: `linear-gradient(135deg, hsl(${h} 55% 55%), hsl(${(h + 40) % 360} 60% 32%))` }}>
-      {initials(s)}
-    </span>
-  );
-};
+const Avatar = ({s,size=48})=><MemberPortrait person={s} size={size}/>
 
 const Empty = ({ icon = "✨", text }) => <div className="ax-empty"><span>{icon}</span>{text}</div>;
 const Skeleton = () => <div className="ax-skel"><i /><i /><i /></div>;
@@ -189,7 +179,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       </header>
 
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
-        <Slide active={idx===0}><Home {...shared} user={card?{...user,name:card.name}:user} /></Slide>
+        <Slide active={idx===0}><Home {...shared} card={card} setCard={setCard} user={card?{...user,name:card.name}:user} /></Slide>
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
         <Slide active={idx===2}><Works {...shared} active={idx === 2} /><MedalLab admin active={idx===2}/></Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
@@ -266,7 +256,7 @@ function Stat({ icon, label, value, hot, onClick, i }) {
 }
 
 import {AwardDesk} from "./Graduation"
-function Home({ ov, go, user, tick, students, openStudent, showBills, bump }) {
+function Home({ ov, go, card, setCard, user, tick, students, openStudent, showBills, bump }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
   if (!ov) return <><Title>{hello}, {user.name||'Admin'}!</Title>
@@ -278,6 +268,7 @@ function Home({ ov, go, user, tick, students, openStudent, showBills, bump }) {
     </div><Connect staff/></>;
   return (
     <>
+      {user.owner&&card&&<OwnerShop card={card} setCard={setCard}/>}
       <DailyOverview ov={ov} students={students} go={go} openStudent={openStudent} showBills={showBills} owner={user.owner} tick={tick} bump={bump}/>
       {user.owner&&<InviteDesk tick={tick}/>}
       <div className="ax-stats">
@@ -298,7 +289,7 @@ function Home({ ov, go, user, tick, students, openStudent, showBills, bump }) {
           <div className="ax-card-h"><b>Yetakchilar 🏆</b></div>
           {ov.board.map((b, i) => (
             <div className="ax-lb" key={b.phone}>
-              <span>{["🥇", "🥈", "🥉"][i] || i + 1}</span><em>{b.name}</em><b>{b.xp} Coin</b>
+              <span>{["🥇", "🥈", "🥉"][i] || i + 1}</span><Avatar s={b} size={42}/><em>{b.name}</em><b>{b.xp} Coin</b>
             </div>
           ))}
           {!ov.board.length && <Empty icon="🏆" text="Hali o'quvchi yo'q" />}
@@ -470,7 +461,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
         <button className="ax-btn ghost" onClick={onClose}>‹ {selected?"O‘quvchiga qaytish":"O‘quvchilar"}</button>
         {!selected&&<>
         <div className="ax-sh-head">
-          <Avatar s={s} size={64} />
+          <Avatar s={s} size={74} />
           <div>
             <h3>{nameOf(s)}</h3>
             <small>{s.phone}</small>
@@ -755,7 +746,8 @@ function Points({ owner,active,tick,students, say, bump }) {
         {top.map((s, i) => (
           <div className="ax-rank" key={i}>
             <span>{["🥇", "🥈", "🥉"][i] || i + 1}</span>
-            <div><em>{nameOf(s)} · {s.tests} test · {s.works} ish · {s.mentor}</em><div className="ax-prog"><i style={{ width: `${(s.xp / max) * 100}%` }} /></div></div>
+            <Avatar s={s} size={46}/>
+            <div><em>{nameOf(s)}{s.tests!=null&&<> · {s.tests} test · {s.works} ish</>}{s.mentor&&' · '+s.mentor}</em><div className="ax-prog"><i style={{ width: `${(s.xp / max) * 100}%` }} /></div></div>
             <b>{s.xp} Coin</b>
           </div>
         ))}

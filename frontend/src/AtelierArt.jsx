@@ -64,11 +64,19 @@ export function Portrait({look={},src,name,children}){
   </>
 }
 export function Banner({id,still=false,thumbnail=false}){
-  const video=/^b[1-4]$/.test(id)
+  const video=/^b[1-8]$/.test(id)
   const ref=useRef(null)
   const [paused,pause]=useState(()=>!!navigator.connection?.saveData||matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [visible,show]=useState(false)
   const [failed,fail]=useState(false)
+  useEffect(()=>{fail(false)},[id])
+  useEffect(()=>{
+    if(thumbnail||still)return
+    const preference=matchMedia('(prefers-reduced-motion: reduce)')
+    const update=()=>pause(preference.matches||!!navigator.connection?.saveData)
+    preference.addEventListener?.('change',update)
+    return ()=>preference.removeEventListener?.('change',update)
+  },[thumbnail,still])
   useEffect(()=>{
     if(!video||thumbnail||still)return
     const el=ref.current
@@ -81,13 +89,19 @@ export function Banner({id,still=false,thumbnail=false}){
     return ()=>{observer?.disconnect();document.removeEventListener('visibilitychange',update)}
   },[video,thumbnail,still])
   const poster=asset(id)+'.webp'
-  return <div ref={ref} className="at-landscape" style={{backgroundImage:'url('+poster+')'}}>
+  return <div ref={ref} className="at-landscape" data-banner={id} style={{backgroundImage:'url('+poster+')'}}>
     {video&&!thumbnail&&!still&&!failed&&<>
-      {visible&&!paused&&<video aria-hidden="true" key={id} poster={poster}
+      {visible&&!paused&&<>
+      <video aria-hidden="true" key={id} poster={poster}
         autoPlay loop muted playsInline disablePictureInPicture onError={e=>{if(e.target===e.currentTarget)fail(true)}}>
         <source src={asset(id)+'.mp4'} type="video/mp4; codecs=avc1.64001E"/>
         <source src={asset(id)+'.webm'} type="video/webm" onError={()=>fail(true)}/>
-      </video>}
+      </video>
+      {/^b[1-4]$/.test(id)&&<div className="at-weather" aria-hidden="true">
+        {Array.from({length:12},(_,i)=><i key={i}
+          style={{left:(i*37+9)%99+'%',animationDelay:-(i*.91)+'s',animationDuration:(id==='b2' ? .82+i%3*.13:4.6+i%4*.9)+'s'}}/>)}
+      </div>}
+      </>}
       <button type="button" className="at-play" aria-label={paused?'Videoni ijro etish':'Videoni to‘xtatish'} onClick={()=>pause(!paused)}>
         {paused?<FiPlay/>:<FiPause/>}
       </button>

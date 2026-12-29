@@ -1,3 +1,4 @@
+import MemberPortrait from './MemberPortrait'
 import {Display} from "./Display"
 import {Garland} from "./Festival"
 import { FiInstagram, FiHelpCircle, FiUser, FiChevronLeft, FiChevronRight } from "react-icons/fi";
@@ -33,7 +34,7 @@ export function Navbar({ user, onLogout, onBack, openProfile }) {
       <Garland/><div className="nav-user">
         <span className="nav-name">{name}</span>
         <button className="nav-avatar" onClick={() => setOpen(!open)} aria-label="Profil">
-          {user.photo?<img className="portrait" width="36" height="36" src={"/api/avatar/"+user.photo} alt=""/>:<FiUser size={22}/>}
+          {user.badge?<MemberPortrait person={user} size={42}/>:user.photo?<img className="portrait" width="36" height="36" src={"/api/avatar/"+user.photo} alt=""/>:<FiUser size={22}/>}
         </button>
         {open && (
           <div className="nav-menu">
