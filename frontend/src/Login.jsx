@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "./api.js";
+import { api, loadSession } from "./api.js";
 
 const COUNTRIES = [
   ["998", "UZ"], ["7", "RU/KZ"], ["992", "TJ"], ["996", "KG"],
@@ -22,7 +22,7 @@ export default function Login({ onLogin }) {
     setBusy(true);
     try {
       await api("login", { code, number, password });
-      const account=await api("me").catch(()=>null)
+      const account=await loadSession()
       if(!account)throw new Error("Sessiya saqlanmadi. Saytni HTTPS orqali oching va cookie ruxsatini tekshiring.")
       onLogin(account);
     } catch (err) {

@@ -233,10 +233,10 @@ def init_db():
                 con.commit()
         # Only seed missing lesson IDs. Small batches avoid hundreds of remote round trips.
         # Every batch commits independently; startup can resume without overwriting anything.
-        existing={r[0] for r in con.execute("SELECT topic FROM lessons")}
+        quiz={r[0]:bool(r[1]) for r in con.execute("SELECT topic,json_array_length(data,'$.questions') FROM lessons")}
         seed=json.loads((BASE/"lesson_seed.json").read_text(encoding="utf-8"))
         seed.update(extension.lessons)
-        missing=[(key,json.dumps(value,ensure_ascii=False)) for key,value in seed.items() if key not in existing]
+        missing=[(key,json.dumps(value,ensure_ascii=False)) for key,value in seed.items() if key not in quiz]
         batch=[];size=0
         def flush():
             if batch:
@@ -265,13 +265,13 @@ def init_db():
                         for topic in progress.get("done",[]):
                             con.execute("INSERT OR IGNORE INTO topic_state(phone,topic,passed,done) VALUES(?,?,1,1)",(phone,topic))
         con.commit()
+        if missing:
+            quiz={r[0]:bool(r[1]) for r in con.execute("SELECT topic,json_array_length(data,'$.questions') FROM lessons")}
+        owner=con.execute("SELECT role FROM users WHERE phone=?",(OWNER,)).fetchone()
+        if owner and owner["role"]!="admin":
+            raise RuntimeError("Owner phone already belongs to a student")
     print("SAIKO database ready:", DB_BACKEND, "new lessons:", len(missing), flush=True)
-
-
-init_db()
-with connect() as conn:
-    QUIZ = {r[0]: bool(r[1]) for r in conn.execute("SELECT topic,json_array_length(data,'$.questions') FROM lessons")}
-conn.close()
+    return quiz, bool(owner)
 
 
 # Preserve any existing administrator password, including databases older than V9.
@@ -297,7 +297,9 @@ def bootstrap_admin():
                     (OWNER, generate_password_hash(password), name, now()))
 
 
-bootstrap_admin()
+QUIZ, owner_exists = init_db()
+if not owner_exists:
+    bootstrap_admin()
 
 def db():
     if "db" not in g:
@@ -453,7 +455,11 @@ def label(u):
 
 @app.get("/api/me")
 def me():
-    return jsonify(public_user(current()))
+    user = current()
+    account = public_user(user)
+    if request.args.get("dashboard") == "1" and (user["role"] == "user" or session.get("admin")):
+        account["initialState"] = student_state(user)
+    return jsonify(account)
 
 
 @app.post("/api/login")
@@ -510,12 +516,13 @@ def assigned_courses(phone):
     return [c for c,end in billing.deadlines(row(billing.ACCOUNT,phone) or {}).items()
             if c in COURSE_SECTIONS and (end is None or end>now())]
 
-def topic_statuses(phone, courses=None, st=None):
+def topic_statuses(phone, courses=None, st=None, pending=None):
     compact = courses is not None
     allowed = {sec for c in (courses if compact else assigned_courses(phone)) for sec in COURSE_SECTIONS.get(c, ())}
     if st is None:
         st = {r["topic"]: r for r in rows("SELECT * FROM topic_state WHERE phone=?", phone)}
-    pending = {r["topic"] for r in rows("SELECT topic FROM submissions WHERE phone=? AND status='pending'", phone)}
+    if pending is None:
+        pending = {r["topic"] for r in rows("SELECT topic FROM submissions WHERE phone=? AND status='pending'", phone)}
     out = {}
 
     for sec, ids in SECTIONS.items():
@@ -622,7 +629,7 @@ def avatar(name):
     res.headers["Cache-Control"]="private, max-age=300"
     return res
 
-def learning_summary(phone):
+def learning_summary(phone, pref=None):
     end=datetime.now(TZ).date()
     dates=[(end-timedelta(days=n)).isoformat() for n in range(6,-1,-1)]
     start=int(datetime.fromisoformat(dates[0]).replace(tzinfo=TZ).timestamp())
@@ -638,7 +645,8 @@ def learning_summary(phone):
     week={day:dict(day=day,read=0,test=0,work=0) for day in dates}
     for r in activity:
         if r['day'] in week: week[r['day']][r['kind']]+=1
-    pref=row("SELECT goal,last_topic FROM learning_preferences WHERE phone=?",phone) or dict(goal=2,last_topic=None)
+    if pref is None:
+        pref=row("SELECT goal,last_topic FROM learning_preferences WHERE phone=?",phone) or dict(goal=2,last_topic=None)
     return dict(**pref,week=list(week.values()),
         read=[r["topic"] for r in activity if r["day"]==dates[-1] and r["kind"]=="read"])
 
@@ -830,39 +838,53 @@ def verify_award(serial):
 
 @app.get("/api/state")
 def state():
-    u = current()
+    return jsonify(student_state(current()))
+
+
+def student_state(u):
     phone = u["phone"]
     ends=billing.deadlines(u)
-    if expired(u):return jsonify(expired=True,courses=[],topics={},deadlines=ends,access_start=u['access_start'],access_end=u['access_end'])
+    if expired(u):return dict(expired=True,courses=[],topics={},deadlines=ends,access_start=u['access_start'],access_end=u['access_end'])
     payment=row("""SELECT COALESCE((SELECT expires FROM passes WHERE phone=?),0) premium_end,
-        (SELECT state FROM transfers WHERE payer=? ORDER BY id DESC LIMIT 1) latest_payment""",phone,phone)
+        (SELECT state FROM transfers WHERE payer=? ORDER BY id DESC LIMIT 1) latest_payment,
+        (SELECT coalesce(sum(delta),0) FROM points WHERE phone=?) xp,
+        (SELECT json_group_array(topic) FROM submissions WHERE phone=? AND status='pending') pending,
+        (SELECT json_group_array(day) FROM days WHERE phone=?) days,
+        (SELECT json_object('goal',goal,'last_topic',last_topic) FROM learning_preferences WHERE phone=?) pref
+        """, *([phone]*6))
     premium_end=payment['premium_end']
-    if not session.get("admin"): run("INSERT OR IGNORE INTO days VALUES(?,?)", phone, today())
-    xp = xp_of(phone)
+    days=set(json.loads(payment["days"]))
+    day=today()
+    if not session.get("admin") and day not in days:
+        run("INSERT OR IGNORE INTO days VALUES(?,?)", phone, day)
+        days.add(day)
+    xp = payment["xp"]
     board = standings(phone)
     rank = next((i + 1 for i, b in enumerate(board) if b["me"]), None)
     subs = rows("""SELECT id,topic,status,score,coins,comment,created,seen FROM submissions
                    WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 50""", phone, ACTIVE_TOPICS_JSON)
     courses=[c for c,end in ends.items() if c in COURSE_SECTIONS and (end is None or end>now())]
-    states=topic_statuses(phone,courses)
+    states=topic_statuses(phone,courses,pending=set(json.loads(payment["pending"])))
     if not session.get('admin') and request.args.get('live')=='1':
         topic=request.args.get('topic')
         if topic not in states or states[topic]['status']=='locked':topic=None
         run("""INSERT INTO student_presence(phone,topic,seen) VALUES(?,?,?)
             ON CONFLICT(phone) DO UPDATE SET topic=excluded.topic,seen=excluded.seen""",phone,topic,now())
     records={r["course"]:r for r in rows("SELECT course,status,score,project,note,serial,until FROM graduation WHERE phone=?",phone)}
-    streak=streak_of(phone)
+    streak=streak_of(phone,days)
     if not session.get("admin"):
         for code,end in {**(ends or {'account':u['access_end']}),'premium':premium_end}.items():
             if end and 0<end-now()<=259200:
                 label_text=PROGRAMS.get(code,'Premium' if code=='premium' else 'Kirish')
                 notify(phone,label_text+' muddati 3 kun ichida tugaydi.',f"expiry-{code}-{end}")
         if streak in (3,7,15,30,100):notify(phone,f'{streak} kunlik yutuq ochildi!',f'streak-{today()}')
-    return jsonify(
-        room_invites=row("SELECT count(*) n FROM room_people WHERE phone=? AND state='invited'",phone)['n'],
-        unread=row('SELECT count(*) n FROM alerts WHERE phone=? AND seen=0',phone)['n'],
+    counts=row("""SELECT
+        (SELECT count(*) FROM room_people WHERE phone=? AND state='invited') room_invites,
+        (SELECT count(*) FROM alerts WHERE phone=? AND seen=0) unread""", phone, phone)
+    return dict(
+        **counts,
         graduation={c:diploma_progress(phone,c,states,records.get(c,{})) for c in courses},
-        learning=learning_summary(phone),
+        learning=learning_summary(phone,json.loads(payment["pref"]) if payment["pref"] else dict(goal=2,last_topic=None)),
         deadlines=ends,latest_payment=payment["latest_payment"],premium_end=premium_end,access_end=u["access_end"], courses=courses, topics={t:v for t,v in states.items() if v["status"]!="locked"}, xp=xp, level=xp // LEVEL_XP + 1, level_xp=LEVEL_XP,
         streak=streak, rank=rank, subs=subs,
         news=[s for s in subs if s["status"] != "pending" and not s["seen"]],
@@ -1053,18 +1075,22 @@ def overview():
             FROM transfers WHERE state='approved' AND is_test=0 AND reviewed BETWEEN ? AND ?""",
             int(midnight.timestamp()),int((midnight-timedelta(days=midnight.weekday())).timestamp()),
             int(midnight.replace(day=1).timestamp()),int((midnight-timedelta(days=max(midnight.weekday(),midnight.day-1))).timestamp()),t)
-    unanswered=row("""SELECT count(*) n FROM mentoring WHERE teacher=0 AND id IN
-        (SELECT max(id) FROM mentoring WHERE student IS NOT NULL GROUP BY student)""")['n']
+    stats=row(f"""SELECT
+        (SELECT count(*) FROM mentoring WHERE teacher=0 AND id IN
+            (SELECT max(id) FROM mentoring WHERE student IS NOT NULL GROUP BY student)) unanswered,
+        (SELECT count(*) FROM users WHERE role='user') students,
+        (SELECT count(*) FROM submissions WHERE status='pending' AND topic IN (SELECT value FROM json_each(?))) pending,
+        (SELECT count(*) FROM errors WHERE created>? AND ({DIAGNOSTIC}) IS NULL) errors_24h,
+        (SELECT count(*) FROM events WHERE kind='test' AND created>?) tests""",
+        ACTIVE_TOPICS_JSON, t-86400, since)
     return jsonify(
-        server_time=t,income=income,unanswered=unanswered,
-        students=row("SELECT COUNT(*) c FROM users WHERE role='user'")["c"],
+        server_time=t,income=income,**stats,
         receipts=row("SELECT count(*) n, max(id) latest FROM transfers WHERE state='pending'") if actor['phone']==OWNER else None,
         active_today=series[-1]["active"],
-        pending=row("SELECT COUNT(*) c FROM submissions WHERE status='pending' AND topic IN (SELECT value FROM json_each(?))", ACTIVE_TOPICS_JSON)["c"],
-        errors_24h=row(f"SELECT COUNT(*) c FROM errors WHERE created>? AND ({DIAGNOSTIC}) IS NULL", now() - 86400)["c"],
-        tests=row("SELECT COUNT(*) c FROM events WHERE kind='test' AND created>?", since)["c"],
         series=series, feed=feed,
-        board=[{"name": label(b), "xp": b["xp"], "phone": b["phone"]} for b in leaderboard(5)],
+        board=[{"name": label(b), "xp": b["xp"], "phone": b["phone"]} for b in rows("""
+            SELECT u.phone,u.name,COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=0),0) xp
+            FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT 5""")],
     )
 
 
@@ -1463,11 +1489,19 @@ def lesson_answers(topic):
 def lesson_get(topic):
     u = current()
     if topic not in TOPICS: abort(404)
-    info=topic_statuses(u["phone"])[topic]
-    status=info["status"]
-    if u["role"]!="admin" and status=="locked": abort(403)
-    r = row("SELECT data FROM lessons WHERE topic=?", topic)
-    if not r: return jsonify(lesson=None)
+    # Read the lesson and its prerequisites together. Apply the same access
+    # rules as the dashboard before returning any lesson content.
+    phone=u["phone"]
+    r=row("""SELECT (SELECT data FROM lessons WHERE topic=?) data,
+        EXISTS(SELECT 1 FROM submissions WHERE phone=? AND topic=? AND status='pending') pending,
+        (SELECT json_group_object(topic,json_object('unlocked',unlocked,'done',done,
+          'passed',passed,'test_skipped',test_skipped,'best',best,'attempts',attempts))
+          FROM topic_state WHERE phone=?) progress""",topic,phone,topic,phone)
+    courses=[c for c,end in billing.deadlines(u).items() if end is None or end>now()]
+    info=topic_statuses(phone,courses,json.loads(r["progress"]),{topic} if r["pending"] else set()).get(topic)
+    if u["role"]!="admin" and (not info or info["status"]=="locked"): abort(403)
+    status=info["status"] if info else "locked"
+    if r["data"] is None: return jsonify(lesson=None)
     d = json.loads(r["data"])
     for q in d["questions"]:
         q.pop("answer", None)
@@ -1476,7 +1510,7 @@ def lesson_get(topic):
     d["requires_practice"]=topic in TASKS
     d["has_drill"]=not d["questions"] and topic in drills.source()
     d["is_final"]=topic in EXAMS
-    d["test_skipped"]=bool(info["test_skipped"])
+    d["test_skipped"]=bool(info and info["test_skipped"])
     if topic in TASKS:
         if not QUIZ.get(topic) or status in ("passed","submitted","done"):
             d["practice"]=[brief(topic,TASKS[topic])]

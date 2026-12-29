@@ -21,6 +21,11 @@ export async function api(path, body, uploadToken) {
   return data;
 }
 
+// Keep the session check and the first student snapshot in one authenticated request.
+export function loadSession() {
+  return api(document.hidden ? 'me?dashboard=1' : 'me?dashboard=1&live=1')
+}
+
 // Brauzerdagi xatolar admin panelning "Xatolar" bo'limiga tushadi
 const sent = new Set();
 export function reportError(message, stack = "") {

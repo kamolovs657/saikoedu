@@ -1,7 +1,7 @@
 import {Locked} from "./Billing"
 import { Footer } from "./Layout.jsx";
 import { useRef,useEffect, useState } from "react";
-import { api } from "./api.js";
+import { api, loadSession } from "./api.js";
 import { STUDENT_COURSES as COURSES } from "./catalog";
 import {Garland,Greeting} from "./Festival"
 import Login from "./Login.jsx";
@@ -10,9 +10,9 @@ import Site from './Site.jsx'
 import CoursePage from "./CoursePage.jsx";
 import SectionPage from "./SectionPage.jsx";
 import Lesson from './Lesson.jsx'
-import {Suspense} from "react";
+import {lazy,Suspense,useMemo} from "react";
 import Recovery from "./Recovery";
-import Admin from "./Admin.jsx"
+const Admin=lazy(()=>import("./Admin.jsx"))
 
 const HOME = { page: "home" };
 
@@ -25,7 +25,7 @@ export default function Account({sessionCheck}){
   const [data, setData] = useState(null); // o'quvchi holati: mavzular, XP, reyting
 
   useEffect(() => {
-    (sessionCheck||api("me"))
+    (sessionCheck||loadSession())
       .then(u=>{if(u&&!submitted.current)authenticated(u)})
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -33,6 +33,7 @@ export default function Account({sessionCheck}){
 
   const isStudent = user && (user.role === "user" || user.impersonating);
   const [stateError,setStateError]=useState("")
+  const initialSnapshot=useRef(false)
   const revision=useRef(0)
   const liveTopic=useRef('')
   liveTopic.current=view.page==='lesson'?view.topicId:''
@@ -47,9 +48,14 @@ export default function Account({sessionCheck}){
     }
   }
   useEffect(() => {
-    if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>{revision.current++;clearInterval(t)}; }
-    else setData(null);
-  }, [user?.phone, isStudent, view.page, view.topicId]);
+    if (!isStudent) { setData(null); return }
+    // Course and section navigation use the current snapshot. Only lesson
+    // transitions change the live topic reported to the teacher.
+    if (!initialSnapshot.current) refresh()
+    initialSnapshot.current=false
+    const t=setInterval(()=>{if(!document.hidden)refresh()},30000)
+    return ()=>{revision.current++;clearInterval(t)}
+  }, [user?.phone, isStudent, view.page==='lesson' ? view.topicId : ''])
 
   useEffect(()=>{
     if(!isStudent)return
@@ -95,15 +101,19 @@ export default function Account({sessionCheck}){
   };
 
   // Server holatini (qulf, tugagan mavzular) kurslar ro'yxatiga qo'shamiz
-  const courses = COURSES.filter(c => data?.courses?.includes(c.id)).map((c) => ({
+  const courses = useMemo(()=>COURSES.filter(c => data?.courses?.includes(c.id)).map((c) => ({
     ...c,
     sections: c.sections.map((s) => ({
       ...s,
       topics: s.topics.map((t) => ({ ...t, status: data?.topics?.[t.id]?.status || "locked", test_skipped: data?.topics?.[t.id]?.test_skipped || false })),
     })),
-  }));
+  })), [data?.courses,data?.topics]);
 
-  function authenticated(account){
+  function authenticated({initialState,...account}){
+    if(initialState){
+      initialSnapshot.current=true
+      setData(initialState)
+    }
     const dest=account.role==="admin"&&!account.impersonating?"/admin":"/student"
     history.replaceState(HOME,"",dest)
     setUser(account)
