@@ -169,3 +169,24 @@
 .campus .site .question button,.campus .site .topic{
   animation:none!important
 }
+
+/* Keep the first paint local to the viewport, especially on mobile GPUs. */
+.campus .welcome.v10-welcome{
+  background:#090f20 radial-gradient(ellipse at 75% 10%,#24255768,transparent 65%) no-repeat;
+  background-size:100% 780px
+}
+.campus .v10-welcome>header,.campus .ax>.ax-head,.campus .ax>.ax-dock,.campus .site .student-dock{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:linear-gradient(120deg,#122543fa,#101b36fa)!important
+}
+.campus .lights,.campus .lights ellipse{filter:none}
+.campus .lights ellipse{animation:none}
+.campus .v10-intro:before,.campus .intro-copy h1 span{animation:none}
+.campus .discovery .v10-section{content-visibility:auto;contain-intrinsic-size:auto 680px}
+.campus .discovery .v10-section:target{content-visibility:visible}
+.campus .discovery .v10-section#courses{contain-intrinsic-size:auto 1140px}
+.campus .discovery .v10-section#campus-demo{contain-intrinsic-size:auto 840px}
+@media(max-width:720px){
+  .campus .discovery .v10-section#courses{contain-intrinsic-size:auto 3100px}
+  .campus .discovery .v10-section#campus-demo{contain-intrinsic-size:auto 1580px}
+}
