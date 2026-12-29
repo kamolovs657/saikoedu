@@ -39,7 +39,7 @@ try {
     const route=location.pathname.replace(/\\/$/,'')
     if(!['/student','/login','/admin'].includes(route))return
     ${preload}
-    const path=document.hidden?'me?dashboard=1':'me?dashboard=1&live=1'
+    const path='me?entry=1&dashboard=1'
     window.saikoSession=fetch('/api/'+path,{headers:{'X-Requested-With':'saiko'},cache:'no-store'})
       .then(r=>r.ok?r.json():null).catch(()=>null)
   })()

@@ -104,6 +104,7 @@ const PAGES = [
 ];
 
 export default function Admin({ user, onLogout, onEnterAs }) {
+ useEffect(()=>{window.dispatchEvent(new Event('entry-ready'))},[])
   const [card,setCard]=useState(null)
   const [idx, setIdx] = useState(0);
   const second = idx>=5;
@@ -282,7 +283,13 @@ import {AwardDesk} from "./Graduation"
 function Home({ ov, go, user, tick, students, openStudent, showBills, bump }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
-  if (!ov) return <><Title>{hello}</Title><Connect staff/><Skeleton /></>;
+  if (!ov) return <><Title>{hello}, {user.name||'Admin'}!</Title>
+    <div className="ax-stats">
+      <button className="ax-stat" onClick={()=>go(1)}><b>{user.quickStats?.students??'→'}</b><small>O‘quvchilar</small></button>
+      <button className="ax-stat" onClick={()=>go(1)}><b>{user.quickStats?.active??'→'}</b><small>Bugun faol</small></button>
+      <button className="ax-stat" onClick={()=>go(2)}><b>→</b><small>Amaliy ishlar</small></button>
+      <button className="ax-stat" onClick={()=>go(6)}><b>→</b><small>Darslar</small></button>
+    </div><Connect staff/></>;
   return (
     <>
       <DailyOverview ov={ov} students={students} go={go} openStudent={openStudent} showBills={showBills} owner={user.owner} tick={tick} bump={bump}/>
@@ -504,7 +511,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
         <button className="ax-btn" onClick={()=>setCourseTab(v=>!v)}><FiBookOpen/> Kurslar ({d.courses?.length || 0})</button>
         {courseTab && <div className="ax-sec"><div className="ax-sec-h">Kurs biriktirish va olib tashlash</div>{COURSES.map(c=>{const enabled=d.courses?.includes(c.id);return <div className="ax-tp" key={c.id}><div className="ax-tp-top"><strong>{c.title}</strong><span>{enabled?'Biriktirilgan':'Biriktirilmagan'}</span></div><button className="ax-btn ghost" onClick={async()=>{if(enabled&&!confirm('Kurs olib tashlansinmi? Natijalar saqlanadi.'))return;await act('course',{course:c.id,enabled:!enabled},enabled?'Kurs olib tashlandi':'Kurs biriktirildi');load();}}>{enabled?<FiMinus/>:<FiPlus/>}{enabled?'Olib tashlash':'Kurs qo‘shish'}</button></div>})}</div>}
         <div className="ax-acts">
-          <button className="ax-btn" onClick={async () => { const r = await api("admin/impersonate", { phone }); onEnterAs(r); }}>
+          <button className="ax-btn" onClick={async () => { const r = await api("admin/impersonate?entry=1", { phone }); onEnterAs(r); }}>
             <I n="eye" s={17} />Uning ko'zi bilan kirish</button>
           <button className="ax-btn ghost" onClick={async () => {
             const password = prompt("Yangi parol (kamida 8 belgi)"); if (!password) return; const r = await act("password", {password}); if (r) showCreds({ title: "Yangi parol 🔑", name: nameOf(s), phone, password: r.password });
@@ -778,7 +785,7 @@ function LoginAs({ students, onEnterAs, say }) {
   const [q, setQ] = useState("");
   const list = students.filter((s) => (s.name + s.phone).toLowerCase().includes(q.toLowerCase().replace(/\s/g, "")));
   async function enter(s) {
-    try { onEnterAs(await api("admin/impersonate", { phone: s.phone })); } catch (e) { say(e.message, true); }
+    try { onEnterAs(await api("admin/impersonate?entry=1", { phone: s.phone })); } catch (e) { say(e.message, true); }
   }
   return (
     <>

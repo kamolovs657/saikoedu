@@ -417,9 +417,102 @@ def stamp(u):
     import hashlib
     return hashlib.sha256(u["password_hash"].encode()).hexdigest()
 
-def validate_session():
+# The login screen warms the remote connection while the form is being filled.
+# Each worker owns its connection. Never retain credentials or account results.
+from concurrent.futures import ThreadPoolExecutor
+from threading import local
+_entry_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="entry") if DB_REMOTE else None
+_entry_local = local()
+
+
+def _entry_io(sql, args, write):
+    con = getattr(_entry_local, "connection", None)
+    if con and time.monotonic() - _entry_local.used > 90:
+        con.close()
+        con = _entry_local.connection = None
+    for attempt in range(2):
+        reused = con is not None
+        if not reused:
+            con = connect()
+        try:
+            cursor = con.execute(sql, args)
+            if write:
+                con.commit()
+                result = None
+            else:
+                first = cursor.fetchone()
+                result = dict(first) if first is not None else None
+            _entry_local.connection = con
+            _entry_local.used = time.monotonic()
+            return result
+        except Exception:
+            con.close()
+            con = _entry_local.connection = None
+            # Only a read on an idle connection may be replayed.
+            if write or not reused or attempt:
+                raise
+
+
+def entry_query(sql, *args, write=False):
+    if _entry_pool is None:
+        return run(sql, *args) if write else row(sql, *args)
+    return _entry_pool.submit(_entry_io, sql, args, write).result()
+
+
+# Fetch just the signed-in user's first screen. The full state endpoint
+# continues to handle attendance, presence, notifications and rankings.
+ENTRY_ACCOUNT = """WITH account AS (""" + billing.ACCOUNT + """)
+SELECT a.*,
+ CASE WHEN a.role='admin' THEN (SELECT count(*) FROM users WHERE role='user') END student_count,
+ CASE WHEN a.role='admin' THEN (SELECT count(*) FROM days WHERE day=?) END active_count,
+ CASE WHEN a.role='user' THEN (SELECT json_group_object(topic,json_object(
+    'unlocked',unlocked,'done',done,'passed',passed,'test_skipped',test_skipped,
+    'best',best,'attempts',attempts)) FROM topic_state WHERE phone=a.phone) END progress,
+ (SELECT json_group_array(topic) FROM submissions WHERE phone=a.phone AND status='pending') pending_topics,
+ (SELECT last_topic FROM learning_preferences WHERE phone=a.phone) resume_topic,
+ (SELECT coalesce(sum(delta),0) FROM points WHERE phone=a.phone) total_xp,
+ (SELECT json_group_array(day) FROM days WHERE phone=a.phone) attendance,
+ (SELECT count(*) FROM alerts WHERE phone=a.phone AND seen=0) unread_count,
+ (SELECT count(*) FROM room_people WHERE phone=a.phone AND state='invited') invites_count,
+ (SELECT coalesce(max(expires),0) FROM passes WHERE phone=a.phone) premium_until,
+ (SELECT state FROM transfers WHERE payer=a.phone ORDER BY id DESC LIMIT 1) payment_status
+ FROM account a"""
+
+
+def entry_account(phone):
+    return entry_query(ENTRY_ACCOUNT, phone, today())
+
+
+def first_screen(user):
+    account=public_user(user)
+    if user['role']=='admin':
+        account['quickStats']=dict(students=user['student_count'],active=user['active_count'])
+        return account
+    ends=billing.deadlines(user)
+    state=dict(deadlines=ends,access_start=user['access_start'],access_end=user['access_end'],
+               courses=[],topics={},partial=True,expired=expired(user))
+    account['initialState']=state
+    if state['expired']:
+        return account
+    courses=[c for c,end in ends.items() if c in COURSE_SECTIONS and (end is None or end>now())]
+    topics=topic_statuses(user['phone'],courses,json.loads(user['progress']),
+                          set(json.loads(user['pending_topics'])))
+    xp=user['total_xp']
+    days=set(json.loads(user['attendance']))
+    if not session.get('admin'):
+        days.add(today())
+    state.update(courses=courses,topics={k:v for k,v in topics.items() if v['status']!='locked'},
+        resume_topic=user['resume_topic'],xp=xp,level=xp//LEVEL_XP+1,level_xp=LEVEL_XP,
+        streak=streak_of(user['phone'],days),unread=user['unread_count'],room_invites=user['invites_count'],
+        premium_end=user['premium_until'],latest_payment=user['payment_status'],
+        profile=dict(name=user['name'],photo=user['photo'],mentor=user['mentor'] or 'Saidbek · Saiko'))
+    return account
+
+
+def validate_session(lookup=None):
     if not session.get("phone"):abort(401)
-    actor=row(billing.ACCOUNT,session.get("admin") or session.get("phone"))
+    phone=session.get("admin") or session.get("phone")
+    actor=lookup(phone) if lookup else row(billing.ACCOUNT,phone)
     if not actor or actor["blocked"] or session.get("stamp")!=stamp(actor) or (session.get("admin") and actor["role"]!="admin"):
         session.clear()
         abort(401)
@@ -437,8 +530,8 @@ def current():
     return u
 
 
-def require_admin():
-    a = validate_session()
+def require_admin(*, quick=False):
+    a = validate_session(entry_account) if quick else validate_session()
     if not a or a["role"] != "admin" or a["blocked"] or session.get("admin"):
         abort(403)
     return a
@@ -455,6 +548,13 @@ def label(u):
 
 @app.get("/api/me")
 def me():
+    if request.args.get("entry")=="1" and not session.get("admin"):
+        if not session.get("phone"):
+            # No credentials are supplied to the warm-up.
+            if _entry_pool is not None:
+                entry_query("SELECT 1 AS ready")
+            abort(401)
+        return jsonify(first_screen(validate_session(entry_account)))
     user = current()
     account = public_user(user)
     if request.args.get("dashboard") == "1" and (user["role"] == "user" or session.get("admin")):
@@ -475,7 +575,8 @@ def login():
     if any(len(recent_fails(k)) >= MAX_TRIES_LOGIN for k in keys):
         return jsonify(error="Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring."), 429
 
-    user = row("SELECT * FROM users WHERE phone=?", phone)
+    quick = request.args.get("entry")=="1"
+    user = entry_account(phone) if quick else row("SELECT * FROM users WHERE phone=?", phone)
     ok = check_password_hash(user["password_hash"] if user else DUMMY_HASH, password) and user
     if ok:
         if user["blocked"]:
@@ -486,6 +587,15 @@ def login():
         session.permanent = True
         session["stamp"]=stamp(user)
         session["phone"] = phone
+        if quick:
+            try:
+                result=first_screen(user)
+                entry_query("INSERT INTO events(phone,kind,text,created) VALUES(?,?,?,?)",
+                            phone,"login","tizimga kirdi",now(),write=True)
+                return jsonify(result)
+            except Exception:
+                session.clear()
+                raise
         log_event("login", phone, "tizimga kirdi")
         return jsonify(public_user(user))
     for k in keys:
@@ -1053,6 +1163,8 @@ DIAGNOSTIC = """CASE
 @app.get("/api/admin/overview")
 def overview():
     actor=require_admin()
+    if now()-actor["last_seen"]>=60:
+        run("UPDATE users SET last_seen=? WHERE phone=?",now(),actor["phone"])
     since = now() - 7 * 86400
     days = [(datetime.now(TZ).date()-timedelta(days=i)).isoformat() for i in range(6,-1,-1)]
     active = {r["day"]:r["c"] for r in rows("SELECT day, COUNT(*) c FROM days WHERE day>=? GROUP BY day",days[0])}
@@ -1442,11 +1554,14 @@ def qa_check():
 
 @app.post("/api/admin/impersonate")
 def impersonate():
-    admin = require_admin()
-    s = student_or_404(str(body().get("phone", "")))
+    quick=request.args.get("entry")=="1"
+    admin = require_admin(quick=quick)
+    phone=str(body().get("phone", ""))
+    s=entry_account(phone) if quick else student_or_404(phone)
+    if not s or s["role"]!="user":abort(404)
     session["admin"] = admin["phone"]
     session["phone"] = s["phone"]
-    return jsonify(public_user(s))
+    return jsonify(first_screen(s) if quick else public_user(s))
 
 
 @app.post("/api/unimpersonate")

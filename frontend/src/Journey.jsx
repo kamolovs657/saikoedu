@@ -12,18 +12,25 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
  const [chosen,select]=useState(null)
  const [goalOverride,setGoal]=useState(null)
  const stats=data.learning
- if(!stats||!courses.length)return null
- const {week,last_topic}=stats
- const goal=goalOverride??stats.goal
- const today=week[6]
- const score=total(today)
- const day=week.find(d=>d.day===chosen)||today
+ if(!courses.length)return null
+ const last_topic=stats?.last_topic||data.resume_topic
  const sections=courses.flatMap(c=>c.sections.map(s=>({...s,course:c.id,done:s.topics.filter(t=>t.status==='done').length})))
  const all=sections.flatMap(s=>s.topics.map(t=>({...t,section:s})))
  const available=all.filter(t=>t.status!=='locked')
  const last=available.find(t=>t.id===last_topic&&['passed','open'].includes(t.status))
  const next=available.find(t=>['open','passed'].includes(t.status))
  const topic=last||next
+ const resume=!profile&&topic&&<button className="resume" onClick={()=>open({page:'lesson',courseId:topic.section.course,sectionId:topic.section.id,topicId:topic.id})}>
+   <span><small>{last?'OXIRGI DARS':'NAVBATDAGI DARS'} · {topic.section.id}</small>
+   <b>{topic.title}</b><span>{last?'Darsni davom ettirish':'Darsni boshlash'} <FiArrowRight/></span></span>
+   <img src={'/course-icons/'+topic.section.course+'.png'} alt=""/>
+ </button>
+ if(!stats)return <div className="journey">{resume}</div>
+ const {week}=stats
+ const goal=goalOverride??stats.goal
+ const today=week[6]
+ const score=total(today)
+ const day=week.find(d=>d.day===chosen)||today
  const done=available.filter(t=>t.status==='done').length
  const progress=courses.map(c=>{
   const units=sections.filter(s=>s.course===c.id)
@@ -49,11 +56,7 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
   }catch(e){setError(e.message)}finally{setBusy(false)}
  }
  return <div className="journey">
- {!profile&&topic&&<button className="resume" onClick={()=>open({page:'lesson',courseId:topic.section.course,sectionId:topic.section.id,topicId:topic.id})}>
-   <span><small>{last?'OXIRGI DARS':'NAVBATDAGI DARS'} · {topic.section.id}</small>
-   <b>{topic.title}</b><span>{last?'Darsni davom ettirish':'Darsni boshlash'} <FiArrowRight/></span></span>
-   <img src={'/course-icons/'+topic.section.course+'.png'} alt=""/>
- </button>}
+ {resume}
  {!profile&&<div className="weekly">
   <section className="jr-box"><h2><FiSun/> Bugungi maqsad</h2>
    <div className="jr-target">

@@ -12,7 +12,8 @@ import SectionPage from "./SectionPage.jsx";
 import Lesson from './Lesson.jsx'
 import {lazy,Suspense,useMemo} from "react";
 import Recovery from "./Recovery";
-const Admin=lazy(()=>import("./Admin.jsx"))
+const loadAdmin=()=>import("./Admin.jsx")
+const Admin=lazy(loadAdmin)
 
 const HOME = { page: "home" };
 
@@ -90,10 +91,10 @@ export default function Account({sessionCheck}){
     }
   };
 
-  const enterAs = (u) => {
+  const enterAs = ({initialState,...u}) => {
     window.history.replaceState(HOME, "");
     setView(HOME);
-    setData(null);
+    setData(initialState||null);
     setUser(u);
   };
   const leaveStudent = async () => {
@@ -111,14 +112,28 @@ export default function Account({sessionCheck}){
 
   function authenticated({initialState,...account}){
     if(initialState){
-      initialSnapshot.current=true
+      initialSnapshot.current=!initialState.partial
       setData(initialState)
     }
+    setStateError("")
     const dest=account.role==="admin"&&!account.impersonating?"/admin":"/student"
     if(dest==="/admin")prepare('admin/students','admin/overview','admin/card')
     history.replaceState(HOME,"",dest)
     setUser(account)
   }
+  useEffect(()=>{
+    if(!user)return
+    const ended=()=>{
+      revision.current++
+      setData(null)
+      setView(HOME)
+      setUser(null)
+      history.replaceState(HOME,'','/login')
+      setStateError("Sessiya tugadi yoki cookie saqlanmadi. Qayta kiring.")
+    }
+    window.addEventListener('saiko-session-ended',ended)
+    return ()=>window.removeEventListener('saiko-session-ended',ended)
+  },[user])
   if (loading) return <Loading label="Hisob tekshirilmoqda…"/>;
 
   if (!user) {
@@ -134,8 +149,9 @@ export default function Account({sessionCheck}){
             </div>
             <div className="art-note"><Greeting/><strong>Har darsda yangi ko‘nikma.</strong><p>Videoni ko‘ring, testni yeching va amalda sinab ko‘ring.</p></div>
           </aside>
-          <section className="entry-form" onSubmitCapture={()=>{submitted.current=true}}>
+          <section className="entry-form" onFocusCapture={()=>{if(!navigator.connection?.saveData)loadAdmin().catch(()=>{})}} onSubmitCapture={()=>{submitted.current=true}}>
             <h1>Xush kelibsiz!</h1>
+          {stateError&&<p className="error" role="alert">{stateError}</p>}
           <Login onLogin={authenticated} /><div className="login-extras"><a href="/" className="returnHome">‹ Bosh sahifa</a></div>{location.pathname.replace(/\/$/,"")==="/admin"&&<Recovery/>}
           </section>
         </main><Footer/>

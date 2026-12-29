@@ -50,6 +50,16 @@
             showTimes()
           }).observe({type,buffered:true})}catch{}
         }
+        let start=0,shown=false
+        addEventListener('entry-start',()=>{start=performance.now();shown=false})
+        addEventListener('entry-ready',()=>{
+          if(shown)return
+          shown=true
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            marks[start?'Kirish':'Kabinet']=performance.now()-start
+            showTimes()
+          }))
+        })
         addEventListener('saiko-ready',()=>{marks.React=performance.now();showTimes()},{once:true})
       }
     </script>

@@ -31,6 +31,7 @@ export function prepared(path){return staged.get(path)?.value}
 
 export function api(path,body,uploadToken){
   if(body){
+    if(path==='login?entry=1'||path==='admin/impersonate?entry=1')window.dispatchEvent(new Event('entry-start'))
     invalidate()
     return request(path,body,uploadToken).finally(invalidate)
   }
@@ -56,6 +57,10 @@ async function request(path, body, uploadToken) {
     throw new Error("Server bilan aloqa yo'q. Internetni tekshiring.");
   }
   const data = await res.json().catch(() => null);
+  if (res.status===401 && !/^(me|login)(\?|$)/.test(path)){
+    invalidate()
+    window.dispatchEvent(new Event('saiko-session-ended'))
+  }
   if (!res.ok || !data) {
     throw new Error(data?.error || "Server bilan aloqa yo'q. Backend ishlayaptimi?");
   }
@@ -64,7 +69,7 @@ async function request(path, body, uploadToken) {
 
 // Keep the session check and the first student snapshot in one authenticated request.
 export function loadSession() {
-  return api(document.hidden ? 'me?dashboard=1' : 'me?dashboard=1&live=1')
+  return api('me?entry=1&dashboard=1')
 }
 
 // Brauzerdagi xatolar admin panelning "Xatolar" bo'limiga tushadi

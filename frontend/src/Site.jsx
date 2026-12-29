@@ -22,6 +22,7 @@ import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
 import Editor from './Editor.jsx'
 export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,onOpenCourse,onResume}) {
+ useEffect(()=>{window.dispatchEvent(new Event('entry-ready'))},[])
  const [settings,configure]=useState(0)
  const [tab,setTab]=useState(()=>initialTab||(new URLSearchParams(location.search).has('github')?'more':'home'))
 
@@ -41,7 +42,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  const ranking=board||(period==='all'?data?.board:[])||[]
  const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
  const topics=courses.flatMap(c=>c.sections.flatMap(s=>s.topics));
- const resume=topics.find(t=>t.id===data.learning?.last_topic&&['open','passed'].includes(t.status))
+ const resume=topics.find(t=>t.id===(data.learning?.last_topic||data.resume_topic)&&['open','passed'].includes(t.status))
    ||topics.find(t=>['open','passed'].includes(t.status))
  useEffect(()=>{
    if(resume)prepare('lesson/'+resume.id)
@@ -72,7 +73,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {extra||tab==='more'?<h1>{extra?.[1]||'Boshqa'}</h1>:<button onClick={()=>go('more')}><FiGrid/>Boshqa{data.unread>0&&<b>{data.unread}</b>}</button>}
  </div>
  {tab==='home'&&!courses.length&&<p className="study-note">Hozircha kurs biriktirilmagan. Chat orqali administratorga yozishingiz mumkin.</p>}
- {tab==='home'&&courses.length>0&&(!data.learning||!topics.some(t=>['passed','open'].includes(t.status)))&&<button className="study-action" onClick={()=>go('courses')}>Kurslarimni ko‘rish <FiChevronRight/></button>}
+ {tab==='home'&&courses.length>0&&!resume&&<button className="study-action" onClick={()=>go('courses')}>Kurslarimni ko‘rish <FiChevronRight/></button>}
  {tab==='more'&&<>
  <div className="study-menu">{extras.filter(([id])=>(!preview||['editor','cert'].includes(id))&&!(id==='invite'&&user.impersonating)).map(([id,title,Icon])=>
  <button key={id} onPointerEnter={()=>warmTab(id)} onFocus={()=>warmTab(id)} onClick={()=>go(id)}><Icon/>{title}<FiChevronRight/></button>)}</div>
