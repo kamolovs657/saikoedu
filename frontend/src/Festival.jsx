@@ -2,14 +2,15 @@ import {preferences} from './preferences'
 import {useState,useEffect,createContext,useContext} from 'react'
 import {occasion,override} from './calendar'
 const Events=createContext(null)
-export function Festival({children}){
- const [look,setLook]=useState(preferences)
+export function Festival({children,initialPublic=false}){
+ const [look,setLook]=useState(()=>initialPublic?{}:preferences())
  useEffect(()=>{
   const update=e=>setLook(e.detail)
   window.addEventListener('saiko-look',update)
   return ()=>window.removeEventListener('saiko-look',update)
  },[])
- const [event,setEvent]=useState(()=>occasion())
+ const [event,setEvent]=useState(()=>initialPublic?['normal','','','#91baff']:occasion())
+ useEffect(()=>{if(initialPublic){setLook(preferences());setEvent(occasion())}},[initialPublic])
  useEffect(()=>{
    const refresh=()=>setEvent(current=>{
      const next=occasion()

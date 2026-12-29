@@ -16,7 +16,7 @@ import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api } from "./api.js";
+import { api, prepare } from "./api.js";
 import { FiBookOpen, FiLock, FiUnlock, FiRefreshCw, FiPlus, FiMinus, FiUsers, FiClipboard, FiCheckCircle, FiClock, FiPaperclip } from "react-icons/fi";
 import { STUDENT_COURSES as COURSES } from "./catalog";
 
@@ -126,7 +126,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
 
   useEffect(() => {
     api("admin/students").then((d) => setStudents(d.students)).catch((e) => say(e.message, true));
-    api("admin/overview").then(setOv).catch(e=>say(e.message,true));
+    api("admin/overview").then(result=>{setOv(result);if(!tick)preloadTab(2)}).catch(e=>say(e.message,true));
   }, [tick, say]);
 
   // Har 30 soniyada jonli yangilanish
@@ -135,7 +135,15 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     return () => clearInterval(t);
   }, [bump]);
 
-  const goTo = (i) => rail.current?.scrollTo({ left: i * rail.current.clientWidth, behavior: Math.abs(idx-i)>1?"instant":matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth" });
+  const preloadTab=i=>{
+    const paths={2:['admin/submissions?status=pending','admin/medals'],3:['standings','admin/gifts'],
+      5:['admin/errors'],6:['admin/lessons'],9:['admin/reports']}
+    if(paths[i]&&i!==idx)prepare(...paths[i])
+  }
+  const goTo = i => {
+    setIdx(i)
+    rail.current?.scrollTo({left:i*rail.current.clientWidth,behavior:'instant'})
+  }
   const onScroll = (e) => {
     const i = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth);
     if (i !== idx) setIdx(i);
@@ -207,7 +215,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       </div>
       <nav className="ax-dock admin-pages" aria-label="Admin bo‘limlari" data-page={second?2:1}>
         {PAGES.map(([Icon,name],i)=>(
-          <button key={name} data-group={i<5?1:2} aria-current={i===idx?"page":undefined} className={i===idx?"on":""} onClick={()=>goTo(i)}>
+          <button key={name} data-group={i<5?1:2} onPointerEnter={()=>preloadTab(i)} onFocus={()=>preloadTab(i)} aria-current={i===idx?"page":undefined} className={i===idx?"on":""} onClick={()=>goTo(i)}>
             {typeof Icon==="string"?<I n={Icon} s={22}/>:<Icon size={22}/>}
             <span>{name}</span>
             {badge[i]>0&&<em>{badge[i]>99?"99+":badge[i]}</em>}

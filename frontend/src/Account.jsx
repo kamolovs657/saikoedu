@@ -1,7 +1,7 @@
 import {Locked} from "./Billing"
 import { Footer } from "./Layout.jsx";
 import { useRef,useEffect, useState } from "react";
-import { api, loadSession } from "./api.js";
+import { api, loadSession, prepare } from "./api.js";
 import { STUDENT_COURSES as COURSES } from "./catalog";
 import {Garland,Greeting} from "./Festival"
 import Login from "./Login.jsx";
@@ -115,6 +115,7 @@ export default function Account({sessionCheck}){
       setData(initialState)
     }
     const dest=account.role==="admin"&&!account.impersonating?"/admin":"/student"
+    if(dest==="/admin")prepare('admin/students','admin/overview','admin/card')
     history.replaceState(HOME,"",dest)
     setUser(account)
   }

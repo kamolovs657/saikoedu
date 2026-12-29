@@ -99,7 +99,7 @@ export default function Lesson({ preview,readToday,onVisit,guard,topic, info, re
     }
   };
 
-  if(!data||loadError)return <div className="panel">{loadError||"Yuklanmoqda..."}{loadError&&<button className="btn" onClick={()=>setRetry(n=>n+1)}>Qayta urinish</button>}<button onClick={onBack}>Orqaga</button></div>;
+  if(!data||loadError)return <div className="site"><header className="nav"><button className="back" onClick={onBack}>‹ Orqaga</button><div className="nav-logo">SAIKO <span>EDU</span></div></header><main className="panel" aria-busy={!loadError}><h1 className="lesson-title">{topic.title}</h1>{loadError||<progress aria-label="Dars ochilmoqda"/>}{loadError&&<button className="btn" onClick={()=>setRetry(n=>n+1)}>Qayta urinish</button>}</main></div>;
   return (
     <div className="site">
       <header className="nav">

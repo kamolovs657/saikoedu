@@ -1,6 +1,7 @@
 import Milestones from './Milestones'
 import { FiCode, FiLock, FiPlay, FiFileText, FiClock, FiCheck } from "react-icons/fi";
-import { useState } from "react";
+import { useState,useEffect } from "react";
+import {prepare} from "./api";
 import { Page } from "./Layout.jsx";
 
 const STATUS = {
@@ -14,6 +15,13 @@ const STATUS = {
 export default function SectionPage({ user, onLogout, course, section, onBack, onOpenTopic }) {
   const [toast, setToast] = useState("");
 
+  const next=section.topics.find(t=>t.status==="open"||t.status==="passed")
+  useEffect(()=>{
+    if(!next)return
+    const timer=setTimeout(()=>prepare('lesson/'+next.id),250)
+    return ()=>clearTimeout(timer)
+  },[next?.id])
+  const warm=t=>{if(t.status!=="locked")prepare('lesson/'+t.id)}
   const pick = (t) => {
     if (t.status === "locked") {
       setToast("Bu mavzu qulflangan. Oldingi mavzu tugagach, admin tekshirib ochadi.");
@@ -38,7 +46,7 @@ export default function SectionPage({ user, onLogout, course, section, onBack, o
         {section.topics.map((t, i) => {
           const st = STATUS[t.status];
           return (
-            <button key={t.id} className={"topic " + t.status} onClick={() => pick(t)}>
+            <button key={t.id} className={"topic " + t.status} onPointerEnter={()=>warm(t)} onFocus={()=>warm(t)} onClick={() => pick(t)}>
               <div className="topic-num">{i + 1}</div>
               <div className="topic-body">
                 <div className="topic-title">{t.title}</div>

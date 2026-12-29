@@ -26,6 +26,33 @@
     @keyframes saiko-ring{to{transform:scale(1.18);opacity:0}}
     @media(prefers-reduced-motion:reduce){.splash-mark:before,.saiko-start i:after{animation:none}}
     </style>
+    <script>
+      // Opt-in local diagnostics. No telemetry or personal information is sent.
+      if(new URLSearchParams(location.search).get('speed')==='1'){
+        const marks={}
+        function showTimes(){
+          let panel=document.getElementById('saiko-speed')
+          if(!panel){
+            panel=document.createElement('output')
+            panel.id='saiko-speed'
+            panel.style.cssText='position:fixed;left:5px;bottom:5px;z-index:2147483647;background:#05172e;color:#fff;padding:8px;font:13px monospace;pointer-events:none'
+            document.body.appendChild(panel)
+          }
+          const nav=performance.getEntriesByType('navigation')[0]
+          panel.textContent=Object.entries({TTFB:nav?.responseStart,...marks}).map(([k,v])=>k+' '+Math.round(v)+' ms').join(' · ')
+        }
+        for(const type of ['paint','largest-contentful-paint']){
+          try{new PerformanceObserver(list=>{
+            for(const item of list.getEntries()){
+              if(item.name==='first-contentful-paint')marks.FCP=item.startTime
+              if(item.entryType==='largest-contentful-paint')marks.LCP=item.startTime
+            }
+            showTimes()
+          }).observe({type,buffered:true})}catch{}
+        }
+        addEventListener('saiko-ready',()=>{marks.React=performance.now();showTimes()},{once:true})
+      }
+    </script>
     <title>SAIKO EDU</title>
   </head>
   <body>

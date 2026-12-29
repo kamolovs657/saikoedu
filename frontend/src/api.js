@@ -1,5 +1,40 @@
 // Server bilan aloqa. FormData yuborilsa fayl sifatida ketadi.
-export async function api(path, body, uploadToken) {
+// Only explicit read-only requests are staged. Each response can be picked
+// up once, by this tab, and is discarded on writes or session transitions.
+const staged = new Map()
+const views = new Set(['showcase/creator','showcase/self','my-card','section-awards',
+  'people','medals','channel?before=0','admin/submissions?status=pending',
+  'admin/medals','admin/lessons','admin/reports','admin/errors','standings',
+  'admin/students','admin/overview','admin/card','admin/gifts','notebook'])
+function invalidate(){staged.clear()}
+if(typeof window!=='undefined'){
+  window.addEventListener('pagehide',invalidate)
+  document.addEventListener('visibilitychange',invalidate)
+}
+export function prepare(...paths){
+  if(document.hidden||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return
+  for(const path of paths){
+    if(!views.has(path)&&!/^lesson\/[A-Za-z0-9_-]+$/.test(path))continue
+    if(staged.has(path)||staged.size>=10)continue
+    const promise=request(path)
+    staged.set(path,promise)
+    const expire=()=>{if(staged.get(path)===promise)staged.delete(path)}
+    promise.catch(expire)
+    setTimeout(expire,path.startsWith('lesson/')?5000:12000)
+  }
+}
+export function api(path,body,uploadToken){
+  if(body){
+    invalidate()
+    return request(path,body,uploadToken).finally(invalidate)
+  }
+  const pending=staged.get(path)
+  if(!pending)return request(path,body,uploadToken)
+  staged.delete(path)
+  return pending
+}
+
+async function request(path, body, uploadToken) {
   const form = body instanceof FormData;
   const headers = { "X-Requested-With": "saiko" };
   if(uploadToken) headers["X-Upload-Token"]=uploadToken;

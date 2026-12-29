@@ -16,3 +16,45 @@ for(const [file,n,pad] of [['app-192',192,0],['app-512',512,0],['apple-180',180,
  if(pad)icon=icon.extend({top:pad,bottom:pad,left:pad,right:pad,background:'#052de5'})
  await icon.png({palette:true,quality:96}).toFile('dist/icons/'+file+'.png')
 }
+
+// Pre-render the public landing page. Its links work before React starts.
+const {createServer} = await import('vite')
+const server = await createServer({
+  server:{middlewareMode:true,hmr:false,watch:null},
+  optimizeDeps:{noDiscovery:true,include:[]}, appType:'custom'
+})
+try {
+  const {render}=await server.ssrLoadModule('/src/prerender.jsx')
+  const content=render()
+  if(!content.includes('href="/login"'))throw Error('Missing landing page links')
+  const html=await readFile('dist/index.html','utf8')
+  const files=await readdir('dist/assets')
+  const preload=files.filter(f=>/^(Account|Admin)-[\w-]+\.(js|css)$/.test(f)).map(f=>{
+    const rel=f.endsWith('.js')?'modulepreload':'preload'
+    const as=f.endsWith('.css')?' as="style"':''
+    return `if(${f.startsWith('Admin-')?"route==='/admin'":"true"})document.head.insertAdjacentHTML('beforeend','<link rel="${rel}"${as} crossorigin href="/assets/${f}">')`
+  }).join('\n')
+  await writeFile('dist/app.html',html.replace('</head>',()=>`<script>
+  (function(){
+    const route=location.pathname.replace(/\\/$/,'')
+    if(!['/student','/login','/admin'].includes(route))return
+    ${preload}
+    const path=document.hidden?'me?dashboard=1':'me?dashboard=1&live=1'
+    window.saikoSession=fetch('/api/'+path,{headers:{'X-Requested-With':'saiko'},cache:'no-store'})
+      .then(r=>r.ok?r.json():null).catch(()=>null)
+  })()
+  </script></head>`))
+  const from=html.indexOf('<div id="root">')
+  const to=html.indexOf('</body>',from)
+  if(from<0||to<0||!html.slice(0,from).includes('type="module"'))throw Error('Unexpected Vite entry')
+  let home=html.slice(0,from)+'<div id="root" data-public="1">'+content+'</div>'+html.slice(to)
+  // Remove the extra blocking CSS round-trip on the first visit.
+  for(const [tag,file] of home.matchAll(/<link\b[^>]*href="\/(assets\/[\w-]+\.css)"[^>]*>/g)){
+    if(!tag.includes('rel="stylesheet"'))continue
+    const css=await readFile('dist/'+file,'utf8')
+    home=home.replace(tag,()=>'<style>'+css+'</style>')
+  }
+  await writeFile('dist/index.html',home)
+} finally {
+  await server.close()
+}

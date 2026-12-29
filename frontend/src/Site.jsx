@@ -15,7 +15,7 @@ import Journey from "./Journey"
 import {FiGift,FiGrid,FiMessageCircle,FiUserPlus,FiChevronRight,FiArrowLeft} from 'react-icons/fi'
 import FriendInvite from './FriendInvite'
 import './studentSimple.css'
-import {api} from "./api";
+import {api,prepare} from "./api";
 import { useEffect, useState } from 'react';
 import { FiRadio, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiCheckCircle, FiZap } from 'react-icons/fi';
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
@@ -45,6 +45,20 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  const preview=user.impersonating&&!user.testClip
  const extras=[['editor','Kod muharriri',FiCode],['cert','Sertifikatlar',FiCheckCircle],['medals','Medallar',FiAward],['channel','Yangiliklar',FiRadio],['invite','Do‘st taklif qilish',FiUserPlus]]
  const extra=extras.find(([id])=>id===tab)
+ function warmTab(id){
+   if(id===tab)return
+   if(id==='rank')prepare('showcase/creator')
+   if(preview)return
+   if(id==='profile')prepare('my-card','showcase/self')
+   if(id==='chat')prepare('people')
+   if(id==='medals')prepare('medals')
+   if(id==='channel')prepare('channel?before=0')
+ }
+ useEffect(()=>{
+   if(user.impersonating)return
+   const timer=setTimeout(()=>prepare('my-card','showcase/self','showcase/creator'),700)
+   return ()=>clearTimeout(timer)
+ },[user.phone,user.impersonating])
  function go(id){configure(0);setTab(id);window.scrollTo(0,0)}
  return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile}} onLogout={onLogout}>
  <Suspense fallback={<p role="status">Yuklanmoqda…</p>}>
@@ -56,7 +70,7 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  {tab==='home'&&courses.length>0&&(!data.learning||!topics.some(t=>['passed','open'].includes(t.status)))&&<button className="study-action" onClick={()=>go('courses')}>Kurslarimni ko‘rish <FiChevronRight/></button>}
  {tab==='more'&&<>
  <div className="study-menu">{extras.filter(([id])=>(!preview||['editor','cert'].includes(id))&&!(id==='invite'&&user.impersonating)).map(([id,title,Icon])=>
- <button key={id} onClick={()=>go(id)}><Icon/>{title}<FiChevronRight/></button>)}</div>
+ <button key={id} onPointerEnter={()=>warmTab(id)} onFocus={()=>warmTab(id)} onClick={()=>go(id)}><Icon/>{title}<FiChevronRight/></button>)}</div>
  {!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
  <Personalize/></>}
  {tab==='invite'&&!user.impersonating&&<FriendInvite/>}
@@ -89,6 +103,6 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  {tab==='cert'&&<Graduation courses={courses} data={data} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
  </Suspense>
 
- <nav className="student-dock study-dock" aria-label="Asosiy navigatsiya">{tabs.map(([id,label,Icon])=><button key={id} aria-current={tab===id} onClick={()=>go(id)}><Icon/><span>{label}</span>{id==='chat'&&data.room_invites>0&&<b>{data.room_invites}</b>}</button>)}</nav>
+ <nav className="student-dock study-dock" aria-label="Asosiy navigatsiya">{tabs.map(([id,label,Icon])=><button key={id} aria-current={tab===id} onPointerEnter={()=>warmTab(id)} onFocus={()=>warmTab(id)} onClick={()=>go(id)}><Icon/><span>{label}</span>{id==='chat'&&data.room_invites>0&&<b>{data.room_invites}</b>}</button>)}</nav>
  <NewsModal news={data?.news} onClose={onNewsRead}/></Page>;
 }

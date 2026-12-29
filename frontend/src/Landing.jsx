@@ -182,7 +182,7 @@ export default function Landing({warmAccount}){
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
       <div className="v10-course-grid">{courses.map(c=>{
        const count=c.lessons
-       return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
+       return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
         <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><strong className="grad-price">{prices[c.id]} 000 so‘m / oy</strong>
         <a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>

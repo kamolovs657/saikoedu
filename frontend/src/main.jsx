@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import {Festival} from "./Festival"
 import StartupBoundary from './StartupBoundary'
 import App from "./App.jsx";
@@ -8,7 +8,11 @@ import "./admin.css";
 
 installErrorReporting();
 try{if(localStorage.getItem("edu-display")==="light")document.documentElement.dataset.mode="light"}catch{}
-createRoot(document.getElementById("root")).render(<StartupBoundary><Festival><App /></Festival></StartupBoundary>);
+const root=document.getElementById('root')
+const initialPublic=root.dataset.public==='1' && ['','/index.html','/landing.html'].includes(location.pathname.replace(/\/$/,''))
+const tree=<StartupBoundary><Festival initialPublic={initialPublic}><App /></Festival></StartupBoundary>
+if(initialPublic) hydrateRoot(root,tree)
+else createRoot(root).render(tree)
 
 import "./glass.css";
 import "./mobile.css";
