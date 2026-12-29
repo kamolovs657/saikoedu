@@ -82,7 +82,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  <button key={id} onPointerEnter={()=>warmTab(id)} onFocus={()=>warmTab(id)} onClick={()=>go(id)}><Icon/>{title}<FiChevronRight/></button>)}</div>
  {!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
  <Personalize/></>}
- {tab==='market'&&!preview&&<Market/>}
+ {tab==='market'&&!preview&&<Market name={me.name} photo={me.photo?'/api/avatar/'+me.photo:null}/>}
  {tab==='invite'&&!user.impersonating&&<FriendInvite/>}
  {tab==='chat'&&(preview?<p>Shaxsiy chatlarni o‘quvchining o‘zi ochadi.</p>:<section className="study-chat">
  <p>O‘quvchiga yozish uchun uni ismi bo‘yicha toping.</p>

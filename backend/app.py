@@ -1847,8 +1847,16 @@ def friend_invite():
                    saved_days=credit['days'] if credit else 0)
 
 import drills
-def community_learner():
+def market_account():
     u=current()
+    if not session.get('admin') and u['phone']==OWNER and u['role']=='admin':
+        return u['phone'], True
+    return community_member(u), False
+
+def community_learner():
+    return community_member(current())
+
+def community_member(u):
     if u['role']!='user':abort(403)
     if session.get('admin') and not (public_user(u)['testClip'] and u['mentor']=='QA-f72af2a'):
         abort(403)
@@ -1858,7 +1866,7 @@ milestones.register(app,row,rows,run,learner,require_admin,body,today,assigned_c
 billing.register(app,current,require_admin,OWNER,row,rows,db,run,now,body,PROGRAMS,TZ)
 benefits.register(app,learner,require_admin,OWNER,row,rows,run,db,now,body)
 student_rooms.register(app,current,community_learner,require_admin,row,rows,run,db,now,body,OWNER,FILES)
-market.register(app,community_learner,body,row,rows,run,now)
+market.register(app,market_account,body,row,rows,run,now)
 medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,studio.flags)
 showcase.register(app,current,row,run,OWNER,rows)
 drills.register(app,learner,topic_statuses,body,row,now)

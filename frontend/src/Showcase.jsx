@@ -3,8 +3,10 @@ import {lazy,Suspense} from 'react'
 const Ornament=lazy(()=>import('./Ornament'))
 import {Crown,Phoenix,MedalArt} from './MedalLab'
 import {useEffect,useState,useRef} from 'react'
-import {FiLock} from 'react-icons/fi'
-import {api} from './api'
+import {Banner,Portrait} from './AtelierArt'
+const Market=lazy(()=>import('./Market'))
+import {FiLock,FiShoppingBag,FiChevronRight} from 'react-icons/fi'
+import {api,prepare} from './api'
 import './showcase.css'
 
 const tiers=['Nihol','Uchqun','Marvarid','Zumrad','Samoviy','Abadiy']
@@ -19,6 +21,7 @@ export const profileThemes=[['Osmon',1,1,'#92caff'],['Zumrad',6,2,'#5eeadc'],['S
 export default function Showcase({who='self',name,avatar,children,design=0,preview=null}){
  const [card,set]=useState(null),[draft,change]=useState(null),[files,upload]=useState({})
  const [error,say]=useState(''),[busy,wait]=useState(false),[focus,select]=useState(null)
+ const [shop,openShop]=useState(false)
  const own=!preview&&who==='self', path='showcase/'+who
  useEffect(()=>{
   if(preview)return
@@ -61,14 +64,30 @@ export default function Showcase({who='self',name,avatar,children,design=0,previ
   if(c.pins.includes(i))patch({pins:c.pins.filter(x=>x!==i)})
   else if(c.pins.length<6)patch({pins:[...c.pins,i]})
  }
- return <div ref={panel} className="sk" data-effect={c.effect||'gold'} data-premium={!!c.premium} style={{'--tone':c.revision||draft?c.color:tone||c.color}}>
- {image('cover')&&!c.banner?<img className="ml-cover" src={image('cover')} alt="Muqova"/>:c.banner===0&&children?children:<div className="sk-banner" style={{background:backgrounds[c.banner||2]}}/>}
+ const look=c.equipped||{}
+ const cover=image('cover')&&!c.banner?<img className="ml-cover" src={image('cover')} alt="Muqova"/>:c.banner===0&&children?children:<div className="sk-banner" style={{background:backgrounds[c.banner||2]}}/>
+ const customFrame=c.frame?<img className="sk-overlay" alt="" src={src('frame')}/>:null
+ function updateLook(equipped){
+  const update=old=>old?{...old,equipped,ornament:equipped.ornament}:old
+  set(update);change(update)
+ }
+ return <div ref={panel} className="sk" data-art={!!(look.frame||look.avatar||look.banner)}
+  data-effect={c.effect||'gold'} data-premium={!!c.premium} style={{'--tone':c.revision||draft?c.color:tone||c.color}}>
+ {look.banner?<Banner id={look.banner} key={look.banner} still={c.effect==='still'||shop}/>:cover}
  <div className="sk-line">
- <div className="sk-avatar" data-ring={c.ring||({orbit:1,double:2}[admin.frame]||0)}>
- {portrait?<img src={portrait} alt=""/>:(displayName||'S')[0]}
- {c.frame&&<img className="sk-overlay" alt="" src={src('frame')}/>}</div>
+ <div className="sk-avatar" data-framed={!!look.frame} data-ring={look.frame?0:c.ring||({orbit:1,double:2}[admin.frame]||0)}>
+ <Portrait look={look} src={portrait} name={displayName}>{customFrame}</Portrait></div>
  <div><strong style={{color:nameColor}}>{displayName}</strong>{c.premium&&<small className="sc-star">★ PREMIUM</small>}<br/><span>{c.creator?'✦ ':''}{title} · {c.total} medal · {c.reputation||0} obro‘ · {c.coins} Coin jami</span></div></div>
  {c.ornament&&<Suspense fallback={null}><Ornament id={c.ornament}/></Suspense>}
+ {own&&<>
+ <button type="button" className="atelier-open" onPointerEnter={()=>prepare('market')} onFocus={()=>prepare('market')} onClick={()=>openShop(true)}>
+   <FiShoppingBag/><span><b>Profil do‘koni</b><small>Ramka, avatar va video-banner</small></span><FiChevronRight/>
+ </button>
+ {shop&&<Suspense fallback={<p role="status">Do‘kon yuklanmoqda…</p>}>
+  <Market onClose={()=>openShop(false)} onChange={updateLook} name={displayName} photo={portrait}
+   cover={cover} originalFrame={customFrame} still={c.effect==='still'}/>
+ </Suspense>}
+ </>}
  {admin.handle&&<small>@{admin.handle}</small>}
  {admin.bio&&<p>{admin.bio}</p>}
  {admin.skills&&<div className="ml-links">{admin.skills.split(/[,;]+/).filter(x=>x.trim()).map((x,i)=><span key={i}>{x.trim()}</span>)}</div>}
@@ -80,6 +99,7 @@ export default function Showcase({who='self',name,avatar,children,design=0,previ
  {c.title&&<p>{c.title}</p>}{c.creator&&c.bio&&<p>{c.bio}</p>}
  {draft&&<fieldset className="profile-themes" disabled={busy}>
  <legend>{c.premium?'Premium':'Standart'} · Profil dizayni</legend>
+ {(look.frame||look.banner)&&<small>Do‘kondan o‘rnatilgan ramka yoki banner ustun turadi. Asl dizaynni ko‘rish uchun uni inventardan yeching.</small>}
  <div>{profileThemes.map(([n,banner,ring,color])=>
  <button key={n} type="button" aria-pressed={c.banner===banner&&c.ring===ring&&c.color===color} onClick={()=>patch({banner,ring,color})}>
  <span style={{background:backgrounds[banner],'--tone':color}}/>{n}</button>)}</div>

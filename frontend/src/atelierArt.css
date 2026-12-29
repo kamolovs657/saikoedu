@@ -1,0 +1,55 @@
+.at-face,.at-rim,.at-paint,.at-glint,.at-crystal,.at-flecks,.at-aura{
+  pointer-events:none;position:absolute;display:block;inset:0;border-radius:inherit;font-style:normal
+}
+.at-face{overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 35% 20%,#456c9b,#101f3d);color:white;font-weight:800}
+.at-face img,.person .at-face img,.sk .sk-avatar .at-face img{position:absolute;inset:0;display:block;border:0;width:100%;height:100%;max-width:none;object-fit:cover;padding:0;margin:0;border-radius:inherit}
+.at-rim{inset:-32%;z-index:1;border-radius:0;color:var(--spark)}
+.at-paint{background:var(--rim) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px #01072299)}
+.at-glint{background:linear-gradient(112deg,transparent 35%,#ffffffab 44%,transparent 53%) 130% 0/330% 100% no-repeat;mask:var(--rim) center/100% 100% no-repeat;-webkit-mask:var(--rim) center/100% 100% no-repeat;animation:at-sheen 4.6s ease-in-out infinite;mix-blend-mode:screen}
+.at-fine{inset:-15%}
+.at-crystal{width:100%;height:100%;filter:drop-shadow(0 0 3px var(--spark))}
+.at-spin{animation:at-spin 14s linear infinite}
+.at-star,.at-star2,.at-trail,.at-trail:after,.at-eye,.at-flecks i{display:block;position:absolute;pointer-events:none}
+.at-star{width:15%;height:15%;left:68%;top:10%;background:white;clip-path:polygon(50% 0,58% 40%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,39% 40%);animation:at-star 2.9s ease-in-out infinite}
+.at-star2{left:11%;top:71%;animation-delay:-1.4s;width:11%;height:11%}
+.at-trail{inset:15%;animation:at-spin 7s linear infinite}
+.at-fine .at-trail{inset:8%}
+.at-trail:after{content:"";width:5%;height:5%;top:-2%;left:48%;background:#fff;box-shadow:0 0 4px 2px var(--spark),0 0 8px 2px var(--spark);border-radius:100%}
+.at-eye{width:26%;height:19%;background:radial-gradient(ellipse,#fff 0%,var(--spark) 14%,transparent 66%);mix-blend-mode:screen;animation:at-eye 3.8s ease-in-out infinite;transform:translate(-50%,-50%)}
+.at-aura{box-shadow:inset 0 -9px 16px -3px var(--spark);mix-blend-mode:screen;animation:at-eye 3s linear infinite alternate}
+.at-flecks i{height:4%;width:3%;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px var(--spark);opacity:0;bottom:-6%;animation:at-rise 3s linear infinite}
+[data-fx=snow] .at-flecks i{animation-direction:reverse}
+[data-fx=bubbles] .at-flecks i{height:8%;width:8%;border:1px solid #d9ffff;background:transparent}
+[data-fx=fire] .at-flecks i{background:#ffbd45;height:8%;width:2%;transform:rotate(17deg)}
+[data-fx=stars] .at-flecks i,[data-fx=sun] .at-flecks i{clip-path:polygon(50% 0,64% 36%,100% 50%,63% 62%,50% 100%,38% 61%,0 50%,37% 37%);height:11%;width:10%;background:#ffefad}
+[data-fx=scan] .at-aura{height:12%;border-radius:0;background:linear-gradient(transparent,var(--spark));animation:at-scan 4s infinite}
+.at-landscape{position:relative;isolation:isolate;background-color:#142541;background-size:cover;background-position:center;overflow:hidden}
+.at-landscape video,.person .at-landscape video{display:block;position:absolute;inset:0;object-fit:cover;max-width:none;width:100%;height:100%;border-radius:0;margin:0}
+.at-landscape button.at-play,.sk .at-landscape button.at-play,.person .at-landscape button.at-play{position:absolute;display:grid;place-items:center;right:8px;top:8px;border-radius:50%;width:38px;height:38px;min-height:38px;padding:0;margin:0;color:white;background:#0b1225bd;border:1px solid #ffffff59;cursor:pointer;z-index:2;font-size:16px}
+.sk>.at-landscape{margin:-16px -16px 0;height:clamp(132px,23vw,208px)}
+.sk[data-art=true] .sk-line,.person .at-public{gap:18px;margin:0 0 16px;display:flex;align-items:center;flex-wrap:nowrap;padding:12px 4px 6px}
+.sk[data-art=true] .sk-line>div.sk-avatar,.person .at-public .at-icon{
+  position:relative;flex:none;box-sizing:border-box;width:clamp(64px,16vw,104px);height:clamp(64px,16vw,104px);margin:-34px 8px 0 8px;
+  background:#0e1728;border-radius:50%;border:3px solid #0e1728;font-size:26px
+}
+.sk[data-art=true] .sk-line>div.sk-avatar[data-framed=true]{outline:0;box-shadow:none;animation:none}
+.sk[data-art=true] .sk-line>div:last-child{line-height:1.4;min-width:0}
+.sk[data-art=true] .sk-line>div span{font-size:13px}
+.sk[data-art=true] .sk-line .sc-star{display:inline-block;margin:0 4px}
+.person>.at-landscape{height:clamp(135px,24vw,210px);border-radius:18px}
+.person .at-public{margin-bottom:0}
+.sk[data-effect=still] :is(.at-face,.at-rim) *,[data-paused=true] :is(.at-face,.at-rim) *{animation:none!important}
+@keyframes at-eye{0%,100%,38%{opacity:.06}58%,67%{opacity:.88}}
+@keyframes at-spin{to{transform:rotate(360deg)}}
+@keyframes at-star{0%,55%,100%{opacity:0;transform:scale(.1) rotate(-35deg)}72%{opacity:1;transform:scale(1.2) rotate(5deg)}}
+@keyframes at-sheen{0%,26%{background-position:130% 0}72%,100%{background-position:-30% 0}}
+@keyframes at-rise{0%{opacity:0}30%,65%{opacity:1}100%{opacity:0;bottom:100%;margin-left:10%}}
+@keyframes at-scan{0%,10%{opacity:0;transform:translateY(-100%)}20%{opacity:.57}60%,100%{transform:translateY(960%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.at-rim *,.at-face *{animation:none!important}.at-eye,.at-star,.at-glint,.at-trail{display:none}}
+@media(max-width:480px){.sk[data-art=true] .sk-line{gap:11px;padding-left:0;padding-right:0}.sk[data-art=true] .sk-line>div span{font-size:11px}.sk[data-art=true] .sk-line strong{font-size:16px}}
+
+.at-rim[data-ring-art=f9] :is(.at-paint,.at-glint){clip-path:inset(0 0 5% 0)}
+.at-rim[data-ring-art=f10] :is(.at-paint,.at-glint){clip-path:inset(0 0 4.5% 0)}
+.at-rim[data-ring-art=f11] :is(.at-paint,.at-glint),.at-rim[data-ring-art=f6] :is(.at-paint,.at-glint){clip-path:inset(0 0 2% 0)}
+.at-rim[data-ring-art=f12] :is(.at-paint,.at-glint){clip-path:polygon(0 0,100% 0,100% 95%,50% 100%,0 95%)}
+.person .at-public{padding-bottom:15px}

@@ -40,7 +40,12 @@ export function Studio({reload,refresh,x}){
    set(await api('studio'))
   }catch(e){say(e.message)}finally{wait(false)}
  }
- useEffect(()=>{load()},[])
+ useEffect(()=>{
+  load()
+  const update=e=>set(old=>old&&{...old,coins:e.detail})
+  window.addEventListener('saiko-wallet',update)
+  return ()=>window.removeEventListener('saiko-wallet',update)
+ },[])
  if(!d)return <p role="status">{message||'Yutuqlar yuklanmoqda…'}{message&&<button onClick={()=>load()}>Qayta urinish</button>}</p>
  const tabs=[['missions','Maqsadlar',d.flags.missions||d.flags.race],['medals','Medallar',d.flags.medals],['store','Do‘kon',d.flags.store],['bag','Inventar',d.flags.store||d.flags.video]].filter(t=>t[2])
  const active=page||tabs[0]?.[0]

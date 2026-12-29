@@ -1,4 +1,5 @@
 """Profile inventory and learning rewards. All amounts come from server records."""
+from market import SPENT
 from datetime import datetime, timedelta, timezone
 from flask import request, jsonify, abort
 
@@ -47,8 +48,8 @@ def register(app,learner,admin,body,run,rows,row,now,db):
         return jsonify(flags(rows))
 
     def wallet(p):
-        return row("""SELECT coalesce((SELECT sum(delta) FROM points WHERE phone=?),0) xp,
-          coalesce((SELECT sum(price) FROM wardrobe WHERE phone=?),0) spent""",p,p)
+        return row(f"""SELECT coalesce((SELECT sum(delta) FROM points WHERE phone=?),0) xp,
+          {SPENT} spent""",p,p,p)
 
     def tasks(p,f):
         day=datetime.fromtimestamp(now(),TZ).replace(hour=0,minute=0,second=0,microsecond=0)

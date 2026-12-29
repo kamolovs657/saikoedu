@@ -2,7 +2,7 @@ import sqlite3
 from io import BytesIO
 from flask import Flask,session
 from PIL import Image,ImageDraw
-import showcase, medal_lab
+import showcase, medal_lab, benefits, studio, market
 from flask import abort, request
 
 def check():
@@ -25,7 +25,7 @@ def check():
     INSERT INTO points(phone,delta) VALUES ('a',50),('a',-10);
     CREATE TABLE admin_cards(phone TEXT,details TEXT,avatar BLOB,cover BLOB,revision INTEGER);
     INSERT INTO admin_cards VALUES('x','{"name":"Test","handle":"saiko","private":"secret"}',NULL,NULL,1);
-    """+showcase.SCHEMA+medal_lab.SCHEMA)
+    """+showcase.SCHEMA+medal_lab.SCHEMA+benefits.SCHEMA+studio.SCHEMA+market.SCHEMA)
     def row(q,*args):
         r=db.execute(q,args).fetchone()
         return dict(r) if r else None

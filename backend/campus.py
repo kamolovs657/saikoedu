@@ -1,5 +1,6 @@
 """Opt-in portfolios, cohort feed and private learner tools."""
 import re
+import market
 from flask import request,session,abort,jsonify
 
 SCHEMA="""
@@ -140,13 +141,15 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
     @app.get('/api/portfolio/<handle>')
     def public_profile(handle):
         handle=handle.lower()
-        profile=row("""SELECT p.phone,p.handle,p.nickname,p.bio,p.skills,p.github,p.site,o.languages,o.study,
+        profile=row(f"""SELECT p.phone,p.handle,p.nickname,p.bio,p.skills,p.github,p.site,o.languages,o.study,
+          {market.PROFILE_ACTIVE} worn,
           o.avatar IS NOT NULL avatar,o.cover IS NOT NULL cover,
           (SELECT count(*) FROM follows WHERE target=p.phone) followers,
           (SELECT count(*) FROM follows WHERE actor=p.phone) following
           FROM portfolios p JOIN users u ON u.phone=p.phone LEFT JOIN profile_options o ON o.phone=p.phone
           WHERE p.handle=? AND p.visible=1 AND u.blocked=0""",handle)
         if not profile:abort(404)
+        profile['equipped']=market.look(profile.pop('worn'))
         p=profile.pop('phone')
         if profile.pop('study'):
             stats=row("""SELECT coalesce((SELECT sum(delta) FROM points WHERE phone=?),0) xp,
