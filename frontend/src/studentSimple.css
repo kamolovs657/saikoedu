@@ -42,3 +42,14 @@
 @media(max-width:365px){.site .journey .resume img{display:none}}
 html[data-mode=light] .study-head button,html[data-mode=light] .study-menu button{background:#f9fcff;color:#152f55;border-color:#bccfe7}
 html[data-mode=light] .study-head svg,html[data-mode=light] .study-menu svg{color:#195cc1}
+
+.site .invite-banner{width:100%;display:flex;align-items:flex-start;gap:14px;text-align:left;padding:clamp(16px,3vw,24px);margin:0 0 22px;border:1px solid #598edf88;border-radius:21px;background:radial-gradient(ellipse at top right,#124e63,transparent 60%),linear-gradient(115deg,#19386d,#102442);color:#fff;font:inherit;cursor:pointer}
+.invite-banner>span:first-child{display:grid;place-items:center;background:#a6f5e4;color:#0b3c50;border-radius:14px;padding:11px;font-size:23px}
+.invite-banner>span+span{display:grid;gap:5px;min-width:0}
+.invite-banner small,.invite-banner b{color:#a6f5e4;font-weight:650;font-size:14px}
+.invite-banner strong{font-size:clamp(19px,3vw,25px);line-height:1.22}
+.invite-banner span span{color:#e0ebff;line-height:1.45;font-size:14px}
+.invite-banner b{display:flex;align-items:center;gap:4px;margin-top:5px}
+.invite-banner:hover{border-color:#a6f5e4}
+.study-invite summary{padding:14px 0;cursor:pointer;font-weight:600;color:#a6f5e4}
+@media(max-width:380px){.site .invite-banner{gap:10px;padding:14px}.invite-banner>span:first-child{font-size:18px;padding:7px}}

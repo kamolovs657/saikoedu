@@ -1345,7 +1345,6 @@ def review(sid):
                ON CONFLICT(phone,topic) DO UPDATE SET done=1, passed=1""", (s["phone"], s["topic"]))
         if coins:db().execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
             (s["phone"], coins, f"Amaliy ish: {s['topic']}", now()))
-        pay_invite(s["phone"])
     db().commit()
     log_event("review", s["phone"], f"{s['topic']} ishi " + (f"qabul qilindi ({score} ball)" if approve else "qaytarildi"))
     notify(s['phone'],s['topic']+(' · Ish qabul qilindi. +'+str(coins)+' Coin' if approve else ' · Ish qaytarildi. Izohni tekshiring.'))
@@ -1588,16 +1587,6 @@ def learner():
     u=current()
     if session.get("admin") or u["role"]!="user":abort(403)
     return u["phone"]
-INVITE_BONUS = 5
-
-def pay_invite(guest):
-    # Part of the same write transaction as approval.
-    ref=row("""SELECT i.host FROM friend_invites i JOIN users u ON u.phone=i.host
-               WHERE guest=? AND paid=0 AND u.blocked=0 AND u.role='user'""",guest)
-    if ref and db().execute("UPDATE friend_invites SET paid=1 WHERE guest=? AND paid=0",(guest,)).rowcount:
-        db().execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
-                     (ref['host'],INVITE_BONUS,"Do‘st taklifi",now()))
-
 @app.route('/api/friend-invite',methods=['GET','POST'])
 def friend_invite():
     p=learner()
@@ -1609,7 +1598,7 @@ def friend_invite():
                 SELECT g.phone,h.phone FROM users g JOIN invite_codes c ON c.code=?
                 JOIN users h ON h.phone=c.phone WHERE g.phone=? AND h.blocked=0 AND h.role='user'
                 AND g.created>h.created AND g.created>=?
-                AND NOT EXISTS(SELECT 1 FROM submissions WHERE phone=g.phone AND status='approved')""",
+                AND NOT EXISTS(SELECT 1 FROM transfers WHERE target=g.phone AND state='approved' AND is_test=0 AND product<>'premium')""",
                 (code,p,now()-7*86400)).rowcount
             db().commit()
         except Exception:
@@ -1624,9 +1613,11 @@ def friend_invite():
     info=row("""SELECT COUNT(*) total,COALESCE(SUM(paid),0) rewarded,
         EXISTS(SELECT 1 FROM friend_invites WHERE guest=?) joined,
         EXISTS(SELECT 1 FROM users WHERE phone=? AND created>=?) AND
-        NOT EXISTS(SELECT 1 FROM submissions WHERE phone=? AND status='approved') eligible
+        NOT EXISTS(SELECT 1 FROM transfers WHERE target=? AND state='approved' AND is_test=0 AND product<>'premium') eligible
         FROM friend_invites WHERE host=?""",p,p,now()-7*86400,p,p)
-    return jsonify(**own,**info,bonus=INVITE_BONUS)
+    credit=row("SELECT days FROM invite_credit WHERE phone=?",p)
+    return jsonify(**own,**info,bonus=billing.INVITE_BONUS,days=billing.INVITE_DAYS,
+                   saved_days=credit['days'] if credit else 0)
 
 import drills
 def community_learner():

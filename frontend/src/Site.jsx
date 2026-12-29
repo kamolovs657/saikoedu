@@ -12,7 +12,7 @@ import Hub from "./Hub"
 import Campus from "./Campus"
 const Graduation=lazy(()=>import('./Graduation'))
 import Journey from "./Journey"
-import {FiGrid,FiMessageCircle,FiUserPlus,FiChevronRight,FiArrowLeft} from 'react-icons/fi'
+import {FiGift,FiGrid,FiMessageCircle,FiUserPlus,FiChevronRight,FiArrowLeft} from 'react-icons/fi'
 import FriendInvite from './FriendInvite'
 import './studentSimple.css'
 import {api} from "./api";
@@ -72,6 +72,11 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
 
  {tab==="profile"&&(!user.impersonating||user.testClip)&&<Campus me={me} courses={courses} refresh={onNewsRead} key={settings} settings={!!settings}/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
+ {tab==='home'&&!user.impersonating&&<button className="invite-banner" onClick={()=>go('invite')}>
+ <span><FiGift/></span><span><small>Do‘stingizni taklif qiling</small>
+ <strong>15 kun bepul o‘qish + 300 Coin</strong>
+ <span>Do‘stingiz kodingizni kiritib, o‘z kursi uchun to‘laydi. To‘lov tasdiqlangach, sovg‘a sizga beriladi.</span>
+ <b>Taklif kodim <FiChevronRight/></b></span></button>}
  {tab==='profile'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>XP</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/></>}
  {tab==='courses'&&<>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<img src={"/course-icons/"+c.id+".png"} alt=""/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
  {tab==="profile"&&user.impersonating&&!user.testClip&&<><section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>

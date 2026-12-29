@@ -16,7 +16,12 @@ from PIL import Image, ImageOps
 import benefits
 
 DAY = 86400
+INVITE_BONUS = 300
+INVITE_DAYS = 15
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS invite_credit(
+ phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
+ days INTEGER NOT NULL CHECK(days>0));
 CREATE TABLE IF NOT EXISTS course_terms(
  phone TEXT NOT NULL, course TEXT NOT NULL, expires INTEGER NOT NULL,
  PRIMARY KEY(phone,course), FOREIGN KEY(phone,course) REFERENCES course_access(phone,course)
@@ -53,6 +58,39 @@ def expired(u,t):
     ends=deadlines(u)
     if ends:return all(end is not None and end<=t for end in ends.values())
     return u['access_end'] is not None and t>=u['access_end']
+
+def reward_invitation(con,row,item,t,programs):
+    """Run inside the same transaction as a verified course purchase."""
+    guest=item['target']
+    if (item['is_test'] or item['payer']!=guest or item['amount']<=0 or item['days']<=0
+            or item['product']=='premium' or item['product'] not in programs):
+        return
+    ref=row("""SELECT host FROM friend_invites JOIN users ON phone=host
+        WHERE guest=? AND paid=0 AND host<>guest AND blocked=0 AND role='user'""",guest)
+    if not ref:
+        return
+    host=ref['host']
+    account=row(ACCOUNT,host)
+    ends=deadlines(account)
+    timed=[c for c,end in ends.items() if end is not None and c in programs]
+    if not con.execute("UPDATE friend_invites SET paid=1 WHERE guest=? AND paid=0",(guest,)).rowcount:
+        return
+    con.execute("INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)",
+                (host,INVITE_BONUS,"Do‘st taklifi",t))
+    if timed:
+        # Prefer the active course ending soonest, otherwise the most recently expired.
+        active=[c for c in timed if ends[c]>t]
+        course=min(active,key=ends.get) if active else max(timed,key=ends.get)
+        end=max(t,ends[course],account.get('access_start') or 0)+DAY*INVITE_DAYS
+        con.execute("""INSERT INTO course_terms(phone,course,expires) VALUES(?,?,?)
+            ON CONFLICT(phone,course) DO UPDATE SET expires=excluded.expires""",(host,course,end))
+        note=f"{programs[course]} kursiga {INVITE_DAYS} kun qo‘shildi."
+    else:
+        con.execute("""INSERT INTO invite_credit(phone,days) VALUES(?,?)
+            ON CONFLICT(phone) DO UPDATE SET days=days+excluded.days""",(host,INVITE_DAYS))
+        note=f"Keyingi pullik kursingiz uchun {INVITE_DAYS} kun saqlandi."
+    con.execute("INSERT INTO alerts(phone,message,created,tag) VALUES(?,?,?,?)",
+        (host,f"Do‘stingiz kursga qo‘shildi! +{INVITE_BONUS} Coin. {note}",t,'invite-'+str(item['id'])))
 
 def receipt():
     f=request.files.get('receipt')
@@ -273,6 +311,12 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
                     if course not in programs or ends.get(course,False) is None:
                         return jsonify(error='Kurs muddatsiz ochiq yoki topilmadi.'),409
                     end=max(t,ends.get(course) or 0,user.get('access_start') or 0)+DAY*item['days']
+                    if not item['is_test'] and item['amount']>0:
+                        credit=row("SELECT days FROM invite_credit WHERE phone=?",p)
+                        if credit:
+                            end+=DAY*credit['days']
+                            con.execute("DELETE FROM invite_credit WHERE phone=?",(p,))
+                        reward_invitation(con,row,item,t,programs)
                     con.execute("INSERT OR IGNORE INTO course_access(phone,course) VALUES(?,?)",(p,course))
                     con.execute("""INSERT INTO course_terms(phone,course,expires) VALUES(?,?,?)
                         ON CONFLICT(phone,course) DO UPDATE SET expires=excluded.expires""",(p,course,end))
