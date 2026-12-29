@@ -6,13 +6,13 @@ import { STUDENT_COURSES as COURSES } from "./catalog";
 import {Garland,Greeting} from "./Festival"
 import Login from "./Login.jsx";
 import Loading from "./Loading"
-const Site=lazy(()=>import('./Site.jsx'))
+import Site from './Site.jsx'
 import CoursePage from "./CoursePage.jsx";
 import SectionPage from "./SectionPage.jsx";
-const Lesson=lazy(()=>import('./Lesson.jsx'))
-import {lazy,Suspense} from "react";
+import Lesson from './Lesson.jsx'
+import {Suspense} from "react";
 import Recovery from "./Recovery";
-const Admin=lazy(()=>import("./Admin.jsx"));
+import Admin from "./Admin.jsx"
 
 const HOME = { page: "home" };
 

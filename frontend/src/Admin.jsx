@@ -795,6 +795,17 @@ function LoginAs({ students, onEnterAs, say }) {
 
 const fmtUp = (s) => (s < 3600 ? `${Math.floor(s / 60)} daq` : s < 86400 ? `${Math.floor(s / 3600)} soat` : `${Math.floor(s / 86400)} kun`);
 
+function errorTitle(e){
+ const match=e.message?.match(/failed to fetch dynamically imported module:.*\/assets\/([\w]+)-/i)
+ if(match){
+  const section={Site:'O‘quvchi kabineti',RoomCall:'Guruh qo‘ng‘irog‘i',Lesson:'Dars',Admin:'Admin paneli',Account:'Kirish sahifasi'}[match[1]]||'Sahifa'
+  return section+' yuklanmadi. Internet uzilgan yoki sahifa eski versiyada qolgan bo‘lishi mumkin.'
+ }
+ if(e.diagnostic==='HiBrowser')return 'HiBrowser ichki funksiyasi ishlamadi.'
+ if(e.diagnostic==='Manbasi noma’lum')return 'Brauzer xato manbasini ko‘rsatmadi.'
+ return e.message
+}
+
 function Errors({ active, tick, say, bump }) {
   const [list, setList] = useState(null);
   const [h, setH] = useState(null);
@@ -806,7 +817,7 @@ function Errors({ active, tick, say, bump }) {
   }, [active, tick]); // eslint-disable-line
   return (
     <>
-      <Title sub="Brauzer diagnostikasi qizil hisoblagichga kirmaydi" right={
+      <Title sub="Oxirgi 24 soatdagi sayt va server xatolari hisoblanadi. Tafsilot uchun yozuvni bosing." right={
         list?.length > 0 && <button className="ax-btn ghost" onClick={async () => { await api("admin/errors/clear", {}); setList([]); bump(); say("Tozalandi"); }}>Tozalash</button>}>
         Xatolar</Title>
       {h && (
@@ -823,9 +834,9 @@ function Errors({ active, tick, say, bump }) {
             <em className={"ax-chip " + (e.source === "backend" ? "bad" : "wait")}>{e.diagnostic || (e.source === "backend" ? "server" : "sayt")}</em>
             <small>{ago(e.created)}</small>
           </div>
-          <b>{e.message}</b>
+          <b>{errorTitle(e)}</b>
           <small>{[e.url, e.name || e.phone].filter(Boolean).join(" · ")}</small>
-          {open === e.id && <pre>{e.detail || "Batafsil ma'lumot yo'q"}{e.agent ? `\n\n${e.agent}` : ""}</pre>}
+          {open === e.id && <pre>{errorTitle(e)!==e.message?e.message+"\n\n":""}{e.detail || "Batafsil ma'lumot yo'q"}{e.agent ? `\n\n${e.agent}` : ""}</pre>}
         </button>
       ))}
       {list && !list.length && <Empty icon="🎉" text="Hech qanday xato yo'q. Platforma sog'lom!" />}

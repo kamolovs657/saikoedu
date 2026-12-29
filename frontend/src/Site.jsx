@@ -4,13 +4,13 @@ import StudentRooms,{MemberSummary} from './StudentRooms'
 import MedalLab from './MedalLab'
 import Showcase from './Showcase'
 import Personalize from './Personalize'
-import {lazy,Suspense} from 'react'
-const Channel=lazy(()=>import('./Channel'))
+import {Suspense} from 'react'
+import Channel from './Channel'
 import Connect from './Connect'
 import {Counter} from "./Display"
 import Hub from "./Hub"
 import Campus from "./Campus"
-const Graduation=lazy(()=>import('./Graduation'))
+import Graduation from './Graduation'
 import Journey from "./Journey"
 import {FiGift,FiGrid,FiMessageCircle,FiUserPlus,FiChevronRight,FiArrowLeft} from 'react-icons/fi'
 import FriendInvite from './FriendInvite'
@@ -20,7 +20,7 @@ import { useEffect, useState } from 'react';
 import { FiRadio, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiCheckCircle, FiZap } from 'react-icons/fi';
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
-const Editor=lazy(()=>import('./Editor.jsx'))
+import Editor from './Editor.jsx'
 export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse,onResume}) {
  const [settings,configure]=useState(0)
  const [tab,setTab]=useState(()=>new URLSearchParams(location.search).has('github')?'more':'home')

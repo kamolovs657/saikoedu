@@ -1,10 +1,10 @@
-import {useEffect,useRef,useState,lazy,Suspense} from 'react'
+import {useEffect,useRef,useState,Suspense} from 'react'
 import {createPortal} from 'react-dom'
 import {FiMessageCircle,FiArrowLeft,FiSend,FiPaperclip,FiMic,FiVideo,FiSquare,FiX,FiTrash2,FiPlus,FiRefreshCw} from 'react-icons/fi'
 import {api} from './api'
 import {Phoenix} from './MedalLab'
 import './rooms.css'
-const RoomCall=lazy(()=>import('./RoomCall'))
+import RoomCall from './RoomCall'
 const notice='Adminlar barcha chatlarni o‘qishi va ularga yozishi mumkin. Ular a’zolar ro‘yxatida ko‘rsatilmaydi. Qo‘ng‘iroqda qatnashayotganlar hammaga ko‘rinadi.'
 const limit=3800000
 

@@ -1,5 +1,16 @@
 {
   "redirects": [{"source":"/battle","destination":"/","permanent":false}],
+  "headers": [
+    {"source":"/","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/index.html","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/login","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/student","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/admin","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/family","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/verify/:path*","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/u/:path*","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]},
+    {"source":"/sw.js","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]}
+  ],
   "rewrites": [
     {"source":"/api/:path*","destination":"https://saikoedu-backend.vercel.app/api/:path*"},
     {"source":"/(.*)","destination":"/index.html"}
