@@ -214,7 +214,7 @@ export function Chat({staff=false}){
  const select=x=>{set([]);pick(x)}
  return <><h2>{staff?person?.name||'Yozishmalar':'Ustozga yozish'}</h2>
  <p>{error}</p>
- {staff&&!person?items.length?items.map(i=><button key={i.student} onClick={()=>select(i)}>{i.name} · {i.unread} yangi</button>):<p>Xabar yo‘q.</p>:<>
+ {staff&&!person?items.length?items.map(i=><button key={i.student} onClick={()=>select(i)}>{i.name} · {i.unanswered?"Javob kutilmoqda":i.unread+" yangi"}</button>):<p>Xabar yo‘q.</p>:<>
  {staff&&<button onClick={()=>select(null)}>Barcha chatlar</button>}
  <form key={person?.student} onSubmit={async e=>{e.preventDefault();const f=e.currentTarget,d=fields(e);let attachment
  if(d.file?.size){

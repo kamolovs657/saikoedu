@@ -34,11 +34,13 @@ export default function Account({sessionCheck}){
   const isStudent = user && (user.role === "user" || user.impersonating);
   const [stateError,setStateError]=useState("")
   const revision=useRef(0)
+  const liveTopic=useRef('')
+  liveTopic.current=view.page==='lesson'?view.topicId:''
   const refresh = async () => {
     const id=++revision.current
     setStateError("")
     try {
-      const next=await api("state")
+      const next=await api(document.hidden?'state':'state?live=1&topic='+encodeURIComponent(liveTopic.current||''))
       if(id===revision.current)setData(next)
     } catch(err) {
       if(id===revision.current)setStateError(err.message)
@@ -47,7 +49,7 @@ export default function Account({sessionCheck}){
   useEffect(() => {
     if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>{revision.current++;clearInterval(t)}; }
     else setData(null);
-  }, [user?.phone, isStudent]);
+  }, [user?.phone, isStudent, view.page, view.topicId]);
 
   useEffect(()=>{
     if(!isStudent)return

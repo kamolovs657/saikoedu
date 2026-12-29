@@ -186,7 +186,7 @@ function Desk({count,bump}){
  <>{!data.items.length&&<p>Bu bo‘limda cheklar yo‘q.</p>}{data.items.map(i=><Review key={i.id} item={i} data={data} reload={async()=>{bump();await load()}}/>)}
  {data.more&&<button onClick={()=>load(data.items[data.items.length-1].id)}>Yana ko‘rsatish</button>}</>}</>}</>
 }
-export function BillingAdmin({receipts,bump,say}){
+export function BillingAdmin({receipts,bump,say,buttonRef}){
  const [open,toggle]=useState(false)
  const last=useRef(0)
  useEffect(()=>{
@@ -195,7 +195,7 @@ export function BillingAdmin({receipts,bump,say}){
   return ()=>document.removeEventListener('visibilitychange',update)
  },[bump])
  useEffect(()=>{if(receipts?.latest>last.current){last.current=receipts.latest;say('Yangi to‘lov cheki · '+receipts.n+' ta tekshiruvda')}},[receipts?.latest])
- return <><button className="pay-alert" aria-label="To‘lovlar" title="To‘lovlar" onClick={()=>toggle(true)}><FiBell/><span>To‘lovlar</span>{!!receipts?.n&&<b>{receipts.n}</b>}</button>
+ return <><button ref={buttonRef} className="pay-alert" aria-label="To‘lovlar" title="To‘lovlar" onClick={()=>toggle(true)}><FiBell/><span>To‘lovlar</span>{!!receipts?.n&&<b>{receipts.n}</b>}</button>
  {open&&<Window heading="To‘lovlar" close={()=>toggle(false)}><Desk count={receipts?.latest} bump={bump}/></Window>}</>
 }
 

@@ -326,8 +326,8 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         if staff:
             require_admin()
             p=d['student']
-            if not p:return jsonify(items=rows("""SELECT m.student,u.name,max(m.id) last_id,sum(CASE WHEN m.teacher=0 AND m.seen=0 THEN 1 ELSE 0 END) unread
-                FROM mentoring m JOIN users u ON u.phone=m.student GROUP BY m.student ORDER BY last_id DESC"""))
+            if not p:return jsonify(items=rows("""SELECT m.student,u.name,max(m.id) last_id,m.teacher=0 unanswered,sum(CASE WHEN m.teacher=0 AND m.seen=0 THEN 1 ELSE 0 END) unread
+                FROM mentoring m JOIN users u ON u.phone=m.student GROUP BY m.student ORDER BY unanswered DESC,last_id DESC"""))
             if not row("SELECT 1 FROM users WHERE phone=? AND role='user'",p):abort(404)
         else:p=learner()
         msg=field(d,'content',4000)

@@ -12,11 +12,11 @@ import hashlib
 def ident(name):
     return '"' + name.replace('"','""') + '"'
 
-def snapshot(connect, target):
+def snapshot(connect, target, daily=False):
     with closing(connect()) as source, closing(sqlite3.connect(target)) as dest:
         source.execute("BEGIN")
         try:
-            size=source.execute("SELECT COALESCE(SUM(size),0) FROM stored_files").fetchone()[0]
+            size=0 if daily else source.execute("SELECT COALESCE(SUM(size),0) FROM stored_files").fetchone()[0]
             if size>50*1024*1024:
                 raise ValueError("Large database: export a SQLite file from Turso Dashboard instead.")
             dest.execute("PRAGMA foreign_keys=OFF")
@@ -25,13 +25,14 @@ def snapshot(connect, target):
                 if r["type"]=="table":dest.execute(r["sql"])
             for r in objects:
                 if r["type"]!="table":continue
+                if r["name"] in ("daily_runs","daily_blocks"):continue
                 table=ident(r["name"])
-                step=4 if r["name"] in ("stored_file_chunks","reel_blocks") else 25
+                step=4 if r["name"] in ("stored_file_chunks","reel_blocks") else 100
                 cursor_id=-(2**63)
                 while True:
                     records=source.execute("SELECT rowid AS __backup_rowid,* FROM "+table+" WHERE rowid>? ORDER BY rowid LIMIT ?",(cursor_id,step)).fetchall()
                     if not records:break
-                    cols=records[0].keys()[1:]
+                    cols=list(records[0].keys())[1:]
                     sql="INSERT INTO "+table+"("+",".join(ident(c) for c in cols)+") VALUES("+",".join("?" for _ in cols)+")"
                     dest.executemany(sql,[tuple(row)[1:] for row in records])
                     cursor_id=records[-1][0]

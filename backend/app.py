@@ -1,3 +1,4 @@
+import daily
 import billing
 import milestones
 import benefits
@@ -109,6 +110,9 @@ CREATE TABLE IF NOT EXISTS friend_invites(
   host TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE SET NULL,
   paid INTEGER NOT NULL DEFAULT 0, CHECK(guest<>host));
 CREATE INDEX IF NOT EXISTS friend_host ON friend_invites(host,paid);
+CREATE TABLE IF NOT EXISTS student_presence(
+ phone TEXT PRIMARY KEY REFERENCES users(phone) ON DELETE CASCADE ON UPDATE CASCADE,
+ topic TEXT, seen INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS learning_preferences(
   phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
   goal INTEGER NOT NULL DEFAULT 2, last_topic TEXT);
@@ -185,7 +189,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+daily.SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -481,6 +485,8 @@ def login():
 
 @app.post("/api/logout")
 def logout():
+    if session.get('phone') and not session.get('admin'):
+        run("DELETE FROM student_presence WHERE phone=?",session['phone'])
     session.clear()
     return jsonify(ok=True)
 
@@ -827,6 +833,11 @@ def state():
                    WHERE phone=? AND topic IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 50""", phone, ACTIVE_TOPICS_JSON)
     courses=[c for c,end in ends.items() if c in COURSE_SECTIONS and (end is None or end>now())]
     states=topic_statuses(phone,courses)
+    if not session.get('admin') and request.args.get('live')=='1':
+        topic=request.args.get('topic')
+        if topic not in states or states[topic]['status']=='locked':topic=None
+        run("""INSERT INTO student_presence(phone,topic,seen) VALUES(?,?,?)
+            ON CONFLICT(phone) DO UPDATE SET topic=excluded.topic,seen=excluded.seen""",phone,topic,now())
     records={r["course"]:r for r in rows("SELECT course,status,score,project,note,serial,until FROM graduation WHERE phone=?",phone)}
     streak=streak_of(phone)
     if not session.get("admin"):
@@ -1019,7 +1030,21 @@ def overview():
                    LEFT JOIN users u ON u.phone=e.phone ORDER BY e.id DESC LIMIT 25""")
     for f in feed:
         f["who"] = label({"name": f.pop("name") or "", "phone": f["phone"] or ""})
+    t=now()
+    midnight=datetime.fromtimestamp(t,TZ).replace(hour=0,minute=0,second=0,microsecond=0)
+    income=None
+    if actor['phone']==OWNER:
+        income=row("""SELECT
+            coalesce(sum(CASE WHEN reviewed>=? THEN amount ELSE 0 END),0) today,
+            coalesce(sum(CASE WHEN reviewed>=? THEN amount ELSE 0 END),0) week,
+            coalesce(sum(CASE WHEN reviewed>=? THEN amount ELSE 0 END),0) month
+            FROM transfers WHERE state='approved' AND is_test=0 AND reviewed BETWEEN ? AND ?""",
+            int(midnight.timestamp()),int((midnight-timedelta(days=midnight.weekday())).timestamp()),
+            int(midnight.replace(day=1).timestamp()),int((midnight-timedelta(days=max(midnight.weekday(),midnight.day-1))).timestamp()),t)
+    unanswered=row("""SELECT count(*) n FROM mentoring WHERE teacher=0 AND id IN
+        (SELECT max(id) FROM mentoring WHERE student IS NOT NULL GROUP BY student)""")['n']
     return jsonify(
+        server_time=t,income=income,unanswered=unanswered,
         students=row("SELECT COUNT(*) c FROM users WHERE role='user'")["c"],
         receipts=row("SELECT count(*) n, max(id) latest FROM transfers WHERE state='pending'") if actor['phone']==OWNER else None,
         active_today=series[-1]["active"],
@@ -1035,6 +1060,7 @@ def overview():
 def students():
     require_admin()
     out = rows("""SELECT u.phone,u.name,u.photo,u.mentor,u.blocked,u.created,u.last_seen,u.access_start,u.access_end,
+                  p.seen live_seen,p.topic live_topic,json_extract(l.data,'$.title') live_title,
                   (SELECT json_group_object(c.course,coalesce(t.expires,u.access_end)) FROM course_access c
                    LEFT JOIN course_terms t USING(phone,course) WHERE c.phone=u.phone) deadlines,
                   (SELECT MAX(created) FROM submissions WHERE phone=u.phone AND topic IN (SELECT value FROM json_each(?))) latest_work,
@@ -1042,7 +1068,8 @@ def students():
                   (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
                   (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='pending' AND topic IN (SELECT value FROM json_each(?))) pending,
                   (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status!='pending' AND topic IN (SELECT value FROM json_each(?))) reviewed
-                  FROM users u WHERE u.role='user' ORDER BY u.created DESC""", ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON)
+                  FROM users u LEFT JOIN student_presence p ON p.phone=u.phone
+                  LEFT JOIN lessons l ON l.topic=p.topic WHERE u.role='user' ORDER BY u.created DESC""", ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON, ACTIVE_TOPICS_JSON)
     for item in out:item["deadlines"]=billing.deadlines(item)
     return jsonify(students=out, total_topics=len(TOPICS))
 
@@ -1640,6 +1667,7 @@ control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,not
 campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS)
 
 services.register(app,db,row,rows,run,now,learner,require_admin,body,notify)
+daily.register(app,connect,db,require_admin,OWNER,now,TZ,row,rows,run)
 
 if __name__ == "__main__":
     if os.getenv("OPEN_BROWSER")=="1":

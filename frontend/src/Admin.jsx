@@ -1,3 +1,4 @@
+import DailyOverview from './DailyOverview'
 import InviteDesk from './InviteDesk'
 import {BillingAdmin} from './Billing'
 import Connect,{Gifts} from './Connect'
@@ -10,7 +11,7 @@ import {Chat,Reports} from "./Campus"
 import {FiAward,FiMessageSquare,FiFlag,FiArrowRight,FiArrowLeft} from "react-icons/fi"
 import "./adminNav.css"
 import {uploadLesson} from "./upload.js"
-import {Garland,Greeting,Satellites} from "./Festival"
+import {Garland} from "./Festival"
 import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
@@ -125,7 +126,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
 
   useEffect(() => {
     api("admin/students").then((d) => setStudents(d.students)).catch((e) => say(e.message, true));
-    api("admin/overview").then(setOv).catch(() => {});
+    api("admin/overview").then(setOv).catch(e=>say(e.message,true));
   }, [tick, say]);
 
   // Har 30 soniyada jonli yangilanish
@@ -170,7 +171,8 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     addEventListener("popstate",pop)
     return ()=>removeEventListener("popstate",pop)
   },[])
-  const shared={owner:user.owner,say,bump,tick,students,ov,go:goTo,openStudent:navigate};
+  const paymentButton=useRef(null)
+  const shared={showBills:()=>paymentButton.current?.click(),owner:user.owner,say,bump,tick,students,ov,go:goTo,openStudent:navigate};
 
 
   return (
@@ -184,7 +186,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
           </div>
         </div>
         <Garland/><div className="ax-me">
-          {user.owner&&<BillingAdmin receipts={ov?.receipts} bump={bump} say={say}/>}
+          {user.owner&&<BillingAdmin buttonRef={paymentButton} receipts={ov?.receipts} bump={bump} say={say}/>}
           <span className="ax-live" title="Jonli ulanish" />{user.owner&&<a className="backup-link" href="/api/admin/backup" download title="Baza va yuklamalarni shaxsiy zaxiralash">Zaxira ZIP</a>}
           <AdminCard user={user} ov={ov} card={card} setCard={setCard} say={say}/>
           <button className="ax-icon" onClick={onLogout} aria-label="Chiqish" title="Chiqish"><I n="out" /></button>
@@ -194,13 +196,13 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
         <Slide active={idx===0}><Home {...shared} user={card?{...user,name:card.name}:user} /></Slide>
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
-        <Slide active={idx===2}>{idx===2&&<MedalLab admin/>}<Works {...shared} active={idx === 2} /></Slide>
+        <Slide active={idx===2}><Works {...shared} active={idx === 2} />{idx===2&&<MedalLab admin/>}</Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
         <Slide active={idx===4}><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>
         <Slide active={idx===6}><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
         <Slide active={idx===7}>{idx===7&&<AwardDesk/>}</Slide>
-        <Slide active={idx===8}>{idx===8&&<section className="grad tools"><StudioAdmin/><Chat staff/></section>}</Slide>
+        <Slide active={idx===8}>{idx===8&&<section className="grad tools"><Chat staff/><StudioAdmin/></section>}</Slide>
         <Slide active={idx===9}>{idx===9&&<section className="grad tools"><h2>Shikoyatlar</h2><Reports/></section>}</Slide>
       </div>
       <nav className="ax-dock admin-pages" aria-label="Admin bo‘limlari" data-page={second?2:1}>
@@ -269,28 +271,13 @@ function Stat({ icon, label, value, hot, onClick, i }) {
 }
 
 import {AwardDesk} from "./Graduation"
-function Home({ ov, go, user, tick }) {
+function Home({ ov, go, user, tick, students, openStudent, showBills, bump }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
   if (!ov) return <><Title>{hello}</Title><Connect staff/><Skeleton /></>;
   return (
     <>
-      <Connect staff/>
-      {user.owner&&<details><summary>SAIKO · sinov hisoblari</summary>
- {['1','2','clean'].map(action=><button key={action} style={{padding:14,margin:6}} onClick={async e=>{
- if(action==='clean'&&!confirm('Faqat SAIKO QA 1 va SAIKO QA 2 hisoblarini o‘chirish?'))return
- e.currentTarget.disabled=true
- try{await api('admin/qa-reel-check',{action});location.assign(action==='clean'?'/admin':'/student')}catch(e){alert(e.message)}
- }}>{action==='clean'?'Ikkala sinov hisobini o‘chirish':'SAIKO QA '+action}</button>)}</details>}
- <StudentRooms admin/>
- <div className="ax-hello ax-rise"><Satellites/><Greeting/>
-        <small>{hello},</small>
-        <h1>{user.name || "Admin"} <span>👋</span></h1>
-        <p>{ov.pending > 0
-          ? `Sizni ${ov.pending} ta tekshirilmagan amaliy ish kutyapti.`
-          : "Hammasi joyida. Tekshiriladigan ish yo'q."}</p>
-      </div>
-
+      <DailyOverview ov={ov} students={students} go={go} openStudent={openStudent} showBills={showBills} owner={user.owner} tick={tick} bump={bump}/>
       {user.owner&&<InviteDesk tick={tick}/>}
       <div className="ax-stats">
         <Stat i={1} icon="users" label="O'quvchilar" value={ov.students} onClick={() => go(1)} />
@@ -326,6 +313,14 @@ function Home({ ov, go, user, tick }) {
           </div>
         </div>
       </div>
+      <Connect staff/>
+      {user.owner&&<details><summary>SAIKO · sinov hisoblari</summary>
+ {['1','2','clean'].map(action=><button key={action} style={{padding:14,margin:6}} onClick={async e=>{
+ if(action==='clean'&&!confirm('Faqat SAIKO QA 1 va SAIKO QA 2 hisoblarini o‘chirish?'))return
+ e.currentTarget.disabled=true
+ try{await api('admin/qa-reel-check',{action});location.assign(action==='clean'?'/admin':'/student')}catch(e){alert(e.message)}
+ }}>{action==='clean'?'Ikkala sinov hisobini o‘chirish':'SAIKO QA '+action}</button>)}</details>}
+ <StudentRooms admin/>
       <Hub staff/>
     </>
   );
