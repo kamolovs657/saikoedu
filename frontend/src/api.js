@@ -3,7 +3,7 @@
 // up once, by this tab, and is discarded on writes or session transitions.
 const staged = new Map()
 const views = new Set(['showcase/creator','showcase/self','my-card','section-awards',
-  'people','medals','channel?before=0','admin/submissions?status=pending',
+  'market','people','medals','channel?before=0','admin/submissions?status=pending',
   'admin/medals','admin/lessons','admin/reports','admin/errors','standings',
   'admin/students','admin/overview','admin/card','admin/gifts','notebook'])
 function invalidate(){staged.clear()}

@@ -1,3 +1,4 @@
+import market
 import daily
 import billing
 import milestones
@@ -192,7 +193,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+daily.SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+market.SCHEMA+daily.SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -718,7 +719,7 @@ def leaderboard(limit=-1, start=0):
 
 def standings(phone,period='all'):
     d=datetime.now(TZ).replace(hour=0,minute=0,second=0,microsecond=0)
-    start={'week':d-timedelta(days=d.weekday()),'month':d.replace(day=1)}.get(period)
+    start={'day':d,'week':d-timedelta(days=d.weekday()),'month':d.replace(day=1)}.get(period)
     board=leaderboard(start=int(start.timestamp()) if start else 0)
     qa=phone.startswith('qa-reel-f72af2a-')
     board=[b for b in board if b['phone'].startswith('qa-reel-f72af2a-')==qa]
@@ -1857,6 +1858,7 @@ milestones.register(app,row,rows,run,learner,require_admin,body,today,assigned_c
 billing.register(app,current,require_admin,OWNER,row,rows,db,run,now,body,PROGRAMS,TZ)
 benefits.register(app,learner,require_admin,OWNER,row,rows,run,db,now,body)
 student_rooms.register(app,current,community_learner,require_admin,row,rows,run,db,now,body,OWNER,FILES)
+market.register(app,community_learner,body,row,rows,run,now)
 medal_lab.register(app,community_learner,require_admin,body,rows,row,run,now,studio.flags)
 showcase.register(app,current,row,run,OWNER,rows)
 drills.register(app,learner,topic_statuses,body,row,now)

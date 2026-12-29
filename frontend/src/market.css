@@ -1,0 +1,14 @@
+.sc-market{line-height:1.5;padding-bottom:90px}
+.sc-wallet,.sc-shelf article{background:radial-gradient(ellipse at 95% 0,#264f80,transparent 65%),#101a33;border:1px solid #709ad45c;color:#eff7ff;border-radius:20px;padding:18px}
+.sc-wallet h2{font-size:clamp(28px,5vw,42px);color:#ffe693;margin:12px 0}
+.sc-wallet p{max-width:540px;color:#d1e2f7;margin-bottom:0}
+.sc-wallet small{letter-spacing:.1em;font-weight:bold}
+.sc-wallet button{float:right}
+.sc-market button{cursor:pointer;padding:10px;border-radius:12px;border:1px solid #6987af;background:#192d50;color:white;font:inherit;font-size:14px;min-height:44px}
+.sc-market button:enabled:hover,.sc-market button:focus-visible{background:#254982}
+.sc-market button:disabled{opacity:.7;cursor:default}
+.sc-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}
+.sc-shelf article{display:grid;gap:16px;justify-items:center;background:#111c34}
+.sc-shelf article .coin-art{font-size:16px;padding:13px 17px}
+.sc-line{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #7896c747;overflow-wrap:anywhere}
+.sc-line b{white-space:nowrap}

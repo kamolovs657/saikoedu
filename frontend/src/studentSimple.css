@@ -53,3 +53,14 @@ html[data-mode=light] .study-head svg,html[data-mode=light] .study-menu svg{colo
 .invite-banner:hover{border-color:#a6f5e4}
 .study-invite summary{padding:14px 0;cursor:pointer;font-weight:600;color:#a6f5e4}
 @media(max-width:380px){.site .invite-banner{gap:10px;padding:14px}.invite-banner>span:first-child{font-size:18px;padding:7px}}
+
+.sc-links,.sc-top{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+.sc-links button,.sc-top>div{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:17px;border:1px solid #4472a8;background:linear-gradient(120deg,#203862,#101c38);color:#def3ff;font:700 15px system-ui}
+.sc-links button{flex:auto;cursor:pointer}
+.sc-links button:hover{border-color:#ffe596}
+.sc-links b{border:2px solid #fff1a6;border-radius:50%;color:#66380c;background:linear-gradient(135deg,#fff2a5,#fca42a);width:25px;line-height:21px;text-align:center}
+.sc-top>div{flex:1;min-width:0;flex-direction:column;padding:13px 4px;font-size:clamp(12px,3vw,16px);color:#cde4ff}
+.sc-top strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;color:white}
+.sc-top svg{font-size:26px}
+.sc-top>div:first-child{background:linear-gradient(150deg,#6c4612,#271c25);color:#ffdf81;border-color:#e8ae44}
+.sc-top>div:nth-child(3){background:linear-gradient(150deg,#623535,#20182a);color:#ffb184;border-color:#bd7752}

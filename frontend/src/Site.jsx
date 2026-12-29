@@ -4,7 +4,7 @@ import StudentRooms,{MemberSummary} from './StudentRooms'
 import MedalLab from './MedalLab'
 import Showcase from './Showcase'
 import Personalize from './Personalize'
-import {Suspense} from 'react'
+import {lazy,Suspense} from 'react'
 import Channel from './Channel'
 import Connect from './Connect'
 import {Counter} from "./Display"
@@ -13,14 +13,16 @@ import Campus from "./Campus"
 import Graduation from './Graduation'
 import Journey from "./Journey"
 import {FiGift,FiGrid,FiMessageCircle,FiUserPlus,FiChevronRight,FiArrowLeft} from 'react-icons/fi'
-import FriendInvite from './FriendInvite'
+const FriendInvite=lazy(()=>import('./FriendInvite'))
 import './studentSimple.css'
 import {api,prepare} from "./api";
 import { useEffect, useState } from 'react';
 import { FiRadio, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiCheckCircle, FiZap } from 'react-icons/fi';
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
-import Editor from './Editor.jsx'
+const Editor=lazy(()=>import('./Editor.jsx'))
+const loadMarket=()=>import('./Market')
+const Market=lazy(loadMarket)
 export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,onOpenCourse,onResume}) {
  useEffect(()=>{window.dispatchEvent(new Event('entry-ready'))},[])
  const [settings,configure]=useState(0)
@@ -49,12 +51,13 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  },[resume?.id])
  const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['chat','Chat',FiMessageCircle],['rank','Reyting',FiAward],['profile','Profil',FiUser]]
  const preview=user.impersonating&&!user.testClip
- const extras=[['editor','Kod muharriri',FiCode],['cert','Sertifikatlar',FiCheckCircle],['medals','Medallar',FiAward],['channel','Yangiliklar',FiRadio],['invite','Do‘st taklif qilish',FiUserPlus]]
+ const extras=[['market','SAIKO Coin · Market',FiGift],['editor','Kod muharriri',FiCode],['cert','Sertifikatlar',FiCheckCircle],['medals','Medallar',FiAward],['channel','Yangiliklar',FiRadio],['invite','Do‘st taklif qilish',FiUserPlus]]
  const extra=extras.find(([id])=>id===tab)
  function warmTab(id){
    if(id===tab)return
    if(id==='rank')prepare('showcase/creator')
    if(preview)return
+   if(id==='market'){loadMarket().catch(()=>{});prepare('market')}
    if(id==='profile')prepare('my-card','showcase/self')
    if(id==='chat')prepare('people')
    if(id==='medals')prepare('medals')
@@ -79,6 +82,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  <button key={id} onPointerEnter={()=>warmTab(id)} onFocus={()=>warmTab(id)} onClick={()=>go(id)}><Icon/>{title}<FiChevronRight/></button>)}</div>
  {!user.impersonating&&<Hub unread={data.unread} refresh={onNewsRead}/>}
  <Personalize/></>}
+ {tab==='market'&&!preview&&<Market/>}
  {tab==='invite'&&!user.impersonating&&<FriendInvite/>}
  {tab==='chat'&&(preview?<p>Shaxsiy chatlarni o‘quvchining o‘zi ochadi.</p>:<section className="study-chat">
  <p>O‘quvchiga yozish uchun uni ismi bo‘yicha toping.</p>
@@ -92,6 +96,9 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
 
  {tab==="profile"&&(!user.impersonating||user.testClip)&&<Campus me={me} courses={courses} refresh={onNewsRead} key={settings} settings={!!settings}/>}
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
+ {tab==='home'&&!preview&&<div className="sc-links">
+ <button onPointerEnter={()=>warmTab('market')} onFocus={()=>warmTab('market')} onClick={()=>go('market')}><b>S</b> SAIKO Coin · Market <FiChevronRight/></button>
+ <button onClick={()=>go('medals')}><FiAward/> Medallar</button></div>}
  {tab==='home'&&!user.impersonating&&<button className="invite-banner" onClick={()=>go('invite')}>
  <span><FiGift/></span><span><small>Do‘stingizni taklif qiling</small>
  <strong>15 kun bepul o‘qish + 300 Coin</strong>
@@ -102,9 +109,10 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {tab==="profile"&&user.impersonating&&!user.testClip&&<><section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>
  <section className="grad tools account-tools"><p>Admin ko‘rish rejimi. Profilni tahrirlash va dizayn tanlash uchun o‘quvchi o‘z hisobidan kiradi.</p>
  {me.member_key&&<MemberSummary person={{key:me.member_key}}/>}</section></>}
- {tab==='rank'&&<><h2 className="block-title">Admin profili</h2><Showcase who="creator"/><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
- {period==='month'&&ranking.some(i=>i.xp>0)&&<div className="podium"><b>Oyning yetakchilari</b>{ranking.filter(i=>i.xp>0).slice(0,3).map(i=><span key={i.rank}>#{i.rank} · {i.name} · {i.xp} Coin</span>)}</div>}
- <p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 20 soniyada yangilanadi"}</p><Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/></>}
+ {tab==='rank'&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['day','Bugun'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
+ {ranking.length>0&&<div className="sc-top">{ranking.slice(0,3).map(i=><div key={i.rank}><FiAward/> #{i.rank}<strong>{i.name}</strong>{i.xp} Coin</div>)}</div>}
+ {ranking.filter(i=>i.me).map(i=><strong key={i.rank}>Siz · {i.rank}-o‘rin · {i.xp} Coin</strong>)}
+  <p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 20 soniyada yangilanadi"}</p>{!board&&period!=='all'?null:<Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/>}<h2 className="block-title">Admin profili</h2><Showcase who="creator"/></>}
  {tab==='editor'&&<><Editor storageKey={`editor:${me.name}`}/></>}
  {tab==='cert'&&<Graduation courses={courses} data={data} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
  </Suspense>

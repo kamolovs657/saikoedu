@@ -1,3 +1,4 @@
+import {MedalArt} from './MedalLab'
 import {useState} from 'react'
 import {FiAward,FiBookOpen,FiCheckCircle,FiLock,FiArrowRight,FiSun,FiStar,FiTrendingUp,FiZap} from 'react-icons/fi'
 import {api} from './api'
@@ -76,8 +77,8 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
   </section>
  </div>}
  {profile&&<><section className="jr-box"><h2><FiAward/> Yutuqlarim</h2>
- <div className="jr-medals">{medals.map(([Icon,name,value,target,label])=><div key={name} className={value>=target?'earned':''}>
- <span><Icon/></span><b>{name}</b><small>{Math.min(value,target)}/{target} {label}</small></div>)}</div></section>
+ <div className="jr-medals">{medals.map(([Icon,name,value,target,label],i)=><div key={name} className={value>=target?'earned':''}>
+ <MedalArt item={{id:[18,14,49,51,21,17,59,75][i],level:[0,1,4,5,3,2,1,6][i]}}/><b>{name}</b><small>{Math.min(value,target)}/{target} {label}</small></div>)}</div></section>
  <section className="jr-box"><h2><FiCheckCircle/> Sertifikatlar</h2>
  <small>Sertifikat butun yo‘nalishni yakunlaganingizdan keyin beriladi.</small>
  <button className="jr-award" onClick={awards}>Sertifikat olish <FiArrowRight/></button>

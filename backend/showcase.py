@@ -113,7 +113,9 @@ def register(app, current, row, run, owner, rows):
         if request.method == 'POST' and key != 'self':
             abort(403)
         premium=creator or expiry(row,phone)>time.time()
-        balance=row('SELECT COALESCE(SUM(delta),0) balance FROM points WHERE phone=?',phone)['balance']
+        balance=row("""SELECT COALESCE(SUM(delta),0) total,
+            (SELECT item FROM market_items WHERE phone=? AND active=1 LIMIT 1) ornament
+            FROM points WHERE phone=?""",phone,phone)
         identity={}
         if creator:
             card=row('SELECT details,revision,avatar IS NOT NULL avatar,cover IS NOT NULL cover FROM admin_cards WHERE phone=?',owner)
@@ -184,6 +186,6 @@ def register(app, current, row, run, owner, rows):
         data['pins']=data['pins'][:6]
         public={m['id']:m for m in catalog if key=='self' or creator or m['id'] in data['pins']}
         work=rows("SELECT id,title,link FROM profile_work WHERE phone=? ORDER BY id DESC",phone)
-        return jsonify(**data,**saved,work=work,premium=premium,reputation=sum(m['reputation'] for m in catalog if m['unlocked']),creator=creator,coins=balance,identity=identity,
+        return jsonify(**data,**saved,work=work,premium=premium,reputation=sum(m['reputation'] for m in catalog if m['unlocked']),creator=creator,coins=balance['total'],ornament=balance['ornament'],identity=identity,
                        catalog=public,tier=tier,total=len(unlocked),
                        unlocked=unlocked if key=='self' or creator else data['pins'])

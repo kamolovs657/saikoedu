@@ -1,11 +1,12 @@
 import WorkShelf from './WorkShelf'
-import {Crown,Phoenix} from './MedalLab'
+import {lazy,Suspense} from 'react'
+const Ornament=lazy(()=>import('./Ornament'))
+import {Crown,Phoenix,MedalArt} from './MedalLab'
 import {useEffect,useState,useRef} from 'react'
-import {FiAward,FiLock,FiStar,FiZap,FiFeather,FiSun,FiTarget,FiCompass,FiHexagon,FiLayers,FiGlobe,FiShield,FiTrendingUp} from 'react-icons/fi'
+import {FiLock} from 'react-icons/fi'
 import {api} from './api'
 import './showcase.css'
 
-const badges=[FiFeather,FiCompass,FiTarget,FiZap,FiLayers,FiTrendingUp,FiShield,FiStar,FiGlobe,FiSun,FiHexagon,FiAward]
 const tiers=['Nihol','Uchqun','Marvarid','Zumrad','Samoviy','Abadiy']
 const hues=['#bcdfed','#72f2bf','#76baff','#c098ff','#ffab76','#ffdf83']
 export const colors=['#92caff','#a4a3ff','#db97ff','#ff91c6','#ff9693','#ffb576','#ffdc86','#c9ef78','#79edb3','#5eeadc','#77e3ff','#ecefff']
@@ -66,7 +67,8 @@ export default function Showcase({who='self',name,avatar,children,design=0,previ
  <div className="sk-avatar" data-ring={c.ring||({orbit:1,double:2}[admin.frame]||0)}>
  {portrait?<img src={portrait} alt=""/>:(displayName||'S')[0]}
  {c.frame&&<img className="sk-overlay" alt="" src={src('frame')}/>}</div>
- <div><strong style={{color:nameColor}}>{displayName}</strong>{c.premium&&<small className="sc-star">★ PREMIUM</small>}<br/><span>{c.creator?'✦ ':''}{title} · {c.total} medal · {c.reputation||0} obro‘ · {c.coins} Coin</span></div></div>
+ <div><strong style={{color:nameColor}}>{displayName}</strong>{c.premium&&<small className="sc-star">★ PREMIUM</small>}<br/><span>{c.creator?'✦ ':''}{title} · {c.total} medal · {c.reputation||0} obro‘ · {c.coins} Coin jami</span></div></div>
+ {c.ornament&&<Suspense fallback={null}><Ornament id={c.ornament}/></Suspense>}
  {admin.handle&&<small>@{admin.handle}</small>}
  {admin.bio&&<p>{admin.bio}</p>}
  {admin.skills&&<div className="ml-links">{admin.skills.split(/[,;]+/).filter(x=>x.trim()).map((x,i)=><span key={i}>{x.trim()}</span>)}</div>}
@@ -87,13 +89,12 @@ export default function Showcase({who='self',name,avatar,children,design=0,previ
  <div className="sk-grid" data-edit={!!draft}>{showing.map(i=>{
   const medal=c.catalog[i]
   if(!medal)return null
-  const Icon=i===76?Phoenix:badges[Math.floor(i/7)%badges.length]
   const locked=!c.unlocked.includes(i)
   return <button type="button" key={i} title={medal.name} aria-label={medal.name} aria-pressed={draft?c.pins.includes(i):focus===i}
    className={i===76?'ml-legend':''} data-glow={medal.level>=4&&!locked} style={{'--metal':hues[Math.min(5,medal.level)],boxShadow:locked?'none':'0 0 '+(4+medal.level*2+(medal.percent||0)/10)+'px var(--metal)'}} onClick={()=>select(i)}>
-   {locked?<FiLock/>:<Icon/>}</button>
+   {locked?<FiLock/>:i===76?<Phoenix/>:<MedalArt item={medal}/>}</button>
  })}</div>
- {extra&&<div className="sk-info"><b>{extra.name} · {extra.constellation} · +{extra.reputation} obro‘</b>
+ {extra&&<div className="sk-info">{extra.id!==76&&<MedalArt key={extra.id} item={extra} burst/>}<b>{extra.name} · {extra.constellation} · +{extra.reputation} obro‘</b>
  <div>{extra.condition}</div>
  {focus!==76&&<small>{extra.track}{preview?(" · "+extra.rarity):<> · {extra.percent}% o‘quvchi olgan</>}</small>}
  {draft&&focus!==76&&(c.unlocked.includes(focus)?<button type="button" disabled={!c.pins.includes(focus)&&c.pins.length>=6} onClick={()=>toggle(focus)}>{c.pins.includes(focus)?'Olib tashlash':c.pins.length>=6?'Avval joy bo‘shating':'Profilga qo‘shish'}</button>:<small>Asosiy → Medal orqali kod topshiring.</small>)}</div>}

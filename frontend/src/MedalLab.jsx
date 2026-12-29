@@ -1,8 +1,12 @@
-import {useEffect,useState,useRef} from 'react'
+import {lazy,Suspense,useEffect,useState,useRef} from 'react'
 import {FiAward,FiArrowLeft,FiCheckCircle,FiClock,FiCode,FiRefreshCw,FiSend} from 'react-icons/fi'
 import {api} from './api'
 import './medalLab.css'
 
+const Artwork=lazy(()=>import('./Emblem'))
+export function MedalArt(props){
+ return <Suspense fallback={<FiAward/>}><Artwork {...props}/></Suspense>
+}
 const states={approved:'Olindi',returned:'Tuzatish kerak',pending:'Tekshiruvda',new:'Boshlash'}
 export function Phoenix(){
  return <svg viewBox="0 0 100 108" width="74" height="80" aria-hidden="true" fill="currentColor">
@@ -36,7 +40,7 @@ function Solution({item,progress,staff,back,complete,preview}){
  return <div className="ml-task">
  <button disabled={busy} onClick={back}><FiArrowLeft/> Orqaga</button>
  <p>{staff?staff.name+' · ':''}{item.track} / {item.rarity}</p>
- <h3>{item.name}</h3><p>{item.condition}</p>
+ <MedalArt item={item} burst/><h3>{item.name}</h3><p>{item.condition}</p>
  <small>Mezonlar · ishlaydigan kod, chegara holatlari va kamida bitta sinov misoli. Misolni izohda yozish mumkin.</small>
  {progress&&<p>{states[progress.status]} · {progress.feedback}</p>}
  {preview?<p>Ko‘rish rejimi · kodni o‘quvchi o‘z hisobidan topshiradi.</p>:ready?<><label>Yechim kodi<textarea className="ml-code" spellCheck={false} autoCapitalize="off" autoCorrect="off" placeholder="Kodni shu yerga yozing yoki joylang" value={code} maxLength={30000} readOnly={!editable||busy} onChange={e=>set(e.target.value)}/></label>
@@ -86,8 +90,8 @@ export default function MedalLab({admin=false,preview=false,active=true}){
  {!visible.length&&<p>Mos medal topilmadi.</p>}
  <div className="ml-cards">{visible.map(m=>{
  const s=entries.get(m.id)?.status||'new'
- return <button key={m.id} data-rank={m.level} onClick={()=>{say('');pick(m)}}>
- <small>{m.track} · {m.constellation} · +{m.reputation} obro‘</small><strong>{m.name}</strong>
+ return <button key={m.id} data-rank={m.level} onClick={e=>{say('');pick(m);e.currentTarget.closest('.ml').scrollIntoView({block:'start'})}}>
+ <MedalArt item={m}/><small>{m.track} · {m.constellation} · +{m.reputation} obro‘</small><strong>{m.name}</strong>
  <span>{s==='approved'?<FiCheckCircle/>:s==='pending'?<FiClock/>:<FiCode/>} {states[s]} · {m.percent}% olgan</span></button>
  })}</div></>)}
  </section>

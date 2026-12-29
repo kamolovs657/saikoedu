@@ -29,8 +29,8 @@
 .jr-chart [aria-pressed=true] i{background:#71e4cb}
 .jr-medals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .jr-medals>div{text-align:center;display:grid;justify-items:center;gap:4px;font-size:14px}
-.jr-medals span{display:grid;place-items:center;width:48px;height:48px;background:#243a60;border-radius:50%;font-size:24px;color:#94aacb;border:3px double #6e85ae}
-.jr-medals .earned span{background:linear-gradient(125deg,#ffebad,#eab450);color:#6b3e00;border-color:#fff0ab;box-shadow:0 4px 20px #eab45033}
+.jr-medals>div>span:not(.ml-gem){display:grid;place-items:center;width:48px;height:48px;background:#243a60;border-radius:50%;font-size:24px;color:#94aacb;border:3px double #6e85ae}
+.jr-medals .earned>span:not(.ml-gem){background:linear-gradient(125deg,#ffebad,#eab450);color:#6b3e00;border-color:#fff0ab;box-shadow:0 4px 20px #eab45033}
 .journey .jr-award,.read-lesson{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;background:#184980;color:#ddf3ff;border-radius:12px;border:1px solid #71caf482;padding:13px;margin:10px 0;width:100%}
 .journey :disabled,.read-lesson:disabled{opacity:.76;cursor:default}
 @media(max-width:700px){.weekly{grid-template-columns:minmax(0,1fr)}.jr-medals{grid-template-columns:repeat(2,1fr)}.jr-chart span{height:84px}}
