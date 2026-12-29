@@ -159,12 +159,8 @@ const questions=[
  ["Yutuqlarim qayerda ko‘rinadi?","Profilingizda medallaringizni ko‘rasiz. Kundalik missiyalarni bajaring, Coin yig‘ing va profilingizni bezating."]
 ]
 
-export default function Landing(){
- const [query,Q]=useState(""),[active,A]=useState(null)
- const courses=useMemo(()=>COURSES.filter(c=>[c.title,c.desc,details[c.id]?.join(" ")].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query])
- const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
- const sections=COURSES.reduce((n,c)=>n+c.sections,0)
- return <div className="welcome v10-welcome discovery">
+export function Intro({Q,sections,lessons,children}){
+ return <>
   <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={()=>{Q("")}}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <section className="intro v10-intro">
@@ -177,6 +173,17 @@ export default function Landing(){
      <MiniStudio/>
     </section>
     <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[lessons.toLocaleString("uz-UZ"),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
+    {children}
+  </main>
+ </>
+}
+export default function Landing(){
+ const [query,Q]=useState(""),[active,A]=useState(null)
+ const courses=useMemo(()=>COURSES.filter(c=>[c.title,c.desc,details[c.id]?.join(" ")].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query])
+ const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
+ const sections=COURSES.reduce((n,c)=>n+c.sections,0)
+ return <div className="welcome v10-welcome discovery">
+  <Intro Q={Q} sections={sections} lessons={lessons}>
     <CampusPreview/>
     <section id="courses" className="v10-section">
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
@@ -199,7 +206,14 @@ export default function Landing(){
      {questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </section>
     <section className="v10-cta"><div><h2>Bir qadamdan boshlang.</h2><p>Sizga mos yo‘nalishni ustoz bilan tanlang.</p></div><a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowRight/></a></section>
-  </main>
+  </Intro>
   <footer className="frame"><a href="/verify">Sertifikatni tekshirish</a><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><a href="https://t.me/saikoeduuz" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href={IG} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={contact} target="_blank" rel="noopener noreferrer">Kamolov Saiko ↗</a></footer>
  </div>
+}
+
+// Build-time first screen; the live app takes over after its modules arrive.
+export function FirstScreen(){
+ return <div className="welcome v10-welcome discovery"><Intro Q={()=>{}}
+  sections={COURSES.reduce((n,c)=>n+c.sections,0)}
+  lessons={COURSES.reduce((n,c)=>n+c.lessons,0)}/></div>
 }

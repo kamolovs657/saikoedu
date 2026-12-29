@@ -9,7 +9,7 @@ export function Festival({children}){
   window.addEventListener('saiko-look',update)
   return ()=>window.removeEventListener('saiko-look',update)
  },[])
- const [event,setEvent]=useState(()=>occasion())
+ const [event,setEvent]=useState(()=>import.meta.env.SSR?["normal","","",""]:occasion())
  useEffect(()=>{
    const refresh=()=>setEvent(current=>{
      const next=occasion()

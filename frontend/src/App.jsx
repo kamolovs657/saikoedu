@@ -1,12 +1,14 @@
 const Family=lazy(()=>import('./Control').then(m=>({default:m.Family})))
 import Loading from "./Loading"
 import Landing from "./Landing"
-import {api} from "./api"
+import {startSession} from "./api"
 import {useEffect,lazy,Suspense} from "react"
 const Portfolio=lazy(()=>import("./Campus").then(m=>({default:m.Portfolio})))
 const Verify=lazy(()=>import('./Certificate').then(m=>({default:m.Verify})))
-const sessionCheck=['/admin','/student','/login'].includes(location.pathname.replace(/\/$/,''))?api('me').catch(()=>null):null
-const Account=lazy(()=>import("./Account.jsx"))
+const sessionCheck=window.saikoBoot || (['/admin','/student','/login'].includes(location.pathname.replace(/\/$/,''))?startSession().catch(()=>null):null)
+delete window.saikoBoot
+import {routeModule} from "./routeModule"
+const Account=routeModule(()=>import("./Account.jsx"),!!sessionCheck)
 
 export default function App() {
   const route=location.pathname.replace(/\/$/,"")

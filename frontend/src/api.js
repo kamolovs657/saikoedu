@@ -43,3 +43,8 @@ export function installErrorReporting() {
   window.addEventListener("unhandledrejection", (e) =>
     reportError(e.reason?.message || e.reason, e.reason?.stack || ""));
 }
+
+// Keep cookie verification after login. Older servers can still return just the user.
+export function startSession(){
+  return api('me?start=1'+(document.hidden?'':'&live=1'))
+}

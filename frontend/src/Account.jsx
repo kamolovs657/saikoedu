@@ -1,24 +1,20 @@
-import {Locked} from "./Billing"
 import { Footer } from "./Layout.jsx";
-import { useRef,useEffect, useState } from "react";
+import { lazy, Suspense, useRef, useEffect, useState } from "react";
 import { api } from "./api.js";
-import { STUDENT_COURSES as COURSES } from "./catalog";
 import {Garland,Greeting} from "./Festival"
 import Login from "./Login.jsx";
 import Loading from "./Loading"
-import Site from './Site.jsx'
-import CoursePage from "./CoursePage.jsx";
-import SectionPage from "./SectionPage.jsx";
-import Lesson from './Lesson.jsx'
-import {Suspense} from "react";
+import {routeModule} from "./routeModule"
+const Student=routeModule(()=>import("./Student.jsx"),location.pathname==="/student"||location.pathname==="/student/")
 import Recovery from "./Recovery";
-import Admin from "./Admin.jsx"
+const Admin=lazy(()=>import('./Admin.jsx'))
 
 const HOME = { page: "home" };
 
 export default function Account({sessionCheck}){
   const guard=useRef(null);
   const [user, setUser] = useState(null);
+  const bootstrapped=useRef(false)
   const submitted = useRef(false);
   const [loading, setLoading] = useState(()=>!/^\/login\/?$/.test(location.pathname));
   const [view, setView] = useState(HOME);
@@ -47,8 +43,11 @@ export default function Account({sessionCheck}){
     }
   }
   useEffect(() => {
-    if (isStudent) { refresh(); const t=setInterval(()=>{if(!document.hidden)refresh()},30000); return ()=>{revision.current++;clearInterval(t)}; }
-    else setData(null);
+    if (!isStudent) { setData(null); return }
+    if (!bootstrapped.current) refresh()
+    bootstrapped.current=false
+    const t=setInterval(()=>{if(!document.hidden)refresh()},30000)
+    return ()=>{revision.current++;clearInterval(t)}
   }, [user?.phone, isStudent, view.page, view.topicId]);
 
   useEffect(()=>{
@@ -94,16 +93,11 @@ export default function Account({sessionCheck}){
     try { enterAs(await api("unimpersonate", {}));history.replaceState(HOME,"","/admin") } catch (e) { window.alert(e.message); }
   };
 
-  // Server holatini (qulf, tugagan mavzular) kurslar ro'yxatiga qo'shamiz
-  const courses = COURSES.filter(c => data?.courses?.includes(c.id)).map((c) => ({
-    ...c,
-    sections: c.sections.map((s) => ({
-      ...s,
-      topics: s.topics.map((t) => ({ ...t, status: data?.topics?.[t.id]?.status || "locked", test_skipped: data?.topics?.[t.id]?.test_skipped || false })),
-    })),
-  }));
-
-  function authenticated(account){
+  function authenticated({initialState,...account}){
+    if(initialState){
+      setData(initialState)
+      bootstrapped.current=true
+    }
     const dest=account.role==="admin"&&!account.impersonating?"/admin":"/student"
     history.replaceState(HOME,"",dest)
     setUser(account)
@@ -138,65 +132,7 @@ export default function Account({sessionCheck}){
 
   if (!data&&!stateError) return <Loading label="Kurslar yuklanmoqda…"/>;
   if (!data) return <div className="auth"><div className="panel" role="status">{stateError||"Kurslar yuklanmoqda…"}{stateError&&<><button className="btn" onClick={refresh}>Qayta urinish</button><button className="btn" onClick={user.impersonating?leaveStudent:logout}>Chiqish</button></>}</div></div>;
-  if (data?.expired) return <Locked data={data} admin={user.impersonating} preview={user.impersonating&&!user.testClip} refresh={refresh} exit={user.impersonating?leaveStudent:logout}/>
-  const course = courses.find((c) => c.id === view.courseId);
-  const section = course?.sections.find((s) => s.id === view.sectionId);
-  const topic = section?.topics.find((t) => t.id === view.topicId);
-
-  const latest = (id) => data?.subs?.find((x) => x.topic === id);
-  const banner = user.impersonating && (
-    <div className="ax-banner">
-      <span>👁 Admin sifatida <b>{user.name || user.phone}</b> ko'zi bilan ko'ryapsiz</span>
-      <button onClick={leaveStudent}>Admin panelga qaytish</button>
-    </div>
-  );
-  const wrap = (el) => <>{banner}{el}</>;
-
-  if (view.page === "lesson" && topic && topic.status !== "locked") {
-    return wrap(
-      <Lesson preview={user.impersonating} readToday={data.learning?.read.includes(topic.id)}
-        onVisit={id=>setData(prev=>prev?.learning?{...prev,learning:{...prev.learning,last_topic:id}}:prev)}
-        guard={guard} key={topic.id} topic={topic} info={data?.topics?.[topic.id]} review={latest(topic.id)}
-        section={section} course={course} onBack={back} refresh={refresh} onNext={section.topics[section.topics.indexOf(topic)+1]?.status && section.topics[section.topics.indexOf(topic)+1].status!=="locked" ? ()=>go({ ...view, topicId:section.topics[section.topics.indexOf(topic)+1].id }) : null} />
-    );
-  }
-
-  if (view.page === "section" && section) {
-    return wrap(
-      <SectionPage
-        user={user}
-        onLogout={logout}
-        course={course}
-        section={section}
-        onBack={back}
-        onOpenTopic={(t) =>
-          go({ page: "lesson", courseId: course.id, sectionId: section.id, topicId: t.id })
-        }
-      />
-    );
-  }
-
-  if (view.page === "course" && course) {
-    return wrap(
-      <CoursePage data={data} refresh={refresh}
-        user={user}
-        onLogout={logout}
-        course={course}
-        onBack={back}
-        onOpenSection={(id) => go({ page: "section", courseId: course.id, sectionId: id })}
-      />
-    );
-  }
-
-  return wrap(
-    <Site
-      user={user}
-      courses={courses}
-      onResume={go}
-      data={data}
-      onNewsRead={refresh}
-      onLogout={logout}
-      onOpenCourse={(id) => go({ page: "course", courseId: id })}
-    />
-  );
+  return <Suspense fallback={<Loading/>}>
+    <Student {...{user,data,setData,guard,view,go,back,refresh,leaveStudent,logout}}/>
+  </Suspense>
 }
