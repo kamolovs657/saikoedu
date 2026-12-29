@@ -1,0 +1,33 @@
+.iv-desk{background:#101e36;color:#eef5ff;margin:16px 0;border:1px solid #375681;border-radius:20px;overflow:hidden;text-align:left;font-size:15px;line-height:1.45}
+.iv-desk small{display:block;font-size:12px;color:#b7c8df;font-weight:450;line-height:1.5}
+.iv-desk button,.iv-desk input,.iv-desk select{min-width:0;min-height:44px;padding:10px;border:1px solid #40587c;background:#152944;color:#eef5ff;font:inherit;border-radius:12px;box-sizing:border-box}
+.iv-desk button,.iv-desk select,.iv-desk summary{cursor:pointer}
+.iv-desk button.iv-open{display:flex;align-items:center;gap:14px;padding:16px;width:100%;font-size:18px;font-weight:700;background:linear-gradient(110deg,#1a3b69,#103d47);border:0;border-radius:0;text-align:left}
+.iv-open svg{color:#92f6de;font-size:23px;flex:none}
+.iv-open svg:last-child{margin-left:auto}
+.iv-open[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.iv-body{padding:clamp(10px,2vw,20px)}
+.iv-tools,.iv-totals,.iv-pair,.iv-facts{display:grid;gap:10px;align-items:center}
+.iv-tools{grid-template-columns:1fr auto 46px}
+.iv-tools input::placeholder{color:#a9bbd5}
+.iv-tools button{display:grid;place-items:center}
+.iv-totals,.iv-facts{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.iv-totals{margin:16px 0;text-align:center;color:#bed3eb;font-size:13px}
+.iv-totals b{display:block;color:white;font-size:24px}
+.iv-desk article{border:1px solid #344d70;background:#172944;padding:15px;margin:12px 0;border-radius:15px;overflow-wrap:anywhere}
+.iv-pair{grid-template-columns:1fr auto 1fr;gap:16px}
+.iv-pair svg{color:#91caff;font-size:22px}
+.iv-facts{border-top:1px solid #395071;margin-top:11px;padding:12px 0}
+.iv-desk [data-tone=approved]{color:#77e8cb}
+.iv-desk [data-tone=pending],.iv-desk p{color:#ffdb99}
+.iv-desk [data-tone=rejected]{color:#ffacb8}
+.iv-desk summary{font-size:13px;color:#a6d3ff;padding:10px 0}
+@media(max-width:660px){
+ .iv-tools{grid-template-columns:1fr 46px}
+ .iv-tools input{grid-column:1/-1;font-size:16px}
+ .iv-desk article{padding:12px;font-size:14px}
+ .iv-pair{gap:7px}
+ .iv-facts{grid-template-columns:1fr 1fr}
+ .iv-facts>div:first-child{grid-column:1/-1}
+ .iv-totals{gap:4px;font-size:12px}
+}

@@ -1600,6 +1600,8 @@ def friend_invite():
                 AND g.created>h.created AND g.created>=?
                 AND NOT EXISTS(SELECT 1 FROM transfers WHERE target=g.phone AND state='approved' AND is_test=0 AND product<>'premium')""",
                 (code,p,now()-7*86400)).rowcount
+            if added:
+                db().execute("INSERT INTO invite_history(guest,accepted) VALUES(?,?)",(p,now()))
             db().commit()
         except Exception:
             db().rollback()

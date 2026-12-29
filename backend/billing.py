@@ -19,6 +19,10 @@ DAY = 86400
 INVITE_BONUS = 300
 INVITE_DAYS = 15
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS invite_history(
+ guest TEXT PRIMARY KEY REFERENCES friend_invites(guest) ON UPDATE CASCADE ON DELETE CASCADE,
+ accepted INTEGER, receipt INTEGER UNIQUE, rewarded INTEGER, coins INTEGER, days INTEGER,
+ course TEXT, applied INTEGER, expires INTEGER);
 CREATE TABLE IF NOT EXISTS invite_credit(
  phone TEXT PRIMARY KEY REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,
  days INTEGER NOT NULL CHECK(days>0));
@@ -89,6 +93,12 @@ def reward_invitation(con,row,item,t,programs):
         con.execute("""INSERT INTO invite_credit(phone,days) VALUES(?,?)
             ON CONFLICT(phone) DO UPDATE SET days=days+excluded.days""",(host,INVITE_DAYS))
         note=f"Keyingi pullik kursingiz uchun {INVITE_DAYS} kun saqlandi."
+    con.execute("""INSERT INTO invite_history(guest,receipt,rewarded,coins,days,course,applied,expires)
+        VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(guest) DO UPDATE SET
+        receipt=excluded.receipt,rewarded=excluded.rewarded,coins=excluded.coins,days=excluded.days,
+        course=excluded.course,applied=excluded.applied,expires=excluded.expires""",
+        (guest,item['id'],t,INVITE_BONUS,INVITE_DAYS,course if timed else None,
+         t if timed else None,end if timed else None))
     con.execute("INSERT INTO alerts(phone,message,created,tag) VALUES(?,?,?,?)",
         (host,f"Do‘stingiz kursga qo‘shildi! +{INVITE_BONUS} Coin. {note}",t,'invite-'+str(item['id'])))
 
@@ -118,6 +128,31 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
 
     def require_owner():
         if admin()['phone']!=owner:abort(403)
+
+    @app.get('/api/admin/invitations')
+    def invitations():
+        require_owner()
+        # Keep the qualifying receipt even if the student buys another course later.
+        items=rows("""SELECT i.rowid id,h.name host,g.name guest,substr(i.host,-4) host_suffix,
+            substr(i.guest,-4) guest_suffix,i.paid,l.accepted,l.rewarded,l.coins,l.days,l.course,
+            l.applied,l.expires,t.id receipt,t.state,t.product,t.amount,t.created,t.reviewed,
+            CASE WHEN t.id IS NOT NULL THEN t.payer=i.guest END own_payment,
+            CASE WHEN i.paid=1 AND l.rewarded IS NULL THEN a.message END old_notice
+            FROM friend_invites i JOIN users g ON g.phone=i.guest
+            LEFT JOIN users h ON h.phone=i.host
+            LEFT JOIN invite_history l ON l.guest=i.guest
+            LEFT JOIN transfers t ON t.id=coalesce(l.receipt,(
+                SELECT x.id FROM transfers x WHERE x.target=i.guest AND x.is_test=0
+                AND x.product<>'premium' AND x.amount>0 AND x.days>0
+                ORDER BY CASE WHEN x.state='approved' AND x.payer=x.target THEN 0
+                    WHEN x.state='approved' THEN 1 WHEN x.state='pending' THEN 2 ELSE 3 END,
+                    CASE WHEN x.state='approved' THEN x.id ELSE -x.id END LIMIT 1))
+            LEFT JOIN alerts a ON a.phone=i.host AND a.tag='invite-'||t.id
+            ORDER BY i.rowid DESC""")
+        for item in items:
+            for key in ('course','product'):
+                item[key]=programs.get(item[key],item[key])
+        return jsonify(items=items)
 
     def sandbox(u):
         return u['phone'] in ('qa-reel-f72af2a-1','qa-reel-f72af2a-2') and u['mentor']=='QA-f72af2a'
@@ -315,6 +350,9 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
                         credit=row("SELECT days FROM invite_credit WHERE phone=?",p)
                         if credit:
                             end+=DAY*credit['days']
+                            con.execute("""UPDATE invite_history SET course=?,applied=?,expires=?
+                                WHERE rewarded IS NOT NULL AND applied IS NULL AND guest IN
+                                (SELECT guest FROM friend_invites WHERE host=?)""",(course,t,end,p))
                             con.execute("DELETE FROM invite_credit WHERE phone=?",(p,))
                         reward_invitation(con,row,item,t,programs)
                     con.execute("INSERT OR IGNORE INTO course_access(phone,course) VALUES(?,?)",(p,course))

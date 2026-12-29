@@ -1,3 +1,4 @@
+import InviteDesk from './InviteDesk'
 import {BillingAdmin} from './Billing'
 import Connect,{Gifts} from './Connect'
 import StudentRooms from './StudentRooms'
@@ -268,7 +269,7 @@ function Stat({ icon, label, value, hot, onClick, i }) {
 }
 
 import {AwardDesk} from "./Graduation"
-function Home({ ov, go, user }) {
+function Home({ ov, go, user, tick }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
   if (!ov) return <><Title>{hello}</Title><Connect staff/><Skeleton /></>;
@@ -290,6 +291,7 @@ function Home({ ov, go, user }) {
           : "Hammasi joyida. Tekshiriladigan ish yo'q."}</p>
       </div>
 
+      {user.owner&&<InviteDesk tick={tick}/>}
       <div className="ax-stats">
         <Stat i={1} icon="users" label="O'quvchilar" value={ov.students} onClick={() => go(1)} />
         <Stat i={2} icon="zap" label="Bugun faol" value={ov.active_today} onClick={() => go(1)} />
