@@ -367,12 +367,15 @@ def student_phone(endpoint, values):
 
 @app.before_request
 def check_csrf():
+    g.started_at=time.monotonic()
     if request.endpoint != "click_callback" and request.method == "POST" and request.headers.get("X-Requested-With") != "saiko":
         abort(400)
 
 
 @app.after_request
 def security_headers(resp):
+    if resp.status_code==200 and request.args.get("entry")=="1" and hasattr(g,"started_at"):
+        resp.headers["X-Saiko-Duration"]=str(round((time.monotonic()-g.started_at)*1000))
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["Referrer-Policy"] = "no-referrer"
@@ -425,32 +428,65 @@ _entry_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="entry") if D
 _entry_local = local()
 
 
+def _entry_http(sql, args, write):
+    # One HTTPS exchange per statement. Only the configured Turso host is
+    # used; never follow redirects with a database credential.
+    import requests
+    from urllib.parse import urlsplit
+    host=urlsplit(TURSO_URL).hostname
+    if not host or not host.endswith(".turso.io"):
+        raise RemoteDatabaseError("Invalid database hostname")
+    client=getattr(_entry_local,"client",None)
+    if client is None:
+        client=requests.Session()
+        client.trust_env=False
+        _entry_local.client=client
+    params=[{"type":"integer" if isinstance(x,int) else "text","value":str(x)} for x in args]
+    statements=[]
+    if write:
+        statements.append({"type":"execute","stmt":{"sql":"PRAGMA foreign_keys=ON"}})
+    statements.extend([{"type":"execute","stmt":{"sql":sql,"args":params}},{"type":"close"}])
+    res=client.post("https://"+host+"/v2/pipeline",json={"requests":statements},
+                    headers={"Authorization":"Bearer "+TURSO_TOKEN},
+                    allow_redirects=False,timeout=(2,4))
+    if res.status_code!=200:
+        raise RemoteDatabaseError("Database response unavailable")
+    results=res.json()["results"]
+    if len(results)!=len(statements) or any(r["type"]!="ok" for r in results):
+        raise RemoteDatabaseError("Database request failed")
+    result=results[-2]["response"]["result"]
+    if write:
+        if result["affected_row_count"]!=1:
+            raise RemoteDatabaseError("Login event not recorded")
+        return None
+    if not result["rows"]:
+        return None
+    def decode(cell):
+        kind=cell["type"]
+        if kind=="null":return None
+        if kind=="integer":return int(cell["value"])
+        if kind=="float":return float(cell["value"])
+        if kind=="text":return cell["value"]
+        raise RemoteDatabaseError("Unexpected database field type")
+    return {col["name"]:decode(value) for col,value in zip(result["cols"],result["rows"][0])}
+
+
 def _entry_io(sql, args, write):
-    con = getattr(_entry_local, "connection", None)
-    if con and time.monotonic() - _entry_local.used > 90:
-        con.close()
-        con = _entry_local.connection = None
-    for attempt in range(2):
-        reused = con is not None
-        if not reused:
-            con = connect()
+    if time.monotonic()>=getattr(_entry_local,"fallback_until",0):
         try:
-            cursor = con.execute(sql, args)
-            if write:
-                con.commit()
-                result = None
-            else:
-                first = cursor.fetchone()
-                result = dict(first) if first is not None else None
-            _entry_local.connection = con
-            _entry_local.used = time.monotonic()
-            return result
+            return _entry_http(sql,args,write)
         except Exception:
-            con.close()
-            con = _entry_local.connection = None
-            # Only a read on an idle connection may be replayed.
-            if write or not reused or attempt:
-                raise
+            _entry_local.fallback_until=time.monotonic()+120
+            # Never replay an ambiguous write.
+            if write:
+                raise RemoteDatabaseError("Login audit failed") from None
+    with closing(connect()) as con:
+        cursor=con.execute(sql,args)
+        if write:
+            con.commit()
+            return None
+        r=cursor.fetchone()
+        return dict(r) if r is not None else None
 
 
 def entry_query(sql, *args, write=False):

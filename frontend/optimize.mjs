@@ -40,7 +40,11 @@ try {
     if(!['/student','/login','/admin'].includes(route))return
     const path='me?entry=1&dashboard=1'
     window.saikoSession=fetch('/api/'+path,{headers:{'X-Requested-With':'saiko'},cache:'no-store',priority:'high'})
-      .then(r=>r.ok?r.json():null).catch(()=>null)
+      .then(r=>{
+        if(!r.ok)return null
+        window.dispatchEvent(new CustomEvent('entry-response',{detail:r.headers.get('X-Saiko-Duration')}))
+        return r.json()
+      }).catch(()=>null)
     ${preload}
   })()
   </script><title>`))
