@@ -17,12 +17,18 @@ export function prepare(...paths){
     if(!views.has(path)&&!/^lesson\/[A-Za-z0-9_-]+$/.test(path))continue
     if(staged.has(path)||staged.size>=10)continue
     const promise=request(path)
-    staged.set(path,promise)
-    const expire=()=>{if(staged.get(path)===promise)staged.delete(path)}
+    const entry={promise}
+    staged.set(path,entry)
+    promise.then(value=>{entry.value=value},()=>{})
+    const expire=()=>{if(staged.get(path)===entry)staged.delete(path)}
     promise.catch(expire)
-    setTimeout(expire,path.startsWith('lesson/')?5000:12000)
+    setTimeout(expire,path.startsWith('lesson/')?25000:12000)
   }
 }
+// Read only during the first render. The normal effect consumes the same
+// request, or fetches a fresh copy if it was invalidated in the meantime.
+export function prepared(path){return staged.get(path)?.value}
+
 export function api(path,body,uploadToken){
   if(body){
     invalidate()
@@ -31,7 +37,7 @@ export function api(path,body,uploadToken){
   const pending=staged.get(path)
   if(!pending)return request(path,body,uploadToken)
   staged.delete(path)
-  return pending
+  return pending.promise
 }
 
 async function request(path, body, uploadToken) {

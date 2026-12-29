@@ -21,9 +21,9 @@ import { FiRadio, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiCheckCircle, Fi
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
 import Editor from './Editor.jsx'
-export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse,onResume}) {
+export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,onOpenCourse,onResume}) {
  const [settings,configure]=useState(0)
- const [tab,setTab]=useState(()=>new URLSearchParams(location.search).has('github')?'more':'home')
+ const [tab,setTab]=useState(()=>initialTab||(new URLSearchParams(location.search).has('github')?'more':'home'))
 
  const [period,periodSet]=useState('all')
  const [board,setBoard]=useState(null)
@@ -41,6 +41,11 @@ export default function Site({user,courses,data,onNewsRead,onLogout,onOpenCourse
  const ranking=board||(period==='all'?data?.board:[])||[]
  const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
  const topics=courses.flatMap(c=>c.sections.flatMap(s=>s.topics));
+ const resume=topics.find(t=>t.id===data.learning?.last_topic&&['open','passed'].includes(t.status))
+   ||topics.find(t=>['open','passed'].includes(t.status))
+ useEffect(()=>{
+   if(resume)prepare('lesson/'+resume.id)
+ },[resume?.id])
  const tabs=[['home','Asosiy',FiHome],['courses','Kurslar',FiBookOpen],['chat','Chat',FiMessageCircle],['rank','Reyting',FiAward],['profile','Profil',FiUser]]
  const preview=user.impersonating&&!user.testClip
  const extras=[['editor','Kod muharriri',FiCode],['cert','Sertifikatlar',FiCheckCircle],['medals','Medallar',FiAward],['channel','Yangiliklar',FiRadio],['invite','Do‘st taklif qilish',FiUserPlus]]

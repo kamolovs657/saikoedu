@@ -203,11 +203,15 @@ export default function Account({sessionCheck}){
     <Site
       user={user}
       courses={courses}
+      initialTab={view.tab}
       onResume={go}
       data={data}
       onNewsRead={refresh}
       onLogout={logout}
-      onOpenCourse={(id) => go({ page: "course", courseId: id })}
+      onOpenCourse={(id) => {
+        history.replaceState({...HOME,tab:"courses"},"")
+        go({ page: "course", courseId: id })
+      }}
     />
   );
 }

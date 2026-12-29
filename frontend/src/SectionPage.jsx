@@ -18,8 +18,7 @@ export default function SectionPage({ user, onLogout, course, section, onBack, o
   const next=section.topics.find(t=>t.status==="open"||t.status==="passed")
   useEffect(()=>{
     if(!next)return
-    const timer=setTimeout(()=>prepare('lesson/'+next.id),250)
-    return ()=>clearTimeout(timer)
+    prepare('lesson/'+next.id)
   },[next?.id])
   const warm=t=>{if(t.status!=="locked")prepare('lesson/'+t.id)}
   const pick = (t) => {

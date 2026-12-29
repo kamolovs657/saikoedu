@@ -126,7 +126,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
 
   useEffect(() => {
     api("admin/students").then((d) => setStudents(d.students)).catch((e) => say(e.message, true));
-    api("admin/overview").then(result=>{setOv(result);if(!tick)preloadTab(2)}).catch(e=>say(e.message,true));
+    api("admin/overview").then(result=>{setOv(result);if(!tick&&idx!==2)prepare('admin/submissions?status=pending')}).catch(e=>say(e.message,true));
   }, [tick, say]);
 
   // Har 30 soniyada jonli yangilanish
@@ -136,7 +136,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
   }, [bump]);
 
   const preloadTab=i=>{
-    const paths={2:['admin/submissions?status=pending','admin/medals'],3:['standings','admin/gifts'],
+    const paths={2:['admin/submissions?status=pending'],3:['standings','admin/gifts'],
       5:['admin/errors'],6:['admin/lessons'],9:['admin/reports']}
     if(paths[i]&&i!==idx)prepare(...paths[i])
   }
@@ -204,7 +204,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
         <Slide active={idx===0}><Home {...shared} user={card?{...user,name:card.name}:user} /></Slide>
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
-        <Slide active={idx===2}><Works {...shared} active={idx === 2} />{idx===2&&<MedalLab admin/>}</Slide>
+        <Slide active={idx===2}><Works {...shared} active={idx === 2} /><MedalLab admin active={idx===2}/></Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
         <Slide active={idx===4}><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>

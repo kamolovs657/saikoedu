@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useState,useRef} from 'react'
 import {FiAward,FiArrowLeft,FiCheckCircle,FiClock,FiCode,FiRefreshCw,FiSend} from 'react-icons/fi'
 import {api} from './api'
 import './medalLab.css'
@@ -49,16 +49,21 @@ function Solution({item,progress,staff,back,complete,preview}){
  {error&&<p role="alert">{error}</p>}</div>
 }
 
-export default function MedalLab({admin=false,preview=false}){
+export default function MedalLab({admin=false,preview=false,active=true}){
  const [catalog,show]=useState(false)
  const [data,set]=useState(),[chosen,pick]=useState(),[message,say]=useState(''),[busy,wait]=useState(false)
  const [track,filter]=useState(''),[state,status]=useState(''),[search,find]=useState('')
+ const lastLoad=useRef(0)
  async function load(msg=''){
   wait(true);say(msg)
-  try{set(await api(admin?'admin/medals':preview?'admin/medals/catalog':'medals'))}
+  try{set(await api(admin?'admin/medals':preview?'admin/medals/catalog':'medals'));lastLoad.current=Date.now()}
   catch(e){say(e.message);set(null)}finally{wait(false)}
  }
- useEffect(()=>{load()},[])
+ useEffect(()=>{
+   if(!active){pick(null);show(false)}
+   if(!busy&&(!lastLoad.current||(active&&Date.now()-lastLoad.current>10000)))load()
+ },[active])
+ if(!active)return null
  const entries=new Map(data?.progress?.map(p=>[p.medal,p]))
  const tasks=data?.items.filter(m=>m.id!==76)||[]
  const completed=tasks.filter(m=>m.unlocked).length
@@ -67,10 +72,10 @@ export default function MedalLab({admin=false,preview=false}){
  <header><strong><FiAward/> {admin?'Medal tekshiruvi':'Medal'}</strong>
  {!chosen&&<button disabled={busy} onClick={()=>load()} aria-label="Yangilash"><FiRefreshCw/> Yangilash</button>}</header>
  {admin&&!chosen&&<><button onClick={()=>show(!catalog)}>{catalog?'Topshiriqlarni yopish':'Medal topshiriqlari'}</button>{catalog&&<MedalLab preview/>}</>}
- {busy&&<p>Yuklanmoqda…</p>}{message&&<p role="status">{message}</p>}
+ {busy&&!data&&<p>Yuklanmoqda…</p>}{message&&<p role="status">{message}</p>}
  {chosen?<Solution preview={preview} item={admin?chosen.task:chosen} staff={admin?chosen:null} progress={entries.get(chosen.id)} back={()=>pick(null)} complete={msg=>{pick(null);load(msg)}}/>:
- data&&!busy&&(admin?<details open={!!data.items.length}><summary>Kutilayotgan yechimlar · {data.items.length}</summary>
- {data.items.map(e=><button key={e.id} className="ml-row" onClick={()=>pick(e)}>{e.name} · {e.task.name} · #{e.id} →</button>)}</details>:<>
+ data&&(!busy||admin)&&(admin?<details open={!!data.items.length}><summary>Kutilayotgan yechimlar · {data.items.length}</summary>
+ {data.items.map(e=><button key={e.id} className="ml-row" disabled={busy} onClick={()=>pick(e)}>{e.name} · {e.task.name} · #{e.id} →</button>)}</details>:<>
  <Crown/><p>Topshiriqni tanlang, kod yozing va yuboring. Ustoz tasdiqlaganda medal ochiladi.</p>
  {preview?<b>Topshiriqlar · {tasks.length}</b>:<><b>{completed} / {tasks.length} ta medal olindi</b><progress max={tasks.length||1} value={completed}/></>}
  <div className="ml-filters">

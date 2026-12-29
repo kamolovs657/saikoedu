@@ -3,12 +3,12 @@ import Video from "./Video"
 import { Footer } from "./Layout.jsx";
 import { useState, useRef, useEffect } from "react";
 import Test from "./Test.jsx";
-import { api } from "./api.js";
+import { api, prepared } from "./api.js";
 import Practice from "./Practice.jsx";
 import { LESSON_DATA, DEFAULT_LESSON } from "./lessonData";
 
 export default function Lesson({ preview,readToday,onVisit,guard,topic, info, review, section, course, onBack, refresh, onNext }) {
-  const [data,setData] = useState(null);
+  const [data,setData] = useState(()=>prepared("lesson/"+topic.id)?.lesson||null);
   const [loadError,setLoadError]=useState("");
   const status = info?.status || topic.status;
   const skipped=Boolean(info?.test_skipped);
@@ -18,12 +18,6 @@ export default function Lesson({ preview,readToday,onVisit,guard,topic, info, re
   const [readDay,setReadDay]=useState('')
   const visited=useRef(false)
   const [saveError,setSaveError]=useState('')
-  useEffect(()=>{
-    if(!data||preview||visited.current)return
-    visited.current=true
-    onVisit(topic.id)
-    api("learning",{topic:topic.id}).catch(()=>setSaveError('Oxirgi darsni serverda saqlab bo‘lmadi.'))
-  },[data,preview,topic.id])
   async function read(){
     setMarking(true)
     try{
@@ -42,6 +36,12 @@ export default function Lesson({ preview,readToday,onVisit,guard,topic, info, re
     }).catch(e=>{if(active)setLoadError(e.message)})
     return ()=>{active=false}
   },[topic.id,retry,practiceAvailable]);
+  useEffect(()=>{
+    if(!data||preview||visited.current)return
+    visited.current=true
+    onVisit(topic.id)
+    api("learning",{topic:topic.id}).catch(()=>setSaveError('Oxirgi darsni serverda saqlab bo‘lmadi.'))
+  },[data,preview,topic.id])
   const theoryOnly = !data?.requires_practice;
   const passed = noTest || status!=="open";
   const [step,setStep]=useState(1);
