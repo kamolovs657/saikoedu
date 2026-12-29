@@ -48,12 +48,13 @@ try {
   const to=html.indexOf('</body>',from)
   if(from<0||to<0||!html.slice(0,from).includes('type="module"'))throw Error('Unexpected Vite entry')
   let home=html.slice(0,from)+'<div id="root" data-public="1">'+content+'</div>'+html.slice(to)
-  // Remove the extra blocking CSS round-trip on the first visit.
-  for(const [tag,file] of home.matchAll(/<link\b[^>]*href="\/(assets\/[\w-]+\.css)"[^>]*>/g)){
-    if(!tag.includes('rel="stylesheet"'))continue
-    const css=await readFile('dist/'+file,'utf8')
-    home=home.replace(tag,()=>'<style>'+css+'</style>')
-  }
+  // Inline just the first screen. Fetch the rest without blocking paint.
+  const [base, ...landing]=await Promise.all(['styles','discovery','final','v10','festival']
+    .map(name=>readFile('src/'+name+'.css','utf8')))
+  const critical=[base.split('/* Fondagi')[0],...landing].join('\n')
+  home=home.replace('<title>',()=>'<style>'+critical+'</style><title>')
+  home=home.replace(/<link\b[^>]*href="\/assets\/[\w-]+\.css"[^>]*>/g,tag=>
+    tag.includes('rel="stylesheet"')?tag.replace('<link ','<link media="print" onload="this.media=\'all\'" '):tag)
   await writeFile('dist/index.html',home)
 } finally {
   await server.close()

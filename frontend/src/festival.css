@@ -159,3 +159,13 @@
 }
 .studentInner[aria-busy=true] button{opacity:.64;pointer-events:none}
 .campus .v10-section{scroll-margin-top:100px}
+
+/* Make navigation and the first screen immediately visible. */
+.campus .intro-copy>*,.campus .ax-slide .ax-in,.campus .page,
+.campus .site .topics,.campus .site-main .btrack,.campus .site-main .bcard,
+.campus .studentInner,.campus .myProfile,.campus .dash-grid,
+.campus .gateway,.campus .entry-form,.campus .entry-form>*,
+.campus .site .rows li,.campus .site .point,.campus .site .question,
+.campus .site .question button,.campus .site .topic{
+  animation:none!important
+}

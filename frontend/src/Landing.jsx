@@ -176,7 +176,7 @@ export default function Landing({warmAccount}){
      </div>
      <MiniStudio/>
     </section>
-    <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[lessons.toLocaleString("uz-UZ"),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
+    <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[String(lessons).replace(/\B(?=(\d{3})+(?!\d))/g," "),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
     <CampusPreview/>
     <section id="courses" className="v10-section">
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
