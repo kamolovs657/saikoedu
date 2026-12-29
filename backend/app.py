@@ -42,9 +42,12 @@ OWNER = "+998942236823"
 V10 = json.loads((BASE / "v10_catalog.json").read_text(encoding="utf8"))
 SECTIONS.update(V10["sections"])
 EXAMS = V10["exam_seconds"]
+import course_extension as extension
+SECTIONS.update(extension.sections)
 
 packs = json.loads((BASE/"practice.json").read_text(encoding="utf8"))
 TASKS = packs["tasks"]
+TASKS.update(extension.tasks)
 PROJECTS = {V10["project_last"].get(c, SECTIONS[c][-1]): a for c,a in packs["projects"].items()}
 ALLOWED_DOCS = {".blend",".docx",".xlsx",".pptx",".csv",".py",".js",".css",".sql",".svg",".psd",".ai",".fig",".json",".md",".mov"}
 DATA = Path(os.environ.get("DATA_DIR", str(BASE)))
@@ -232,6 +235,7 @@ def init_db():
         # Every batch commits independently; startup can resume without overwriting anything.
         existing={r[0] for r in con.execute("SELECT topic FROM lessons")}
         seed=json.loads((BASE/"lesson_seed.json").read_text(encoding="utf-8"))
+        seed.update(extension.lessons)
         missing=[(key,json.dumps(value,ensure_ascii=False)) for key,value in seed.items() if key not in existing]
         batch=[];size=0
         def flush():
@@ -498,6 +502,10 @@ COURSE_SECTIONS = {'web': ('WEB-HTML', 'WEB-CSS', 'WEB-JS', 'WEB-BS', 'WEB-REACT
 COURSE_SECTIONS["backend"] = ("WEB-BACKEND",)
 COURSE_SECTIONS.update({k: tuple(v) for k,v in V10["courses"].items()})
 
+for group in extension.groups:
+    course_key = group["course"]
+    COURSE_SECTIONS[course_key] = (*COURSE_SECTIONS.get(course_key, ()), group["id"])
+
 def assigned_courses(phone):
     return [c for c,end in billing.deadlines(row(billing.ACCOUNT,phone) or {}).items()
             if c in COURSE_SECTIONS and (end is None or end>now())]
@@ -669,6 +677,8 @@ from urllib.parse import urlsplit
 PROGRAMS={"web":"Web Development","python":"Python Programming","design":"Graphic Design",
           "literacy":"Computer Literacy","backend":"Backend Development","blender":"Blender 3D",
           "cyber":"Cybersecurity","kali":"Kali Linux"}
+PROGRAMS.update(extension.programs)
+
 def program_ids(course):
     return [t for section in COURSE_SECTIONS[course] for t in SECTIONS[section]]
 
@@ -699,6 +709,8 @@ def paper(course):
     finals=[t for t in program_ids(course) if t in EXAMS]
     if finals:
         pool=json.loads(row("SELECT data FROM lessons WHERE topic=?",finals[0])["data"])["questions"]
+    elif course in extension.programs:
+        pool=extension.final_questions(course)
     elif course in BANK:
         pool=bank_questions(course)
     else:

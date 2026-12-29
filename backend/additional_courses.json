@@ -1,0 +1,1207 @@
+[
+  {
+    "course": "web",
+    "id": "WEB-TS",
+    "title": "TypeScript",
+    "lessons": [
+      {
+        "id": "WEB-TS-001",
+        "title": "TypeScript va JavaScript",
+        "body": "TypeScript kodni ishga tushirishdan oldin tur xatolarini aniqlaydi. Brauzerga JavaScript yuboriladi.",
+        "work": "Narxni son deb belgilang va matn yuborilganda tsc xabarini tekshiring."
+      },
+      {
+        "id": "WEB-TS-002",
+        "title": "Kompilyatorni o‘rnatish",
+        "body": "npm i -D typescript loyihaga mahalliy kompilyator qo‘shadi. npx tsc --version versiyani ko‘rsatadi.",
+        "work": "Bo‘sh npm loyihasida birinchi .ts faylni kompilyatsiya qiling."
+      },
+      {
+        "id": "WEB-TS-003",
+        "title": "tsconfig.json",
+        "body": "npx tsc --init sozlama yaratadi. strict yoqilsa yashirin tur xatolari ertaroq ko‘rinadi.",
+        "work": "strict va noEmit ni yoqing, npx tsc bilan loyihani tekshiring."
+      },
+      {
+        "id": "WEB-TS-004",
+        "title": "Tur chiqarish",
+        "body": "let count = 0 yozilsa kompilyator count turini number deb topadi.",
+        "work": "Uch o‘zgaruvchining avtomatik aniqlangan turini muharrirda tekshiring."
+      },
+      {
+        "id": "WEB-TS-005",
+        "title": "Tur annotatsiyasi",
+        "body": "const active: boolean = true qiymatning mantiqiy bo‘lishini talab qiladi.",
+        "work": "Mahsulot nomi, narxi va mavjudligini alohida turlar bilan yozing."
+      },
+      {
+        "id": "WEB-TS-006",
+        "title": "Oddiy turlar",
+        "body": "string matn, number son, boolean esa rost yoki yolg‘onni ifodalaydi.",
+        "work": "Chegirmali narxni hisoblang va matn ko‘rinishida chiqaring."
+      },
+      {
+        "id": "WEB-TS-007",
+        "title": "Massiv",
+        "body": "number[] faqat sonlardan tuzilgan ro‘yxatni bildiradi.",
+        "work": "Ballar massividan o‘rtacha qiymatni toping, bo‘sh ro‘yxatni hisobga oling."
+      },
+      {
+        "id": "WEB-TS-008",
+        "title": "Tuple",
+        "body": "[string, number] juftlikdagi qiymatlarning tartibini ham tekshiradi.",
+        "work": "Shahar va aholi soni uchun uchta juftlik tuzing."
+      },
+      {
+        "id": "WEB-TS-009",
+        "title": "Union va literal",
+        "body": "Bir nechta ruxsat etilgan qiymatni vertikal chiziq bilan birlashtirish mumkin.",
+        "work": "Holatni faqat new, active yoki done bo‘ladigan qilib cheklang."
+      },
+      {
+        "id": "WEB-TS-010",
+        "title": "unknown va any",
+        "body": "unknown qiymat ustida amal bajarishdan oldin turini toraytirish talab etiladi. any tekshiruvni chetlab o‘tadi.",
+        "work": "Noma’lum qiymatni typeof orqali tekshirib, faqat matnni katta harfga aylantiring."
+      },
+      {
+        "id": "WEB-TS-011",
+        "title": "Interface",
+        "body": "interface User { id: number } obyektning zarur maydonlarini belgilaydi.",
+        "work": "O‘quvchi uchun id, ism va ball maydonlari bor interfeys yozing."
+      },
+      {
+        "id": "WEB-TS-012",
+        "title": "Type alias",
+        "body": "type UserId = string qayta ishlatiladigan turga nom beradi.",
+        "work": "Buyurtma identifikatori va holatiga alohida tur bering."
+      },
+      {
+        "id": "WEB-TS-013",
+        "title": "Ixtiyoriy maydon",
+        "body": "photo?: string bo‘lmasa qiymat undefined bo‘lishi mumkin. ?? zaxira qiymat beradi.",
+        "work": "Rasmsiz profil uchun standart avatar tanlang."
+      },
+      {
+        "id": "WEB-TS-014",
+        "title": "Readonly",
+        "body": "readonly id: number maydonini yaratilgandan keyin qayta tayinlashni cheklaydi.",
+        "work": "Identifikatori o‘zgarmaydigan, ismi tahrirlanadigan profil tuzing."
+      },
+      {
+        "id": "WEB-TS-015",
+        "title": "Kengaytirish va kesishma",
+        "body": "extends interfeysga yangi maydonlar qo‘shadi. A & B ikki tur talablarini birlashtiradi.",
+        "work": "User asosida fan maydoni bor Teacher yarating."
+      },
+      {
+        "id": "WEB-TS-016",
+        "title": "Funksiya parametrlari",
+        "body": "function sum(a:number,b:number):number { return a+b } kirish va chiqish turini aniq beradi.",
+        "work": "Soliqsiz umumiy narxni qaytaruvchi funksiya yozing."
+      },
+      {
+        "id": "WEB-TS-017",
+        "title": "Standart va rest parametrlar",
+        "body": "...scores: number[] qolgan argumentlarni massivga yig‘adi.",
+        "work": "Ixtiyoriy miqdordagi ballardan eng yuqorisini toping."
+      },
+      {
+        "id": "WEB-TS-018",
+        "title": "Callback turi",
+        "body": "(value: number) => boolean sonni tekshiruvchi funksiya turidir.",
+        "work": "Ballarni funksiya orqali filtrlab, 80 dan kamlarini ajrating."
+      },
+      {
+        "id": "WEB-TS-019",
+        "title": "Generics",
+        "body": "function first<T>(a:T[]) { return a.at(0) } element turini saqlaydi.",
+        "work": "Son va matn ro‘yxati uchun umumiy oxirgi element funksiyasini yozing."
+      },
+      {
+        "id": "WEB-TS-020",
+        "title": "Generic cheklov",
+        "body": "T extends { length: number } faqat uzunligi bor qiymatlarni qabul qiladi.",
+        "work": "Matn va massiv uzunligini tekshiruvchi umumiy funksiya yarating."
+      },
+      {
+        "id": "WEB-TS-021",
+        "title": "Class va konstruktor",
+        "body": "constructor(public name: string) parametrni obyekt maydoniga aylantiradi.",
+        "work": "Course klassi orqali ikki kurs yarating."
+      },
+      {
+        "id": "WEB-TS-022",
+        "title": "Kirish darajalari",
+        "body": "private maydon klass ichida, protected esa voris klassda ham ishlatiladi.",
+        "work": "Ballni faqat tekshirilgan metod orqali oshiring."
+      },
+      {
+        "id": "WEB-TS-023",
+        "title": "Abstrakt klass",
+        "body": "abstract metodning aniq bajarilishini voris klass belgilaydi.",
+        "work": "Ikki shakl uchun area metodini yozing."
+      },
+      {
+        "id": "WEB-TS-024",
+        "title": "Modullar",
+        "body": "export tashqi foydalanishga ruxsat beradi. import type faqat tur deklaratsiyasini oladi.",
+        "work": "Profil turi va uni ko‘rsatuvchi funksiyani ikki faylga ajrating."
+      },
+      {
+        "id": "WEB-TS-025",
+        "title": "Utility turlar",
+        "body": "Partial maydonlarni ixtiyoriy qiladi. Pick tanlangan maydonlarni saqlaydi.",
+        "work": "Profil yangilash tipida id maydonini chiqarib tashlang."
+      },
+      {
+        "id": "WEB-TS-026",
+        "title": "React va TSX",
+        "body": "JSX yozilgan TypeScript fayli .tsx kengaytmasidan foydalanadi.",
+        "work": "React va TypeScript bilan sahifa sarlavhasini chiqaring."
+      },
+      {
+        "id": "WEB-TS-027",
+        "title": "Props turlari",
+        "body": "Komponent parametrining turi ota komponent qaysi qiymatlarni uzatishini tekshiradi.",
+        "work": "Majburiy nom va ixtiyoriy izohli karta yarating."
+      },
+      {
+        "id": "WEB-TS-028",
+        "title": "useState turi",
+        "body": "Bo‘sh boshlang‘ich massiv uchun useState<User[]>([]) element turini bildiradi.",
+        "work": "Holatga o‘quvchi qo‘shish va olib tashlashni yozing."
+      },
+      {
+        "id": "WEB-TS-029",
+        "title": "Forma hodisalari",
+        "body": "React.ChangeEvent<HTMLInputElement> orqali currentTarget.value matn ekanligi aniqlanadi.",
+        "work": "Ism maydoni bo‘sh bo‘lsa yuborishni to‘xtating."
+      },
+      {
+        "id": "WEB-TS-030",
+        "title": "API javobini tekshirish",
+        "body": "Tur annotatsiyasi tashqaridan kelgan JSONni tekshirmaydi. Maydonlarni dastur ishlayotganida ham tekshirish kerak.",
+        "work": "Noto‘g‘ri javobda tushunarli xabar ko‘rsating."
+      },
+      {
+        "id": "WEB-TS-031",
+        "title": "Vazifalar ro‘yxati",
+        "body": "Barqaror id vazifa o‘rni almashsa ham uni topishga yordam beradi.",
+        "work": "Vazifani yaratish, bajarish va o‘chirishni birlashtiring."
+      },
+      {
+        "id": "WEB-TS-032",
+        "title": "Xarajatlar hisoboti",
+        "body": "Record yordamida har bir toifaga sonli qiymat moslanadi.",
+        "work": "Xarajatlarni toifalar bo‘yicha jamlang."
+      },
+      {
+        "id": "WEB-TS-033",
+        "title": "Mahsulot filtri",
+        "body": "Bir xil mahsulot turidan qidiruvda ham, natija kartasida ham foydalanish mumkin.",
+        "work": "Narx va matn filtrlarini birlashtiring."
+      },
+      {
+        "id": "WEB-TS-034",
+        "title": "Test va tur nazorati",
+        "body": "tsc --noEmit turlarni tekshiradi. Unit test hisob natijasini tekshiradi.",
+        "work": "Hisoblagich uchun uchta chegara holatini sinang."
+      },
+      {
+        "id": "WEB-TS-035",
+        "title": "Yakuniy TypeScript loyihasi",
+        "body": "Aniq ma’lumot modeli interfeys, forma va API orasidagi kelishuvni belgilaydi.",
+        "work": "Kurslar katalogini qidiruv, tahrirlash va xato holatlari bilan topshiring."
+      }
+    ]
+  },
+  {
+    "course": "web",
+    "id": "WEB-NEXT",
+    "title": "Next.js",
+    "lessons": [
+      {
+        "id": "WEB-NEXT-001",
+        "title": "Next.js arxitekturasi",
+        "body": "Next.js React sahifalari uchun marshrutlash va serverda render qilishni birlashtiradi.",
+        "work": "Katalogning qaysi qismini server tayyorlashini belgilang."
+      },
+      {
+        "id": "WEB-NEXT-002",
+        "title": "Dastlabki loyiha",
+        "body": "npx create-next-app@latest orqali App Router bilan loyiha ochiladi.",
+        "work": "Loyihani npm run dev bilan ishga tushiring."
+      },
+      {
+        "id": "WEB-NEXT-003",
+        "title": "Fayllar tuzilishi",
+        "body": "app sahifalarni, public esa to‘g‘ridan-to‘g‘ri beriladigan statik fayllarni saqlaydi.",
+        "work": "Logotipni public ichidan chiqaring."
+      },
+      {
+        "id": "WEB-NEXT-004",
+        "title": "Sahifa komponenti",
+        "body": "app/page.tsx dagi default eksport bosh sahifani chizadi.",
+        "work": "Kurslar bosh sahifasini tuzing."
+      },
+      {
+        "id": "WEB-NEXT-005",
+        "title": "Uslublar",
+        "body": "CSS Modules klass nomlarini komponent doirasida saqlaydi.",
+        "work": "Bir xil nomli ikki klassni alohida modullarda ishlating."
+      },
+      {
+        "id": "WEB-NEXT-006",
+        "title": "App Router",
+        "body": "app/about/page.tsx manzili /about bo‘ladi.",
+        "work": "Kontakt va kurslar sahifasini yarating."
+      },
+      {
+        "id": "WEB-NEXT-007",
+        "title": "Root layout",
+        "body": "Ildiz layout html, body va umumiy interfeysni o‘raydi.",
+        "work": "Navigatsiya va pastki qismni barcha sahifaga qo‘shing."
+      },
+      {
+        "id": "WEB-NEXT-008",
+        "title": "Ichki layout",
+        "body": "Papka ichidagi layout shu bo‘lim sahifalariga umumiy ko‘rinish beradi.",
+        "work": "Profil ichida yon menyu yarating."
+      },
+      {
+        "id": "WEB-NEXT-009",
+        "title": "Link va navigatsiya",
+        "body": "next/link ichki sahifalar orasidagi o‘tishni boshqaradi.",
+        "work": "Karta orqali kurs sahifasiga o‘ting."
+      },
+      {
+        "id": "WEB-NEXT-010",
+        "title": "Route groups",
+        "body": "Qavsli papkalar fayllarni guruhlaydi, URLga qo‘shilmaydi.",
+        "work": "Ochiq sahifalarni (public) guruhiga ajrating."
+      },
+      {
+        "id": "WEB-NEXT-011",
+        "title": "Server komponentlari",
+        "body": "App Router komponenti odatda serverda ishlaydi va bazaga bevosita murojaat qilishi mumkin.",
+        "work": "Serverda mahsulotlar ro‘yxatini o‘qing."
+      },
+      {
+        "id": "WEB-NEXT-012",
+        "title": "Client komponentlari",
+        "body": "use client direktivasi interaktiv komponent chegarasini bildiradi.",
+        "work": "Savatdagi sonni tugmalar bilan boshqaring."
+      },
+      {
+        "id": "WEB-NEXT-013",
+        "title": "Server va mijoz chegarasi",
+        "body": "Mijozga uzatilgan props brauzerda ko‘rinadi. Maxfiy ma’lumotni serverda qoldiring.",
+        "work": "Profil kartasiga faqat ism va avatarni uzating."
+      },
+      {
+        "id": "WEB-NEXT-014",
+        "title": "Suspense",
+        "body": "Sekin komponent tayyor bo‘lguncha fallback ko‘rinadi.",
+        "work": "Sharhlar yuklanayotganida o‘rinbosar ko‘rsating."
+      },
+      {
+        "id": "WEB-NEXT-015",
+        "title": "Xatolar chegarasi",
+        "body": "error.tsx segmentdagi render xatosini ushlovchi mijoz komponentidir.",
+        "work": "Qayta urinish tugmasini qo‘shing."
+      },
+      {
+        "id": "WEB-NEXT-016",
+        "title": "Dinamik segment",
+        "body": "[slug] papkasi manzildagi bir bo‘lakni parametrga aylantiradi.",
+        "work": "Har bir maqolaga alohida slug bering."
+      },
+      {
+        "id": "WEB-NEXT-017",
+        "title": "Params bilan ishlash",
+        "body": "Async sahifada await params orqali parametrlar olinadi.",
+        "work": "Kurs identifikatorini o‘qib mos nomni chiqaring."
+      },
+      {
+        "id": "WEB-NEXT-018",
+        "title": "Catch-all yo‘llar",
+        "body": "[...path] bir nechta segmentni massivda beradi.",
+        "work": "Hujjatlar yo‘lini navigatsiya zanjiriga aylantiring."
+      },
+      {
+        "id": "WEB-NEXT-019",
+        "title": "Qidiruv parametrlari",
+        "body": "searchParams orqali URLdagi qidiruv va sahifa raqami olinadi.",
+        "work": "Filtrni sahifa yangilanganda saqlang."
+      },
+      {
+        "id": "WEB-NEXT-020",
+        "title": "Topilmagan sahifa",
+        "body": "notFound() yaqin not-found.tsx ko‘rinishini ishga tushiradi.",
+        "work": "Mavjud bo‘lmagan kursni sinang."
+      },
+      {
+        "id": "WEB-NEXT-021",
+        "title": "Route Handler",
+        "body": "route.ts faylida HTTP metodlari nomi bilan funksiyalar eksport qilinadi.",
+        "work": "GET so‘roviga uchta kursni JSON qilib qaytaring."
+      },
+      {
+        "id": "WEB-NEXT-022",
+        "title": "POST va validatsiya",
+        "body": "request.json() dan keyin maydonlarning turi va chegarasi tekshiriladi.",
+        "work": "Bo‘sh sarlavhani 400 bilan rad eting."
+      },
+      {
+        "id": "WEB-NEXT-023",
+        "title": "Server Actions",
+        "body": "use server server funksiyasini belgilaydi. Kirish huquqi funksiya ichida tekshiriladi.",
+        "work": "Kirish huquqi bor foydalanuvchiga izoh yozdiring."
+      },
+      {
+        "id": "WEB-NEXT-024",
+        "title": "FormData",
+        "body": "FormData.get maydon topilmasa null beradi.",
+        "work": "Email maydoni bo‘shligida xabar chiqaring."
+      },
+      {
+        "id": "WEB-NEXT-025",
+        "title": "Keshni yangilash",
+        "body": "revalidatePath o‘zgargan sahifa ma’lumotlarini qayta olishga belgilaydi.",
+        "work": "Yangi postni saqlagach ro‘yxatni yangilang."
+      },
+      {
+        "id": "WEB-NEXT-026",
+        "title": "Ma’lumotlar modeli",
+        "body": "Bir muallif ko‘p maqolaga ega bo‘lishi mumkin. Bog‘lanish muallif id orqali saqlanadi.",
+        "work": "Muallif va maqola jadvallarini chizing."
+      },
+      {
+        "id": "WEB-NEXT-027",
+        "title": "Baza ulanishi",
+        "body": "Ulanish manzili server muhiti o‘zgaruvchisida saqlanadi.",
+        "work": "Sinov bazasiga server modulidan ulaning."
+      },
+      {
+        "id": "WEB-NEXT-028",
+        "title": "Yaratish va o‘qish",
+        "body": "Select qaysi maydonlar qaytishini chegaralaydi.",
+        "work": "Kurs qo‘shing va ro‘yxatda faqat nomini chiqaring."
+      },
+      {
+        "id": "WEB-NEXT-029",
+        "title": "Tahrirlash va o‘chirish",
+        "body": "Yozuvni o‘zgartirish shartida egasining id sini tekshirish kerak.",
+        "work": "Ikki sinov hisobida egalikni sinang."
+      },
+      {
+        "id": "WEB-NEXT-030",
+        "title": "Sahifalash",
+        "body": "Barqaror tartib va limit natijalarni kichik guruhlarga bo‘ladi.",
+        "work": "Kurslarni o‘ntadan chiqaring."
+      },
+      {
+        "id": "WEB-NEXT-031",
+        "title": "Kirish jarayoni",
+        "body": "Autentifikatsiya foydalanuvchi kimligini tasdiqlaydi.",
+        "work": "Tayyor autentifikatsiya kutubxonasi bilan sinov kirishini ulang."
+      },
+      {
+        "id": "WEB-NEXT-032",
+        "title": "Sessiyalar",
+        "body": "Server sessiyani tekshirgandan so‘ng profil ma’lumotini beradi.",
+        "work": "Kirishsiz profil ochilmasligini tekshiring."
+      },
+      {
+        "id": "WEB-NEXT-033",
+        "title": "Rollar",
+        "body": "Ruxsat amaldan oldin serverda tekshiriladi.",
+        "work": "Tahrirlashni faqat muharrir roliga bering."
+      },
+      {
+        "id": "WEB-NEXT-034",
+        "title": "Himoyalangan sahifalar",
+        "body": "redirect foydalanuvchini boshqa manzilga yo‘naltiradi.",
+        "work": "Mehmonni kirish sahifasiga yo‘naltiring."
+      },
+      {
+        "id": "WEB-NEXT-035",
+        "title": "Hisobdan chiqish",
+        "body": "Sessiyani tugatishdan so‘ng avvalgi ruxsatlar ishlamasligi kerak.",
+        "work": "Chiqishdan so‘ng profilni qayta ochib sinang."
+      },
+      {
+        "id": "WEB-NEXT-036",
+        "title": "Metadata",
+        "body": "title va description qidiruv tizimiga sahifa haqida axborot beradi.",
+        "work": "Har kursga alohida sarlavha yozing."
+      },
+      {
+        "id": "WEB-NEXT-037",
+        "title": "Dinamik metadata",
+        "body": "generateMetadata qiymatlarni sahifa ma’lumotidan oladi.",
+        "work": "Maqola nomini ijtimoiy tarmoq kartasiga joylang."
+      },
+      {
+        "id": "WEB-NEXT-038",
+        "title": "Rasm optimizatsiyasi",
+        "body": "next/image uchun o‘lcham ajratish maket siljishini kamaytiradi.",
+        "work": "Kurs rasmlarini mobil kenglikka moslang."
+      },
+      {
+        "id": "WEB-NEXT-039",
+        "title": "Shriftlar",
+        "body": "next/font kerakli shriftlarni loyiha orqali yetkazadi.",
+        "work": "Faqat ishlatiladigan shrift vaznlarini tanlang."
+      },
+      {
+        "id": "WEB-NEXT-040",
+        "title": "Sitemap va robots",
+        "body": "Sitemap ochiq URLlarni sanaydi. Robots kirishni himoyalamaydi.",
+        "work": "Sayt xaritasiga faqat ochiq kurslarni qo‘shing."
+      },
+      {
+        "id": "WEB-NEXT-041",
+        "title": "Loyiha rejasi",
+        "body": "Foydalanuvchi ssenariysi sahifa va amallar ro‘yxatini belgilaydi.",
+        "work": "Kursga yozilishning uch bosqichini chizing."
+      },
+      {
+        "id": "WEB-NEXT-042",
+        "title": "Full Stack katalog",
+        "body": "Server mahsulotlarni beradi, mijoz filtrlashni boshqaradi.",
+        "work": "Qidiruv va toifalarni birlashtiring."
+      },
+      {
+        "id": "WEB-NEXT-043",
+        "title": "Build va muhit",
+        "body": "NEXT_PUBLIC_ prefiksli qiymatlar brauzerga chiqishi mumkin.",
+        "work": "Ochiq sozlamalarni sirli kalitlardan ajratib npm run build ni tekshiring."
+      },
+      {
+        "id": "WEB-NEXT-044",
+        "title": "Deployment",
+        "body": "Sinov manzili asosiy saytga ta’sir qilmasdan yangilanishni tekshirishga yordam beradi.",
+        "work": "Vercel preview manzilida uchta asosiy sahifani sinang."
+      },
+      {
+        "id": "WEB-NEXT-045",
+        "title": "Yakuniy Next.js loyihasi",
+        "body": "Loyiha ishlashi kirish, ma’lumotni saqlash va qayta o‘qish orqali tekshiriladi.",
+        "work": "Katalogni sinov hisobi, README va ishlaydigan havola bilan topshiring."
+      }
+    ]
+  },
+  {
+    "course": "python",
+    "id": "PY-BOT",
+    "title": "Telegram bot yaratish",
+    "lessons": [
+      {
+        "id": "PY-BOT-001",
+        "title": "Telegram Bot API",
+        "body": "Bot Telegramdan update oladi va API orqali javob qaytaradi.",
+        "work": "Savol-javob botining xabar oqimini chizing."
+      },
+      {
+        "id": "PY-BOT-002",
+        "title": "BotFather",
+        "body": "BotFather orqali nom va foydalanuvchi nomi tanlanadi.",
+        "work": "Sinov botiga nom va qisqa tavsif bering."
+      },
+      {
+        "id": "PY-BOT-003",
+        "title": "Tokenni saqlash",
+        "body": "Token bot vakolatini beradi. Uni server muhiti orqali o‘qing.",
+        "work": "BOT_TOKEN bo‘lmasa dastur tushunarli xato bilan to‘xtasin."
+      },
+      {
+        "id": "PY-BOT-004",
+        "title": "Buyruqlar menyusi",
+        "body": "BotFather menyusidagi buyruqlar handler nomlariga mos bo‘lishi kerak.",
+        "work": "start, help va cancel ro‘yxatini yozing."
+      },
+      {
+        "id": "PY-BOT-005",
+        "title": "Update va Message",
+        "body": "Har bir update xabar bo‘lavermaydi. Tugma bosilishi callback ham bo‘lishi mumkin.",
+        "work": "Matn va tugma hodisalarini ajrating."
+      },
+      {
+        "id": "PY-BOT-006",
+        "title": "Virtual muhit",
+        "body": "python -m venv .venv kutubxonalarni loyihaga ajratadi.",
+        "work": "Virtual muhitga aiogram 3 o‘rnating."
+      },
+      {
+        "id": "PY-BOT-007",
+        "title": "Async va await",
+        "body": "await tarmoq javobini kutayotganda boshqa vazifalarga ishlash imkonini beradi.",
+        "work": "asyncio.sleep bilan kechikkan javobni sinang."
+      },
+      {
+        "id": "PY-BOT-008",
+        "title": "Bot va Dispatcher",
+        "body": "Bot so‘rov yuboradi. Dispatcher kelgan hodisani handlerga yetkazadi.",
+        "work": "Bot va Dispatcher obyektlarini yarating."
+      },
+      {
+        "id": "PY-BOT-009",
+        "title": "Polling",
+        "body": "start_polling yangilanishlarni Telegramdan olib turadi.",
+        "work": "Sinov botini bitta jarayonda ishga tushiring."
+      },
+      {
+        "id": "PY-BOT-010",
+        "title": "Birinchi javob",
+        "body": "await message.answer(\"Salom\") xabar kelgan chatga javob beradi.",
+        "work": "Ism bilan salomlashuvchi handler yozing."
+      },
+      {
+        "id": "PY-BOT-011",
+        "title": "Router",
+        "body": "Router mavzuga tegishli handlerlarni bir modulga yig‘adi.",
+        "work": "Yordam va katalog uchun alohida router ulang."
+      },
+      {
+        "id": "PY-BOT-012",
+        "title": "CommandStart",
+        "body": "CommandStart() start buyrug‘ini taniydi.",
+        "work": "Start bosilganda foydalanish tartibini ko‘rsating."
+      },
+      {
+        "id": "PY-BOT-013",
+        "title": "Command filtri",
+        "body": "Command(\"help\") yordam buyrug‘ini ajratadi.",
+        "work": "Yordamga uchta misol kiriting."
+      },
+      {
+        "id": "PY-BOT-014",
+        "title": "F filtrlari",
+        "body": "F.text faqat matn bor xabarlarni saralaydi.",
+        "work": "Rasm kelganda alohida javob yozing."
+      },
+      {
+        "id": "PY-BOT-015",
+        "title": "Handler tartibi",
+        "body": "Umumiy handler oldin tursa maxsus buyruq unga tushib qolishi mumkin.",
+        "work": "Noma’lum xabar uchun oxirgi handlerni yozing."
+      },
+      {
+        "id": "PY-BOT-016",
+        "title": "Reply keyboard",
+        "body": "Oddiy tugma chatga o‘z matnini yuborishi mumkin.",
+        "work": "Ikki qatorli asosiy menyu yasang."
+      },
+      {
+        "id": "PY-BOT-017",
+        "title": "Inline keyboard",
+        "body": "Inline tugma xabar ostida turadi va callback_data yuboradi.",
+        "work": "Uchta kurs tanlovini chiqaring."
+      },
+      {
+        "id": "PY-BOT-018",
+        "title": "Callback javobi",
+        "body": "callback.answer() kutish indikatorini yopadi.",
+        "work": "Tanlov bosilganda qisqa tasdiq ko‘rsating."
+      },
+      {
+        "id": "PY-BOT-019",
+        "title": "Xabarni tahrirlash",
+        "body": "edit_text yangi xabarlar sonini kamaytiradi.",
+        "work": "Bitta xabarda keyingi va oldingi sahifani yarating."
+      },
+      {
+        "id": "PY-BOT-020",
+        "title": "Keyboard builder",
+        "body": "Builder tugmalarni ro‘yxatdan dinamik yaratadi.",
+        "work": "Beshta mahsulotni ikki ustunga joylang."
+      },
+      {
+        "id": "PY-BOT-021",
+        "title": "FSM asoslari",
+        "body": "Holat foydalanuvchidan navbatda qanday javob kutilishini bildiradi.",
+        "work": "Ism va kurs tanlash dialogi uchun holatlar chizing."
+      },
+      {
+        "id": "PY-BOT-022",
+        "title": "StatesGroup",
+        "body": "State maydonlari suhbat bosqichlarini nomlaydi.",
+        "work": "Ro‘yxatdan o‘tishni uch bosqichga ajrating."
+      },
+      {
+        "id": "PY-BOT-023",
+        "title": "FSMContext",
+        "body": "update_data vaqtincha qiymatlarni saqlaydi. get_data ularni o‘qiydi.",
+        "work": "Tasdiqlashdan oldin tanlovlarni chiqaring."
+      },
+      {
+        "id": "PY-BOT-024",
+        "title": "Kiritmani tekshirish",
+        "body": "Noto‘g‘ri qiymatda joriy holatni saqlash foydalanuvchiga tuzatish imkonini beradi.",
+        "work": "Bo‘sh ismda qayta so‘rang."
+      },
+      {
+        "id": "PY-BOT-025",
+        "title": "Bekor qilish",
+        "body": "state.clear() vaqtincha ma’lumot va holatni tozalaydi.",
+        "work": "Har bosqichda cancel buyrug‘ini sinang."
+      },
+      {
+        "id": "PY-BOT-026",
+        "title": "SQLite modeli",
+        "body": "Telegram foydalanuvchi identifikatori uchun INTEGER maydoni mos keladi.",
+        "work": "Foydalanuvchi va buyurtma jadvallarini tuzing."
+      },
+      {
+        "id": "PY-BOT-027",
+        "title": "Asinxron baza",
+        "body": "aiosqlite orqali baza operatsiyalarini await bilan bajarish mumkin.",
+        "work": "Sinov yozuvini qo‘shib qayta o‘qing."
+      },
+      {
+        "id": "PY-BOT-028",
+        "title": "Parametrli so‘rov",
+        "body": "SQL qiymatlarini alohida parametr sifatida uzating.",
+        "work": "Apostrofli nomni saqlab qayta o‘qing."
+      },
+      {
+        "id": "PY-BOT-029",
+        "title": "Takroriy yozuvlar",
+        "body": "UNIQUE bir foydalanuvchi uchun takroriy ro‘yxatdan o‘tishni cheklaydi.",
+        "work": "Start ikki marta yuborilganda satrlar sonini tekshiring."
+      },
+      {
+        "id": "PY-BOT-030",
+        "title": "Hisobot so‘rovlari",
+        "body": "GROUP BY bo‘yicha COUNT har bir guruh hajmini beradi.",
+        "work": "Kurslar kesimida arizalarni sanang."
+      },
+      {
+        "id": "PY-BOT-031",
+        "title": "Admin roli",
+        "body": "Imtiyozli buyruqda Telegram id serverdagi ruxsat ro‘yxati bilan solishtiriladi.",
+        "work": "Oddiy hisobga admin bo‘limini yoping."
+      },
+      {
+        "id": "PY-BOT-032",
+        "title": "Arizalar navbati",
+        "body": "pending, approved va rejected ariza bosqichlarini ifodalaydi.",
+        "work": "Kutayotgan arizani tasdiqlang."
+      },
+      {
+        "id": "PY-BOT-033",
+        "title": "Admin tugmalari",
+        "body": "Callback kelganda ham foydalanuvchining vakolatini tekshirish zarur.",
+        "work": "Faqat admin holatni o‘zgartira olishini sinang."
+      },
+      {
+        "id": "PY-BOT-034",
+        "title": "Statistika",
+        "body": "Kunlik hisobot uchun sana chegaralarini bitta vaqt mintaqasida hisoblang.",
+        "work": "Bugungi va kechagi arizalarni solishtiring."
+      },
+      {
+        "id": "PY-BOT-035",
+        "title": "Xatolar jurnali",
+        "body": "Jurnalda token va shaxsiy xabarlarni saqlamang.",
+        "work": "Xato turi hamda vaqtini yozadigan jurnal tuzing."
+      },
+      {
+        "id": "PY-BOT-036",
+        "title": "Loyiha tuzilmasi",
+        "body": "Routerlar, konfiguratsiya va baza alohida modullarda bo‘lsa sinash osonlashadi.",
+        "work": "Botni uch modulga ajrating."
+      },
+      {
+        "id": "PY-BOT-037",
+        "title": "Integratsion sinov",
+        "body": "Haqiqiy hisoblar o‘rniga sinov ma’lumotlari bilan to‘liq oqim tekshiriladi.",
+        "work": "Ariza yaratishdan tasdiqqacha sinang."
+      },
+      {
+        "id": "PY-BOT-038",
+        "title": "Hosting",
+        "body": "Polling uchun doimiy ishlaydigan worker va bitta faol nusxa kerak.",
+        "work": "Ishga tushirish buyrug‘i va bog‘liqliklarni yozing."
+      },
+      {
+        "id": "PY-BOT-039",
+        "title": "Webhook va monitoring",
+        "body": "Webhook uchun HTTPS manzili kerak. Polling va webhook bir vaqtda ishlatilmaydi.",
+        "work": "Bitta usulni tanlang va uzilishdan keyingi tiklanishni tekshiring."
+      },
+      {
+        "id": "PY-BOT-040",
+        "title": "Yakuniy Telegram bot",
+        "body": "Menyu, holatlar va baza birgalikda buyurtma oqimini tashkil qiladi.",
+        "work": "Kursga yozilish botini sinov hisoboti va tokensiz kod bilan topshiring."
+      }
+    ]
+  },
+  {
+    "course": "english",
+    "id": "IT-ENGLISH",
+    "title": "IT English",
+    "lessons": [
+      {
+        "id": "IT-ENGLISH-001",
+        "title": "Hardware",
+        "body": "The keyboard is a hardware device.",
+        "work": "Klaviatura jismoniy qurilmadir."
+      },
+      {
+        "id": "IT-ENGLISH-002",
+        "title": "Software",
+        "body": "Please update the software.",
+        "work": "Dasturni yangilang."
+      },
+      {
+        "id": "IT-ENGLISH-003",
+        "title": "File",
+        "body": "Save the file before closing it.",
+        "work": "Faylni yopishdan avval saqlang."
+      },
+      {
+        "id": "IT-ENGLISH-004",
+        "title": "Folder",
+        "body": "Create a folder for images.",
+        "work": "Rasmlar uchun papka yarating."
+      },
+      {
+        "id": "IT-ENGLISH-005",
+        "title": "Browser",
+        "body": "Open the link in your browser.",
+        "work": "Havolani brauzerda oching."
+      },
+      {
+        "id": "IT-ENGLISH-006",
+        "title": "Network",
+        "body": "The network is unavailable.",
+        "work": "Tarmoq ishlamayapti."
+      },
+      {
+        "id": "IT-ENGLISH-007",
+        "title": "Storage",
+        "body": "There is not enough storage space.",
+        "work": "Saqlash uchun joy yetarli emas."
+      },
+      {
+        "id": "IT-ENGLISH-008",
+        "title": "Account",
+        "body": "I need a test account.",
+        "work": "Menga sinov hisobi kerak."
+      },
+      {
+        "id": "IT-ENGLISH-009",
+        "title": "Settings",
+        "body": "Check your notification settings.",
+        "work": "Bildirishnoma sozlamalarini tekshiring."
+      },
+      {
+        "id": "IT-ENGLISH-010",
+        "title": "Permission",
+        "body": "You need permission to edit this file.",
+        "work": "Faylni tahrirlash uchun ruxsat kerak."
+      },
+      {
+        "id": "IT-ENGLISH-011",
+        "title": "Variable",
+        "body": "Store the price in a variable.",
+        "work": "Narxni o‘zgaruvchida saqlang."
+      },
+      {
+        "id": "IT-ENGLISH-012",
+        "title": "Function",
+        "body": "This function returns a number.",
+        "work": "Bu funksiya son qaytaradi."
+      },
+      {
+        "id": "IT-ENGLISH-013",
+        "title": "Loop",
+        "body": "The loop runs five times.",
+        "work": "Sikl besh marta bajariladi."
+      },
+      {
+        "id": "IT-ENGLISH-014",
+        "title": "Condition",
+        "body": "Check the condition before saving.",
+        "work": "Saqlashdan oldin shartni tekshiring."
+      },
+      {
+        "id": "IT-ENGLISH-015",
+        "title": "Array",
+        "body": "The array contains three items.",
+        "work": "Massivda uchta element bor."
+      },
+      {
+        "id": "IT-ENGLISH-016",
+        "title": "Object",
+        "body": "Each object has a unique ID.",
+        "work": "Har bir obyektning alohida identifikatori bor."
+      },
+      {
+        "id": "IT-ENGLISH-017",
+        "title": "Error",
+        "body": "An error occurred during login.",
+        "work": "Kirish vaqtida xatolik yuz berdi."
+      },
+      {
+        "id": "IT-ENGLISH-018",
+        "title": "Debugging",
+        "body": "I fixed the bug by checking the logs.",
+        "work": "Jurnalni tekshirib, xatoni tuzatdim."
+      },
+      {
+        "id": "IT-ENGLISH-019",
+        "title": "Database",
+        "body": "The database stores course details.",
+        "work": "Bazaga kurs ma’lumotlari saqlanadi."
+      },
+      {
+        "id": "IT-ENGLISH-020",
+        "title": "Deployment",
+        "body": "The latest release is live.",
+        "work": "So‘nggi versiya ishga tushdi."
+      },
+      {
+        "id": "IT-ENGLISH-021",
+        "title": "Getting started",
+        "body": "Start with the quick guide.",
+        "work": "Qisqa qo‘llanmadan boshlang."
+      },
+      {
+        "id": "IT-ENGLISH-022",
+        "title": "Requirements",
+        "body": "This version requires Python 3.",
+        "work": "Bu versiya Python 3 talab qiladi."
+      },
+      {
+        "id": "IT-ENGLISH-023",
+        "title": "Installation",
+        "body": "Install the missing dependencies.",
+        "work": "Yetishmayotgan kutubxonalarni o‘rnating."
+      },
+      {
+        "id": "IT-ENGLISH-024",
+        "title": "Configuration",
+        "body": "Set the default language to Uzbek.",
+        "work": "Asosiy tilni o‘zbekchaga sozlang."
+      },
+      {
+        "id": "IT-ENGLISH-025",
+        "title": "Parameters",
+        "body": "The second parameter is optional.",
+        "work": "Ikkinchi parametr ixtiyoriy."
+      },
+      {
+        "id": "IT-ENGLISH-026",
+        "title": "Return values",
+        "body": "The method returns an empty list.",
+        "work": "Metod bo‘sh ro‘yxat qaytaradi."
+      },
+      {
+        "id": "IT-ENGLISH-027",
+        "title": "Warnings",
+        "body": "This operation cannot be undone.",
+        "work": "Bu amalni bekor qilib bo‘lmaydi."
+      },
+      {
+        "id": "IT-ENGLISH-028",
+        "title": "Examples",
+        "body": "Run the example in a new terminal.",
+        "work": "Misolni yangi terminalda ishga tushiring."
+      },
+      {
+        "id": "IT-ENGLISH-029",
+        "title": "Changelog",
+        "body": "This release fixes a display issue.",
+        "work": "Bu versiyada ko‘rinishdagi xato tuzatildi."
+      },
+      {
+        "id": "IT-ENGLISH-030",
+        "title": "Troubleshooting",
+        "body": "Restart the service if the issue persists.",
+        "work": "Muammo davom etsa xizmatni qayta ishga tushiring."
+      },
+      {
+        "id": "IT-ENGLISH-031",
+        "title": "Greeting",
+        "body": "Thank you for reaching out.",
+        "work": "Murojaatingiz uchun rahmat."
+      },
+      {
+        "id": "IT-ENGLISH-032",
+        "title": "Project scope",
+        "body": "Which features do you need first?",
+        "work": "Avval qaysi funksiyalar kerak?"
+      },
+      {
+        "id": "IT-ENGLISH-033",
+        "title": "Clarification",
+        "body": "Could you share an example?",
+        "work": "Misol yubora olasizmi?"
+      },
+      {
+        "id": "IT-ENGLISH-034",
+        "title": "Deadline",
+        "body": "When do you need the first draft?",
+        "work": "Birinchi qoralama qachon kerak?"
+      },
+      {
+        "id": "IT-ENGLISH-035",
+        "title": "Estimate",
+        "body": "The task will take about two days.",
+        "work": "Vazifa taxminan ikki kun oladi."
+      },
+      {
+        "id": "IT-ENGLISH-036",
+        "title": "Progress update",
+        "body": "I have finished the mobile layout.",
+        "work": "Mobil maketni tayyorlab bo‘ldim."
+      },
+      {
+        "id": "IT-ENGLISH-037",
+        "title": "Blockers",
+        "body": "I am waiting for the final design.",
+        "work": "Yakuniy dizaynni kutyapman."
+      },
+      {
+        "id": "IT-ENGLISH-038",
+        "title": "Feedback",
+        "body": "What would you like to change?",
+        "work": "Nimani o‘zgartirishni xohlaysiz?"
+      },
+      {
+        "id": "IT-ENGLISH-039",
+        "title": "Revision",
+        "body": "I will revise the contact form.",
+        "work": "Aloqa formasini qayta ishlayman."
+      },
+      {
+        "id": "IT-ENGLISH-040",
+        "title": "Delivery",
+        "body": "The files are ready for review.",
+        "work": "Fayllar tekshiruvga tayyor."
+      },
+      {
+        "id": "IT-ENGLISH-041",
+        "title": "Introduction",
+        "body": "I build websites for small businesses.",
+        "work": "Kichik bizneslar uchun saytlar yarataman."
+      },
+      {
+        "id": "IT-ENGLISH-042",
+        "title": "Experience",
+        "body": "I have worked with React for a year.",
+        "work": "Bir yildan beri React bilan ishlayman."
+      },
+      {
+        "id": "IT-ENGLISH-043",
+        "title": "Strengths",
+        "body": "I explain technical issues clearly.",
+        "work": "Texnik muammolarni tushunarli izohlayman."
+      },
+      {
+        "id": "IT-ENGLISH-044",
+        "title": "Teamwork",
+        "body": "We reviewed the code together.",
+        "work": "Kodni birgalikda tekshirdik."
+      },
+      {
+        "id": "IT-ENGLISH-045",
+        "title": "Problem solving",
+        "body": "I reproduced the issue on a phone.",
+        "work": "Muammoni telefonda qayta kuzatdim."
+      },
+      {
+        "id": "IT-ENGLISH-046",
+        "title": "Portfolio demo",
+        "body": "Let me show you how it works.",
+        "work": "Bu qanday ishlashini ko‘rsataman."
+      },
+      {
+        "id": "IT-ENGLISH-047",
+        "title": "Technical interview",
+        "body": "I would test the empty input first.",
+        "work": "Avval bo‘sh kiritmani tekshirgan bo‘lardim."
+      },
+      {
+        "id": "IT-ENGLISH-048",
+        "title": "Career goals",
+        "body": "I want to improve my testing skills.",
+        "work": "Testlash ko‘nikmalarimni rivojlantirmoqchiman."
+      },
+      {
+        "id": "IT-ENGLISH-049",
+        "title": "Questions for the team",
+        "body": "How does your team review code?",
+        "work": "Jamoangiz kodni qanday tekshiradi?"
+      },
+      {
+        "id": "IT-ENGLISH-050",
+        "title": "Mock interview",
+        "body": "Could you walk me through your latest project?",
+        "work": "Oxirgi loyihangizni bosqichma-bosqich tushuntirib bera olasizmi?"
+      }
+    ]
+  },
+  {
+    "course": "freelance",
+    "id": "IT-FREELANCE",
+    "title": "Freelancing",
+    "lessons": [
+      {
+        "id": "IT-FREELANCE-001",
+        "title": "Xizmat tanlash",
+        "body": "Aniq xizmat kimga qanday foyda berishini bildiradi.",
+        "work": "Bir soha tanlab, mijoz oladigan natijani yozing."
+      },
+      {
+        "id": "IT-FREELANCE-002",
+        "title": "Maqsadli mijoz",
+        "body": "Bir xil muammoga ega xaridorlar guruhini segment deymiz.",
+        "work": "Uch xil biznesning saytga ehtiyojini solishtiring."
+      },
+      {
+        "id": "IT-FREELANCE-003",
+        "title": "Bozor tahlili",
+        "body": "O‘xshash takliflarni bir xil mezonlarda solishtirish xizmatdagi bo‘shliqni ko‘rsatadi.",
+        "work": "Uch taklifni muddat, hajm va qo‘llab-quvvatlash bo‘yicha baholang."
+      },
+      {
+        "id": "IT-FREELANCE-004",
+        "title": "Vaqtni rejalash",
+        "body": "Mavjud ish vaqtiga aloqa va sinov ham kiradi.",
+        "work": "20 soatni besh ish kuniga taqsimlang."
+      },
+      {
+        "id": "IT-FREELANCE-005",
+        "title": "Xizmat paketlari",
+        "body": "Har bir paketda natija, muddat va tahrir soni aniq bo‘ladi.",
+        "work": "Bitta sayt uchun ikki xil paket tuzing."
+      },
+      {
+        "id": "IT-FREELANCE-006",
+        "title": "Shaxsiy brend",
+        "body": "Bir xil ism va uslub turli profillarda sizni tanishni osonlashtiradi.",
+        "work": "Mutaxassisligingizga mos qisqa sarlavha yozing."
+      },
+      {
+        "id": "IT-FREELANCE-007",
+        "title": "Profil tavsifi",
+        "body": "Birinchi jumlada mijoz muammosi va yechim ko‘rinishi kerak.",
+        "work": "Tavsifni 60 so‘zdan oshirmang."
+      },
+      {
+        "id": "IT-FREELANCE-008",
+        "title": "Portfolio tanlovi",
+        "body": "Maqsadli mijozga yaqin ish mahoratni aniq ko‘rsatadi.",
+        "work": "Ikki namuna tanlab sababini tushuntiring."
+      },
+      {
+        "id": "IT-FREELANCE-009",
+        "title": "Keys yozish",
+        "body": "Keys muammo, bajarilgan ish va tekshirilgan natijani bog‘laydi.",
+        "work": "Demo loyiha uchun dalilli keys tuzing."
+      },
+      {
+        "id": "IT-FREELANCE-010",
+        "title": "Ish namunalari",
+        "body": "Sinov loyihasi demo sifatida belgilansa mijoz uning kelib chiqishini tushunadi.",
+        "work": "Mobil va desktop ko‘rinishini taqdim eting."
+      },
+      {
+        "id": "IT-FREELANCE-011",
+        "title": "Upwork profili",
+        "body": "Profil sarlavhasi tanlangan xizmatga mos kalit so‘zlardan tuziladi.",
+        "work": "Inglizcha sarlavha va kirish matnini yozing."
+      },
+      {
+        "id": "IT-FREELANCE-012",
+        "title": "Buyurtma saralash",
+        "body": "Talab, tajriba va muddatga mos keladigan ish ustuvor bo‘ladi.",
+        "work": "Uchta xayoliy e’lonni ball bilan saralang."
+      },
+      {
+        "id": "IT-FREELANCE-013",
+        "title": "Proposal",
+        "body": "Shaxsiy taklif e’londagi aniq talabga javob beradi.",
+        "work": "Bitta ehtiyoj, yechim va savol bilan taklif yozing."
+      },
+      {
+        "id": "IT-FREELANCE-014",
+        "title": "Fiverr xizmat kartasi",
+        "body": "Xizmat kartasi mijoz oladigan mahsulot va chegaralarni ko‘rsatadi.",
+        "work": "Buyurtma uchun kerakli materiallarni ro‘yxatlang."
+      },
+      {
+        "id": "IT-FREELANCE-015",
+        "title": "Tez-tez beriladigan savollar",
+        "body": "FAQ buyurtmadan oldingi takroriy savollarga javob beradi.",
+        "work": "Muddat, tahrir va fayl formati haqida uch javob yozing."
+      },
+      {
+        "id": "IT-FREELANCE-016",
+        "title": "Mijoz bilan suhbat",
+        "body": "Ochiq savol mijozga ehtiyojini o‘z so‘zlari bilan ifodalash imkonini beradi.",
+        "work": "Besh savolli brif tuzing."
+      },
+      {
+        "id": "IT-FREELANCE-017",
+        "title": "Ish hajmi",
+        "body": "Vazifalar chegarasi nimalar narxga kirishini belgilaydi.",
+        "work": "Uch sahifali sayt uchun ish doirasini yozing."
+      },
+      {
+        "id": "IT-FREELANCE-018",
+        "title": "Narx hisoblash",
+        "body": "Soatbay bahoda mehnat qiymati soat soni va stavka ko‘paytmasidir.",
+        "work": "12 soatlik va 18 soatlik variantni solishtiring."
+      },
+      {
+        "id": "IT-FREELANCE-019",
+        "title": "Bosqichli kelishuv",
+        "body": "Har bir bosqichning natijasi va qabul mezoni yozib qo‘yiladi.",
+        "work": "Maket, kod va sinov uchun mezon belgilang."
+      },
+      {
+        "id": "IT-FREELANCE-020",
+        "title": "Qo‘shimcha talablar",
+        "body": "Yangi vazifa muddat va narxga ta’sir qilsa avval kelishib olinadi.",
+        "work": "Yangi sahifa so‘roviga ikki yechim taklif qiling."
+      },
+      {
+        "id": "IT-FREELANCE-021",
+        "title": "Ishni boshlash",
+        "body": "Boshlang‘ich ro‘yxat materiallar yetishmasligini erta ko‘rsatadi.",
+        "work": "Logotip, matn va rasmlar holatini belgilang."
+      },
+      {
+        "id": "IT-FREELANCE-022",
+        "title": "Jarayon hisoboti",
+        "body": "Qisqa hisobot bajarilgan ish, to‘siq va keyingi qadamni bildiradi.",
+        "work": "Bir kunlik yangilikni uch jumlada yozing."
+      },
+      {
+        "id": "IT-FREELANCE-023",
+        "title": "Sifat nazorati",
+        "body": "Qabul mezonlari asosida har bir funksiya takroran sinaladi.",
+        "work": "Aloqa formasini besh holatda tekshiring."
+      },
+      {
+        "id": "IT-FREELANCE-024",
+        "title": "Topshirish",
+        "body": "Tartibli arxivga manba, foydalanish yo‘riqnomasi va versiya kiradi.",
+        "work": "Maxfiy kalitlarsiz topshirish paketini tuzing."
+      },
+      {
+        "id": "IT-FREELANCE-025",
+        "title": "Yakuniy buyurtma",
+        "body": "Yakuniy taqdimot dastlabki talab bilan amaldagi natijani taqqoslaydi.",
+        "work": "Brifdan topshirishgacha demo buyurtma tayyorlang."
+      }
+    ]
+  }
+]
