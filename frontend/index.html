@@ -52,9 +52,11 @@
         }
         let start=0,shown=false
         addEventListener('entry-start',()=>{start=performance.now();shown=false})
+        addEventListener('entry-response',()=>{marks.API=performance.now()-start})
         addEventListener('entry-ready',()=>{
           if(shown)return
           shown=true
+          marks.DOM=performance.now()-start
           requestAnimationFrame(()=>requestAnimationFrame(()=>{
             marks[start?'Kirish':'Kabinet']=performance.now()-start
             showTimes()

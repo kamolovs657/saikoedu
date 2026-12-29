@@ -34,16 +34,16 @@ try {
     const as=f.endsWith('.css')?' as="style"':''
     return `if(${f.startsWith('Admin-')?"route==='/admin'":"true"})document.head.insertAdjacentHTML('beforeend','<link rel="${rel}"${as} crossorigin href="/assets/${f}">')`
   }).join('\n')
-  await writeFile('dist/app.html',html.replace('</head>',()=>`<script>
+  await writeFile('dist/app.html',html.replace('<title>',()=>`<script>
   (function(){
     const route=location.pathname.replace(/\\/$/,'')
     if(!['/student','/login','/admin'].includes(route))return
-    ${preload}
     const path='me?entry=1&dashboard=1'
-    window.saikoSession=fetch('/api/'+path,{headers:{'X-Requested-With':'saiko'},cache:'no-store'})
+    window.saikoSession=fetch('/api/'+path,{headers:{'X-Requested-With':'saiko'},cache:'no-store',priority:'high'})
       .then(r=>r.ok?r.json():null).catch(()=>null)
+    ${preload}
   })()
-  </script></head>`))
+  </script><title>`))
   const from=html.indexOf('<div id="root">')
   const to=html.indexOf('</body>',from)
   if(from<0||to<0||!html.slice(0,from).includes('type="module"'))throw Error('Unexpected Vite entry')

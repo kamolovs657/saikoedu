@@ -12,7 +12,11 @@ import SectionPage from "./SectionPage.jsx";
 import Lesson from './Lesson.jsx'
 import {lazy,Suspense,useMemo} from "react";
 import Recovery from "./Recovery";
-const loadAdmin=()=>import("./Admin.jsx")
+let readyAdmin
+const loadAdmin=()=>import("./Admin.jsx").then(module=>{
+  readyAdmin=module.default
+  return module
+})
 const Admin=lazy(loadAdmin)
 
 const HOME = { page: "home" };
@@ -26,6 +30,9 @@ export default function Account({sessionCheck}){
   const [data, setData] = useState(null); // o'quvchi holati: mavzular, XP, reyting
 
   useEffect(() => {
+    // An explicit sign-in test keeps the form available without signing out
+    // the current account. A new session still needs full authentication.
+    if(/^\/login\/?$/.test(location.pathname)&&new URLSearchParams(location.search).get("speed")==="1")return
     (sessionCheck||loadSession())
       .then(u=>{if(u&&!submitted.current)authenticated(u)})
       .catch(() => {})
@@ -160,7 +167,8 @@ export default function Account({sessionCheck}){
   }
 
   if (user.role === "admin" && !user.impersonating) {
-    return <Suspense fallback={<Loading label="Admin panel ochilmoqda…"/>}><Admin user={user} onLogout={logout} onEnterAs={enterAs} /></Suspense>;
+    const Panel=readyAdmin||Admin
+    return <Suspense fallback={<Loading label="Admin panel ochilmoqda…"/>}><Panel user={user} onLogout={logout} onEnterAs={enterAs} /></Suspense>;
   }
 
   if (!data&&!stateError) return <Loading label="Kurslar yuklanmoqda…"/>;

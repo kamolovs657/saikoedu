@@ -190,3 +190,12 @@
   .campus .discovery .v10-section#courses{contain-intrinsic-size:auto 3100px}
   .campus .discovery .v10-section#campus-demo{contain-intrinsic-size:auto 1580px}
 }
+
+/* Avoid compositing each dashboard card and every off-screen slide. */
+body:has(.campus .ax,.campus .site,.campus .gateway)::before{animation:none}
+.campus .ax-slide[aria-current=false] .ax-in{content-visibility:auto}
+.campus :is(.ax-card,.ax-st,.ax-work,.ax-stat,.ax-err,.ax-banner,.bcard,.ccard,.level,.board,.topic,.site .nav,.site .panel){
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+.campus .ax :is(.ax-rise,.ax-pop,.ax-feed>div,.ax-bar,.ax-st,.ax-stat){animation:none!important}
+.campus .ax-line{animation:none;stroke-dashoffset:0}

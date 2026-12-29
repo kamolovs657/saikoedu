@@ -57,6 +57,7 @@ async function request(path, body, uploadToken) {
     throw new Error("Server bilan aloqa yo'q. Internetni tekshiring.");
   }
   const data = await res.json().catch(() => null);
+  if (path==='login?entry=1'||path==='admin/impersonate?entry=1')window.dispatchEvent(new Event('entry-response'))
   if (res.status===401 && !/^(me|login)(\?|$)/.test(path)){
     invalidate()
     window.dispatchEvent(new Event('saiko-session-ended'))

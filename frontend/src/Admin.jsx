@@ -62,21 +62,7 @@ const STATUS = {
 };
 const KIND = { login: "🔑", test: "📝", submit: "📤", review: "✅", points: "⭐", admin: "👤" };
 
-function useCount(n) {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    let raf, t0;
-    const step = (t) => {
-      t0 ??= t;
-      const p = Math.min(1, (t - t0) / 900);
-      setV(Math.round(n * (1 - (1 - p) ** 3)));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [n]);
-  return v;
-}
+
 
 const Avatar = ({ s, size = 44 }) => {
   if(s.photo)return <img className="portrait" src={"/api/avatar/"+s.photo} alt="" width={size} height={size} loading="lazy"/>;
@@ -269,7 +255,7 @@ function Chart({ series }) {
 }
 
 function Stat({ icon, label, value, hot, onClick, i }) {
-  const v = useCount(value);
+  const v = value;
   return (
     <button className={"ax-stat ax-gl ax-rise" + (hot ? " hot" : "")} style={{ "--i": i }} onClick={onClick}>
       <span className="ax-stat-ic"><I n={icon} /></span>
