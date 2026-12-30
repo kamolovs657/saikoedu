@@ -11,7 +11,7 @@ def get(client,path):
     return r.json
 
 items=get(b,'market')['items']
-assert sum(i['slot']=='banner' and i['motion'] for i in items)==8
+assert sum(i['slot']=='banner' and i['motion'] for i in items)==14
 for item in ['f1','a1','b6']:
     post(b,'market',action='buy',item=item)
     post(b,'market',action='wear',item=item)
@@ -61,4 +61,4 @@ post(b,'market',action='remove',item='a1')
 badge=get(c,peer)['peer']
 assert badge['handle']=='testone' and not badge['equipped']
 assert get(v,'portfolio/testone')['profile']['equipped']==dict(banner='b6')
-print('PASS 8 animated banners, ranking, admin, private and group chats, mentor, removal, privacy')
+print('PASS 14 animated banners, ranking, admin, private and group chats, mentor, removal, privacy')

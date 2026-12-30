@@ -22,17 +22,38 @@ collection('frame', 'f', [
     ('Chaqmoq', 42, 1), ('Fir’avn', 24, 0), ('Oltin kuz', 10, 0), ('Neon mushuk', 28, 1),
     ('Pulsar', 15, 1), ('Kvant', 18, 1), ('Quyosh nuri', 25, 1), ('Sayyora', 20, 1),
     ('Zangori', 5, 0), ('Atirgul', 8, 0), ('Yashil yoy', 7, 0), ('Kumush', 9, 0),
+    ('Muz tig‘lari', 105, 1), ('Iblis niqobi', 145, 1), ('Tulki tumori', 115, 1), ('Oltin burgut', 65, 0),
+    ('Plazma dvigateli', 110, 1), ('Binafsha katana', 130, 1), ('Oy qo‘rg‘oni', 75, 0), ('Kapitan langari', 55, 0),
+    ('Qor kiyigi', 70, 0), ('Gilos guli', 95, 1), ('O‘rmon kamoni', 60, 0), ('Neon ritmi', 125, 1),
+    ('Feniks olovi', 180, 1), ('Bo‘ri panjasi', 135, 1), ('Samoviy olmos', 80, 0), ('Lava shoxlari', 160, 1),
+    ('Magnit maydon', 80, 1), ('Rasadxona', 95, 1), ('Safir qirrasi', 42, 0), ('Oltin dafna', 48, 0),
+    ('Kometa izi', 90, 1), ('Zangori impuls', 75, 1), ('Yulduzli gul', 38, 0), ('Oniks qalqoni', 50, 0),
 ])
 collection('avatar', 'a', [
-    ('Qutb tulkisi', 25, 1), ('Uchuvchi', 10, 0), ('Oltin ritsar', 32, 1), ('Ajdar', 45, 1),
-    ('Soya', 30, 1), ('Tungi boyqush', 22, 1), ('Samuray', 40, 1), ('Robi', 5, 0),
-    ('Sehrgar', 28, 1), ('Sher', 42, 1), ('G‘avvos', 23, 1), ('Musiqachi', 16, 1),
-    ('Arvoh', 34, 1), ('Ixtirochi', 8, 0), ('Qor barsi', 26, 1), ('Kamonchi', 12, 0),
+    ('Qutb tulkisi', 95, 1), ('Uchuvchi', 55, 0), ('Oltin ritsar', 110, 1), ('Ajdar', 150, 1),
+    ('Soya', 115, 1), ('Tungi boyqush', 90, 1), ('Samuray', 140, 1), ('Robi', 40, 0),
+    ('Sehrgar', 105, 1), ('Sher', 145, 1), ('G‘avvos', 85, 1), ('Musiqachi', 75, 1),
+    ('Arvoh', 125, 1), ('Ixtirochi', 45, 0), ('Qor barsi', 100, 1), ('Kamonchi', 60, 0),
+    ('Ayla · Muz tig‘i', 180, 1), ('Ren · Qizil niqob', 210, 1), ('Yuna · Oy tulkisi', 200, 1), ('Sahro shahzodasi', 110, 0),
+    ('Mira · Osmon', 160, 1), ('Rai · Yashin', 220, 1), ('Luna · Hilol', 170, 1), ('Kaito · Qaroqchi', 90, 0),
+    ('Sora · Qirov', 165, 1), ('Hana · Sakura', 185, 1), ('Taro · O‘rmon', 100, 0), ('Nika · Neon', 175, 1),
+    ('Rina · Feniks', 235, 1), ('Akio · Bo‘ri', 190, 1), ('Astra · Yulduz', 115, 0), ('Kuro · Vulqon', 240, 1),
 ])
 collection('banner', 'b', [
     ('Qutb yog‘dusi', 45, 1), ('Neon shahar', 55, 1), ('Ipak yo‘li', 50, 1), ('Sakura oqshomi', 40, 1),
     ('Koinot', 15, 1), ('Sirli o‘rmon', 12, 1), ('Qizil oy', 20, 1), ('Moviy orollar', 10, 1),
+    ('Ayla · Muz bo‘roni', 210, 1), ('Ren · Qora qarg‘alar', 220, 1),
+    ('Nika · Neon tun', 195, 1), ('Taro · Sehrli vodiy', 185, 1),
+    ('Ayla · To‘lqin tig‘i', 80, 0), ('Ren · Qizil quyosh', 90, 0),
+    ('Yuna · To‘qqiz dum', 95, 0), ('Sahro lochini', 70, 0),
+    ('Mira · Havo floti', 85, 0), ('Olov ajdari', 100, 0),
+    ('Luna · Yulduzli okean', 90, 0), ('Hana · Bahor zarbasi', 85, 0),
+    ('Muz va olov', 270, 1), ('Neon va tabiat', 260, 1),
 ])
+
+# Stable IDs keep existing purchases and the original paid amount intact.
+NEW = {f'{prefix}{n}' for prefix, first, last in [('f',25,48),('a',17,32),('b',9,22)]
+       for n in range(first,last+1)}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS market_items(
@@ -164,5 +185,5 @@ def register(app, account, body, row, rows, run, now):
                 entry['reason'] = 'Market · '+ITEMS[entry['item']][0]
         return jsonify(**wallet, balance=max(0,wallet['earned']-wallet['spent']), history=history,
             creator=creator, equipped={ITEMS[k][2]:k for k,v in owned.items() if v and k in ITEMS},
-            items=[dict(id=k,name=v[0],price=v[1],slot=v[2],motion=v[3],owned=k in owned,active=bool(owned.get(k)))
+            items=[dict(id=k,name=v[0],price=v[1],slot=v[2],motion=v[3],fresh=k in NEW,owned=k in owned,active=bool(owned.get(k)))
                    for k,v in ITEMS.items()])

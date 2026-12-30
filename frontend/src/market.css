@@ -153,3 +153,37 @@ dialog.am-shop:not([open]),dialog.am-confirm:not([open]){display:none}
 .am-preview .am-scene .at-play,.am-preview .am-scene .am-reset{z-index:3}
 .am-preview .am-scene>.at-landscape{isolation:auto}
 @media(max-width:365px){.am-shop .am-details .am-buy{padding:6px 7px;font-size:11px}}
+
+.am-shop .am-filters{flex-wrap:wrap;flex:none}
+.am-shop .am-filters button{padding-inline:8px}
+.am-card[data-new=true]:not([aria-pressed=true]){background:radial-gradient(ellipse at top,#2a4164,#111d31 80%)}
+.am-shop .am-card strong{text-wrap:balance}
+.am-shop .am-card>.am-have,.am-shop .am-card>.am-price{margin-top:auto}
+.am-zoom{position:absolute;z-index:4;display:flex;gap:5px;left:8px;top:8px}
+.am-zoom button,.am-wide header button{width:38px;height:38px;min-height:38px;border:1px solid #ffffff40;border-radius:50%;background:#0b1225bb;color:white;padding:0;font-size:17px}
+.am-scene:has(.am-zoom) .am-reset{top:auto;bottom:7px;left:auto;right:8px}
+.am-scene[data-art-only=true] :is(.am-who,.am-shade){display:none}
+.am-wide{background:#0c172a;color:#ecf5ff;border:1px solid #405674;width:min(97vw,1380px,calc(380dvh - 260px));max-width:none;max-height:99dvh;padding:0;margin:auto;border-radius:18px;overflow:hidden}
+.am-wide::backdrop{background:#000c;backdrop-filter:blur(9px)}
+.am-wide>header{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 18px;gap:12px}
+.am-wide .at-landscape{aspect-ratio:4;width:100%;background-size:contain;background-repeat:no-repeat}
+.am-wide .at-landscape video{object-fit:contain}
+@media(min-width:836px){
+ .am-preview .am-scene[data-art-only=true]{height:auto;aspect-ratio:2.06}
+}
+@media(max-width:835px){
+ .am-shop .am-filters button{padding-inline:6px}
+ .am-zoom{flex-direction:column;gap:4px;left:5px;top:6px}
+ .am-zoom button{height:35px;width:35px;min-height:35px}
+ .am-scene:has(.am-zoom) .am-who{padding-left:18%;gap:9%}
+ .am-scene:has(.am-zoom) .am-who>div+div{max-width:49%}
+ .am-details>div{min-width:0}
+ .am-details>.am-buy{flex:none;max-width:48%}
+ .am-details strong{font-size:14px;line-height:1.25}
+ .am-details small{margin-top:3px}
+}
+@media(max-width:365px){
+ .am-shop .am-filters button{font-size:11px;padding-inline:4px}
+ .am-shop .am-details strong{font-size:13px}
+ .am-shop .am-wide header strong{font-size:13px}
+}
