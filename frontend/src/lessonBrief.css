@@ -29,3 +29,10 @@
 .eduActivity small {display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
 html[data-mode=light] .eduPick select {background:#fff;color:#10264f}
 @media(max-width:480px){.eduBrief p{font-size:15px}.eduGroups button{font-size:13px;padding:6px 9px}.eduSample pre{font-size:13px;padding:12px}.eduSample button{font-size:12px;padding:5px}.eduSample>div{padding-left:10px}}
+.eduTutorial {margin:12px 0;padding:12px;background:#678be414;border:1px solid var(--line);border-radius:16px}
+.eduTutorial>button {display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;width:100%;padding:10px;border:0;border-radius:11px;background:#2256cb;color:white;font:inherit;font-weight:650;cursor:pointer}
+.eduTutorial>button svg {flex:none}
+.eduTutorial>p {margin:8px 0 0;font-size:14px}
+.eduTutorial .videoBox>div {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.eduTutorial .videoBox a {background:transparent;padding:0;color:inherit;text-decoration:underline;font-size:14px}
+.eduTutorial .videoBox iframe {width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px}
