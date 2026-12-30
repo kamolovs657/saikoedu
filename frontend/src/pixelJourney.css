@@ -57,3 +57,28 @@
  .film-caption p{font-size:14px}
  .film-caption h2{font-size:23px}
 }
+
+/* Keep the action area stable as each caption changes. */
+.sx-cinema:has(.px-story){background:radial-gradient(ellipse at 50% 26%,#252264,transparent 68%),#050922}
+.px-story .sx-controls{align-items:center;justify-content:center}
+.px-story .sx-controls button{transition:scale .24s cubic-bezier(.2,2,.4,1),box-shadow .22s,opacity .2s}
+.px-story .sx-controls button:active{scale:.91}
+.px-story .sx-controls .sx-go{min-width:min(215px,68vw);background:linear-gradient(120deg,#80fff0,#75caff);box-shadow:0 4px 0 #297bbc,0 10px 30px #2baaff35}
+.px-story .sx-controls .sx-go:active{box-shadow:0 1px 0 #297bbc}
+.px-story .sx-track span{height:6px;border-radius:2px}
+.px-story .sx-track i{background:linear-gradient(90deg,#63c0ff,#8affeb)}
+@media(min-width:621px) and (min-height:661px){
+ .px-story .px-window{width:min(89vw,calc((100dvh - 376px)*1.875),880px)}
+ .px-caption{margin-top:20px;min-height:138px}
+ .px-caption h2{font-size:clamp(30px,4.1vw,46px)}
+ .px-caption p{max-width:720px;font-size:17px}
+}
+@media(max-width:620px){
+ .px-story .px-window{min-height:180px;max-height:95vw}
+ .px-story .px-window canvas{object-position:center}
+ .px-story .px-window[data-wide=true] canvas{background:linear-gradient(#101739,#373784 30%,#131635 68%)}
+ .px-story .px-caption{min-height:145px}
+ .px-story{justify-content:center;padding-bottom:max(26px,env(safe-area-inset-bottom))}
+ .px-story .px-caption p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.px-story *{transition:none!important;animation:none!important}}
