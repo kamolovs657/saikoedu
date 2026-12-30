@@ -8,7 +8,37 @@ import './lessonBrief.css'
 
 const groups=[...new Set(activities.map(a=>a.group))]
 
-const videoItems=activities.filter(a=>tutorials[a.id])
+// Match the demonstration first. Keep the original exercises in the topic tabs.
+const demonstrations={
+  scene:{
+    title:'Logotipdan reklama rasmi yaratish',
+    step:'Firefly’da o‘zingiz chizgan belgini namuna sifatida tanlang. Uning qaysi buyumda ko‘rinishini yozing.',
+    sample:'Oq krujka ustidagi ko‘k belgi. Deraza yonidagi yog‘och stol, yumshoq tong nuri. Belgining shakli saqlansin. Fotosurat uslubi.',
+    check:'Belgini asliga solishtiring. Keyin krujkani daftar bilan almashtirib ko‘ring.'
+  },
+  motion:{
+    title:'Matndan harakatli lavha yaratish',
+    step:'Runway’da matndan video yaratish rejimini tanlang. Avval bitta harakatni tasvirlang.',
+    sample:'Deraza yonidagi sariq mushukcha sekin ko‘zini ochadi. Kamera joyida turadi. Ertalabki tabiiy yorug‘lik.',
+    check:'Kamera qimirlamayaptimi? Faqat harakatni «esnaydi» deb o‘zgartiring va natijalarni solishtiring.'
+  },
+  'AI-2-003':{
+    title:'Gemini Canvas’da reja tuzish',
+    step:'Gemini’da Canvas’ni tanlang. Yangi hujjatga qisqa reja yozdiring.',
+    sample:'HTML o‘rganish uchun uch kunlik reja tuz. Har kuni bitta mavzu va bitta o‘n daqiqalik mashq bo‘lsin.',
+    check:'Ikkinchi kunni havolalar mavzusiga almashtiring. Qolgan ikki kun saqlandimi?'
+  },
+  'AI-3-001':{
+    title:'Copilot’dan formula so‘rash',
+    step:'Microsoft Copilot’da yangi suhbat oching. Javobni keyin Excel’da sinang.',
+    url:'https://copilot.microsoft.com/'
+  },
+  research:{
+    title:'Qachon Perplexity tanlanadi?',
+    step:'Videodagi vositalarni solishtiring. Manba kerak bo‘lgan savolni Perplexity’da sinang.'
+  }
+}
+const videoItems=activities.filter(a=>tutorials[a.id]).map(a=>({...a,...demonstrations[a.id]}))
 
 function Tutorial({item,initial}) {
   const [open,setOpen]=useState(initial)
@@ -30,7 +60,7 @@ function Activity({item,watch=false}) {
     <p>{item.step}</p>
     <Sample key={item.id} text={item.sample} label={item.label} editable/>
     <div className="eduAnswer"><b>Tekshiring</b><p>{item.check}</p></div>
-    <a target="_blank" rel="noopener noreferrer" href={tools[item.tool]}>{item.tool} ochish <FiArrowUpRight/></a>
+    <a target="_blank" rel="noopener noreferrer" href={item.url||tools[item.tool]}>{item.url?'Microsoft Copilot':item.tool} ochish <FiArrowUpRight/></a>
     <small>Namuna tahrirlanadi. Matn avtomatik yuborilmaydi. Vosita yosh, hudud yoki tarif bo‘yicha cheklangan bo‘lsa, mashqni yozma bajaring.</small>
   </article>
 }
@@ -78,7 +108,7 @@ export function AiLab() {
       </button>)}
     </div>
     <Picker watch={watch} items={watch?videoItems:items} selected={selected} choose={choose}/>
-    {watch?<Activity item={current} watch/>:<details className="eduPreview" key={current.id} open={current.id!==activities[0].id}>
+    {watch?<Activity item={videoItems.find(a=>a.id===selected)} watch/>:<details className="eduPreview" key={current.id} open={current.id!==activities[0].id}>
       <summary>{current.tool} bilan mashq qilish</summary>
       <Activity item={current}/>
     </details>}
