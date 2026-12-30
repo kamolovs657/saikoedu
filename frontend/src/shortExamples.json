@@ -1,0 +1,1038 @@
+{
+  "WEB-TS-001": [
+    "const narx: number = 25000;",
+    "25000 o‘rniga qo‘shtirnoq ichida matn bersangiz, TypeScript xatoni ko‘rsatadi."
+  ],
+  "WEB-TS-002": [
+    "npm install -D typescript\nnpx tsc --version",
+    "Birinchi buyruq kompilyatorni loyihaga o‘rnatadi. Ikkinchisi versiyasini chiqaradi."
+  ],
+  "WEB-TS-003": [
+    "{\"compilerOptions\": {\"strict\": true}}",
+    "tsconfig.json ichidagi strict qo‘shimcha tur tekshiruvlarini yoqadi."
+  ],
+  "WEB-TS-004": [
+    "let yosh = 18;\nyosh = 19;",
+    "18 orqali yosh son ekani aniqlanadi. Yangi qiymat ham son bo‘lishi kerak."
+  ],
+  "WEB-TS-005": [
+    "let ism: string = \"Ali\";",
+    "string ismga matn yozish mumkinligini bildiradi."
+  ],
+  "WEB-TS-006": [
+    "const faol: boolean = true;\nconst ball: number = 9;",
+    "faol rost yoki yolg‘on qiymat, ball esa son saqlaydi."
+  ],
+  "WEB-TS-007": [
+    "const ball: number[] = [7, 9];\nconsole.log(ball[0]);",
+    "Kvadrat qavslar sonlar ro‘yxatini bildiradi. Birinchi ball 7."
+  ],
+  "WEB-TS-008": [
+    "const juft: [string, number] = [\"Ali\", 8];",
+    "Avval ism, keyin ball yoziladi. Ularning o‘rnini almashtirib bo‘lmaydi."
+  ],
+  "WEB-TS-009": [
+    "type Rang = \"oq\" | \"qora\";\nconst fon: Rang = \"oq\";",
+    "fon uchun faqat ikkita qiymatdan birini tanlash mumkin."
+  ],
+  "WEB-TS-010": [
+    "const x: unknown = \"Salom\";\nif (typeof x === \"string\") {\n  console.log(x.length);\n}",
+    "Tekshiruvdan keyin matn uzunligini o‘qish mumkin. Natija 5."
+  ],
+  "WEB-TS-011": [
+    "interface Kurs { nom: string }\nconst web: Kurs = { nom: \"HTML\" };",
+    "Kurs obyektida nom maydoni bo‘lishi shart."
+  ],
+  "WEB-TS-012": [
+    "type ID = number | string;\nconst id: ID = \"A7\";",
+    "ID turiga son ham, matn ham mos keladi."
+  ],
+  "WEB-TS-013": [
+    "type Profil = { ism: string; bio?: string };\nconst men: Profil = { ism: \"Ali\" };",
+    "Savol belgisi bio maydonini tashlab ketishga ruxsat beradi."
+  ],
+  "WEB-TS-014": [
+    "type Kitob = { readonly id: number };",
+    "Kitob yaratilgach, TypeScript id ni qayta yozishga ruxsat bermaydi."
+  ],
+  "WEB-TS-015": [
+    "type Ism = { ism: string };\ntype Talaba = Ism & { ball: number };",
+    "Talaba uchun ism va ball maydonlari birga talab qilinadi."
+  ],
+  "WEB-TS-016": [
+    "function ikki(x: number): number {\n  return x * 2;\n}\nconsole.log(ikki(4));",
+    "Funksiya 4 ni ikkiga ko‘paytiradi va 8 qaytaradi."
+  ],
+  "WEB-TS-017": [
+    "function salom(ism = \"Mehmon\", ...fan: string[]) {\n  return [ism, ...fan];\n}",
+    "salom() chaqirilsa, ro‘yxatda faqat «Mehmon» qoladi. Qo‘shimcha fanlar fan massiviga yig‘iladi."
+  ],
+  "WEB-TS-018": [
+    "type Hisob = (x: number) => number;\nconst kvadrat: Hisob = x => x * x;",
+    "Hisob son olib, son qaytaradigan funksiyani bildiradi. kvadrat(3) natijasi 9."
+  ],
+  "WEB-TS-019": [
+    "function qaytar<T>(x: T): T { return x; }\nconst a = qaytar(\"Salom\");",
+    "T kirgan qiymat turini saqlaydi. Bu yerda a matn bo‘ladi."
+  ],
+  "WEB-TS-020": [
+    "function uzun<T extends { length: number }>(x: T) {\n  return x.length;\n}",
+    "length maydoni bor qiymatlarni bera olasiz. uzun(\"Ali\") natijasi 3."
+  ],
+  "WEB-TS-021": [
+    "class Kurs {\n  constructor(public nom: string) {}\n}\nconst kurs = new Kurs(\"HTML\");",
+    "Konstruktor nomni saqlaydi. kurs.nom qiymati «HTML»."
+  ],
+  "WEB-TS-022": [
+    "class Sanoq {\n  private n = 0;\n  public ol() { return this.n; }\n}",
+    "n maydoni klass ichida ishlatiladi. ol() orqali 0 ni o‘qish mumkin."
+  ],
+  "WEB-TS-023": [
+    "abstract class Shakl {\n  abstract yuza(): number;\n}",
+    "Shakldan olingan aniq klass yuzani hisoblash usulini yozishi kerak."
+  ],
+  "WEB-TS-024": [
+    "export const pi = 3.14;",
+    "son.ts faylidagi pi ni boshqa faylga import { pi } from \"./son\" orqali oling."
+  ],
+  "WEB-TS-025": [
+    "type Kurs = { id: number; nom: string };\ntype Yangi = Omit<Kurs, \"id\">;",
+    "Yangi turida faqat nom qoladi."
+  ],
+  "WEB-TS-026": [
+    "const sarlavha = <h1>Salom</h1>;",
+    ".tsx faylida sarlavha JSX elementini saqlaydi."
+  ],
+  "WEB-TS-027": [
+    "function Salom({ ism }: { ism: string }) {\n  return <b>{ism}</b>;\n}",
+    "<Salom ism=\"Ali\" /> ekranga Ali ismini qalin qilib chiqaradi."
+  ],
+  "WEB-TS-028": [
+    "const [ball, setBall] = useState<number>(0);",
+    "React komponentida ball 0 dan boshlanadi. setBall(5) uni 5 ga o‘zgartiradi."
+  ],
+  "WEB-TS-029": [
+    "function yoz(e: React.ChangeEvent<HTMLInputElement>) {\n  console.log(e.currentTarget.value);\n}",
+    "Funksiyani input’ning onChange hodisasiga ulasangiz, yozilgan matn konsolga chiqadi."
+  ],
+  "WEB-TS-030": [
+    "function nom(x: unknown) {\n  return typeof x === \"string\" ? x : \"Noma’lum\";\n}",
+    "Server son qaytarsa, funksiya zaxira matnni tanlaydi."
+  ],
+  "WEB-TS-031": [
+    "const ish = [{ nom: \"Dars\", tayyor: false }];\nconst qolgan = ish.filter(i => !i.tayyor);",
+    "Bajarilmagan «Dars» vazifasi qolgan ro‘yxatiga o‘tadi."
+  ],
+  "WEB-TS-032": [
+    "const sarf: number[] = [1000, 2000];\nconst jami = sarf.reduce((a, b) => a + b, 0);",
+    "Yig‘indi 0 dan boshlanib 3000 ga yetadi."
+  ],
+  "WEB-TS-033": [
+    "const tovar = [{ narx: 40 }, { narx: 80 }];\nconst arzon = tovar.filter(t => t.narx < 50);",
+    "Filtr 40 turadigan mahsulotni qoldiradi."
+  ],
+  "WEB-TS-034": [
+    "npx tsc --noEmit",
+    "Koddagi tur xatolari tekshiriladi. JavaScript fayllari yaratilmaydi."
+  ],
+  "WEB-TS-035": [
+    "type Dars = { nom: string; ball: number };\nconst otdi = (d: Dars) => d.ball >= 80;",
+    "Dars natijasi 80 yoki undan yuqori bo‘lsa, funksiya true qaytaradi."
+  ],
+  "WEB-NEXT-001": [
+    "export default function Home() {\n  return <h1>Salom!</h1>;\n}",
+    "app/page.tsx ichida yozilsa, bosh sahifada «Salom!» chiqadi."
+  ],
+  "WEB-NEXT-002": [
+    "npx create-next-app@latest dars\ncd dars\nnpm run dev",
+    "App Router’ni tanlang. Terminalda mahalliy sayt manzili chiqadi."
+  ],
+  "WEB-NEXT-003": [
+    "public/logo.svg → /logo.svg",
+    "public ichidagi rasmga saytda /logo.svg manzili orqali murojaat qilasiz."
+  ],
+  "WEB-NEXT-004": [
+    "export default function Page() {\n  return <p>Birinchi darsim</p>;\n}",
+    "Next.js sahifani ochganda Page qaytargan matnni chiqaradi."
+  ],
+  "WEB-NEXT-005": [
+    "import s from \"./card.module.css\";\nconst card = <p className={s.title}>Dars</p>;",
+    "card.module.css ichidagi .title uslubi paragrafga qo‘llanadi."
+  ],
+  "WEB-NEXT-006": [
+    "app/about/page.tsx → /about",
+    "about papkasidagi page.tsx «Biz haqimizda» sahifasini beradi."
+  ],
+  "WEB-NEXT-007": [
+    "export default function Layout({ children }: { children: React.ReactNode }) {\n  return <html lang=\"uz\"><body>{children}</body></html>;\n}",
+    "children o‘rnida ochilgan sahifa ko‘rinadi. lang hujjat tilini bildiradi."
+  ],
+  "WEB-NEXT-008": [
+    "return <section><h2>Kurslar</h2>{children}</section>;",
+    "app/kurs/layout.tsx ichidagi sarlavha bo‘limning har bir sahifasida turadi."
+  ],
+  "WEB-NEXT-009": [
+    "import Link from \"next/link\";\nconst menu = <Link href=\"/about\">Biz haqimizda</Link>;",
+    "Havolani bossangiz, /about ochiladi."
+  ],
+  "WEB-NEXT-010": [
+    "app/(shop)/cart/page.tsx → /cart",
+    "Qavs ichidagi shop manzilga kirmaydi."
+  ],
+  "WEB-NEXT-011": [
+    "export default async function Page() {\n  const n = await db.course.count();\n  return <p>{n} ta kurs</p>;\n}",
+    "Serverda sozlangan db orqali kurslar sanaladi. Brauzerga natija boradi."
+  ],
+  "WEB-NEXT-012": [
+    "\"use client\";\nexport default function Tugma() {\n  return <button onClick={() => alert(\"Salom\")}>Bos</button>;\n}",
+    "Tugma bosilganda brauzerda «Salom» chiqadi."
+  ],
+  "WEB-NEXT-013": [
+    "return <Profile name={user.name} />;",
+    "Mijoz komponentiga faqat kerakli ismni uzating. Maxfiy maydonlarni serverda qoldiring."
+  ],
+  "WEB-NEXT-014": [
+    "<Suspense fallback={<p>Kuting…</p>}>\n  <Sharhlar />\n</Suspense>",
+    "Sharhlar tayyor bo‘lganda «Kuting…» yozuvi o‘rniga ular chiqadi."
+  ],
+  "WEB-NEXT-015": [
+    "<button onClick={() => reset()}>Qayta urinish</button>",
+    "error.tsx olgan reset funksiyasi bo‘limni qayta chizishga urinadi."
+  ],
+  "WEB-NEXT-016": [
+    "app/kurs/[slug]/page.tsx → /kurs/html",
+    "Bu manzilda slug qiymati html bo‘ladi."
+  ],
+  "WEB-NEXT-017": [
+    "const { slug } = await params;\nreturn <h1>{slug}</h1>;",
+    "Asinxron sahifa /kurs/css manzilidan css ni olib, sarlavhaga yozadi."
+  ],
+  "WEB-NEXT-018": [
+    "app/docs/[...path]/page.tsx → /docs/web/css",
+    "path ikkita qiymatdan iborat bo‘ladi — web va css."
+  ],
+  "WEB-NEXT-019": [
+    "const { q } = await searchParams;",
+    "/izlash?q=html manzilida q qiymati html bo‘ladi."
+  ],
+  "WEB-NEXT-020": [
+    "if (!kurs) notFound();",
+    "Kurs topilmasa, Next.js topilmadi sahifasini ko‘rsatadi."
+  ],
+  "WEB-NEXT-021": [
+    "export function GET() {\n  return Response.json({ son: 3 });\n}",
+    "app/api/son/route.ts dagi funksiya GET so‘roviga son qiymati 3 bo‘lgan JSON qaytaradi."
+  ],
+  "WEB-NEXT-022": [
+    "const data = await request.json();\nif (typeof data?.ism !== \"string\" || !data.ism.trim()) {\n  return new Response(\"Ism kerak\", { status: 400 });\n}",
+    "Ism bo‘sh yoki matn bo‘lmasa, server 400 javobini beradi."
+  ],
+  "WEB-NEXT-023": [
+    "\"use server\";\nexport async function profil() {\n  const user = await requireUser();\n  return user.name;\n}",
+    "Loyihadagi requireUser sessiyani tekshiradi. Faqat tekshirilgan ism qaytadi."
+  ],
+  "WEB-NEXT-024": [
+    "const ism = formData.get(\"ism\");",
+    "name=\"ism\" maydoni yo‘q bo‘lsa, qiymat null bo‘ladi."
+  ],
+  "WEB-NEXT-025": [
+    "revalidatePath(\"/kurslar\");",
+    "Kurs saqlangach, shu manzilning keshi yangilanishi uchun chaqiriladi."
+  ],
+  "WEB-NEXT-026": [
+    "type Maqola = { id: number; muallifId: number };",
+    "Ikki maqolaning id qiymati boshqa, muallifId qiymati bir xil bo‘lishi mumkin."
+  ],
+  "WEB-NEXT-027": [
+    "const url = process.env.DATABASE_URL;\nif (!url) throw new Error(\"Baza manzili yo‘q\");",
+    "Serverda manzil sozlanmagan bo‘lsa, ulanishdan oldin xato chiqadi."
+  ],
+  "WEB-NEXT-028": [
+    "const kurslar = await db.course.findMany({\n  select: { title: true }\n});",
+    "Prisma so‘rovi faqat kurs nomlarini oladi."
+  ],
+  "WEB-NEXT-029": [
+    "await db.post.updateMany({\n  where: { id, authorId: user.id },\n  data: { title }\n});",
+    "Tekshirilgan foydalanuvchiga tegishli yozuvgina o‘zgaradi."
+  ],
+  "WEB-NEXT-030": [
+    "const sahifa = await db.course.findMany({\n  orderBy: { id: \"asc\" }, skip: 10, take: 10\n});",
+    "Dastlabki o‘nta kurs tashlab ketiladi. Keyingi o‘ntasi olinadi."
+  ],
+  "WEB-NEXT-031": [
+    "const session = await auth();\nif (!session?.user) redirect(\"/login\");",
+    "Tizimga kirmagan mehmon kirish sahifasiga o‘tadi."
+  ],
+  "WEB-NEXT-032": [
+    "const user = await requireUser();\nreturn <p>{user.name}</p>;",
+    "Sessiya tasdiqlangach, profil egasining ismi chiqadi."
+  ],
+  "WEB-NEXT-033": [
+    "if (user.role !== \"admin\") {\n  return new Response(null, { status: 403 });\n}",
+    "Server roli admin bo‘lmagan foydalanuvchiga 403 qaytaradi."
+  ],
+  "WEB-NEXT-034": [
+    "if (!session?.user) redirect(\"/login\");",
+    "Yopiq sahifa ochilishidan oldin server sessiyani tekshiradi."
+  ],
+  "WEB-NEXT-035": [
+    "await signOut({ redirectTo: \"/\" });",
+    "Auth.js sessiyani tugatadi va bosh sahifaga qaytaradi."
+  ],
+  "WEB-NEXT-036": [
+    "export const metadata = {\n  title: \"Darslar\", description: \"HTML kursi\"\n};",
+    "Brauzer yorlig‘ida «Darslar» chiqadi."
+  ],
+  "WEB-NEXT-037": [
+    "export async function generateMetadata() {\n  const kurs = await getCourse();\n  return { title: kurs.title };\n}",
+    "getCourse topgan kurs nomi sahifa sarlavhasiga aylanadi."
+  ],
+  "WEB-NEXT-038": [
+    "<Image src=\"/logo.png\" width={80} height={80} alt=\"SAIKO EDU\" />",
+    "next/image rasm yuklanishidan oldin uning joyini ajratadi."
+  ],
+  "WEB-NEXT-039": [
+    "import { Inter } from \"next/font/google\";\nconst inter = Inter({ subsets: [\"latin\"] });",
+    "Matnli elementga className={inter.className} bersangiz, Inter qo‘llanadi."
+  ],
+  "WEB-NEXT-040": [
+    "export default function sitemap() {\n  return [{ url: \"https://example.com/kurs\" }];\n}",
+    "app/sitemap.ts bitta ochiq sahifani ro‘yxatga oladi."
+  ],
+  "WEB-NEXT-041": [
+    "type Vazifa = { nom: string; tayyor: boolean };",
+    "Har bir vazifaga nom va bajarilganlik holati kerak."
+  ],
+  "WEB-NEXT-042": [
+    "const topildi = items.filter(i => i.name.includes(q));",
+    "Filtr nomida q matni bor mahsulotlarni qoldiradi."
+  ],
+  "WEB-NEXT-043": [
+    "npm run build",
+    "Loyiha joylash uchun yig‘iladi. Xato bo‘lsa, avval terminaldagi fayl nomiga qarang."
+  ],
+  "WEB-NEXT-044": [
+    "npm run start",
+    "Build tugagach, tayyor nusxani serverda tekshirish mumkin."
+  ],
+  "WEB-NEXT-045": [
+    "const javob = await fetch(\"/api/kurslar\");\nif (!javob.ok) throw new Error(\"Yuklanmadi\");",
+    "Brauzer kurslar ro‘yxatini so‘raydi. Javob muvaffaqiyatsiz bo‘lsa, xabar beradi."
+  ],
+  "PY-BOT-001": [
+    "await message.answer(\"Salom!\")",
+    "Bot kelgan xabarga o‘sha chatda javob beradi."
+  ],
+  "PY-BOT-002": [
+    "/newbot",
+    "BotFather bot nomi va foydalanuvchi nomini so‘raydi. Tokenni boshqalarga yubormang."
+  ],
+  "PY-BOT-003": [
+    "import os\ntoken = os.environ[\"BOT_TOKEN\"]",
+    "Token server sozlamasidan olinadi. Uni kodga yozmang va ekranga chiqarmang."
+  ],
+  "PY-BOT-004": [
+    "start - Boshlash\nhelp - Yordam",
+    "BotFather ichida /setcommands orqali ikki buyruqli menyu tuzing."
+  ],
+  "PY-BOT-005": [
+    "if update.message:\n    print(update.message.content_type)",
+    "Yangilanishda xabar bo‘lsa, uning turi chiqadi."
+  ],
+  "PY-BOT-006": [
+    "python -m venv .venv",
+    "Loyiha ichida .venv muhiti yaratiladi."
+  ],
+  "PY-BOT-007": [
+    "async def salom(message):\n    await message.answer(\"Salom\")",
+    "await javob yuborilishini kutadi. Shu payt boshqa vazifalar ishlashi mumkin."
+  ],
+  "PY-BOT-008": [
+    "bot = Bot(token=token)\ndp = Dispatcher()",
+    "bot xabar yuboradi. dp kelgan xabarni kerakli funksiyaga yo‘naltiradi."
+  ],
+  "PY-BOT-009": [
+    "await dp.start_polling(bot)",
+    "Asinxron asosiy funksiya ichida bot yangilanishlarni kutishni boshlaydi."
+  ],
+  "PY-BOT-010": [
+    "@dp.message()\nasync def javob(message):\n    await message.answer(\"Xush kelibsiz!\")",
+    "Xabar yuborgan odamga salomlashuv boradi."
+  ],
+  "PY-BOT-011": [
+    "router = Router()\ndp.include_router(router)",
+    "Router’dagi funksiyalar dispatcher orqali hodisalarni qabul qiladi."
+  ],
+  "PY-BOT-012": [
+    "@router.message(CommandStart())\nasync def start(message):\n    await message.answer(\"Boshladik!\")",
+    "Faqat /start buyrug‘i uchun javob chiqadi."
+  ],
+  "PY-BOT-013": [
+    "@router.message(Command(\"help\"))\nasync def yordam(message):\n    await message.answer(\"/start bilan boshlang\")",
+    "/help yozgan odamga yo‘riqnoma keladi."
+  ],
+  "PY-BOT-014": [
+    "@router.message(F.text)\nasync def matn(message):\n    await message.answer(\"Matn keldi\")",
+    "Faqat matnli xabar shu funksiyaga tushadi."
+  ],
+  "PY-BOT-015": [
+    "@router.message()\nasync def boshqa(message):\n    await message.answer(\"/help ni tanlang\")",
+    "Bu funksiyani oxiriga qo‘ying. Oldingi filtrlardan o‘tmagan xabarlar shu yerga keladi."
+  ],
+  "PY-BOT-016": [
+    "kb = ReplyKeyboardMarkup(keyboard=[\n    [KeyboardButton(text=\"Kurslar\")]\n])",
+    "reply_markup=kb bilan yuborilgan tugma bosilganda «Kurslar» matni keladi."
+  ],
+  "PY-BOT-017": [
+    "btn = InlineKeyboardButton(\n    text=\"HTML\", callback_data=\"kurs_html\"\n)",
+    "Tugma nomi HTML. Bosilganda bot kurs_html qiymatini oladi."
+  ],
+  "PY-BOT-018": [
+    "await callback.answer(\"Tanlandi\")",
+    "Kutish belgisi yopilib, qisqa xabar chiqadi."
+  ],
+  "PY-BOT-019": [
+    "await message.edit_text(\"Tayyor\")",
+    "Bot o‘zi yuborgan xabar matnini o‘zgartiradi."
+  ],
+  "PY-BOT-020": [
+    "kb = InlineKeyboardBuilder()\nfor nom in [\"HTML\", \"CSS\"]:\n    kb.button(text=nom, callback_data=nom)\nkb.adjust(2)",
+    "kb.as_markup() bitta qatorda ikkita tugma beradi."
+  ],
+  "PY-BOT-021": [
+    "await state.set_state(Ariza.ism)",
+    "Keyingi xabar ism kiritish bosqichida qabul qilinadi."
+  ],
+  "PY-BOT-022": [
+    "class Ariza(StatesGroup):\n    ism = State()\n    kurs = State()",
+    "Arizada ism va kurs uchun ikki alohida bosqich bor."
+  ],
+  "PY-BOT-023": [
+    "await state.update_data(kurs=\"HTML\")\ndata = await state.get_data()",
+    "data[\"kurs\"] orqali HTML qiymatini qayta olasiz."
+  ],
+  "PY-BOT-024": [
+    "if not (message.text or \"\").strip():\n    await message.answer(\"Ism kiriting\")\n    return",
+    "Bo‘sh matn kelsa, funksiya shu yerda to‘xtaydi. Holat o‘zgarmaydi."
+  ],
+  "PY-BOT-025": [
+    "await state.clear()\nawait message.answer(\"Bekor qilindi\")",
+    "Vaqtinchalik qiymatlar va suhbat bosqichi tozalanadi."
+  ],
+  "PY-BOT-026": [
+    "CREATE TABLE users (id INTEGER PRIMARY KEY);",
+    "Har bir foydalanuvchi id raqami jadvalda bir marta saqlanadi."
+  ],
+  "PY-BOT-027": [
+    "async with aiosqlite.connect(\"bot.db\") as db:\n    await db.execute(\"SELECT 1\")",
+    "So‘rov tugagach, async with ulanishni yopadi."
+  ],
+  "PY-BOT-028": [
+    "await db.execute(\n    \"SELECT id FROM users WHERE id = ?\", (uid,)\n)",
+    "Savol belgisi o‘rniga uid alohida qiymat sifatida uzatiladi."
+  ],
+  "PY-BOT-029": [
+    "CREATE TABLE ariza (user_id INTEGER NOT NULL UNIQUE);",
+    "Bir xil user_id bilan ikkinchi yozuv kiritish xato beradi."
+  ],
+  "PY-BOT-030": [
+    "SELECT kurs, COUNT(*) FROM ariza GROUP BY kurs;",
+    "kurs ustuni bor jadvalda har bir kurs uchun arizalar soni chiqadi."
+  ],
+  "PY-BOT-031": [
+    "if not message.from_user or message.from_user.id not in admins:\n    return",
+    "Id ruxsat ro‘yxatida bo‘lmasa, funksiya to‘xtaydi."
+  ],
+  "PY-BOT-032": [
+    "SELECT id FROM ariza WHERE status = 'pending';",
+    "Faqat ko‘rib chiqilmagan arizalar qaytadi."
+  ],
+  "PY-BOT-033": [
+    "if callback.from_user.id not in admins:\n    await callback.answer(\"Ruxsat yo‘q\")\n    return",
+    "Tugma bosilganda ham foydalanuvchi huquqi tekshiriladi."
+  ],
+  "PY-BOT-034": [
+    "SELECT COUNT(*) FROM ariza\nWHERE vaqt >= ? AND vaqt < ?;",
+    "Bugun va ertangi kun boshlanishini parametr qilib bering. Faqat bugungi arizalar sanaladi."
+  ],
+  "PY-BOT-035": [
+    "logger.error(\"Arizani saqlab bo‘lmadi\")",
+    "Jurnalda xato sababi uchun joy qoldiring. Xabar matni va tokenni yozmang."
+  ],
+  "PY-BOT-036": [
+    "from handlers import kurslar\ndp.include_router(kurslar.router)",
+    "Kurslar funksiyalari alohida moduldan ulanadi."
+  ],
+  "PY-BOT-037": [
+    "assert \"/start\".startswith(\"/\")",
+    "Sinov haqiqiy botga xabar yubormasdan buyruq belgisini tekshiradi."
+  ],
+  "PY-BOT-038": [
+    "python -m bot",
+    "bot paketidagi __main__.py ishga tushadi. Polling uchun bitta nusxa ishlating."
+  ],
+  "PY-BOT-039": [
+    "info = await bot.get_webhook_info()\nprint(info.pending_update_count)",
+    "Qabul qilinishini kutayotgan yangilanishlar soni chiqadi."
+  ],
+  "PY-BOT-040": [
+    "await state.update_data(kurs=\"Python\")\nawait state.set_state(Ariza.ism)",
+    "Bot tanlangan kursni eslab qoladi va ism bosqichiga o‘tadi."
+  ],
+  "FLUTTER-1-001": [
+    "flutter doctor\nflutter create reja",
+    "Avval yetishmayotgan vositalarni tekshiring. Keyin reja loyihasini yarating."
+  ],
+  "FLUTTER-1-002": [
+    "final String nom = 'Dars';\nbool done = false;",
+    "nom vazifa matnini saqlaydi. false hali tugamaganini bildiradi."
+  ],
+  "FLUTTER-1-003": [
+    "bool valid(String s) => s.trim().isNotEmpty;",
+    "valid('   ') bo‘sh joylarni olib tashlaydi va false qaytaradi."
+  ],
+  "FLUTTER-1-004": [
+    "class Task {\n  final String title;\n  bool done;\n  Task(this.title, {this.done = false});\n}",
+    "Task('Dars') nomi Dars bo‘lgan bajarilmagan vazifani yaratadi."
+  ],
+  "FLUTTER-1-005": [
+    "final tasks = [Task('Dars')];\nfinal ochiq = tasks.where((t) => !t.done).toList();",
+    "ochiq ro‘yxatida faqat tugallanmagan ishlar qoladi."
+  ],
+  "FLUTTER-2-001": [
+    "import 'package:flutter/material.dart';\nvoid main() => runApp(const MaterialApp(\n  home: Scaffold(body: Text('Reja')),\n));",
+    "main ilovani ishga tushiradi. Ekranda «Reja» chiqadi."
+  ],
+  "FLUTTER-2-002": [
+    "Scaffold(\n  appBar: AppBar(title: const Text('Bugun')),\n  body: const Center(child: Text('Vazifa yo‘q')),\n)",
+    "«Bugun» tepada, «Vazifa yo‘q» markazda ko‘rinadi."
+  ],
+  "FLUTTER-2-003": [
+    "const TextField(\n  decoration: InputDecoration(labelText: 'Yangi vazifa'),\n)",
+    "Kiritish maydonining nomi «Yangi vazifa» bo‘ladi."
+  ],
+  "FLUTTER-2-004": [
+    "const ListTile(\n  title: Text('Dars'), trailing: Icon(Icons.check),\n)",
+    "Qatorning oxirida tasdiq belgisi chiqadi."
+  ],
+  "FLUTTER-2-005": [
+    "ListView.builder(\n  itemCount: tasks.length,\n  itemBuilder: (_, i) => Text(tasks[i].title),\n)",
+    "i kerakli qatorning raqamini bildiradi. Har qatorda vazifa nomi ko‘rinadi."
+  ],
+  "FLUTTER-3-001": [
+    "setState(() { son++; });",
+    "State ichidagi son bittaga oshadi va unga bog‘liq matn yangilanadi."
+  ],
+  "FLUTTER-3-002": [
+    "final controller = TextEditingController();\nfinal maydon = TextField(controller: controller);",
+    "controller.text yozilgan matnni beradi. Sahifa yopilganda controller.dispose() chaqiring."
+  ],
+  "FLUTTER-3-003": [
+    "final nom = controller.text.trim();\nif (nom.isEmpty) return;\nsetState(() => tasks.add(Task(nom)));",
+    "Bo‘sh satr qabul qilinmaydi. Nom bo‘lsa, yangi vazifa chiqadi."
+  ],
+  "FLUTTER-3-004": [
+    "CheckboxListTile(\n  value: task.done, title: Text(task.title),\n  onChanged: (v) => setState(() => task.done = v ?? false),\n)",
+    "Belgi bosilganda aynan shu vazifaning holati o‘zgaradi."
+  ],
+  "FLUTTER-3-005": [
+    "final task = ochiq[i];\nsetState(() => task.done = true);",
+    "Filtrlangan qatordagi obyektni o‘zgartirsangiz, asl ro‘yxatda ham holati yangilanadi."
+  ],
+  "FLUTTER-4-001": [
+    "final data = tasks.map((t) => {\n  'title': t.title, 'done': t.done\n}).toList();\nfinal matn = jsonEncode(data);",
+    "dart:convert dagi jsonEncode nom va holatlarni bitta JSON matniga aylantiradi."
+  ],
+  "FLUTTER-4-002": [
+    "final prefs = SharedPreferencesAsync();\nawait prefs.setString('tasks', matn);",
+    "shared_preferences paketi matnni tasks nomi bilan qurilmaga yozadi."
+  ],
+  "FLUTTER-4-003": [
+    "final s = await prefs.getString('tasks') ?? '[]';",
+    "Hali qiymat bo‘lmasa, s bo‘sh ro‘yxat matnini oladi."
+  ],
+  "FLUTTER-4-004": [
+    "try {\n  jsonDecode(s);\n} on FormatException {\n  print('Format xato');\n}",
+    "Yaroqsiz JSON kelsa, xabar chiqadi. Eski yozuvni o‘chirib yubormang."
+  ],
+  "FLUTTER-4-005": [
+    "final s = await prefs.getString('tasks') ?? '[]';\nfinal data = jsonDecode(s) as List;\nprint(data.length);",
+    "Ilovani to‘liq yopib oching. Chiqqan sonni saqlangan vazifalar soni bilan solishtiring."
+  ],
+  "LINUX-1-001": [
+    "pwd",
+    "Terminal joriy papka manzilini chiqaradi."
+  ],
+  "LINUX-1-002": [
+    "mkdir -p mashq/log\nls mashq",
+    "mashq ichida log papkasi paydo bo‘ladi."
+  ],
+  "LINUX-1-003": [
+    "ls -a",
+    "Nuqta bilan boshlanadigan nomlar ham chiqadi."
+  ],
+  "LINUX-1-004": [
+    "printf '%s\\n' INFO ERROR >> demo.log",
+    "Fayl oxiriga ikki qator qo‘shiladi."
+  ],
+  "LINUX-1-005": [
+    "cp demo.log nusxa.log\nmv nusxa.log bugun.log",
+    "Asl fayl saqlanadi. Nusxaning yangi nomi bugun.log."
+  ],
+  "LINUX-2-001": [
+    "ls -l demo.log\nid -un",
+    "Fayl egasini joriy foydalanuvchi nomi bilan taqqoslang."
+  ],
+  "LINUX-2-002": [
+    "ls -l demo.log",
+    "Masalan, -rw------- bo‘lsa, faqat egasi o‘qishi va yozishi mumkin."
+  ],
+  "LINUX-2-003": [
+    "chmod 600 nusxa.log",
+    "Mashq uchun yaratilgan nusxani faqat egasi o‘qiydi va yozadi."
+  ],
+  "LINUX-2-004": [
+    "find log -type f -name '*.log'",
+    "log ichida nomi .log bilan tugagan fayllar chiqadi."
+  ],
+  "LINUX-2-005": [
+    "diff -u demo.log bugun.log",
+    "Minus o‘chgan, plyus qo‘shilgan qatorni ko‘rsatadi."
+  ],
+  "LINUX-3-001": [
+    "head -n 1 demo.log\ntail -n 1 demo.log",
+    "Jurnalning birinchi va oxirgi qatori chiqadi."
+  ],
+  "LINUX-3-002": [
+    "grep -w ERROR demo.log",
+    "Alohida ERROR so‘zi bor satrlar chiqadi. ERROR42 mos kelmaydi."
+  ],
+  "LINUX-3-003": [
+    "grep -w ERROR demo.log | wc -l",
+    "Filtrdan o‘tgan qatorlar sanaladi."
+  ],
+  "LINUX-3-004": [
+    "awk '{print $2}' demo.log",
+    "Har satrning ikkinchi ustuni chiqadi."
+  ],
+  "LINUX-3-005": [
+    "sort demo.log | uniq -c",
+    "Bir xil satrlar yonma-yon keladi va sanaladi."
+  ],
+  "LINUX-4-001": [
+    "#!/usr/bin/env bash\necho \"Salom\"",
+    "Faylni salom.sh deb saqlang. bash salom.sh buyrug‘i «Salom» chiqaradi."
+  ],
+  "LINUX-4-002": [
+    "file=\"$1\"\ncat \"$file\"",
+    "bash kor.sh demo.log deyilsa, birinchi argument demo.log bo‘ladi."
+  ],
+  "LINUX-4-003": [
+    "if [[ ! -r \"$file\" ]]; then\n  echo \"O‘qib bo‘lmaydi\" >&2\n  exit 1\nfi",
+    "O‘qib bo‘lmaydigan faylda skript xato kodi bilan tugaydi."
+  ],
+  "LINUX-4-004": [
+    "day=$(date +%F)\necho \"$day\"",
+    "Joriy sana yil-oy-kun tartibida chiqadi."
+  ],
+  "LINUX-4-005": [
+    "awk '{print $2}' demo.log | sort | uniq -c",
+    "Holatlar ikkinchi ustunda bo‘lsa, har bir holat necha marta uchragani chiqadi."
+  ],
+  "DOCKER-1-001": [
+    "docker version",
+    "Client va Server qismlari ko‘rinsa, mijoz dvigatelga ulana olgan."
+  ],
+  "DOCKER-1-002": [
+    "docker pull alpine:3.22",
+    "Alpine tasvirining 3.22 tegi yuklanadi."
+  ],
+  "DOCKER-1-003": [
+    "docker run --rm alpine:3.22 echo Salom",
+    "«Salom» chiqadi va vaqtinchalik konteyner olib tashlanadi."
+  ],
+  "DOCKER-1-004": [
+    "docker ps -a",
+    "Ishlayotgan va to‘xtagan konteynerlar birga ko‘rinadi."
+  ],
+  "DOCKER-1-005": [
+    "docker logs dars",
+    "dars nomli konteynerning chiqish va xato xabarlari ko‘rinadi."
+  ],
+  "DOCKER-2-001": [
+    "FROM python:3.12-slim\nWORKDIR /app",
+    "Dockerfile Python asosini tanlaydi va ish papkasini /app qiladi."
+  ],
+  "DOCKER-2-002": [
+    "COPY index.html .",
+    "index.html tasvirning joriy ish papkasiga ko‘chadi."
+  ],
+  "DOCKER-2-003": [
+    "CMD [\"python\", \"-m\", \"http.server\", \"8000\"]",
+    "Konteyner ochilganda Python serveri 8000-portda ishlaydi."
+  ],
+  "DOCKER-2-004": [
+    ".env\n.git",
+    "Bu ikki satrni .dockerignore fayliga yozing. Ular build kontekstiga kirmaydi."
+  ],
+  "DOCKER-2-005": [
+    "docker build -t dars .",
+    "Buyruqni yana bajaring. O‘zgarmagan bosqichlarda CACHED yozuvini qidiring."
+  ],
+  "DOCKER-3-001": [
+    "docker run --rm -p 127.0.0.1:8080:8000 dars",
+    "Brauzerda localhost:8080 orqali konteynerdagi 8000-portga kirasiz."
+  ],
+  "DOCKER-3-002": [
+    "docker network create sinf",
+    "sinf nomli alohida ichki tarmoq yaratiladi."
+  ],
+  "DOCKER-3-003": [
+    "docker run --rm --network sinf alpine:3.22 wget -qO- http://web:8000",
+    "sinf tarmog‘idagi web konteyneri ishlayotgan bo‘lsa, uning sahifasi chiqadi."
+  ],
+  "DOCKER-3-004": [
+    "docker volume create daftar",
+    "Keyin -v daftar:/data orqali shu joyni konteynerga ulang."
+  ],
+  "DOCKER-3-005": [
+    "docker run --rm -v daftar:/data:ro alpine:3.22 ls /data",
+    "Konteyner daftar ichidagi nomlarni ko‘radi. :ro yozishni cheklaydi."
+  ],
+  "DOCKER-4-001": [
+    "services:\n  web:\n    build: .",
+    "Compose web xizmatini joriy papkadagi Dockerfile asosida yig‘adi."
+  ],
+  "DOCKER-4-002": [
+    "services:\n  db:\n    image: redis:7-alpine",
+    "Shu tarmoqdagi ilova Redis xizmatiga db nomi bilan ulanadi."
+  ],
+  "DOCKER-4-003": [
+    "services:\n  db:\n    image: redis:7-alpine\n    volumes: [\"store:/data\"]\nvolumes:\n  store: {}",
+    "Redis diskka yozgan fayllar store ichida qoladi."
+  ],
+  "DOCKER-4-004": [
+    "import redis\ndb = redis.Redis(host=\"db\", decode_responses=True)\nprint(db.get(\"salom\"))",
+    "salom kaliti bo‘lsa, uning qiymati matn ko‘rinishida chiqadi."
+  ],
+  "DOCKER-4-005": [
+    "print(db.incr(\"visits\"))",
+    "Yangi kalit uchun dastlab 1, keyingi chaqiruvda 2 chiqadi."
+  ],
+  "DEVOPS-1-001": [
+    "npm run build && npm test",
+    "Build muvaffaqiyatli tugagandan keyin test boshlanadi."
+  ],
+  "DEVOPS-1-002": [
+    "mkdir -p dist\ncp index.html dist/",
+    "Tayyor sahifaning nusxasi dist ichiga tushadi."
+  ],
+  "DEVOPS-1-003": [
+    "set -eu\nmkdir -p dist\ncp index.html dist/",
+    "index.html topilmasa, skript xato bilan tugaydi."
+  ],
+  "DEVOPS-1-004": [
+    "git rev-parse --short HEAD",
+    "Joriy commitning qisqa raqami chiqadi."
+  ],
+  "DEVOPS-1-005": [
+    "ls dist/",
+    "Tarqatiladigan nusxada kerakli fayllar borligini ko‘ring."
+  ],
+  "DEVOPS-2-001": [
+    "test -s dist/index.html\necho $?",
+    "Fayl bo‘sh bo‘lmasa 0 chiqadi."
+  ],
+  "DEVOPS-2-002": [
+    "grep -Fq '<h1>' dist/index.html && echo OK",
+    "Sarlavha tegi topilsa, OK chiqadi."
+  ],
+  "DEVOPS-2-003": [
+    "if ! test -s /dev/null; then echo OK; fi",
+    "Bo‘sh manba tekshiruvdan o‘tmaydi. Salbiy sinov OK chiqaradi."
+  ],
+  "DEVOPS-2-004": [
+    "python -m http.server 8080 --bind 127.0.0.1 --directory dist",
+    "Mahalliy brauzerda http://127.0.0.1:8080 ochiladi."
+  ],
+  "DEVOPS-2-005": [
+    "echo Build\nsh build.sh && echo Test && sh test.sh",
+    "Build xato bersa, Test yozuvi chiqmaydi."
+  ],
+  "DEVOPS-3-001": [
+    "on: [push]",
+    "Workflow faylida bu qator har bir push uchun ishni boshlaydi."
+  ],
+  "DEVOPS-3-002": [
+    "steps:\n  - uses: actions/checkout@v4",
+    "Runner loyiha fayllarini oladi."
+  ],
+  "DEVOPS-3-003": [
+    "- run: sh build.sh\n- run: test -s dist/index.html",
+    "Ikkinchi qadam build yaratgan faylni tekshiradi."
+  ],
+  "DEVOPS-3-004": [
+    "- uses: actions/upload-artifact@v4\n  with:\n    name: sayt\n    path: dist/",
+    "dist papkasi sayt nomli artefakt sifatida saqlanadi."
+  ],
+  "DEVOPS-3-005": [
+    "needs: check\nif: github.ref == 'refs/heads/main'",
+    "Deploy faqat main tarmog‘ida check muvaffaqiyatli tugagach ishlaydi."
+  ],
+  "DEVOPS-4-001": [
+    "curl -fsS http://127.0.0.1:8080/",
+    "Mahalliy server tayyor bo‘lsa, sahifa matni qaytadi."
+  ],
+  "DEVOPS-4-002": [
+    "curl -s -o /dev/null -w '%{http_code} %{time_total}' http://127.0.0.1:8080/",
+    "Birinchi son javob kodi, ikkinchisi sarflangan soniya."
+  ],
+  "DEVOPS-4-003": [
+    "if [ \"$xato\" -ge 3 ]; then echo \"Tekshiring\"; fi",
+    "Ketma-ket xatolar soni 3 ga yetsa, ogohlantirish chiqadi."
+  ],
+  "DEVOPS-4-004": [
+    "test -s old/dist/index.html && echo \"Nusxa bor\"",
+    "Tiklashdan oldin avvalgi nusxada sahifa borligini tekshiring."
+  ],
+  "DEVOPS-4-005": [
+    "sh build.sh && sh test.sh && echo \"Sinovdan o‘tdi\"",
+    "Ikkala bosqich tugasa, natijani staging muhitida tekshirish mumkin."
+  ],
+  "WEB-JS-075": [
+    "const task = { id: 1, title: \"Dars\", done: false, createdAt: Date.now() };\ntask.done = true;\nconsole.log(task.title, task.done);",
+    "done o‘zgargach, konsolda «Dars true» chiqadi."
+  ],
+  "WEB-BS-025": [
+    "<main class=\"container py-4\">\n  <h1>Kurslar</h1>\n  <a class=\"btn btn-primary\" href=\"/kurs\">Kursni ko‘rish</a>\n</main>",
+    "Bootstrap ulangan bo‘lsa, container sahifani markazlaydi. Havola tugma kabi ko‘rinadi."
+  ],
+  "WEB-REACT-002": [
+    "function App() {\n  return <main><Menu /><Kurslar /></main>;\n}",
+    "Menu va Kurslar alohida komponentlar. App ularni bir sahifaga yig‘adi."
+  ],
+  "WEB-REACT-038": [
+    "return user?.role === \"admin\" ? <Panel /> : <Kirish />;",
+    "Rolga qarab ko‘rinish tanlanadi. Server har bir so‘rovda huquqni alohida tekshirishi kerak."
+  ],
+  "WEB-REACT-045": [
+    "function App() {\n  return <Layout><Kurslar /></Layout>;\n}",
+    "Layout umumiy dizaynni, Kurslar esa sahifa mazmunini beradi."
+  ],
+  "WEB-HOST-001": [
+    "https://example.com/dars",
+    "example.com domen, /dars esa serverdagi sahifa yo‘li."
+  ],
+  "WEB-HOST-004": [
+    "<p>Bugun dars bor</p>",
+    "Statik fayldagi matn o‘zgarmaydi. Dinamik sahifa uni jadvaldan olib yangilashi mumkin."
+  ],
+  "WEB-PORT-001": [
+    "<nav><a href=\"#ishlar\">Ishlarim</a></nav>\n<section id=\"ishlar\"><h2>Loyihalar</h2></section>",
+    "Havoladagi #ishlar bo‘lim id siga mos. Havola bosilsa, shu joy ochiladi."
+  ],
+  "WEB-PORT-003": [
+    "<input type=\"email\" required>",
+    "«Email majburiy» talabini tekshiring. Forma bo‘sh maydon bilan yuborilmasligi kerak."
+  ],
+  "WEB-PORT-005": [
+    "<a href=\"cv.pdf\" download>CV yuklash</a>",
+    "cv.pdf ni sahifa yoniga saqlang. Havola rezyumeni yuklab olishga yordam beradi."
+  ],
+  "WEB-HTML-001": [
+    "<h1>SAIKO EDU</h1>\n<p>HTML kursiga xush kelibsiz!</p>",
+    "h1 sarlavha yaratadi. p uning tagida salomlashuv matnini chiqaradi."
+  ],
+  "WEB-HTML-002": [
+    "<!doctype html>\n<html lang=\"uz\">\n  <head><title>Birinchi sahifa</title></head>\n  <body><h1>Salom!</h1></body>\n</html>",
+    "Brauzer yorlig‘ida «Birinchi sahifa», sahifaning o‘zida «Salom!» chiqadi."
+  ],
+  "WEB-HTML-003": [
+    "<!doctype html>\n<html lang=\"uz\">\n  <head><title>Xabar</title></head>\n  <body>Bugungi xabar</body>\n</html>",
+    "DOCTYPE brauzerga standart rejimni tanlatadi. html ichida head sahifa haqida ma’lumot, body esa o‘qiladigan matnni saqlaydi."
+  ],
+  "WEB-HTML-004": [
+    "<head>\n  <meta charset=\"UTF-8\">\n  <title>Kurslar</title>\n</head>",
+    "UTF-8 o‘zbekcha harflarni to‘g‘ri ko‘rsatishga yordam beradi. Yorliqda «Kurslar» yoziladi."
+  ],
+  "WEB-HTML-005": [
+    "<p lang=\"uz\">Salom!</p>",
+    "p teg, lang tilni bildiruvchi atribut. Ochuvchi teg, matn va yopuvchi teg birgalikda elementni hosil qiladi."
+  ],
+  "WEB-HTML-006": [
+    "<h1>Dasturlash</h1>\n<h2>HTML</h2>\n<h3>Havolalar</h3>",
+    "h1 asosiy mavzu, h2 uning bo‘limi, h3 esa kichik bo‘lim. Darajalar h6 gacha davom etadi."
+  ],
+  "WEB-HTML-007": [
+    "<p>Bugun dars bor.</p>\n<p>Dars soat 10 da boshlanadi.</p>",
+    "Har bir p yangi paragraf boshlaydi. Ikki gap alohida ko‘rinadi."
+  ],
+  "WEB-HTML-008": [
+    "<p>Buxoro<br>Jondor</p>\n<hr>\n<p>Ish vaqti 9 dan 18 gacha</p>",
+    "br Jondorni yangi qatorga tushiradi. hr manzil bilan ish vaqtini ajratadi."
+  ],
+  "WEB-HTML-009": [
+    "<strong>Muhim</strong>\n<em>bugun</em>\n<b>HTML</b> va <i>frontend</i>",
+    "strong muhimlik, em urg‘u bildiradi. b e’tiborni tortadi, i atama yoki alohida ohangni ajratadi."
+  ],
+  "WEB-HTML-010": [
+    "H<sub>2</sub>O va x<sup>2</sup>\n<mark>Yangi</mark> <del>Eski</del>\n<small>Izoh</small>",
+    "sub pastki, sup yuqori indeks beradi. mark ajratadi, del o‘chirilgan matnni, small kichik izohni bildiradi."
+  ],
+  "WEB-HTML-011": [
+    "<!-- Bu izoh -->\n<p>Salom</p>",
+    "Ekranda faqat «Salom» chiqadi. Izoh sahifa manba kodida qoladi."
+  ],
+  "WEB-HTML-012": [
+    "<a href=\"/kurslar\">Kurslarni ko‘rish</a>",
+    "a havola yaratadi. Yozuv bosilganda href ichidagi /kurslar manzili ochiladi."
+  ],
+  "WEB-HTML-013": [
+    "<a href=\"https://example.com\">Sayt</a>\n<a href=\"dars.html\">Dars</a>",
+    "Birinchi havola to‘liq manzilni beradi. Ikkinchisi joriy papkadan dars.html ni izlaydi."
+  ],
+  "WEB-HTML-014": [
+    "<img src=\"olma.jpg\" alt=\"Qizil olma\">",
+    "src rasm yo‘lini ko‘rsatadi. alt rasm mazmunini matn bilan ifodalaydi."
+  ],
+  "WEB-HTML-015": [
+    "<ol>\n  <li>Faylni oching</li>\n  <li>Matn yozing</li>\n</ol>",
+    "ol ro‘yxatni raqamlaydi. Har bir li alohida qadam bo‘ladi."
+  ],
+  "WEB-HTML-016": [
+    "<ul>\n  <li>Olma</li>\n  <li>Anor</li>\n</ul>",
+    "ul raqamsiz ro‘yxat yaratadi. Mevalar oldida belgilar chiqadi."
+  ],
+  "WEB-HTML-017": [
+    "<dl>\n  <dt>HTML</dt>\n  <dd>Sahifa tuzilishini belgilaydi.</dd>\n</dl>",
+    "dt atama, dd uning izohi. dl ularni bir ro‘yxatda saqlaydi."
+  ],
+  "WEB-HTML-018": [
+    "<table>\n  <tr><th>Ism</th><th>Ball</th></tr>\n  <tr><td>Ali</td><td>90</td></tr>\n</table>",
+    "tr qator ochadi. th ustun nomi, td esa Ali va 90 kabi qiymatlarni beradi."
+  ],
+  "WEB-HTML-019": [
+    "<table>\n  <tr><th colspan=\"2\">Kurs</th></tr>\n  <tr><td rowspan=\"2\">Web</td><td>HTML</td></tr>\n  <tr><td>CSS</td></tr>\n</table>",
+    "Kurs sarlavhasi ikki ustunni, Web katagi ikki qatorni egallaydi."
+  ],
+  "WEB-HTML-020": [
+    "<audio controls src=\"dars.mp3\"></audio>",
+    "src ovoz faylini tanlaydi. controls tinglash va to‘xtatish tugmalarini chiqaradi."
+  ],
+  "WEB-HTML-021": [
+    "<video controls width=\"300\" src=\"dars.mp4\"></video>",
+    "Video 300 piksel kenglikda chiqadi. controls orqali uni boshqarasiz."
+  ],
+  "WEB-HTML-022": [
+    "<iframe src=\"xarita.html\" title=\"Maktab xaritasi\"></iframe>",
+    "Sahifa ichida xarita.html ochiladi. title oynaning vazifasini tushuntiradi."
+  ],
+  "WEB-HTML-023": [
+    "<form>\n  <label for=\"ism\">Ismingiz</label>\n  <input id=\"ism\" name=\"ism\">\n</form>",
+    "for va id bir xil. «Ismingiz» yozuvini bossangiz, kursor maydonga o‘tadi."
+  ],
+  "WEB-HTML-024": [
+    "<input type=\"text\" placeholder=\"Ism\">\n<input type=\"number\" min=\"1\">",
+    "Birinchi maydon matn, ikkinchisi son uchun. min eng kichik ruxsat etilgan qiymatni belgilaydi."
+  ],
+  "WEB-HTML-025": [
+    "<label><input type=\"radio\" name=\"til\" value=\"uz\">UZ</label>\n<label><input type=\"radio\" name=\"til\" value=\"en\">EN</label>\n<label><input type=\"checkbox\">Eslatma</label>",
+    "Ikkita radio bir xil name olgan. Bitta tilni tanlaysiz. Eslatmani mustaqil yoqasiz."
+  ],
+  "WEB-HTML-026": [
+    "<select aria-label=\"Kurs\">\n  <option>HTML</option>\n  <option>CSS</option>\n</select>\n<textarea aria-label=\"Izoh\"></textarea>",
+    "select ro‘yxatdan bir option tanlashga, textarea esa bir necha qator yozishga xizmat qiladi."
+  ],
+  "WEB-HTML-027": [
+    "<form action=\"/izlash\">\n  <input name=\"q\" aria-label=\"Qidiruv\">\n  <button type=\"submit\">Izlash</button>\n</form>",
+    "HTML yozib tugmani bossangiz, brauzer /izlash?q=HTML manziliga so‘rov yuboradi."
+  ],
+  "WEB-HTML-028": [
+    "<form>\n  <input type=\"email\" required>\n  <button>Yuborish</button>\n</form>",
+    "required bo‘sh qiymatni, email noto‘g‘ri formatni tekshiradi. Xatoda brauzer formani yubormaydi."
+  ],
+  "WEB-HTML-029": [
+    "<p>Yangi <span>kurs</span></p>\n<p>Keyingi qator</p>",
+    "span satr ichida qoladi. Har bir p odatda yangi qatordan boshlanadi."
+  ],
+  "WEB-HTML-030": [
+    "<div>\n  <p>Narx <span>100 000</span> so‘m</p>\n</div>",
+    "div butun blokni guruhlaydi. span faqat narxga alohida uslub berishga yordam beradi."
+  ],
+  "WEB-HTML-031": [
+    "<header>SAIKO EDU</header>\n<nav><a href=\"/\">Bosh sahifa</a></nav>\n<main>Darslar</main>\n<footer>Aloqa</footer>",
+    "header yuqori qism, nav menyu, main asosiy mazmun, footer esa sahifa oxirini belgilaydi."
+  ],
+  "WEB-HTML-032": [
+    "<section>\n  <h2>Yangiliklar</h2>\n  <article>Yangi kurs ochildi.</article>\n</section>\n<aside>Yana o‘qing</aside>\n<figure><img src=\"kurs.jpg\" alt=\"Kurs rejasi\">\n  <figcaption>1-hafta</figcaption>\n</figure>",
+    "section bo‘limni, article mustaqil xabarni, aside qo‘shimcha ma’lumotni bildiradi. figure rasmni izohi bilan birlashtiradi."
+  ],
+  "WEB-HTML-033": [
+    "<label for=\"q\">Qidiruv</label>\n<input id=\"q\">\n<button>Izlash</button>",
+    "Tab orqali maydon va tugmaga o‘ting. label ekran o‘qish dasturiga maydon nomini bildiradi."
+  ],
+  "WEB-HTML-034": [
+    "<title>HTML kursi</title>\n<meta name=\"description\" content=\"35 ta HTML darsi\">",
+    "head ichiga yozing. title nomni, description qisqa mazmunni beradi. To‘liq hujjatni HTML validatorida tekshiring."
+  ],
+  "WEB-HTML-035": [
+    "<nav><a href=\"#kurs\">Kursga o‘tish</a></nav>\n<main id=\"kurs\">\n  <h1>HTML kursi</h1>\n  <p>35 ta dars</p>\n</main>",
+    "Menyu, sarlavha va matn birlashdi. Havoladagi #kurs main ichidagi id bilan mos keladi."
+  ],
+  "WEB-CSS-055": [
+    "<style>\n  main { display: grid; gap: 12px; }\n  @media (min-width: 700px) {\n    main { grid-template-columns: repeat(3, 1fr); }\n  }\n</style>\n<main><article>HTML</article><article>CSS</article><article>JS</article></main>",
+    "Tor ekranda kurslar ketma-ket chiqadi. Ekran 700 pikselga yetganda uchta teng ustun hosil bo‘ladi."
+  ],
+  "WEB-BS-015": [
+    "<nav class=\"navbar bg-light\">\n  <a class=\"navbar-brand\" href=\"/\">SAIKO EDU</a>\n  <a class=\"nav-link\" href=\"/kurs\">Kurslar</a>\n</nav>",
+    "navbar menyuni joylaydi. navbar-brand sayt nomini ajratib ko‘rsatadi."
+  ],
+  "WEB-BS-016": [
+    "<nav class=\"nav nav-tabs\">\n  <a class=\"nav-link active\" href=\"#dars\">Dars</a>\n  <a class=\"nav-link\" href=\"#test\">Test</a>\n</nav>",
+    "active «Dars» bo‘limini ajratadi. Panellar almashishi uchun to‘liq misoldagi Bootstrap skriptini ulang."
+  ],
+  "WEB-BS-021": [
+    "<button data-bs-toggle=\"modal\" data-bs-target=\"#info\">Batafsil</button>\n<div class=\"modal\" id=\"info\" tabindex=\"-1\">\n  <div class=\"modal-dialog\">\n    <div class=\"modal-content p-3\">Kurs haqida</div>\n  </div>\n</div>",
+    "Bootstrap JS ulanganida tugma id qiymati info bo‘lgan oynani ochadi. Esc bilan yoping."
+  ],
+  "WEB-BS-023": [
+    "<div class=\"carousel slide\" id=\"rasm\">\n  <div class=\"carousel-inner\">\n    <div class=\"carousel-item active\">HTML</div>\n    <div class=\"carousel-item\">CSS</div>\n  </div>\n</div>\n<button data-bs-target=\"#rasm\" data-bs-slide=\"next\">Keyingi</button>",
+    "Bootstrap JS ulangan bo‘lsa, dastlab HTML ko‘rinadi. Tugmani bossangiz, CSS chiqadi."
+  ],
+  "WEB-REACT-036": [
+    "const { data, isPending } = useQuery({\n  queryKey: [\"kurslar\"],\n  queryFn: getCourses\n});",
+    "QueryClientProvider ichida useQuery kurslarni getCourses yordamida oladi. queryKey kesh nomini beradi."
+  ],
+  "WEB-REACT-037": [
+    "const son = useSelector(s => s.counter.value);\nconst dispatch = useDispatch();\nreturn <button onClick={() => dispatch(increment())}>{son}</button>;",
+    "Redux Provider ichida useSelector qiymatni o‘qiydi. Tugma increment amalini yuboradi."
+  ],
+  "PY-API-015": [
+    "def kurs_nomi(javob):\n    return javob.get(\"nom\", \"Topilmadi\")\n\nprint(kurs_nomi({\"nom\": \"Python\"}))",
+    "API javobidan nom olinadi. Natija Python. Bo‘sh lug‘at bersangiz, «Topilmadi» chiqadi."
+  ],
+  "PY-DB-011": [
+    "SELECT users.name, orders.id\nFROM users JOIN orders\nON users.id = orders.user_id;",
+    "Har bir buyurtma o‘z egasining id raqami bilan bog‘lanadi. Natijada ism va buyurtma raqami chiqadi."
+  ],
+  "WEB-BACKEND-028": [
+    "const kurslar = new Map();\nkurslar.set(1, \"HTML\");\nconsole.log(kurslar.get(1));\nkurslar.set(1, \"CSS\");\nkurslar.delete(1);",
+    "Avval HTML saqlanadi va o‘qiladi. Keyin nom CSS ga almashadi. Oxirida faqat shu vaqtinchalik yozuv o‘chadi."
+  ],
+  "WEB-BACKEND-046": [
+    "const email = req.body.email.trim().toLowerCase();",
+    "Email matn ekanini tekshirgach, trim chetdagi bo‘sh joylarni oladi. toLowerCase harflarni kichraytiradi."
+  ],
+  "WEB-BACKEND-052": [
+    "app.get(\"/profil\", auth, (req, res) => {\n  res.json({ name: req.user.name });\n});",
+    "Serverdagi auth avval kirish huquqini tekshiradi. Faqat ruxsat berilgach ism qaytadi."
+  ],
+  "WEB-BACKEND-057": [
+    "if (loading) return <p>Kuting…</p>;\nif (error) return <p>Yuklanmadi</p>;\nreturn <p>{items.length} ta kurs</p>;",
+    "React avval yuklanish holatini, keyin xatoni tekshiradi. Hammasi joyida bo‘lsa, kurslar soni chiqadi."
+  ],
+  "WEB-BACKEND-060": [
+    "const res = await fetch(\"/api/courses\");\nif (!res.ok) throw new Error(\"Yuklanmadi\");\nconst courses = await res.json();",
+    "Asinxron funksiya ichida brauzer kurslarni so‘raydi. Server muvaffaqiyatli javob bersa, ro‘yxatni React ga uzating."
+  ]
+}

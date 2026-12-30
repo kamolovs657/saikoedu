@@ -11,7 +11,7 @@ active.push({id:'smm',title:'Instagram SMM mutaxassisi',desc:'Reels uchun hook y
 for (const [id,title] of Object.entries({"linux": "Linux va terminal", "docker": "Docker", "devops": "DevOps asoslari", "flutter": "Flutter"})) {
   active.push({id,title,desc:launched.filter(g=>g.course===id).map(g=>g.title).join(' · '),sections:[]})
 }
-active.push({id:'ai',title:'Sun’iy intellekt',desc:'ChatGPT, Gemini, neyron tarmoqlar, media va avtomatlashtirish. Yakunda o‘quv yordamchisini yarating.',sections:[]})
+active.push({id:'ai',title:'Sun’iy intellekt',desc:'Prompt yozing, rasm va video yarating, ovoz qo‘shing. Yakunda o‘quv yordamchisini tuzing.',sections:[]})
 const additions = [
  ...aiTopics,
  ...launched,

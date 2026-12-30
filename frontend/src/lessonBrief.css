@@ -1,0 +1,31 @@
+.eduBrief {width:100%;max-width:780px;min-width:0;margin:20px auto 14px;text-align:left;overflow-wrap:anywhere;color:var(--text);font-size:16px;line-height:1.54}
+.eduBrief :is(h2,h3,p,pre) {margin:0}
+.eduBrief h2 {font-size:clamp(19px,3.4vw,24px);line-height:1.25;letter-spacing:-.025em}
+.eduBrief h3 {font-size:18px;line-height:1.35}
+.eduBrief p {color:inherit;line-height:1.56;font-size:16px;margin:7px 0 11px;white-space:pre-line}
+.eduSample {margin:12px 0;border-radius:15px;background:#0c172d;color:#ebf4ff;border:1px solid #40557c;overflow:hidden;text-align:left}
+.eduSample>div {display:flex;align-items:center;justify-content:space-between;padding:1px 8px 1px 14px;background:#162743;color:#c3dcff;font-size:13px;font-weight:650;gap:5px}
+.eduSample button,.eduGroups button,.eduActivity a {display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;color:inherit;font:inherit;font-weight:650;cursor:pointer;border:0;background:transparent;padding:6px 10px;border-radius:12px}
+.eduSample button {color:#a4e3ff;font-size:13px}
+.eduSample button:hover {background:#293f60}
+.eduSample :is(pre,textarea) {display:block;width:100%;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2;background:#0c172d;color:#e7f7ff;border:0;font:14px/1.55 ui-monospace,Consolas,monospace}
+.eduSample pre code {font:inherit;color:inherit;white-space:inherit;background:transparent;padding:0}
+.eduSample textarea {font-family:inherit;font-size:16px;line-height:1.48;resize:vertical;border-radius:0;min-height:84px;field-sizing:content}
+.eduSample textarea:focus,.eduSample button:focus-visible {outline:2px solid #79cfff;outline-offset:-3px}
+.eduAnswer {margin:12px 0;padding:10px 15px;border-left:3px solid #37bca4;background:#24b29712;border-radius:0 12px 12px 0}
+.eduAnswer b,.eduPick {color:var(--gold-light);font-size:14px;font-weight:700}
+.eduAnswer p {margin:2px 0 0;white-space:pre-wrap}
+.eduBrief summary {padding:12px 0;cursor:pointer;color:var(--gold);font-size:15px;font-weight:650;min-height:44px}
+.eduFull {border-top:1px solid var(--line);margin-top:14px}
+.eduFull .code {white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;text-align:left}
+.eduLab {padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:20px;background:rgba(92,148,234,.08)}
+.eduGroups {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.eduGroups button {border:1px solid var(--line);background:#678be417;font-size:14px}
+.eduGroups button[aria-pressed=true],.eduActivity a {background:#2256cb;color:white;text-decoration:none}
+.eduPick {display:grid;gap:5px;min-width:0;margin:14px 0 4px}
+.eduPick select {width:100%;min-width:0;max-width:100%;padding:11px;border:1px solid #6587b3;border-radius:12px;font:inherit;font-size:16px;color:#f2f8ff;background:#192c4b;text-overflow:ellipsis}
+.eduActivity {margin-top:14px}
+.eduActivity a {padding:8px 15px}
+.eduActivity small {display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
+html[data-mode=light] .eduPick select {background:#fff;color:#10264f}
+@media(max-width:480px){.eduBrief p{font-size:15px}.eduGroups button{font-size:13px;padding:6px 9px}.eduSample pre{font-size:13px;padding:12px}.eduSample button{font-size:12px;padding:5px}.eduSample>div{padding-left:10px}}

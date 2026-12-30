@@ -1,3 +1,4 @@
+import LessonBrief from "./LessonBrief"
 import Drill from "./Drill"
 import Video from "./Video"
 import { Footer } from "./Layout.jsx";
@@ -118,18 +119,8 @@ export default function Lesson({ preview,readToday,onVisit,guard,topic, info, re
           <div className="panel fade-in">
             {data.audio && <audio controls preload="none" src={data.audio} onError={e=>{e.currentTarget.hidden=true;}} />}
             <Video src={data.video} start={data.video_start} title={data.title||topic.title}/>
-            {Number.isInteger(data.video_start)&&<p className="lesson-p">{topic.id.startsWith('IT-ENGLISH-')
-              ? <>Videodagi vaziyatga mos inglizcha gap tuzing. Unda <b>{topic.title}</b> iborasini ishlating.</>
-              : <>Bu video bo‘limdagi bir nechta mavzuga yordam berishi mumkin. <b>{topic.title}</b> bo‘yicha izoh va topshiriqlar quyida.</>}</p>}
-            {data.content.map((b, i) =>
-              b.type === "code" ? (
-                <pre key={i} className="code"><code>{b.text}</code></pre>
-              ) : b.type === "heading" ? (
-                <h3 key={i} style={{marginTop:24}}>{b.text}</h3>
-              ) : (
-                <p key={i} className="lesson-p">{b.text}</p>
-              )
-            )}
+            {topic.id.startsWith('IT-ENGLISH-') && Number.isInteger(data.video_start) && <p className="lesson-p">Videodagi vaziyatga mos gapda <b>{topic.title}</b> iborasini ishlating.</p>}
+            <LessonBrief key={topic.id} id={topic.id} blocks={data.content}/>
             {saveError&&<small role="alert">{saveError}</small>}
             {!preview&&<button className="read-lesson" disabled={marking||marked} onClick={read}>{marked?'✓ Bugun o‘qildi':marking?'Saqlanmoqda…':'Darsni o‘qidim'}<small>Kunlik reja</small></button>}
             {!preview&&data?.has_drill&&<Drill key={topic.id} topic={topic.id}/>}

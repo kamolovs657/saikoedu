@@ -1,3 +1,4 @@
+import {AiLab} from "./AiLab"
 import CourseIcon from './CourseIcon'
 import Graduation from "./Graduation"
 import { Page, BigCarousel, BigCard, progressOf } from "./Layout.jsx";
@@ -11,6 +12,7 @@ export default function CoursePage({ data, refresh, user, onLogout, course, onBa
         <p>{course.desc}</p>
       </section>
 
+      {course.id==='ai' && <AiLab/>}
       <h2 className="block-title">Bo'limni tanlang</h2>
       <BigCarousel>
         {course.sections.map((s) => (
