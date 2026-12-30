@@ -19,7 +19,7 @@ export function Cinema({course,close}){
   return ()=>{document.removeEventListener('visibilitychange',hidden);document.body.style.overflow=old;d.close?.()}
  },[course])
  function leave(){
-  if(!course)try{localStorage.setItem('saiko-cinema-seen-v2','1')}catch{}
+  if(!course)try{localStorage.setItem('saiko-motion-seen-v3','1')}catch{}
   close()
  }
  return createPortal(<dialog className="sx-cinema" ref={modal} aria-labelledby="sx-title" onCancel={e=>{e.preventDefault();leave()}} style={{'--ice':color}}>
