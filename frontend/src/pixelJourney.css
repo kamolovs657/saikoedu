@@ -28,3 +28,32 @@
  .px-story .sx-track{margin:0;width:80%}
 }
 @media(prefers-reduced-motion:reduce){.px-caption>div,.px-story .sx-track i{animation:none}}
+
+.sx-cinema .sx-top{z-index:3}
+.sx-cinema:has(.film-stage){background:radial-gradient(ellipse at 32% 32%,#273977 0,transparent 63%),#040920}
+.film-stage{height:100%;min-height:490px;box-sizing:border-box;padding:calc(64px + env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));display:grid;grid-template-rows:minmax(230px,1fr) auto auto auto;justify-items:center;position:relative}
+.film-board{display:block;width:100%;height:100%;min-height:0;min-width:0;animation:sx-rise .55s ease-out}
+.film-caption{max-width:760px;padding:0 16px;animation:sx-rise .45s ease-out}
+.film-caption small{color:var(--ice);font:700 12px monospace;letter-spacing:2px}
+.film-caption h2{font-size:clamp(26px,4vw,48px);letter-spacing:-.035em;margin:7px auto;line-height:1.05;text-wrap:balance}
+.film-caption p{font:500 clamp(16px,1.6vw,21px)/1.4 system-ui;max-width:660px;min-height:2.8em;color:#dce6ff;margin:0 auto;text-wrap:balance}
+.film-stage .sx-track{margin:16px auto}
+@media(max-width:620px){
+ .film-stage{padding-top:calc(60px + env(safe-area-inset-top))}
+ .film-caption p{min-height:4.2em}
+ .film-stage .sx-track{margin:12px auto}
+ .px-story{height:100%;min-height:540px;justify-content:start;padding-inline:0}
+ .px-story .px-window{width:100%;border:0;box-shadow:none;border-radius:0;display:flex;align-items:center;justify-content:center;flex:1;min-height:250px;background:#141839}
+ .px-story .px-window canvas{flex:none;height:100%;width:100%;margin:0;max-width:none;object-fit:cover;transition:width 1.5s,transform 1.5s,object-position 1.5s}
+ .px-story .px-window[data-wave=true] canvas{object-position:21% center}
+ .px-story .px-window[data-wide=true] canvas{width:100%;height:100%;object-fit:contain;background:linear-gradient(#192452,#131635)}
+ .px-story .px-caption{min-height:0;margin:16px 15px 0}
+ .px-story .sx-track{margin:12px auto}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .film-stage{min-height:330px;grid-template-columns:56% 44%;grid-template-rows:1fr auto auto;align-items:center}
+ .film-board{grid-row:1/4}
+ .film-stage .sx-track{width:70%;margin:8px auto}
+ .film-caption p{font-size:14px}
+ .film-caption h2{font-size:23px}
+}

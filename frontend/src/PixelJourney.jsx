@@ -1,3 +1,4 @@
+import {face} from './PixelActor'
 import {useEffect,useRef,useState} from 'react'
 import {FiArrowLeft,FiArrowRight} from 'react-icons/fi'
 import './pixelJourney.css'
@@ -15,18 +16,6 @@ const clamp=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
 const mix=(a,b,p)=>a+(b-a)*p
 const ink='#090e27',light='#efffff',sky='#56edff',gold='#ffce42'
-const hair=[
- '       bb   b     ',
- '     bbhbbbbbb    ',
- '   bbbhhhbbbhbbb  ',
- '  bbhhhaahhhhhbbb ',
- ' bbhhaaahhhahhhbb ',
- 'bbhhhhhbhhhhhhhbb ',
- ' bbhhbbbhhbbhhbhbb',
- ' bbbbssbbsbsbbssbb',
- ' bbhssssssssssssbb',
- ' bbsssssssssssssbb'
-]
 const painters=new WeakMap()
 function painter(canvas){
  if(painters.has(canvas))return painters.get(canvas)
@@ -123,19 +112,9 @@ function painter(canvas){
   r(-10,-27,21,17,ink);r(-9,-26,19,15,'#2344a1');r(-8,-25,17,12,'#3963d7')
   r(-8,-14,17,2,'#142961');r(-6,-26,13,2,sky)
   r(-9,-22,19,7,'#101c4a');label('SAIKO',.5,-17,5.6,light);label('EDU',.5,-11.7,4.6,sky)
-  r(-9,-41,19,15,ink);r(-7,-30,15,5,ink);r(-8,-40,17,12,'#ec9468');r(-6,-37,14,10,'#ffca91');r(-5,-28,12,2,'#ffb477')
-  const palette={b:ink,h:'#303461',a:'#50538b',s:'#ffca91'}
-  hair.forEach((line,j)=>[...line].forEach((v,i)=>{if(v!==' ')r(i-8,j-45,1,1,palette[v])}))
-  for(const side of [-1,1]){
-   const ex=side<0?-7:1
-   r(ex,-35,7,6,ink);r(ex+1,-34,5,4,'#ffe2b0')
-   const eye=ex+3
-   if(time%3.7<.15)r(eye-1,-32,3,1,ink)
-   else {r(eye,-34,2,4,ink);r(eye,-34,1,1,light)}
-   r(side*10-1,-36,4,8,ink);r(side*10,-35,2,6,sky)
-   r(ex+2,-29,3,1,'#f38b72')
-  }
-  r(0,-34,1,1,ink);r(-1,-28,3,1,ink)
+  g.save();g.translate(0,-25);g.scale(.36,.36)
+  face(g,time,sky,type,win>.2||wave>.35)
+  g.restore()
   if(win>0){g.save();g.translate(16,-35);g.scale(win,win);trophy();g.restore()}
   g.restore()
  }
@@ -178,7 +157,7 @@ function painter(canvas){
    const f=(time*.18+i*.125)%1
    for(const d of [-1,1])r(180+d*(12+f*116),128+f*65,2+f*5,1,'#8d8aff')
   }
-  const base=mix(131,177,enter),size=mix(.38,2.75,enter)-.43*win
+  const base=mix(131,179,enter),size=mix(.38,3.22,enter)-.44*win-.44*laptop
   r(x-13*size,base-1,26*size,5,'#080f26')
   hero(x,base-jump,size,time,1-smooth((enter-.86)/.14),smooth(phase)*(1-laptop),laptop,win)
   if(laptop>0){
@@ -243,7 +222,7 @@ export default function PixelJourney({leave}){
   setMoving(true);setStep(to)
  }
  return <div className="px-story">
-  <div className="px-window" data-wide={step>=3&&step<=5}>
+  <div className="px-window" data-wide={step>=2&&step<=5} data-wave={step===1}>
    <canvas ref={canvas} width="720" height="384" role="img" aria-label={['Pikselli dasturchi yugurib kelmoqda','SAIKO EDU kiyimidagi bola qo‘l silkitmoqda','Noutbuk ochilmoqda','Bola HTML kod yozmoqda','Ekranda CSS kodi','Tungi shahar ustida oltin yulduz','Dasturchi kubok bilan sakramoqda'][caption]}/>
   </div>
   <div className="px-caption" aria-live="polite">
