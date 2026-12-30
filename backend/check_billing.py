@@ -10,7 +10,11 @@ def check():
         pw=secrets.token_hex(12)
         os.environ.update(DATA_DIR=folder,SAIKO_DB_MODE='local',ADMIN_PASSWORD=pw)
         import app as a
-        from billing import DAY
+        from billing import DAY,MONTHLY
+        import json
+        from pathlib import Path
+        public=json.loads((Path(__file__).resolve().parents[1]/"frontend/src/coursePrices.json").read_text())
+        assert public==MONTHLY and set(public)==set(a.PROGRAMS)
         alice,bob,staff='+998000000001','+998000000002','+998000000003'
         start=a.now()
         with a.app.app_context():
@@ -30,6 +34,9 @@ def check():
         assert state(peer)['expired']
         assert user.get('/api/payments').json['ready']==False
         settings='/api/admin/transfers/settings'
+        expected={k:dict(amount=n,days=30) for k,n in public.items()}
+        assert admin.get(settings).json['prices']==expected
+        assert a.app.test_client().get('/api/course-prices').json=={'prices':expected}
         data=dict(revision=0,card='0'*16,recipient='Demo',prices={'python':dict(amount=130000,days=30),'web':dict(amount=90000,days=15)})
         assert user.get(settings).status_code==403
         assert assistant.post(settings,json=data).status_code==403
@@ -42,6 +49,7 @@ def check():
         assert admin.post(settings,json=data).status_code==409
         assert admin.get(settings).json['prices']==data['prices']
         assert peer.get('/api/payments').json['ready']
+        assert a.app.test_client().get('/api/course-prices').json=={'prices':dict(expected,**data['prices'])}
         def quote(c,product,phone):
             return c.post('/api/payments/quote',json=dict(phone=phone,product=product,amount=1,days=10000))
         assert quote(peer,'premium',bob).status_code==409

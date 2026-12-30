@@ -15,6 +15,11 @@ from itsdangerous import URLSafeTimedSerializer, BadSignature
 from PIL import Image, ImageOps
 import benefits
 
+# 30-day defaults for schools without a configured receiving account.
+MONTHLY = dict(web=100000,design=100000,literacy=80000,python=110000,
+               backend=120000,blender=120000,cyber=130000,kali=130000,
+               smm=100000,english=80000,freelance=80000,linux=90000,
+               docker=90000,devops=120000,flutter=120000,ai=110000)
 DAY = 86400
 INVITE_BONUS = 300
 INVITE_DAYS = 15
@@ -164,16 +169,30 @@ def register(app,current,admin,owner,row,rows,db,run,now,body,programs,tz):
             if session.get('admin')!=owner or not sandbox(u):abort(403)
         return u
 
+    def default_prices():
+        return {k:dict(amount=MONTHLY[k],days=30) for k in programs if k in MONTHLY}
+
+    @app.get('/api/course-prices')
+    def course_prices():
+        # Do not read bank details or user records on the public route.
+        rates=default_prices()
+        saved=row("SELECT prices FROM transfer_settings WHERE id=1")
+        if saved:
+            for k,v in json.loads(saved['prices']).items():
+                if k in rates:
+                    rates[k]=dict(amount=v['amount'],days=v['days'])
+        return jsonify(prices=rates)
+
     def settings():
         saved=row('SELECT * FROM transfer_settings WHERE id=1')
-        if not saved:return dict(card='',recipient='',prices={},revision=0)
+        if not saved:return dict(card='',recipient='',prices=default_prices(),revision=0)
         return dict(card=vault.decrypt(saved['card']).decode(),recipient=saved['recipient'],
                     prices=json.loads(saved['prices']),revision=saved['revision'])
 
     def checkout(u):
         cfg=settings()
         if sandbox(u):
-            prices={k:dict(amount=100000,days=30) for k in programs}
+            prices=default_prices()
             prices.update(cfg['prices'])
             return dict(card='',recipient='',prices=prices)
         return cfg

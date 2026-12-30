@@ -10,7 +10,11 @@ const IG="https://www.instagram.com/saikoedu/"
 const contact="https://t.me/kamolovsaiko"
 import './certificate.css'
 import './discovery.css'
-const prices={web:100,design:100,literacy:80,python:110,backend:120,blender:120,cyber:130,kali:130}
+import monthly from './coursePrices.json' with {type:'json'}
+const defaultPrices=Object.fromEntries(Object.entries(monthly).map(([id,amount])=>[id,{amount,days:30}]))
+function priceLabel({amount,days}){
+ return amount.toLocaleString('en-US').replace(/,/g,' ')+' so‘m / '+(days===30?'oy':days+' kun')
+}
 const details={
  web:["Veb-dasturlash","Portfolio saytlar, responsive dizayn va interaktiv web ilovalar."],
  python:["Python","Dasturlash, ma’lumotlar, avtomatlashtirish va backend."],
@@ -115,6 +119,15 @@ const questions=[
 export default function Landing({warmAccount}){
  const [query,Q]=useState(""),[active,A]=useState(null)
  const [film,show]=useState(null)
+ const [prices,setPrices]=useState(defaultPrices)
+ useEffect(()=>{
+  const controller=new AbortController()
+  fetch('/api/course-prices',{credentials:'omit',signal:controller.signal})
+   .then(r=>r.ok?r.json():null)
+   .then(r=>{if(r?.prices)setPrices({...defaultPrices,...r.prices})})
+   .catch(()=>{}) // Pre-rendered rates remain visible offline.
+  return ()=>controller.abort()
+ },[])
  useEffect(()=>{if(window.saikoReplayRequested||firstVisit())show('intro');else document.documentElement.classList.remove('sx-boot');delete window.saikoReplayRequested},[])
  function resetCourses(){Q('')}
  const replay=<button type="button" className="sx-replay" onClick={()=>{A(null);show('intro')}}><FiRotateCcw/> Qayta ko‘rish</button>
@@ -144,10 +157,10 @@ export default function Landing({warmAccount}){
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
       <div className="v10-course-grid">{courses.map(c=>{
        const count=c.lessons, Glyph=reels[c.id][0]
-       return <article className={"v10-course course-"+c.id} key={c.id} style={{"--ice":reels[c.id][1]}}><div className="course-card-top">{prices[c.id]?<img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/>:<Glyph className="sx-glyph"/>}<span>{count} dars</span></div>
+       return <article className={"v10-course course-"+c.id} key={c.id} style={{"--ice":reels[c.id][1]}}><div className="course-card-top">{details[c.id]?<img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/>:<Glyph className="sx-glyph"/>}<span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
         <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><details className="outline-course"><summary>Kurs dasturi</summary><ol>{c.outline.map((s,j)=><li key={j}>{s}</li>)}</ol></details>
-        {preview(c)}<strong className="grad-price">{prices[c.id]?prices[c.id]+' 000 so‘m / oy':'Narxni ustozdan so‘rang'}</strong>
+        {preview(c)}<strong className="grad-price">{prices[c.id]?priceLabel(prices[c.id]):'Narxni ustozdan so‘rang'}</strong>
         <a href={contact+'?text='+encodeURIComponent('Assalomu alaykum! '+(details[c.id]?.[0]||c.title)+' kursi haqida ma’lumot olmoqchiman.')} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
        </article>})}</div>
       {[true,false].map(active=>{
