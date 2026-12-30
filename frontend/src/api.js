@@ -16,7 +16,7 @@ function readOnce(path){
 const views = new Set(['showcase/creator','showcase/self','my-card','section-awards',
   'market','people','medals','channel?before=0','admin/submissions?status=pending',
   'admin/medals','admin/lessons','admin/reports','admin/errors','standings',
-  'rooms','admin/mentor-inbox','admin/reels','admin/studio','admin/mobile-news',
+  'rooms','admin/mentor-inbox','admin/reels','admin/studio','admin/channel?before=0','admin/mobile-news',
   'admin/graduation','admin/health','admin/students','admin/overview','admin/card','admin/gifts','notebook'])
 function invalidate(){staged.clear();pendingReads.clear()}
 if(typeof window!=='undefined'){
@@ -27,11 +27,15 @@ export function prepare(...paths){
   if(document.hidden||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return
   for(const path of paths){
     if(!views.has(path)&&!/^lesson\/[A-Za-z0-9_-]+$/.test(path))continue
-    if(staged.has(path)||staged.size>=10)continue
+    if(staged.has(path)||staged.size>=11)continue
     const promise=readOnce(path)
     const entry={promise}
     staged.set(path,entry)
-    promise.then(value=>{entry.value=value},()=>{})
+    promise.then(value=>{
+      if(staged.get(path)!==entry)return
+      entry.value=value
+      if(path==='admin/studio'&&value?.channel)prepare('admin/channel?before=0')
+    },()=>{})
     const expire=()=>{if(staged.get(path)===entry)staged.delete(path)}
     promise.catch(expire)
     setTimeout(expire,path.startsWith('lesson/')?25000:20000)
