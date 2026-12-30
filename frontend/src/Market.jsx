@@ -25,6 +25,7 @@ function Sample({item}){
 function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
   const [wallet,set]=useState(null), [busy,wait]=useState(true), [message,tell]=useState('')
   const [slot,changeSlot]=useState('frame'), [filter,filterBy]=useState(0)
+  const [query,search]=useState('')
   const [wide,expand]=useState(false),[profile,withProfile]=useState(false)
   const [trials,tryOn]=useState({}), [pending,confirm]=useState(null)
   const [history,showHistory]=useState(false), [cheap,sort]=useState(false)
@@ -55,12 +56,12 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
     load()
     if(!onClose)api('my-card').then(r=>setFallback(r.profile)).catch(()=>{})
   },[])
-  useEffect(()=>{if(grid.current)grid.current.scrollTop=0},[slot,filter,cheap])
+  useEffect(()=>{if(grid.current)grid.current.scrollTop=0},[slot,filter,cheap,query])
   if(!wallet)return <div className="am-loading" role="status">{busy?'Do‘kon yuklanmoqda…':message}
     {!busy&&<button onClick={()=>load()}>Qayta urinish</button>}{onClose&&<button onClick={onClose}>Yopish</button>}</div>
 
   const equipped=wallet.equipped||{}
-  const list=wallet.items.filter(i=>(i.slot||'ornament')===slot&&[true,i.motion,!i.motion,i.owned][filter])
+  const list=wallet.items.filter(i=>(i.slot||'ornament')===slot&&i.name.toLowerCase().includes(query.trim().toLowerCase())&&[true,i.motion,!i.motion,i.owned][filter])
   list.sort((a,b)=>cheap?a.price-b.price:Number(!!b.fresh)-Number(!!a.fresh))
   const selected=trials[slot]===null?null:list.find(i=>i.id===(trials[slot]||equipped[slot]))||list[0]
   const look={...equipped,...trials}
@@ -78,7 +79,7 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
     tryOn(equipped[slot]?{}:{[slot]:null});tell('');confirm(null);filterBy(0)
   }
   function tab(k){
-    changeSlot(k);tell('');confirm(null)
+    search('');changeSlot(k);tell('');confirm(null)
     if(k==='ornament'&&[1,2].includes(filter))filterBy(0)
   }
   const bannerTab=slot==='banner'&&!!look.banner
@@ -145,8 +146,9 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
             <Icon/>{label}</button>)}
         </div>
         <div className="am-filters">
+          <input className="am-search" value={query} type="search" aria-label="Buyum qidirish" placeholder="Qidirish…" onChange={e=>{search(e.target.value);confirm(null)}}/>
           {filters.map((label,i)=>slot==='ornament'&&[1,2].includes(i)?null:<button type="button" key={i} disabled={busy} onClick={()=>{filterBy(i);tell('')}} aria-pressed={filter===i}>{label}</button>)}
-          <button type="button" aria-pressed={cheap} aria-label="Arzondan boshlab saralash" aria-pressed={cheap} onClick={()=>sort(!cheap)}>Narx {cheap?'✓':'↑'}</button>
+          <button type="button" aria-label="Arzondan boshlab saralash" aria-pressed={cheap} onClick={()=>sort(!cheap)}>Narx {cheap?'✓':'↑'}</button>
         </div>
         <div className="am-grid" ref={grid} data-slot={slot}>
           {list.map(i=><button key={i.id} data-new={!!i.fresh} type="button" className="am-card" disabled={busy} aria-pressed={selected?.id===i.id}
@@ -157,7 +159,7 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
             <strong>{i.name}</strong>
             {i.owned?<span className="am-have">{i.active?'Profilda':'Inventarda'}</span>:<Coin amount={i.price}/>}
           </button>)}
-          {!list.length&&<div className="am-empty">Bu bo‘limda hali buyum yo‘q.<button type="button" onClick={()=>filterBy(0)}>Barchasini ko‘rish</button></div>}
+          {!list.length&&<div className="am-empty">Mos buyum topilmadi.<button type="button" onClick={()=>{search('');filterBy(0)}}>Barchasini ko‘rish</button></div>}
         </div>
       </section>
     </div>}

@@ -1,0 +1,12 @@
+svg.saiko-frame{position:absolute;inset:-20%;width:140%;height:140%;max-width:none;pointer-events:none;overflow:visible;z-index:2}
+.saiko-frame[data-compact=true]{inset:-14%;width:128%;height:128%}
+@media(prefers-reduced-motion:no-preference){
+.saiko-frame[data-compact=false] .sf-dash{animation:sf-spin 22s linear infinite}
+.saiko-frame[data-compact=false] .sf-sparks{animation:sf-pulse 1.8s ease-in-out infinite alternate}
+.saiko-frame:is([data-shape="0"],[data-shape="8"],[data-shape="6"])[data-compact=false] .sf-crest{animation:sf-spin 16s linear infinite reverse}
+.saiko-frame:is([data-shape="4"],[data-shape="5"],[data-shape="3"])[data-compact=false] .sf-crest{animation:sf-rise 1.6s ease-in-out infinite alternate}
+}
+@keyframes sf-spin{to{transform:rotate(360deg)}}
+@keyframes sf-pulse{from{opacity:.3;transform:scale(.94)}to{opacity:1;transform:scale(1.07)}}
+@keyframes sf-rise{to{transform:scale(1.045)}}
+.am-grid .saiko-frame *, .mp-face .saiko-frame *,[data-paused=true] .saiko-frame *,.sk[data-effect=still] .saiko-frame *{animation:none!important}

@@ -1,6 +1,6 @@
 import {useMemo,useState} from "react"
 import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotateCcw,FiAward,FiTarget,FiShoppingBag,FiTrendingUp,FiFlag,FiUsers,FiBell,FiBriefcase} from "react-icons/fi"
-import Showcase,{profileThemes} from './Showcase'
+import {lazy,Suspense,useEffect,useRef} from 'react'
 const COURSES=__COURSE_SUMMARY__
 import {Garland,Greeting} from "./Festival"
 const IG="https://www.instagram.com/saikoedu/"
@@ -81,75 +81,20 @@ function MiniStudio(){
  </div>
 }
 
-// Published examples from backend/medal_lab.py. No student records or API calls.
-const demoCatalog={
- 0: {"name": "Hello Python", "track": "Python", "condition": "Ism va tug‘ilgan yilni olib salomlashuv hamda shu yilgi yoshni chiqaring. Kelajak yilini rad eting.", "level": 0, "reputation": 10, "rarity": "Nihol", "constellation": "Orion"},
- 8: {"name": "Flex Artist", "track": "HTML va CSS", "condition": "Flexbox bilan narx kartalarini tekislang. Tor ekranda bitta ustun qoldiring.", "level": 1, "reputation": 20, "rarity": "Uchqun", "constellation": "Vega"},
- 16: {"name": "DOM Weaver", "track": "JavaScript", "condition": "Ro‘yxatga vazifa qo‘shish, belgilash va o‘chirishni yozing. Foydalanuvchi matnini oddiy matn sifatida chiqaring.", "level": 2, "reputation": 30, "rarity": "Marvarid", "constellation": "Sirius"},
- 24: {"name": "Form Guardian", "track": "React", "condition": "React formasida email va takror parolni tekshiring. Birinchi xatoli maydonga fokus bering.", "level": 3, "reputation": 40, "rarity": "Zumrad", "constellation": "Atlas"},
- 32: {"name": "Queue Master", "track": "Backend", "condition": "Fon vazifalari navbatini yarating. Xato bo‘lsa uch martagacha qayta urinib yakuniy holatni saqlang.", "level": 4, "reputation": 50, "rarity": "Samoviy", "constellation": "Nova"},
- 40: {"name": "Index Tuner", "track": "SQL", "condition": "Sana va muallif bo‘yicha filter uchun qo‘shma indeks yarating. EXPLAIN QUERY PLAN natijasini izohlang.", "level": 5, "reputation": 60, "rarity": "Abadiy", "constellation": "Titan"}
-}
-const pins=Object.keys(demoCatalog).map(Number)
-const demoCard={
- catalog:demoCatalog,pins,unlocked:pins,total:pins.length,
- reputation:pins.reduce((sum,i)=>sum+demoCatalog[i].reputation,0),
- tier:Math.max(...pins.map(i=>demoCatalog[i].level)),
- specialty:"Frontend · React",goal:"Portfolio saytimni yaratish"
-}
-
-function CampusPreview(){
- const [theme,setTheme]=useState(0)
- const [version,restart]=useState(0)
- const [,banner,ring,color]=profileThemes[theme]
- const [answer,choose]=useState("")
- const [frame,wear]=useState(false)
- const done=answer==="h1"
- const points=done?130:110
- const coins=10+(done?20:0)-(frame?30:0)
- const board=[["Profil A",140],["Siz",points],["Profil B",120]].sort((a,b)=>b[1]-a[1])
- function reset(){setTheme(0);restart(v=>v+1);choose("");wear(false)}
- return <section id="campus-demo" className="v10-section" aria-labelledby="demo-title">
-  <div className="tour-intro">
-   <div><h2 id="demo-title">O‘quvchi kabinetini sinab ko‘ring</h2>
-   <p>Profilni bezang, savolga javob bering va reytingda yuqoriga ko‘tariling.</p></div>
-   <button onClick={reset}><FiRotateCcw/> Qayta boshlash</button>
-  </div>
-  <div className="tour-note">Namuna · Ismlar va ballar shartli. Natijalar hisobga yozilmaydi.</div>
-  <div className="tour-grid">
-   <div id="demo-profile" className="tour-profile">
-    <Showcase key={version} who="guest" name="Sizning profilingiz"
-     preview={{...demoCard,coins,banner,ring:frame?2:ring,color:frame?"#ffd469":color,title:"Medalni bosib, olish shartini ko‘ring."}}/>
-    <div className="tour-themes" role="group" aria-label="Profil dizayni">
-     {profileThemes.map(([label,,,tone],i)=><button key={label} aria-pressed={theme===i} style={{'--dot':tone}} onClick={()=>setTheme(i)}>{label}</button>)}
-    </div>
-   </div>
-   <div className="tour-stack">
-    <div>
-     <h3><FiTarget/> Missiyalar</h3>
-     <div className="tour-line">Kunlik savol <b>+20 Coin · +20 XP</b></div>
-     <progress max="1" value={Number(done)} aria-label="Kunlik savol natijasi"/>
-     <p>HTML’da asosiy sarlavha uchun qaysi teg ishlatiladi?</p>
-     <div className="tour-quiz">{["p","h1","img"].map(tag=><button key={tag} disabled={done} aria-pressed={answer===tag} onClick={()=>choose(tag)}>{'<' +tag+ '>'}</button>)}</div>
-     <div role="status">{done?"To‘g‘ri! Siz 2-o‘ringa ko‘tarildingiz.":answer?(answer==="p"?"Bu paragraf.":"Bu rasm tegi.")+" Yana urinib ko‘ring.":"Javoblardan birini tanlang."}</div>
-    </div>
-    <div>
-     <div className="tour-line"><h3><FiShoppingBag/> Do‘kon</h3><strong className="tour-coins">{coins} Coin</strong></div>
-     <p>Missiyalarda yig‘gan Coin bilan profilingizni bezang.</p>
-     <button className="tour-buy" disabled={!done||frame} onClick={()=>wear(true)}>{frame?"Oltin ramka qo‘yildi ✓":"Oltin ramka · 30 Coin"}</button>
-     {frame&&<a className="tour-return" href="#demo-profile">Profilga qaytish ↑</a>}
-    </div>
-   </div>
-   <div className="tour-rank">
-    <h3><FiTrendingUp/> Reyting</h3>
-    <div className="tour-podium">{board.map(([name,score],i)=><div key={name} data-me={name==="Siz"}><b>{name}</b><span>{score} XP</span><strong>{i+1}</strong></div>)}</div>
-    <p>Sinovdagi o‘rningiz savolga bergan javobingizga qarab o‘zgaradi.</p>
-    <h3><FiFlag/> Haftalik bellashuv</h3>
-    <p>Ustoz qabul qilgan amaliy ishlar uchun Coin yig‘ib, haftalik kubokda qatnashing.</p>
-   </div>
-  </div>
-  <div className="tour-extra">{[[FiUsers,"Guruhlar","Kursdoshlar bilan suhbatlashing va tajriba almashing."],[FiBell,"Yangiliklar","E’lonlar va yangi imkoniyatlarni kuzatib boring."],[FiBriefcase,"Portfolio","Eng yaxshi ishlaringizni bir joyda namoyish eting."]].map(([Icon,title,desc])=><div key={title}><h3><Icon/> {title}</h3><p>{desc}</p></div>)}</div>
- </section>
+const CampusPreview=lazy(()=>import('./CampusPreview'))
+function Demo(){
+ const root=useRef(null),[ready,setReady]=useState(false)
+ useEffect(()=>{
+  if(!window.IntersectionObserver){setReady(true);return}
+  const observer=new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting){setReady(true);observer.disconnect()}
+  },{rootMargin:'500px'})
+  observer.observe(root.current)
+  return ()=>observer.disconnect()
+ },[])
+ const intro=<div className="demo-wait"><h2>O‘quvchi kabinetini sinab ko‘ring</h2>
+  <p>Mini testni ishlang, ramka tanlang va reyting qanday o‘zgarishini ko‘ring.</p></div>
+ return <div id="campus-demo" ref={root}><Suspense fallback={intro}>{ready?<CampusPreview/>:intro}</Suspense></div>
 }
 
 const questions=[
@@ -161,34 +106,45 @@ const questions=[
 
 export default function Landing({warmAccount}){
  const [query,Q]=useState(""),[active,A]=useState(null)
- const courses=useMemo(()=>COURSES.filter(c=>[c.title,c.desc,details[c.id]?.join(" ")].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query])
+ const [group,selectGroup]=useState('Barchasi')
+ const groups={'Barchasi':null,'Dasturlash':['web','python','backend'],'Dizayn':['design','blender'],'Xavfsizlik':['cyber','kali'],'Ko‘nikmalar':['english','literacy','freelance']}
+ function resetCourses(){Q('');selectGroup('Barchasi')}
+ const norm=s=>s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').trim()
+ const courses=useMemo(()=>COURSES.filter(c=>(!groups[group]||groups[group].includes(c.id))&&norm([c.title,c.desc,c.id,...c.outline,details[c.id]?.join(' ')].join(' ')).includes(norm(query))),[query,group])
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome discovery">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={()=>{Q("")}}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" onPointerEnter={warmAccount} onFocus={warmAccount} onPointerDown={warmAccount} href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" onPointerEnter={warmAccount} onFocus={warmAccount} onPointerDown={warmAccount} href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
+    <nav className="quick-nav" aria-label="Bo‘limlar"><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#campus-demo">Kabinet</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav>
     <section className="intro v10-intro">
      <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>IT’ni amalda<br/><span>o‘rganing.</span></h1>
       <p>Ilk satr kodingizni yozing, dizayn chizing yoki 3D model yarating. Har bir yo‘nalishda mashq qiling va ustozdan fikr oling.</p>
-      <div className="actions"><a href="#courses" onClick={()=>{Q("")}}>Kurs tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
+      <div className="actions"><a href="#courses" onClick={resetCourses}>Kurs tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
       <a className="tour-link" href="#campus-demo"><FiAward/> Profil, medallar va reyting <FiArrowRight/></a>
       <div className="hero-checks"><span><FiCheckCircle/> Amaliy darslar</span><span><FiCheckCircle/> Ustoz nazorati</span><span><FiCheckCircle/> Telefon orqali</span></div>
      </div>
      <MiniStudio/>
     </section>
-    <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"kurs"],[String(lessons).replace(/\B(?=(\d{3})+(?!\d))/g," "),"dars"],[790,"amaliy ish"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
-    <CampusPreview/>
+    <div className="facts">{[[COURSES.length,"yo‘nalish"],[sections,"bo‘lim"],[String(lessons).replace(/\B(?=(\d{3})+(?!\d))/g," "),"dars"],["UZ","ta’lim tili"]].map(([n,l])=><div key={l}><b>{n}</b>{l}</div>)}</div>
+
     <section id="courses" className="v10-section">
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
+      <div className="goal-tabs" role="group" aria-label="Kurs yo‘nalishi">
+       {Object.keys(groups).map(g=><button key={g} aria-pressed={group===g} onClick={()=>selectGroup(g)}>{g}</button>)}
+       <span role="status">{courses.length} ta yo‘nalish</span>
+      </div>
       <div className="v10-course-grid">{courses.map(c=>{
        const count=c.lessons
        return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
-        <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><strong className="grad-price">{prices[c.id]} 000 so‘m / oy</strong>
-        <a href={contact} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
+        <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><details className="outline-course"><summary>Kurs dasturi</summary><ol>{c.outline.map((s,j)=><li key={j}>{s}</li>)}</ol></details>
+        <strong className="grad-price">{prices[c.id]?prices[c.id]+' 000 so‘m / oy':'Narxni ustozdan so‘rang'}</strong>
+        <a href={contact+'?text='+encodeURIComponent('Assalomu alaykum! '+(details[c.id]?.[0]||c.title)+' kursi haqida ma’lumot olmoqchiman.')} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
        </article>})}</div>
-      {!courses.length&&<p>Bu nomda kurs topilmadi. Boshqa so‘z bilan qidiring.</p>}
+      {!courses.length&&<p>Mos kurs topilmadi. <button className="show-courses" onClick={resetCourses}>Barcha kurslarni ko‘rish</button></p>}
     </section>
+    <Demo/>
     <section id="videos" className="v10-section">
       <div className="section-head"><div><h2>SAIKO EDU bilan tanishing</h2><p>Uchta qisqa video — imkoniyatlar, o‘quv jarayoni va kurslar narxi.</p></div><a className="all-courses" href={IG} target="_blank" rel="noopener noreferrer">@saikoedu <FiArrowUpRight/></a></div>
       <div className="v10-reels">{promos.map(r=><Promo key={r.id} r={r} active={active===r.id} onOpen={()=>A(active===r.id?null:r.id)}/>)}</div>

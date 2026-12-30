@@ -51,9 +51,17 @@ collection('banner', 'b', [
     ('Muz va olov', 12000, 1), ('Neon va tabiat', 11500, 1),
 ])
 
+# Keep the original catalog IDs independent of the color variants.
+MOTIFS = ('Orbita','Qirov','Shohona toj','Qanot','Alanga','Gulzor',
+          'Yashin','Samuray','Galaktika','Ajdar','Texno','Kompas')
+for tone, color in enumerate(('Muz','Yoqut','Zumrad','Ametist','Oltin')):
+    for shape, motif in enumerate(MOTIFS):
+        price = (2500, 3200, 3900, 4600, 5300, 6000)[shape // 2]
+        ITEMS[f'r{shape}-{tone}'] = (f'{motif} · {color}', price, 'frame', True)
+
 # Stable IDs keep existing purchases and the original paid amount intact.
 NEW = {f'{prefix}{n}' for prefix, first, last in [('f',25,48),('a',17,32),('b',9,22)]
-       for n in range(first,last+1)}
+       for n in range(first,last+1)} | {k for k in ITEMS if k.startswith("r") and k.endswith("-0")}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS market_items(

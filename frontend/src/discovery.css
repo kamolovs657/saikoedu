@@ -121,3 +121,22 @@
  #demo-profile .sk-grid{grid-template-columns:repeat(3,1fr);gap:12px}
  #demo-profile .sk-line strong{font-size:16px}
 }
+
+.discovery .quick-nav{display:none}
+.discovery .goal-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px}
+.discovery .goal-tabs button,.discovery .show-courses,.discovery .quick-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:1px solid #7492bc66;background:#152644;color:#deebff;border-radius:14px;font:600 14px system-ui;cursor:pointer;text-decoration:none}
+.discovery .goal-tabs button[aria-pressed=true]{color:#071931;background:#89ecdd;border-color:#89ecdd}
+.discovery .goal-tabs span{margin-left:auto;font-size:14px;color:#bdd2f2}
+.discovery .outline-course{margin:12px 0;border-block:1px solid #91b4fd30}
+.discovery .outline-course summary{padding:12px 0;color:#93dfff;cursor:pointer;font-weight:650}
+.discovery .outline-course ol{margin:0 0 12px;padding-left:23px;line-height:1.6;font-size:14px;color:#d5e4fd;overflow-wrap:anywhere}
+.discovery .outline-course li+li{margin-top:6px}
+.discovery :is(section[id],#campus-demo){scroll-margin-top:92px}
+.discovery .demo-wait{min-height:300px;padding:50px 0}
+.discovery :is(button,a,input,summary):focus-visible{outline:3px solid #84e8ff;outline-offset:3px}
+@media(max-width:980px){
+.discovery header nav{display:none}
+.discovery .quick-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}
+.discovery .quick-nav a{padding:4px 1px;font-size:clamp(11px,3.4vw,14px);min-width:0}
+.discovery .goal-tabs button{font-size:13px;padding:6px 10px}
+}

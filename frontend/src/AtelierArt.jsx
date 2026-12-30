@@ -1,3 +1,5 @@
+import {lazy,Suspense} from 'react'
+const Ring=lazy(()=>import('./Frame'))
 import {useEffect, useRef, useState} from 'react'
 import {FiPause, FiPlay} from 'react-icons/fi'
 import './atelierArt.css'
@@ -68,6 +70,7 @@ function OrbitRing({n}){
   </svg>
 }
 export function Frame({id}){
+  if(/^r\d+-\d$/.test(id))return <Suspense fallback={null}><Ring id={id}/></Suspense>
   const n=Number(id?.slice(1))
   if(!rings[n-1])return null
   const live=moving.has(n), painted=n<=16||(n>=25&&n<=40)

@@ -21,6 +21,7 @@ import { FiRadio, FiUser, FiHome, FiBookOpen, FiAward, FiCode, FiCheckCircle, Fi
 import { Page, BigCarousel, BigCard, getName, progressOf } from './Layout.jsx';
 import { Portrait, LevelCard, Leaderboard, NewsModal } from './Rewards.jsx';
 const Editor=lazy(()=>import('./Editor.jsx'))
+const LessonFinder=lazy(()=>import('./LessonFinder'))
 const loadMarket=()=>import('./Market')
 const Market=lazy(loadMarket)
 export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,onOpenCourse,onResume}) {
@@ -37,6 +38,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  const [period,periodSet]=useState('all')
  const [board,setBoard]=useState(null)
  const [offline,setOffline]=useState(false)
+ const [retry,reload]=useState(0)
  useEffect(()=>{
    if(tab!=='rank'){setBoard(null);return}
    let active=true,pending=false
@@ -44,9 +46,9 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
      if(document.hidden||pending)return;pending=true
      try{const r=await api("standings?period="+period);if(active){setBoard(r.board);setOffline(false)}}catch{if(active)setOffline(true)}finally{pending=false}
    }
-   update();const id=setInterval(update,20000)
-   return ()=>{active=false;clearInterval(id)}
- },[tab,period])
+   document.addEventListener('visibilitychange',update);update();const id=setInterval(update,20000)
+   return ()=>{active=false;document.removeEventListener('visibilitychange',update);clearInterval(id)}
+ },[tab,period,retry])
  const ranking=board||(period==='all'?data?.board:[])||[]
  const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
  if(worn)me.badge={...me.badge,equipped:worn}
@@ -82,7 +84,12 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {extra||tab==='more'?<button onClick={()=>go(extra?'more':'home')}><FiArrowLeft/>{extra?'Boshqa':'Asosiy'}</button>:<h1>{tab==='home'?'Salom, '+(me.name||'o‘quvchi')+'!':tabs.find(t=>t[0]===tab)?.[1]}</h1>}
  {extra||tab==='more'?<h1>{extra?.[1]||'Boshqa'}</h1>:<button onClick={()=>go('more')}><FiGrid/>Boshqa{data.unread>0&&<b>{data.unread}</b>}</button>}
  </div>
- {tab==='home'&&!courses.length&&<p className="study-note">Hozircha kurs biriktirilmagan. Chat orqali administratorga yozishingiz mumkin.</p>}
+ {tab==='courses'&&courses.length>0&&<Suspense fallback={null}><LessonFinder courses={courses} open={v=>{
+  history.replaceState({page:'home',tab:'courses'},'')
+  onResume(v)
+ }}/></Suspense>}
+ {tab==='home'&&!courses.length&&<div className="study-note">Hozircha kurs biriktirilmagan.
+ {!preview&&<button className="study-action" onClick={()=>go('chat')}><FiMessageCircle/> Administratorga yozish</button>}</div>}
  {tab==='home'&&courses.length>0&&!resume&&<button className="study-action" onClick={()=>go('courses')}>Kurslarimni ko‘rish <FiChevronRight/></button>}
  {tab==='more'&&<>
  <div className="study-menu">{extras.filter(([id])=>(!preview||['editor','cert'].includes(id))&&!(id==='invite'&&user.impersonating)).map(([id,title,Icon])=>
@@ -119,7 +126,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {tab==='rank'&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['day','Bugun'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
  {ranking.length>0&&<div className="sc-top">{ranking.slice(0,3).map(i=><div key={i.rank}><Portrait person={i} size={60}/><b>#{i.rank}</b><strong>{i.name}</strong>{i.xp} Coin</div>)}</div>}
  {ranking.filter(i=>i.me).map(i=><strong key={i.rank}>Siz · {i.rank}-o‘rin · {i.xp} Coin</strong>)}
-  <p className="liveInfo">{offline?"Aloqa uzildi. Qayta ulanmoqda…":"Har 20 soniyada yangilanadi"}</p>{!board&&period!=='all'?null:<Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/>}<h2 className="block-title">Admin profili</h2><Showcase who="creator"/></>}
+  <p className="liveInfo">{offline?<button className="study-action" onClick={()=>{setOffline(false);reload(n=>n+1)}}>Aloqa uzildi · Qayta urinish</button>:!board&&!ranking.length?'Reyting yuklanmoqda…':'Har 20 soniyada yangilanadi'}</p>{!board&&!ranking.length?null:<Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/>}<h2 className="block-title">Admin profili</h2><Showcase who="creator"/></>}
  {tab==='editor'&&<><Editor storageKey={`editor:${me.name}`}/></>}
  {tab==='cert'&&<Graduation courses={courses} data={data} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
  </Suspense>

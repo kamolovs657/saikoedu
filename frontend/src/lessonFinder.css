@@ -1,0 +1,10 @@
+.edu-finder{padding:12px;border-radius:18px;background:#132542;color:#ecf5ff;line-height:1.5;margin-bottom:16px}
+.edu-finder label,.edu-finder button{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #466589;border-radius:12px;background:#0c1932}
+.edu-finder input,.edu-finder button{font:inherit;font-size:16px;color:inherit;width:100%;min-width:0}
+.edu-finder input{background:none;border:none;padding:4px}
+.edu-finder input::placeholder{color:#b2c5e2}
+.edu-finder svg{flex:none}
+.edu-finder button{margin-top:6px;justify-content:space-between;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.edu-finder button:enabled:hover,.edu-finder label:focus-within{border-color:#73dcfa}
+.edu-finder button:disabled{opacity:.65;cursor:default}
+.edu-finder small{display:block;color:#9ecffc}
