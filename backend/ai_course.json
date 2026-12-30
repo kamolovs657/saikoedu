@@ -1,0 +1,150 @@
+[
+  {
+    "course": "ai",
+    "id": "AI-1",
+    "title": "Sun’iy intellekt qanday ishlaydi?",
+    "lessons": [
+      {
+        "id": "AI-1-001",
+        "title": "Sun’iy intellekt va oddiy dastur",
+        "body": "Oddiy qoida bilan o‘rgatilgan modelni farqlaymiz. Masalan, xatda «aksiya» bo‘lsa, uni reklamaga ajratadigan qoida shu so‘z qatnashgan dars xatini ham adashtirishi mumkin. Model esa avval belgilangan xatlardan bir nechta belgi orasidagi bog‘lanishni o‘rganadi. U ham xato qiladi.",
+        "work": "Oltita sun’iy xat sarlavhasini yozing. Har birini dars yoki reklama deb belgilang. Bitta so‘zga asoslangan qoidani sinab, xato tasniflangan sarlavhani ko‘rsating."
+      },
+      {
+        "id": "AI-1-002",
+        "title": "Ma’lumot, belgi va natija",
+        "body": "Yetkazish vaqtini taxmin qilishda masofa va bekatlar soni kiruvchi belgilar, sarflangan daqiqalar esa maqsadli qiymat bo‘ladi. Buyurtma kelgan paytda noma’lum bo‘lgan haqiqiy yetib kelish vaqtini belgi sifatida berish sinov natijasini sun’iy ravishda yaxshilaydi.",
+        "work": "Beshta to‘qima buyurtmadan jadval tuzing. Bashorat paytida mavjud ikkita belgini, maqsadli ustunni va ishlatmaslik kerak bo‘lgan ustunni belgilang."
+      },
+      {
+        "id": "AI-1-003",
+        "title": "Modelni o‘qitish va sinash",
+        "body": "Modelga misollar ko‘rsatish va uni baholash uchun ma’lumotni ajratamiz. O‘qitishda ko‘rgan rasmini qayta ko‘rsatish model yangi rasmni taniy olishini isbotlamaydi. Masalan, o‘nta yangi suratdan sakkiztasini to‘g‘ri topgan model shu kichik sinovda 80 foiz aniqlik berdi.",
+        "work": "12 ta meva tavsifini 8 ta o‘quv va 4 ta sinov misoliga ajrating. O‘quv misollaridan qoida tuzing. To‘rtta javobni tekshirib, aniqlikni hisoblang."
+      },
+      {
+        "id": "AI-1-004",
+        "title": "Neyron tarmoqda signal qanday o‘tadi?",
+        "body": "Sun’iy neyron kiruvchi sonlarni vaznlarga ko‘paytiradi, yig‘indiga siljish qiymatini qo‘shadi va natijaga faollashtirish funksiyasini qo‘llaydi. Masalan, 2 × 0,5 + 1 × 0,3 − 1 = 0,3. ReLU musbat qiymatni saqlaydi, manfiyni nolga aylantiradi.",
+        "work": "Birinchi kirishni 2 dan 1 ga o‘zgartiring. Yig‘indini va ReLU natijasini qayta hisoblang. Qaysi vazn natijaga kuchliroq ta’sir qilganini izohlang."
+      },
+      {
+        "id": "AI-1-005",
+        "title": "Maxfiylik va mas’uliyat",
+        "body": "Ochiq yordamchiga mijoz xabarini yuborishdan oldin ism, telefon, manzil va buyurtma raqamini olib tashlang. «Foydalanuvchi A buyurtmasini ikki kun kutdi» jumlasi ko‘p mashqlar uchun yetarli. Noyob tafsilotlar ham shaxsni tanitishi mumkin.",
+        "work": "To‘qima murojaat yarating. Uni anonimlashtiring va javob uchun zarur ma’lumot saqlanganini ko‘rsating. Haqiqiy mijoz yoki sinfdosh ma’lumotidan foydalanmang."
+      }
+    ]
+  },
+  {
+    "course": "ai",
+    "id": "AI-2",
+    "title": "Chatbot bilan ishlash va javobni tekshirish",
+    "lessons": [
+      {
+        "id": "AI-2-001",
+        "title": "ChatGPT bilan birinchi suhbat",
+        "body": "Til modeli matn davomini kontekst asosida hosil qiladi. Ravon yozilgan javob ham tekshiruv talab qiladi. «Menga reja ber» o‘rniga «Kuniga 20 daqiqadan uch kun davomida HTML o‘rganish rejasini tuz» deb so‘rasangiz, javobni aniq mezonlar bilan baholay olasiz.",
+        "work": "Ikki so‘rovni sinang. Har bir rejadagi jami daqiqalarni sanang. Uch kunlik va 60 daqiqalik chegaralar bajarildimi?"
+      },
+      {
+        "id": "AI-2-002",
+        "title": "Promptda rol va kontekst",
+        "body": "Samarali so‘rovda vazifa, auditoriya, kiruvchi ma’lumot va kerakli format bor. «Boshlovchiga ustoz sifatida CSS gridni ikki jumlada izohla. Keyin ikki ustunli bitta kod misolini ber» degan so‘rov javob shaklini oldindan belgilaydi.",
+        "work": "Bir mavzuni boshlovchi va tajribali dasturchi uchun alohida tushuntiradigan ikkita so‘rov yozing. Javoblardagi uchta farqni toping."
+      },
+      {
+        "id": "AI-2-003",
+        "title": "Gemini bilan ma’lumotni tartiblash",
+        "body": "Suhbatga aniq cheklov berish yetishmagan ma’lumotni to‘qib chiqarish xavfini kamaytiradi. «Dushanba dizayn, seshanba 14:00 kod. Kun, soat, vazifa ustunlarini yarat. Berilmagan joyga noma’lum yoz» deb sinang.",
+        "work": "Beshta to‘qima vazifani jadvalga aylantiring. Ikki vaqtni qasddan qoldiring va yordamchi ularni o‘zi kiritmaganini tekshiring."
+      },
+      {
+        "id": "AI-2-004",
+        "title": "Claude bilan matnni qayta ishlash",
+        "body": "Tahrirda avval saqlanishi shart bo‘lgan faktlarni ajrating. Masalan, «Seminar juma kuni 17:00 da, 12 o‘rin» matnini qisqartirganda kun, vaqt va sig‘im o‘zgarmasligi kerak. Javobni asl matn bilan qatorma-qator solishtiring.",
+        "work": "O‘quv e’lonini 25 so‘zdan oshirmay tahrir qildiring. Uchta faktni jadvalda solishtiring. Keraksiz va’dani olib tashlang."
+      },
+      {
+        "id": "AI-2-005",
+        "title": "NotebookLM bilan manbani tekshirish",
+        "body": "Hujjat bo‘yicha javobni baholash uchun har bir da’voga mos jumlani manbadan toping. Agar matnda kurs boshlanishi yozilgan bo‘lsa-yu, narx yo‘q bo‘lsa, narx haqidagi savolga «manbada berilmagan» javobi kerak.",
+        "work": "O‘zingiz yozgan bir sahifali yo‘riqnomani yuklang. Uch savoldan bittasiga matnda javob bo‘lmasin. Qolgan ikki javobga dalil bo‘lgan jumlalarni belgilang."
+      }
+    ]
+  },
+  {
+    "course": "ai",
+    "id": "AI-3",
+    "title": "Jadval, taqdimot va media",
+    "lessons": [
+      {
+        "id": "AI-3-001",
+        "title": "Excelda formulani tekshirish",
+        "body": "Yordamchiga jadval ustunlari va kutilgan javobni ayting. B2 da 3 dona, C2 da 12 000 so‘m bo‘lsa, =B2*C2 natijasi 36 000. Formulani butun jadvalga qo‘llashdan oldin ma’lum javob bilan solishtiring.",
+        "work": "Uch qatorli savdo jadvalini tuzing. Miqdori nol bo‘lgan qatorni ham qo‘shing. Jami qiymatni formula va qo‘lda hisoblab solishtiring."
+      },
+      {
+        "id": "AI-3-002",
+        "title": "Gamma bilan taqdimot tuzish",
+        "body": "Avval auditoriyaga kerakli xulosani yozing. «Muammo, dalil, yechim, namuna, keyingi qadam» tartibi besh slaydli taqdimotga mos. Har bir slaydda bitta asosiy fikr qoldiring. Manbasiz statistika o‘rniga o‘z misolingizdan foydalaning.",
+        "work": "Maktab kutubxonasi uchun besh slaydli taklif yarating. Bir slaydga o‘zingiz hisoblagan jadvalni joylashtiring va hisobni tushuntiring."
+      },
+      {
+        "id": "AI-3-003",
+        "title": "Tasvir uchun aniq tavsif yozish",
+        "body": "Obyekt, joylashuv, yorug‘lik va nisbatni alohida yozing. Masalan, «Oq stolning chap tomonida ko‘k daftar, yuqoridan yumshoq nur, o‘ng tomonda sarlavha uchun bo‘sh joy, keng kadr». Matnni keyin muharrirda qo‘shish imlo nazoratini osonlashtiradi.",
+        "work": "Bitta tavsifning ikki nusxasini tuzing. Faqat yorug‘likni o‘zgartiring. Qaysi tasvirda sarlavha uchun ko‘proq joy qolganini ayting."
+      },
+      {
+        "id": "AI-3-004",
+        "title": "Qisqa videoda kadr va harakat",
+        "body": "Bir kadr ichida asosiy harakatni aniq tasvirlang. «Kamera sekin yaqinlashadi, daftar ochiladi, stol o‘zgarmaydi» deyish obyekt va kamera harakatini ajratadi. Birinchi va oxirgi kadrda rang hamda shaklni solishtiring.",
+        "work": "O‘zingiz yaratgan obyekt uchun uchta besh soniyalik kadr rejasini yozing. Har kadrda boshlanish, harakat va yakunni belgilang."
+      },
+      {
+        "id": "AI-3-005",
+        "title": "Canva bilan yakuniy maket",
+        "body": "Yaratilgan tasvirni maketga moslashda sarlavha, asosiy obyekt va chaqiriqni alohida qatlamlarda qoldiring. Matnni suratning eng gavjum joyiga qo‘ymang. Kichik ekran o‘lchamida o‘qilishini tekshiring.",
+        "work": "Oldingi tasvirga o‘zbekcha sarlavha qo‘shing. Kvadrat va tik formatlarni tayyorlang. Har ikkala variantda kesilib qolgan elementlar yo‘qligini ko‘rsating."
+      }
+    ]
+  },
+  {
+    "course": "ai",
+    "id": "AI-4",
+    "title": "Kod, avtomatlashtirish va yakuniy loyiha",
+    "lessons": [
+      {
+        "id": "AI-4-001",
+        "title": "AI yozgan kodni sinash",
+        "body": "Yordamchidan kichik funksiyani va misollarni alohida so‘rang. Masalan, narxlar yig‘indisini hisoblovchi funksiya [4, 6] uchun 10, bo‘sh ro‘yxat uchun 0 qaytarishi kerak. Kodni tushunmaguncha ishga tushirmang.",
+        "work": "Mahalliy mashqda uchta holat uchun kutiladigan javobni avval yozing. Son o‘rniga matn kelsa nima bo‘lishini ham belgilang. Natijalarni taqqoslang."
+      },
+      {
+        "id": "AI-4-002",
+        "title": "Sayt prototipini yaratish",
+        "body": "Prototipni tasvirlash uchun sahifa bo‘limlari, foydalanuvchi amali va natijani yozing. «Uch kurs kartasi, qidiruv va mos kurs bo‘lmaganda xabar» talabi tekshiriladigan uchta vazifani beradi. Tugmani bosib ko‘rmasdan dizayn bilan cheklanib qolmang.",
+        "work": "Uchta to‘qima kurs uchun mahalliy katalog yarating. Bo‘sh, to‘g‘ri va topilmaydigan qidiruv so‘zlari bilan sinang."
+      },
+      {
+        "id": "AI-4-003",
+        "title": "n8n orqali vazifani avtomatlashtirish",
+        "body": "Ish jarayoni boshlovchi hodisa, ma’lumotni qayta ishlash va natijadan iborat. Qo‘lda boshlangan sinovda «savol» maydonini tozalab, bo‘sh bo‘lsa alohida tarmoqqa yo‘naltiring. Tashqi manzilga hech narsa yuborish shart emas.",
+        "work": "Sinov ma’lumotlari bilan uch bosqichli jarayon tuzing. Bo‘sh va to‘ldirilgan savol qaysi yo‘ldan o‘tganini ko‘rsating."
+      },
+      {
+        "id": "AI-4-004",
+        "title": "Telegram yordamchisi uchun javob qoidalari",
+        "body": "Bot foydalanuvchi savolini qabul qiladi, ruxsat etilgan ma’lumotni topadi va javob qaytaradi. Kurs narxi manbada bo‘lmasa, uni uydirmasdan ustozga yo‘naltirish kerak. Bot tokenini matnga yoki suratga qo‘shmang.",
+        "work": "Uchta kurs haqidagi sinov ma’lumotidan foydalanib besh savol-javobli suhbat tuzing. Bitta noma’lum savolda ustozga yo‘naltirish ishlasin."
+      },
+      {
+        "id": "AI-4-005",
+        "title": "Yakuniy loyiha — o‘quv yordamchisi",
+        "body": "Yordamchining vazifasi bitta o‘quv matnidan qisqa izoh, misol va nazorat savoli tayyorlash. Har bir natija uchun mezon belgilang. Masalan, izoh 50 so‘zdan kam, misol matnga mos va savolga javob manbada mavjud bo‘lsin.",
+        "work": "O‘zingiz yozgan ikki matnda yordamchini sinang. Oltita natijani tekshirib, kamida bitta xatoni tuzating. So‘rov, javob, tekshiruv jadvali va qisqa namoyishni topshiring."
+      }
+    ]
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "course": "ai",
+    "id": "AI-1",
+    "title": "Sun’iy intellekt qanday ishlaydi?",
+    "topics": [
+      {
+        "id": "AI-1-001",
+        "title": "Sun’iy intellekt va oddiy dastur"
+      },
+      {
+        "id": "AI-1-002",
+        "title": "Ma’lumot, belgi va natija"
+      },
+      {
+        "id": "AI-1-003",
+        "title": "Modelni o‘qitish va sinash"
+      },
+      {
+        "id": "AI-1-004",
+        "title": "Neyron tarmoqda signal qanday o‘tadi?"
+      },
+      {
+        "id": "AI-1-005",
+        "title": "Maxfiylik va mas’uliyat"
+      }
+    ]
+  },
+  {
+    "course": "ai",
+    "id": "AI-2",
+    "title": "Chatbot bilan ishlash va javobni tekshirish",
+    "topics": [
+      {
+        "id": "AI-2-001",
+        "title": "ChatGPT bilan birinchi suhbat"
+      },
+      {
+        "id": "AI-2-002",
+        "title": "Promptda rol va kontekst"
+      },
+      {
+        "id": "AI-2-003",
+        "title": "Gemini bilan ma’lumotni tartiblash"
+      },
+      {
+        "id": "AI-2-004",
+        "title": "Claude bilan matnni qayta ishlash"
+      },
+      {
+        "id": "AI-2-005",
+        "title": "NotebookLM bilan manbani tekshirish"
+      }
+    ]
+  },
+  {
+    "course": "ai",
+    "id": "AI-3",
+    "title": "Jadval, taqdimot va media",
+    "topics": [
+      {
+        "id": "AI-3-001",
+        "title": "Excelda formulani tekshirish"
+      },
+      {
+        "id": "AI-3-002",
+        "title": "Gamma bilan taqdimot tuzish"
+      },
+      {
+        "id": "AI-3-003",
+        "title": "Tasvir uchun aniq tavsif yozish"
+      },
+      {
+        "id": "AI-3-004",
+        "title": "Qisqa videoda kadr va harakat"
+      },
+      {
+        "id": "AI-3-005",
+        "title": "Canva bilan yakuniy maket"
+      }
+    ]
+  },
+  {
+    "course": "ai",
+    "id": "AI-4",
+    "title": "Kod, avtomatlashtirish va yakuniy loyiha",
+    "topics": [
+      {
+        "id": "AI-4-001",
+        "title": "AI yozgan kodni sinash"
+      },
+      {
+        "id": "AI-4-002",
+        "title": "Sayt prototipini yaratish"
+      },
+      {
+        "id": "AI-4-003",
+        "title": "n8n orqali vazifani avtomatlashtirish"
+      },
+      {
+        "id": "AI-4-004",
+        "title": "Telegram yordamchisi uchun javob qoidalari"
+      },
+      {
+        "id": "AI-4-005",
+        "title": "Yakuniy loyiha — o‘quv yordamchisi"
+      }
+    ]
+  }
+]

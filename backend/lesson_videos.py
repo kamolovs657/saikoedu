@@ -7,13 +7,15 @@ EMBED = "https://www.youtube-nocookie.com/embed/"
 
 
 def install(con):
+    install_batch(con, 'ai_lessons_v1', 'ai_videos.json', dedicated=True)
     install_batch(con, BATCH, "uz_videos.json")
     install_batch(con, "web_and_launch_guides_v1", "new_guides.json")
     replace_guides(con, "topic_videos_v1", "topic_videos.json")
     replace_guides(con, "video_repairs_v1", "video_repairs.json")
+    replace_guides(con, "extra_matches_v1", "extra_matches.json")
 
 
-def install_batch(con, batch, filename):
+def install_batch(con, batch, filename, dedicated=False):
     # A removed or replaced video must stay that way across cold starts.
     if con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
         return
@@ -21,7 +23,14 @@ def install_batch(con, batch, filename):
     con.execute("BEGIN IMMEDIATE")
     try:
         if not con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
-            con.execute("""
+            if dedicated:
+                con.execute("""
+                    UPDATE lessons SET data=json_set(data, '$.video', ? || source.value)
+                    FROM json_each(?) AS source WHERE lessons.topic=CAST(source.key AS TEXT)
+                      AND coalesce(json_extract(data,'$.video'),'')=''
+                """, (EMBED, sources))
+            else:
+                con.execute("""
                 UPDATE lessons SET data=json_set(data,
                     '$.video', ? || json_extract(source.value,'$[0]'),
                     '$.guide', json(source.value))

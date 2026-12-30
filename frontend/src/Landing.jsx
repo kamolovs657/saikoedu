@@ -29,7 +29,7 @@ const extra=plans.filter(p=>!catalog.some(c=>c.id===p.id)).map(p=>({...p,parent:
 const promos=[
  {id:"advantages",title:"SAIKO EDU afzalliklari",desc:"Nega aynan SAIKO EDU? O‘zbek tilida ta’lim, amaliy mashqlar va ustoz nazorati.",cta:"Afzalliklarni ko‘rish"},
  {id:"platform",title:"Platforma qanday ishlaydi?",desc:"Shaxsiy kabinet, video va yozma darslar, test, kod muharriri va amaliy topshiriqlar.",cta:"O‘quv jarayoni"},
- {id:"courses",title:"Kurslar va narxlar",desc:`${COURSES.length} yo‘nalish, ${COURSES.reduce((n,c)=>n+c.sections,0)} kurs. Kurslar 80 000 so‘mdan — o‘zingizga mosini tanlang.`,cta:"Kursga yozilish"}
+ {id:"courses",title:"Kurslar va narxlar",desc:`${COURSES.length} yo‘nalish, ${COURSES.reduce((n,c)=>n+c.sections,0)} bo‘lim. Kurslar 80 000 so‘mdan — o‘zingizga mosini tanlang.`,cta:"Kursga yozilish"}
 ]
 function Promo({r,active,onOpen}){
  const [failed,F]=useState(false);

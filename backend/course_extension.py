@@ -6,6 +6,8 @@ groups = json.loads(Path(__file__).with_name("additional_courses.json").read_tex
 programs = {"smm": "Instagram SMM mutaxassisi", "english": "IT English", "freelance": "Freelancing"}
 groups.extend(json.loads(Path(__file__).with_name("launched_courses.json").read_text(encoding="utf8")))
 programs.update({'linux': 'Linux va terminal', 'docker': 'Docker', 'devops': 'DevOps asoslari', 'flutter': 'Flutter'})
+groups.extend(json.loads(Path(__file__).with_name('ai_course.json').read_text(encoding='utf8')))
+programs['ai'] = 'Sun’iy intellekt'
 sections, lessons, tasks = {}, {}, {}
 
 def build(group):

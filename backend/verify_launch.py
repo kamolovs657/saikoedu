@@ -19,7 +19,7 @@ for course in catalog:
         assert any(p.get('text','').strip() for p in data['content'] if p['type']!='heading'),key
         if not key.endswith('-FINAL'):
             assert data['video'],key
-    if name in ('linux','docker','devops','flutter'):
+    if name in ('linux','docker','devops','flutter','ai'):
         assert len(ids)==20 and len(m.paper(name))==40
         assert b.get('/api/lesson/'+ids[0]).status_code==403
         post(a,'admin/student/+998901234567/course',course=name,enabled=True)

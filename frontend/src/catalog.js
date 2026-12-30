@@ -1,3 +1,5 @@
+import lessonTitles from './lessonTitles.json' with {type:'json'}
+import aiTopics from './aiTopics.json' with { type: 'json' }
 import launched from './launched.json' with { type: 'json' }
 import {COURSES} from './courses.js'
 // Use the same active catalog on all screens. Historical records stay in storage.
@@ -9,7 +11,9 @@ active.push({id:'smm',title:'Instagram SMM mutaxassisi',desc:'Reels uchun hook y
 for (const [id,title] of Object.entries({"linux": "Linux va terminal", "docker": "Docker", "devops": "DevOps asoslari", "flutter": "Flutter"})) {
   active.push({id,title,desc:launched.filter(g=>g.course===id).map(g=>g.title).join(' · '),sections:[]})
 }
+active.push({id:'ai',title:'Sun’iy intellekt',desc:'ChatGPT, Gemini, neyron tarmoqlar, media va avtomatlashtirish. Yakunda o‘quv yordamchisini yarating.',sections:[]})
 const additions = [
+ ...aiTopics,
  ...launched,
  {
   "course": "smm",
@@ -943,4 +947,6 @@ for (const {course, id, title, topics} of additions) {
   }
   track.sections.push({id, title, desc: title, topics: topics.map(t=>({...t, status:'locked'}))})
 }
-export const STUDENT_COURSES = active
+export const STUDENT_COURSES = active.map(course=>({...course,sections:course.sections.map(section=>({
+  ...section,topics:section.topics.map(topic=>lessonTitles[topic.id]?{...topic,title:lessonTitles[topic.id]}:topic)
+}))}))
