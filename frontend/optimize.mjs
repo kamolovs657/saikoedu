@@ -94,5 +94,23 @@ try {
   await server.close()
 }
 
-// Temporary portrait rendering check
-await writeFile('dist/portrait-preview.html','<!doctype html><title>SAIKO EDU</title><style>body{background:#090e25}iframe{border:0;margin-right:8px;vertical-align:top}</style>'+[390,320,430].map((w,i)=>'<iframe title="SAIKO '+w+'" width="'+w+'" height="'+[844,568,900][i]+'" src="/#courses"></iframe>').join(''))
+// Viewport fixtures for checking touch controls without changing the app.
+const portrait=[[390,844],[320,568],[430,900]]
+const landscape=[[568,320],[844,390],[667,375]]
+const frames=sizes=>sizes.map(([w,h])=>`<iframe title="SAIKO ${w}" width="${w}" height="${h}" src="/#courses"></iframe>`).join('')
+await writeFile('dist/portrait-preview.html',`<!doctype html><title>SAIKO EDU</title>
+<style>body{background:#090e25}iframe{border:0;margin:0 8px 8px 0;vertical-align:top}
+#horizontal{display:none}#horizontal:target{display:block}#horizontal:target~#vertical{display:none}</style>
+<div id="horizontal"><template>${frames(landscape)}</template></div>
+<div id="vertical"><template>${frames(portrait)}</template></div>
+<script>
+function mount(){
+ for(const group of document.querySelectorAll('body>div')){
+  const active=group.id===(location.hash==='#horizontal'?'horizontal':'vertical')
+  if(!active)group.querySelectorAll('iframe').forEach(frame=>frame.remove())
+  else if(!group.querySelector('iframe'))group.append(group.querySelector('template').content.cloneNode(true))
+ }
+}
+mount()
+addEventListener('hashchange',mount)
+</script>`)
