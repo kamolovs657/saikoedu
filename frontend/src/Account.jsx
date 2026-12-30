@@ -201,6 +201,7 @@ export default function Account({sessionCheck}){
       <SectionPage
         user={user}
         onLogout={logout}
+        openProfile={()=>go({...HOME,tab:"profile"})}
         course={course}
         section={section}
         onBack={back}
@@ -216,6 +217,7 @@ export default function Account({sessionCheck}){
       <CoursePage data={data} refresh={refresh}
         user={user}
         onLogout={logout}
+        openProfile={()=>go({...HOME,tab:"profile"})}
         course={course}
         onBack={back}
         onOpenSection={(id) => go({ page: "section", courseId: course.id, sectionId: id })}

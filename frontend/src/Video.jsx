@@ -26,6 +26,7 @@ function LessonPlayer({src,title,start}){
  const [failed,fail]=useState(false)
  const [attempt,retry]=useState(0)
  const [warning,warn]=useState('')
+ const [playing,setPlaying]=useState(false)
  const frame=useRef(null)
  const code=src.match(/^https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})$/)?.[1]
  const offset=code && Number.isInteger(start) && start>0?start:0
@@ -37,12 +38,14 @@ function LessonPlayer({src,title,start}){
  if(attempt)params.set('autoplay','1')
  useEffect(()=>{
   if(!code)return
-  let closed=false,timer,player
+  let closed=false,timer,player,buffering=false
+  setPlaying(false)
   function reset(message=''){
    clearTimeout(timer)
    if(!closed)warn(message)
   }
   function watch(){
+   if(closed)return
    reset()
    timer=setTimeout(()=>reset('Video yuklanishi cho‘zildi. Boshqa pleyerda sinab ko‘ring.'),12000)
   }
@@ -50,8 +53,14 @@ function LessonPlayer({src,title,start}){
   youtubeAPI().then(YT=>{
    if(closed||!frame.current)return
    player=new YT.Player(frame.current,{events:{
-    onReady:()=>reset(),
-    onStateChange:({data})=>{if(data===3)watch();else if(data>=0)reset()},
+    onReady:()=>{if(!buffering)reset()},
+    onStateChange:({data})=>{
+     if(closed)return
+     buffering=data===3
+     setPlaying(data===1)
+     if(buffering)watch()
+     else if(data>=0)reset()
+    },
     onError:()=>reset('YouTube videoni bu oynada ocholmadi.'),
     onAutoplayBlocked:()=>reset('Boshlash uchun video ichidagi ▶ tugmasini bosing.')
    }})
@@ -69,7 +78,7 @@ function LessonPlayer({src,title,start}){
  </div>
  {code?<><iframe key={attempt} ref={frame} src={host+'/embed/'+code+'?'+params} title={title||"Video dars"} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; accelerometer; gyroscope" allowFullScreen/>
   <div style={{marginTop:10,alignItems:'center'}}>
-   <small role="status">{warning||'Video 0:00 da qolib ketdimi?'}</small>
+   <small role="status">{warning||(playing?'Video ijro etilmoqda':'Video ochilmasa, boshqa pleyerni sinang.')}</small>
    <button type="button" className="back" onClick={()=>{warn('');retry(i=>i+1)}}>Boshqa pleyerda ochish</button>
   </div></>:
  failed?<p role="alert">Video ochilmadi. Internetni tekshiring yoki MP4 (H.264) formatini sinang. <button className="back" onClick={()=>fail(false)}>Qayta urinish</button></p>:

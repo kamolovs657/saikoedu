@@ -3,9 +3,9 @@ import CourseIcon from './CourseIcon'
 import Graduation from "./Graduation"
 import { Page, BigCarousel, BigCard, progressOf } from "./Layout.jsx";
 
-export default function CoursePage({ data, refresh, user, onLogout, course, onBack, onOpenSection }) {
+export default function CoursePage({ data, refresh, user, onLogout, openProfile, course, onBack, onOpenSection }) {
   return (
-    <Page user={user} onLogout={onLogout} onBack={onBack}>
+    <Page openProfile={openProfile} user={user} onLogout={onLogout} onBack={onBack}>
       <section className="hero">
         <div className="hero-icon">{<CourseIcon id={course.id}/>}</div>
         <h1>{course.title}</h1>

@@ -12,7 +12,7 @@ const STATUS = {
   done: { label: "Bajarildi", icon: <FiCheck/> },
 };
 
-export default function SectionPage({ user, onLogout, course, section, onBack, onOpenTopic }) {
+export default function SectionPage({ user, onLogout, openProfile, course, section, onBack, onOpenTopic }) {
   const [toast, setToast] = useState("");
 
   const next=section.topics.find(t=>t.status==="open"||t.status==="passed")
@@ -31,7 +31,7 @@ export default function SectionPage({ user, onLogout, course, section, onBack, o
   };
 
   return (
-    <Page user={user} onLogout={onLogout} onBack={onBack}>
+    <Page openProfile={openProfile} user={user} onLogout={onLogout} onBack={onBack}>
       <section className="hero">
         <div className="crumbs">{course.title}</div>
         <div className="hero-icon">{<FiCode/>}</div>

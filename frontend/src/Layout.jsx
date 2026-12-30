@@ -33,7 +33,7 @@ export function Navbar({ user, onLogout, onBack, openProfile }) {
       </div>
       <Garland/><div className="nav-user">
         <span className="nav-name">{name}</span>
-        <button className="nav-avatar" onClick={() => setOpen(!open)} aria-label="Profil">
+        <button className="nav-avatar" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Profil menyusi">
           {user.badge?<MemberPortrait person={user} size={42}/>:user.photo?<img className="portrait" width="36" height="36" src={"/api/avatar/"+user.photo} alt=""/>:<FiUser size={22}/>}
         </button>
         {open && (
