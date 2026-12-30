@@ -1,5 +1,5 @@
 import {firstVisit,reels} from './courseReels'
-const Cinema=lazy(()=>import('./Cinema').then(m=>({default:m.Cinema})))
+import {Cinema} from './Cinema'
 import {drafts} from './plans'
 import {useState} from "react"
 import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotateCcw,FiAward,FiTarget,FiShoppingBag,FiTrendingUp,FiFlag,FiUsers,FiBell,FiBriefcase} from "react-icons/fi"
@@ -115,9 +115,9 @@ const questions=[
 export default function Landing({warmAccount}){
  const [query,Q]=useState(""),[active,A]=useState(null)
  const [film,show]=useState(null)
- useEffect(()=>{if(firstVisit())show('intro');else document.documentElement.classList.remove('sx-boot')},[])
+ useEffect(()=>{if(window.saikoReplayRequested||firstVisit())show('intro');else document.documentElement.classList.remove('sx-boot');delete window.saikoReplayRequested},[])
  function resetCourses(){Q('')}
- const replay=<button className="sx-replay" onClick={()=>{A(null);show('intro')}}><FiRotateCcw/> Qayta ko‘rish</button>
+ const replay=<button type="button" className="sx-replay" onClick={()=>{A(null);show('intro')}}><FiRotateCcw/> Qayta ko‘rish</button>
  const norm=s=>s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').trim()
  const match=c=>norm([c.title,c.desc,c.id,...c.outline,c.parent].join(' ')).includes(norm(query))
  const courses=catalog.filter(match)
@@ -125,7 +125,7 @@ export default function Landing({warmAccount}){
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome discovery">
-  {film&&<Suspense fallback={<button className="film-wait" onClick={()=>show(null)}>Yuklanmoqda… ×</button>}><Cinema course={film==='intro'?null:film} close={()=>show(null)}/></Suspense>}
+  {film&&<Cinema course={film==='intro'?null:film} close={()=>show(null)}/>}
   <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a>{replay}</nav><div className="welcome-tools"><a className="loginLink" onPointerEnter={warmAccount} onFocus={warmAccount} onPointerDown={warmAccount} href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
     <nav className="quick-nav" aria-label="Bo‘limlar"><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#campus-demo">Kabinet</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a>{replay}</nav>
