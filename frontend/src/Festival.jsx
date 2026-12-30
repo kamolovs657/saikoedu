@@ -68,7 +68,7 @@ export function Garland(){
  const snow=look.snow==='on'||(look.snow!=='off'&&['winter','bloom','spring','joy','freedom','youth','eid'].includes(name))
  if(!on&&!lights&&!snow)return null
  return <div aria-hidden="true" className="festival-trim">
- {lights&&<div className="lights">{Array.from({length:10},(_,i)=>
+ {lights&&<div className="lights">{Array.from({length:typeof window!=='undefined'?Math.min(10,Math.ceil(window.innerWidth/216)+1):10},(_,i)=>
  <svg key={i} viewBox="0 0 216 32" width="216" height="32">
    <path d="M0 1Q108 27 216 1" fill="none" stroke="#869ebe" strokeWidth="1.2"/>
    {colors.map((_,j)=>{

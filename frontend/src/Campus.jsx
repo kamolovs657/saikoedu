@@ -7,7 +7,7 @@ import {Paint,ReelReports} from './Reels'
 import {ProjectActions,SourceInput,SharedProject} from './Gallery'
 import {Retry} from "./Control"
 import {useState,useEffect,useRef} from 'react'
-import {api} from './api'
+import {api,prepare} from './api'
 import './certificate.css'
 import './people.css'
 const fields=e=>Object.fromEntries(new FormData(e.currentTarget))
@@ -210,7 +210,7 @@ export function Chat({staff=false}){
  async function load(content,attachment){
   const id=++latest.current
   try{
-   const r=await api('mentor',{content,...attachment,...(staff?{student:person?.student||''}:{})})
+   const r=staff&&!person&&!content&&!attachment?await api('admin/mentor-inbox'):await api('mentor',{content,...attachment,...(staff?{student:person?.student||''}:{})})
    if(id===latest.current){set(r.items);identify(r.student||null);err('')}
    return true
   }catch(e){err(e.message);return false}
@@ -256,7 +256,7 @@ function Circle({kind}){
 }
 function MyCard({me,courses,edit,go,revision,refresh,design}){
  const [data,set]=useState(),[error,err]=useState(''),[circle,see]=useState(''),[message,say]=useState('')
- function load(){err('');api('my-card').then(set).catch(e=>err(e.message))}
+ function load(){err('');prepare('showcase/self');api('my-card').then(set).catch(e=>err(e.message))}
  useEffect(load,[revision])
  if(!data)return error?<p>{error} <button onClick={load}>Qayta urinish</button></p>:<div className="skeleton" role="status">Profil yuklanmoqda…</div>
  const x=data.profile||{}

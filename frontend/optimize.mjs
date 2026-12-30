@@ -29,7 +29,7 @@ try {
   if(!content.includes('href="/login"'))throw Error('Missing landing page links')
   const html=await readFile('dist/index.html','utf8')
   const files=await readdir('dist/assets')
-  const preload=files.filter(f=>/^(Account|Admin)-[\w-]+\.(js|css)$/.test(f)).map(f=>{
+  const preload=files.filter(f=>/^(Account|Admin|Campus|Control|Display|Showcase|Ornament)-[\w-]+\.(js|css)$/.test(f)).map(f=>{
     const rel=f.endsWith('.js')?'modulepreload':'preload'
     const as=f.endsWith('.css')?' as="style"':''
     return `if(${f.startsWith('Admin-')?"route==='/admin'":"true"})document.head.insertAdjacentHTML('beforeend','<link rel="${rel}"${as} crossorigin href="/assets/${f}">')`

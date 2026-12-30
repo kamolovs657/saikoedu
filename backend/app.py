@@ -319,6 +319,8 @@ def close_db(_):
 # opening the request database or while writing. No results cross requests.
 def _fast_rows(sql, args):
     if (not has_request_context() or _read_pool is None or "db" in g or request.method != "GET"
+        or "/image/" in request.path or "/file/" in request.path
+        or request.path.endswith(("/portrait","/avatar","/frame","/cover","/backup"))
         or not sql.lstrip().upper().startswith("SELECT ")
         or not all(type(x) in (str,int) for x in args)):
         return None
@@ -1680,9 +1682,14 @@ def errors_clear():
 @app.get("/api/admin/health")
 def health():
     require_admin()
-    size = FILES.size()
-    db_kb=((row("SELECT COALESCE(SUM(length(data)),0) n FROM lessons")["n"]+size)//1024
-           if DB_REMOTE else DB_PATH.stat().st_size // 1024)
+    if DB_REMOTE:
+        totals=row("""SELECT (SELECT COALESCE(SUM(size),0) FROM stored_files WHERE complete=1) files,
+                             (SELECT COALESCE(SUM(length(data)),0) FROM lessons) lessons""")
+        size=totals['files']
+        db_kb=(totals['lessons']+size)//1024
+    else:
+        size=FILES.size()
+        db_kb=DB_PATH.stat().st_size//1024
     return jsonify(uptime=int(time.time() - STARTED), db_kb=db_kb, database=DB_BACKEND,
                    uploads_mb=round(size / 1048576, 1), python=sys.version.split()[0])
 

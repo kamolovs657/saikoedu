@@ -71,7 +71,8 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
    if(id==='courses')import('./LessonFinder').catch(()=>{})
    if(id==='market'){loadMarket().catch(()=>{});prepare('market')}
    if(id==='profile')prepare('my-card','showcase/self')
-   if(id==='chat')prepare('people')
+   if(id==='cert')prepare('section-awards')
+   if(id==='chat')prepare('rooms','people')
    if(id==='medals'){prepare('medals');import('./Emblem').catch(()=>{})}
    if(id==='channel')prepare('channel?before=0')
  }
@@ -86,6 +87,10 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  },[user.phone,preview])
  useEffect(()=>{
    if(tab==='more'&&!preview)prepare('medals','channel?before=0','market')
+   if(tab==='home'&&!preview&&!navigator.connection?.saveData){
+    const timer=setTimeout(()=>prepare('medals','market'),4000)
+    return ()=>clearTimeout(timer)
+   }
  },[tab,preview])
  function go(id){warmTab(id);configure(0);setTab(id);window.scrollTo(0,0)}
  return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile,badge:me.badge}} onLogout={onLogout}>

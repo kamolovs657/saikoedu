@@ -118,8 +118,15 @@ export default function Admin({ user, onLogout, onEnterAs }) {
     if(paths[i]&&i!==idx)prepare(...paths[i])
   }
   useEffect(()=>{
-    if(second)prepare('admin/lessons','admin/reports')
-    else if(idx===1)prepare('admin/submissions?status=pending','admin/medals')
+    if(second){
+      const ids=[setTimeout(()=>prepare('admin/lessons','admin/reports','admin/reels'),100),
+        setTimeout(()=>prepare('admin/mentor-inbox','admin/studio','admin/mobile-news'),750),
+        setTimeout(()=>prepare('admin/errors','admin/health'),1450)]
+      return ()=>ids.forEach(clearTimeout)
+    }
+  },[second])
+  useEffect(()=>{
+    if(idx===1)prepare('admin/submissions?status=pending','admin/medals')
     else if(idx===2)preloadTab(3)
   },[idx,second])
   const goTo = i => {
@@ -218,7 +225,13 @@ export default function Admin({ user, onLogout, onEnterAs }) {
   );
 }
 
-const Slide = ({ children,active }) => <section className="ax-slide" aria-current={active}><div className="ax-in">{children}<Footer/></div></section>;
+function Slide({children,active}){
+  const [visited,mark]=useState(active)
+  useEffect(()=>{if(active&&!visited)mark(true)},[active,visited])
+  return <section className="ax-slide" aria-current={active}>
+   {(active||visited)&&<div className="ax-in">{children}<Footer/></div>}
+  </section>
+}
 
 /* ======================= Bosh ======================= */
 

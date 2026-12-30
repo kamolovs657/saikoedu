@@ -322,9 +322,10 @@ def register(app,current,require_admin,body,run,rows,row,now,db,notify,level_xp,
         f=row('SELECT f.filename,f.content,m.student FROM chat_files f JOIN mentoring m ON m.id=f.id WHERE f.id=?',mid)
         if not f or (u['role']!='admin' and u['phone']!=f['student']):abort(404)
         return send_file(io.BytesIO(f['content']),mimetype='application/octet-stream',as_attachment=True,download_name=f['filename'],max_age=0)
+    @app.get('/api/admin/mentor-inbox')
     @app.post('/api/mentor')
     def mentoring():
-        d=body()
+        d={'student':''} if request.method=='GET' else body()
         staff='student' in d
         if staff:
             require_admin()

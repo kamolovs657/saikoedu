@@ -16,6 +16,7 @@ function readOnce(path){
 const views = new Set(['showcase/creator','showcase/self','my-card','section-awards',
   'market','people','medals','channel?before=0','admin/submissions?status=pending',
   'admin/medals','admin/lessons','admin/reports','admin/errors','standings',
+  'rooms','admin/mentor-inbox','admin/reels','admin/studio','admin/mobile-news',
   'admin/graduation','admin/health','admin/students','admin/overview','admin/card','admin/gifts','notebook'])
 function invalidate(){staged.clear();pendingReads.clear()}
 if(typeof window!=='undefined'){
