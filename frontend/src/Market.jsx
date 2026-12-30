@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react'
+import {memo,useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {FiCheck,FiChevronDown,FiClock,FiFilm,FiImage,FiMaximize2,FiPlay,FiRefreshCw,FiRotateCcw,FiShoppingBag,FiStar,FiUser,FiX} from 'react-icons/fi'
 import {api} from './api'
@@ -15,16 +15,17 @@ const filters=['Barchasi','Animatsiyali','Oddiy','Menda bor']
 function Coin({amount}) {
   return <span className="am-price"><i aria-hidden="true">S</i>{formatCoins(amount)} Coin</span>
 }
-function Sample({item}){
+const Sample=memo(function Sample({item}){
   if(item.slot==='banner')return <Banner id={item.id} thumbnail/>
   if(item.slot==='ornament')return <Ornament id={item.id}/>
   return item.slot==='frame'?<div className="am-ring"><Frame id={item.id}/></div>:
     <div className="am-avatar"><Portrait look={{avatar:item.id}}/></div>
-}
+})
 
 function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
   const [wallet,set]=useState(null), [busy,wait]=useState(true), [message,tell]=useState('')
   const [slot,changeSlot]=useState('frame'), [filter,filterBy]=useState(0)
+  const [limit,showMore]=useState(12)
   const [query,search]=useState('')
   const [wide,expand]=useState(false),[profile,withProfile]=useState(false)
   const [trials,tryOn]=useState({}), [pending,confirm]=useState(null)
@@ -56,7 +57,7 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
     load()
     if(!onClose)api('my-card').then(r=>setFallback(r.profile)).catch(()=>{})
   },[])
-  useEffect(()=>{if(grid.current)grid.current.scrollTop=0},[slot,filter,cheap,query])
+  useEffect(()=>{showMore(12);if(grid.current)grid.current.scrollTop=0},[slot,filter,cheap,query])
   if(!wallet)return <div className="am-loading" role="status">{busy?'Do‘kon yuklanmoqda…':message}
     {!busy&&<button onClick={()=>load()}>Qayta urinish</button>}{onClose&&<button onClick={onClose}>Yopish</button>}</div>
 
@@ -150,8 +151,11 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
           {filters.map((label,i)=>slot==='ornament'&&[1,2].includes(i)?null:<button type="button" key={i} disabled={busy} onClick={()=>{filterBy(i);tell('')}} aria-pressed={filter===i}>{label}</button>)}
           <button type="button" aria-label="Arzondan boshlab saralash" aria-pressed={cheap} onClick={()=>sort(!cheap)}>Narx {cheap?'✓':'↑'}</button>
         </div>
-        <div className="am-grid" ref={grid} data-slot={slot}>
-          {list.map(i=><button key={i.id} data-new={!!i.fresh} type="button" className="am-card" disabled={busy} aria-pressed={selected?.id===i.id}
+        <div className="am-grid" ref={grid} onScroll={e=>{
+           const el=e.currentTarget
+           if(limit<list.length&&el.scrollHeight-el.scrollTop-el.clientHeight<160)showMore(limit+12)
+         }} data-slot={slot}>
+          {list.slice(0,limit).map(i=><button key={i.id} data-new={!!i.fresh} type="button" className="am-card" disabled={busy} aria-pressed={selected?.id===i.id}
               onClick={()=>choose(i)} data-item={i.id}>
             <div className="am-sample"><Sample item={i}/></div>
             {i.active&&<i className="am-worn" aria-label="Profilda"><FiCheck/></i>}
@@ -159,6 +163,7 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
             <strong>{i.name}</strong>
             {i.owned?<span className="am-have">{i.active?'Profilda':'Inventarda'}</span>:<Coin amount={i.price}/>}
           </button>)}
+          {limit<list.length&&<button type="button" style={{gridColumn:'1/-1',minHeight:44}} onClick={()=>showMore(limit+12)}>Yana ko‘rsatish · {limit} / {list.length}</button>}
           {!list.length&&<div className="am-empty">Mos buyum topilmadi.<button type="button" onClick={()=>{search('');filterBy(0)}}>Barchasini ko‘rish</button></div>}
         </div>
       </section>

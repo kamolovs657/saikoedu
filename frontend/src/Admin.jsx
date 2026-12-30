@@ -103,7 +103,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
 
   useEffect(() => {
     api("admin/students").then((d) => setStudents(d.students)).catch((e) => say(e.message, true));
-    api("admin/overview").then(result=>{setOv(result);if(!tick&&idx!==2)prepare('admin/submissions?status=pending')}).catch(e=>say(e.message,true));
+    api("admin/overview").then(result=>{setOv(result);if(!tick&&idx!==2)prepare('admin/submissions?status=pending','admin/medals')}).catch(e=>say(e.message,true));
   }, [tick, say]);
 
   // Har 30 soniyada jonli yangilanish
@@ -113,10 +113,15 @@ export default function Admin({ user, onLogout, onEnterAs }) {
   }, [bump]);
 
   const preloadTab=i=>{
-    const paths={2:['admin/submissions?status=pending'],3:['standings','admin/gifts'],
-      5:['admin/errors'],6:['admin/lessons'],9:['admin/reports']}
+    const paths={2:['admin/submissions?status=pending','admin/medals'],3:user.owner?['standings','admin/gifts']:['standings'],
+      5:['admin/errors','admin/health'],6:['admin/lessons'],7:['admin/graduation'],9:['admin/reports']}
     if(paths[i]&&i!==idx)prepare(...paths[i])
   }
+  useEffect(()=>{
+    if(second)prepare('admin/lessons','admin/reports')
+    else if(idx===1)prepare('admin/submissions?status=pending','admin/medals')
+    else if(idx===2)preloadTab(3)
+  },[idx,second])
   const goTo = i => {
     setIdx(i)
     rail.current?.scrollTo({left:i*rail.current.clientWidth,behavior:'instant'})
@@ -198,7 +203,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
             {badge[i]>0&&<em>{badge[i]>99?"99+":badge[i]}</em>}
           </button>
         ))}
-        <button className="step-page" onClick={()=>goTo(second?0:7)}>
+        <button className="step-page" onPointerEnter={()=>preloadTab(second?0:7)} onClick={()=>goTo(second?0:7)}>
          {second?<FiArrowLeft size={23}/>:<FiArrowRight size={23}/>}<span>{second?'Oldingi':'Keyingi'}</span>
         </button>
       </nav>
@@ -696,7 +701,7 @@ function Points({ owner,active,tick,students, say, bump }) {
   useEffect(()=>{
     if(!active)return
     const update=()=>{if(!document.hidden)api("standings").then(r=>setTop(r.board)).catch(e=>say(e.message,true))}
-    update();const id=setInterval(update,5000);return ()=>clearInterval(id)
+    update();const id=setInterval(update,15000);return ()=>clearInterval(id)
   },[active,tick]);
   const max = Math.max(1, top[0]?.xp || 1);
 

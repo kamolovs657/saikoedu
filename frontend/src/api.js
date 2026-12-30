@@ -2,11 +2,22 @@
 // Only explicit read-only requests are staged. Each response can be picked
 // up once, by this tab, and is discarded on writes or session transitions.
 const staged = new Map()
+const pendingReads=new Map()
+function readOnce(path){
+  if(!views.has(path))return request(path)
+  const existing=pendingReads.get(path)
+  if(existing)return existing
+  const promise=request(path).finally(()=>{
+    if(pendingReads.get(path)===promise)pendingReads.delete(path)
+  })
+  pendingReads.set(path,promise)
+  return promise
+}
 const views = new Set(['showcase/creator','showcase/self','my-card','section-awards',
   'market','people','medals','channel?before=0','admin/submissions?status=pending',
   'admin/medals','admin/lessons','admin/reports','admin/errors','standings',
-  'admin/students','admin/overview','admin/card','admin/gifts','notebook'])
-function invalidate(){staged.clear()}
+  'admin/graduation','admin/health','admin/students','admin/overview','admin/card','admin/gifts','notebook'])
+function invalidate(){staged.clear();pendingReads.clear()}
 if(typeof window!=='undefined'){
   window.addEventListener('pagehide',invalidate)
   document.addEventListener('visibilitychange',invalidate)
@@ -16,13 +27,13 @@ export function prepare(...paths){
   for(const path of paths){
     if(!views.has(path)&&!/^lesson\/[A-Za-z0-9_-]+$/.test(path))continue
     if(staged.has(path)||staged.size>=10)continue
-    const promise=request(path)
+    const promise=readOnce(path)
     const entry={promise}
     staged.set(path,entry)
     promise.then(value=>{entry.value=value},()=>{})
     const expire=()=>{if(staged.get(path)===entry)staged.delete(path)}
     promise.catch(expire)
-    setTimeout(expire,path.startsWith('lesson/')?25000:12000)
+    setTimeout(expire,path.startsWith('lesson/')?25000:20000)
   }
 }
 // Read only during the first render. The normal effect consumes the same
@@ -36,7 +47,7 @@ export function api(path,body,uploadToken){
     return request(path,body,uploadToken).finally(invalidate)
   }
   const pending=staged.get(path)
-  if(!pending)return request(path,body,uploadToken)
+  if(!pending)return readOnce(path)
   staged.delete(path)
   return pending.promise
 }
@@ -58,6 +69,7 @@ async function request(path, body, uploadToken) {
   }
   const data = await res.json().catch(() => null);
   if (path==='login?entry=1'||path==='admin/impersonate?entry=1')window.dispatchEvent(new CustomEvent('entry-response',{detail:res.headers.get('X-Saiko-Duration')}))
+  if(res.status===401||res.status===403)invalidate()
   if (res.status===401 && !/^(me|login)(\?|$)/.test(path)){
     invalidate()
     window.dispatchEvent(new Event('saiko-session-ended'))

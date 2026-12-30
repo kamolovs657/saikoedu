@@ -64,7 +64,7 @@ export default function MedalLab({admin=false,preview=false,active=true}){
   catch(e){say(e.message);set(null)}finally{wait(false)}
  }
  useEffect(()=>{
-   if(!active){pick(null);show(false)}
+   if(!active){pick(null);show(false);return}
    if(!busy&&(!lastLoad.current||(active&&Date.now()-lastLoad.current>10000)))load()
  },[active])
  if(!active)return null

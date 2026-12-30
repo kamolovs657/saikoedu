@@ -23,7 +23,7 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from flask import Flask, abort, g, jsonify, request, send_from_directory, send_file, session
+from flask import Flask, abort, has_request_context, g, jsonify, request, send_from_directory, send_file, session
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -315,11 +315,27 @@ def close_db(_):
         con.close()
 
 
+# Short GET reads reuse HTTPS connections. Never switch connections after
+# opening the request database or while writing. No results cross requests.
+def _fast_rows(sql, args):
+    if (not has_request_context() or _read_pool is None or "db" in g or request.method != "GET"
+        or not sql.lstrip().upper().startswith("SELECT ")
+        or not all(type(x) in (str,int) for x in args)):
+        return None
+    result = _read_pool.submit(_pooled_read, sql, args).result()
+    return result
+
 def rows(sql, *args):
+    result = _fast_rows(sql,args)
+    if result is not None:
+        return result
     return [dict(r) for r in db().execute(sql, args).fetchall()]
 
 
 def row(sql, *args):
+    result = _fast_rows(sql,args)
+    if result is not None:
+        return result[0] if result else None
     r = db().execute(sql, args).fetchone()
     return dict(r) if r else None
 
@@ -429,7 +445,19 @@ _entry_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="entry") if D
 _entry_local = local()
 
 
-def _entry_http(sql, args, write):
+_read_pool = ThreadPoolExecutor(max_workers=6, thread_name_prefix="view") if DB_REMOTE else None
+
+def _pooled_read(sql, args):
+    if time.monotonic() < getattr(_entry_local,"fallback_until",0):
+        return None
+    try:
+        return _entry_http(sql,args,False,many=True)
+    except Exception:
+        _entry_local.fallback_until=time.monotonic()+30
+        return None
+
+
+def _entry_http(sql, args, write, many=False):
     # One HTTPS exchange per statement. Only the configured Turso host is
     # used; never follow redirects with a database credential.
     import requests
@@ -461,7 +489,7 @@ def _entry_http(sql, args, write):
             raise RemoteDatabaseError("Login event not recorded")
         return None
     if not result["rows"]:
-        return None
+        return [] if many else None
     def decode(cell):
         kind=cell["type"]
         if kind=="null":return None
@@ -469,7 +497,11 @@ def _entry_http(sql, args, write):
         if kind=="float":return float(cell["value"])
         if kind=="text":return cell["value"]
         raise RemoteDatabaseError("Unexpected database field type")
-    return {col["name"]:decode(value) for col,value in zip(result["cols"],result["rows"][0])}
+    def unpack(values):
+        return {col["name"]:decode(value) for col,value in zip(result["cols"],values)}
+    if many:
+        return [unpack(values) for values in result["rows"]]
+    return unpack(result["rows"][0])
 
 
 def _entry_io(sql, args, write):
@@ -585,6 +617,12 @@ def label(u):
 
 @app.get("/api/me")
 def me():
+    if request.args.get("entry")=="1" and session.get("admin"):
+        validate_session(entry_account)
+        student=entry_account(session["phone"])
+        if not student or student["role"]!="user":
+            abort(401)
+        return jsonify(first_screen(student))
     if request.args.get("entry")=="1" and not session.get("admin"):
         if not session.get("phone"):
             # No credentials are supplied to the warm-up.
@@ -710,27 +748,39 @@ def streak_of(phone, days=None):
     return n
 
 
-def leaderboard(limit=-1, start=0):
-    return rows(f"""SELECT u.phone,u.name,u.photo,u.mentor,{market.BADGE},COALESCE((SELECT sum(delta) FROM points WHERE phone=u.phone AND created>=?),0) xp,
-        (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) done,
-        (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='approved' AND topic IN (SELECT value FROM json_each(?))) works,
-        (SELECT COUNT(*) FROM points WHERE phone=u.phone AND reason LIKE 'Test: %') tests
-        FROM users u WHERE role='user' AND blocked=0 ORDER BY xp DESC,u.created,u.phone LIMIT ?""",start,ACTIVE_TOPICS_JSON,ACTIVE_TOPICS_JSON,limit)
-
 def standings(phone,period='all'):
     d=datetime.now(TZ).replace(hour=0,minute=0,second=0,microsecond=0)
-    start={'day':d,'week':d-timedelta(days=d.weekday()),'month':d.replace(day=1)}.get(period)
-    board=leaderboard(start=int(start.timestamp()) if start else 0)
+    starts = [int(t.timestamp()) for t in (d,d-timedelta(days=d.weekday()),d.replace(day=1))]
+    # Aggregate all four periods in one read. Original order breaks ties.
+    board=rows(f"""SELECT u.phone,u.name,u.photo,u.mentor,{market.BADGE},
+        p.nickname,coalesce(x.total,0) xp,coalesce(x.daily,0) day,
+        coalesce(x.weekly,0) week,coalesce(x.monthly,0) month,
+        CASE WHEN u.phone=? THEN (SELECT COUNT(*) FROM topic_state WHERE phone=u.phone AND done=1 AND topic IN (SELECT value FROM json_each(?))) END done,
+        CASE WHEN u.phone=? THEN (SELECT COUNT(*) FROM submissions WHERE phone=u.phone AND status='approved' AND topic IN (SELECT value FROM json_each(?))) END works,
+        coalesce(x.tests,0) tests
+        FROM users u LEFT JOIN portfolios p ON p.phone=u.phone AND p.visible=1
+        LEFT JOIN (SELECT phone,sum(delta) total,
+             sum(CASE WHEN created>=? THEN delta ELSE 0 END) daily,
+             sum(CASE WHEN created>=? THEN delta ELSE 0 END) weekly,
+             sum(CASE WHEN created>=? THEN delta ELSE 0 END) monthly,
+             count(CASE WHEN reason LIKE 'Test: %' THEN 1 END) tests
+             FROM points WHERE created>=0 GROUP BY phone) x ON x.phone=u.phone
+        WHERE u.role='user' AND u.blocked=0 ORDER BY u.created,u.phone""",
+        phone,ACTIVE_TOPICS_JSON,phone,ACTIVE_TOPICS_JSON,*starts)
     qa=phone.startswith('qa-reel-f72af2a-')
     board=[b for b in board if b['phone'].startswith('qa-reel-f72af2a-')==qa]
-    public={x['phone']:x for x in rows("SELECT p.phone,p.handle,p.nickname,o.avatar IS NOT NULL has_avatar FROM portfolios p LEFT JOIN profile_options o ON o.phone=p.phone WHERE p.visible=1")}
+    for order,b in enumerate(board):
+        b['tie']=order
+        if period in ('day','week','month'):
+            b['xp']=b[period]
+    board.sort(key=lambda b:-b['xp'])
     for i,b in enumerate(board):
         market.dress(b)
-        card=public.get(b['phone'])
+        b['handle']=b['badge'].get('handle')
+        b['has_avatar']=bool(b['badge'].get('image'))
         b['member_key']=student_rooms.token(b['phone'])
-        b['alias']=student_rooms.alias({**b, **(card or {})})
-        b['has_avatar']=bool(card and card['has_avatar'])
-        b['handle']=card['handle'] if card else None
+        b['alias']=student_rooms.alias(b)
+        b.pop('nickname',None)
         b["name"]=b["alias"]
         b["me"]=b.pop("phone")==phone
         if not b["me"]:

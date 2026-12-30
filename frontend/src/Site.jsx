@@ -44,12 +44,14 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
    let active=true,pending=false
    async function update(){
      if(document.hidden||pending)return;pending=true
-     try{const r=await api("standings?period="+period);if(active){setBoard(r.board);setOffline(false)}}catch{if(active)setOffline(true)}finally{pending=false}
+     try{const r=await api("standings");if(active){setBoard(r.board);setOffline(false)}}catch{if(active)setOffline(true)}finally{pending=false}
    }
    document.addEventListener('visibilitychange',update);update();const id=setInterval(update,20000)
    return ()=>{active=false;document.removeEventListener('visibilitychange',update);clearInterval(id)}
- },[tab,period,retry])
- const ranking=board||(period==='all'?data?.board:[])||[]
+ },[tab,retry])
+ const source=board||data?.board||[]
+ const ranking=period==='all'?source:source.map(b=>({...b,xp:b[period]??0}))
+   .sort((a,b)=>b.xp-a.xp||a.tie-b.tie).map((b,i)=>({...b,rank:i+1}))
  const me={...user,...data?.profile,xp:data?.xp,rank:data?.rank,...data?.board?.find(b=>b.me)}
  if(worn)me.badge={...me.badge,equipped:worn}
  const topics=courses.flatMap(c=>c.sections.flatMap(s=>s.topics));
@@ -64,20 +66,28 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  const extra=extras.find(([id])=>id===tab)
  function warmTab(id){
    if(id===tab)return
-   if(id==='rank')prepare('showcase/creator')
+   if(id==='rank')prepare('showcase/creator','standings')
    if(preview)return
+   if(id==='courses')import('./LessonFinder').catch(()=>{})
    if(id==='market'){loadMarket().catch(()=>{});prepare('market')}
    if(id==='profile')prepare('my-card','showcase/self')
    if(id==='chat')prepare('people')
-   if(id==='medals')prepare('medals')
+   if(id==='medals'){prepare('medals');import('./Emblem').catch(()=>{})}
    if(id==='channel')prepare('channel?before=0')
  }
  useEffect(()=>{
-   if(user.impersonating)return
-   const timer=setTimeout(()=>prepare('my-card','showcase/self','showcase/creator'),700)
-   return ()=>clearTimeout(timer)
- },[user.phone,user.impersonating])
- function go(id){configure(0);setTab(id);window.scrollTo(0,0)}
+   if(preview||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return
+   const timers=[
+    setTimeout(()=>{if(!document.hidden){loadMarket().catch(()=>{});import('./Emblem').catch(()=>{});prepare('market','medals')}},650),
+    setTimeout(()=>prepare('my-card','showcase/self'),1500),
+    setTimeout(()=>prepare('showcase/creator','people'),2500)
+   ]
+   return ()=>timers.forEach(clearTimeout)
+ },[user.phone,preview])
+ useEffect(()=>{
+   if(tab==='more'&&!preview)prepare('medals','channel?before=0','market')
+ },[tab,preview])
+ function go(id){warmTab(id);configure(0);setTab(id);window.scrollTo(0,0)}
  return <Page openProfile={()=>{configure(0);setTab("profile");window.scrollTo(0,0)}} user={{...user,...data?.profile,badge:me.badge}} onLogout={onLogout}>
  <Suspense fallback={<p role="status">Yuklanmoqda…</p>}>
  <div className="study-head">
@@ -112,7 +122,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {['home','profile'].includes(tab)&&<Journey awards={()=>{setTab('cert');window.scrollTo(0,0)}} key={tab} profile={tab==='profile'} courses={courses} data={data} open={onResume} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
  {tab==='home'&&!preview&&<div className="sc-links">
  <button onPointerEnter={()=>warmTab('market')} onFocus={()=>warmTab('market')} onClick={()=>go('market')}><b>S</b> SAIKO Coin · Market <FiChevronRight/></button>
- <button onClick={()=>go('medals')}><FiAward/> Medallar</button></div>}
+ <button onPointerEnter={()=>warmTab('medals')} onClick={()=>go('medals')}><FiAward/> Medallar</button></div>}
  {tab==='home'&&!user.impersonating&&<button className="invite-banner" onClick={()=>go('invite')}>
  <span><FiGift/></span><span><small>Do‘stingizni taklif qiling</small>
  <strong>15 kun bepul o‘qish + 300 Coin</strong>
@@ -123,7 +133,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {tab==="profile"&&user.impersonating&&!user.testClip&&<><section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>
  <section className="grad tools account-tools"><p>Admin ko‘rish rejimi. Profilni tahrirlash va dizayn tanlash uchun o‘quvchi o‘z hisobidan kiradi.</p>
  {me.member_key&&<MemberSummary person={{key:me.member_key}}/>}</section></>}
- {tab==='rank'&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['day','Bugun'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){setBoard(null);periodSet(id)}}}>{t}</button>)}</div>
+ {tab==='rank'&&<><h2 className="block-title">O‘quvchilar reytingi</h2><div className="segments">{[['all','Umumiy'],['day','Bugun'],['week','Haftalik'],['month','Oylik']].map(([id,t])=><button key={id} aria-pressed={period===id} onClick={()=>{if(period!==id){periodSet(id)}}}>{t}</button>)}</div>
  {ranking.length>0&&<div className="sc-top">{ranking.slice(0,3).map(i=><div key={i.rank}><Portrait person={i} size={60}/><b>#{i.rank}</b><strong>{i.name}</strong>{i.xp} Coin</div>)}</div>}
  {ranking.filter(i=>i.me).map(i=><strong key={i.rank}>Siz · {i.rank}-o‘rin · {i.xp} Coin</strong>)}
   <p className="liveInfo">{offline?<button className="study-action" onClick={()=>{setOffline(false);reload(n=>n+1)}}>Aloqa uzildi · Qayta urinish</button>:!board&&!ranking.length?'Reyting yuklanmoqda…':'Har 20 soniyada yangilanadi'}</p>{!board&&!ranking.length?null:<Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/>}<h2 className="block-title">Admin profili</h2><Showcase who="creator"/></>}
