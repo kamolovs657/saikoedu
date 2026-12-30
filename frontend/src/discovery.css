@@ -209,3 +209,14 @@ html.sx-boot body:after{content:"SAIKO EDU";position:fixed;inset:0;background:ra
  .discovery :is(button,.actions a,.quick-nav a):hover svg{animation:saikoPop .45s ease-out}
  @keyframes saikoPop{40%{transform:translateY(-3px) scale(1.18)}75%{transform:translateY(1px) scale(.97)}}
 }
+
+/* Only fetch an MP4 after its course has been selected. */
+.discovery button.sx-preview{padding:6px 12px 6px 6px;gap:9px;background:linear-gradient(110deg,#131d31,#0c1426)}
+.discovery .sx-preview .course-thumb{display:block;flex:none;width:54px;height:54px;object-fit:cover;border-radius:9px;border:1px solid #ffffff24}
+.discovery .sx-preview svg{flex:none;fill:currentColor}
+.course-screen{display:grid;place-content:center;justify-items:center;box-sizing:border-box;min-height:100%;padding:calc(74px + env(safe-area-inset-top)) 8px calc(14px + env(safe-area-inset-bottom));position:relative}
+.course-screen video{display:block;max-width:100%;width:min(94vw,72vh,720px);height:auto;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px - env(safe-area-inset-bottom) - env(safe-area-inset-top));aspect-ratio:9/10;object-fit:contain;background:#070b14;border-radius:18px;box-shadow:0 0 0 1px #ffffff24,0 18px 70px #0008}
+.course-screen .film-reader{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.course-screen .film-message{max-width:580px;line-height:1.5}
+.sx-cinema .sx-top{z-index:4}
+@media(max-width:370px){.discovery .sx-preview .course-thumb{width:40px;height:40px}.discovery button.sx-preview{gap:5px;font-size:12px}}

@@ -121,7 +121,7 @@ export default function Landing({warmAccount}){
  const norm=s=>s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').trim()
  const match=c=>norm([c.title,c.desc,c.id,...c.outline,c.parent].join(' ')).includes(norm(query))
  const courses=catalog.filter(match)
- const preview=c=><button className="sx-preview" aria-label={c.title+' haqida 15 soniya'} onClick={()=>{A(null);show(c)}}><FiPlay/> Kurs haqida <span>0:15</span></button>
+ const preview=c=><button className="sx-preview" aria-label={c.title+' haqida 15 soniya'} onClick={()=>{A(null);show(c)}}><img className="course-thumb" src={'/films/'+c.id+'.webp'} alt="" width="58" height="58" loading="lazy"/><FiPlay/> Kurs haqida <span>0:15</span></button>
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome discovery">
