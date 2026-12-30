@@ -1,0 +1,434 @@
+[
+  {
+    "course": "linux",
+    "id": "LINUX-1",
+    "title": "Fayllar va yo‘llar",
+    "topics": [
+      {
+        "id": "LINUX-1-001",
+        "title": "Joriy katalog"
+      },
+      {
+        "id": "LINUX-1-002",
+        "title": "Katalog yaratish"
+      },
+      {
+        "id": "LINUX-1-003",
+        "title": "Yashirin fayllar"
+      },
+      {
+        "id": "LINUX-1-004",
+        "title": "Namuna jurnal"
+      },
+      {
+        "id": "LINUX-1-005",
+        "title": "Nusxa va nom"
+      }
+    ]
+  },
+  {
+    "course": "linux",
+    "id": "LINUX-2",
+    "title": "Ruxsatlar va fayl tanlash",
+    "topics": [
+      {
+        "id": "LINUX-2-001",
+        "title": "Fayl egasi"
+      },
+      {
+        "id": "LINUX-2-002",
+        "title": "Ruxsatlarni o‘qish"
+      },
+      {
+        "id": "LINUX-2-003",
+        "title": "Shaxsiy nusxa"
+      },
+      {
+        "id": "LINUX-2-004",
+        "title": "Nom bo‘yicha qidiruv"
+      },
+      {
+        "id": "LINUX-2-005",
+        "title": "Fayllarni taqqoslash"
+      }
+    ]
+  },
+  {
+    "course": "linux",
+    "id": "LINUX-3",
+    "title": "Oqimlar va tahlil",
+    "topics": [
+      {
+        "id": "LINUX-3-001",
+        "title": "Jurnal chegaralari"
+      },
+      {
+        "id": "LINUX-3-002",
+        "title": "Satrlarni filtrlash"
+      },
+      {
+        "id": "LINUX-3-003",
+        "title": "Quvur orqali sanash"
+      },
+      {
+        "id": "LINUX-3-004",
+        "title": "Ustun ajratish"
+      },
+      {
+        "id": "LINUX-3-005",
+        "title": "Takrorlarni jamlash"
+      }
+    ]
+  },
+  {
+    "course": "linux",
+    "id": "LINUX-4",
+    "title": "Bash va kunlik hisobot",
+    "topics": [
+      {
+        "id": "LINUX-4-001",
+        "title": "Birinchi skript"
+      },
+      {
+        "id": "LINUX-4-002",
+        "title": "Argument va o‘zgaruvchi"
+      },
+      {
+        "id": "LINUX-4-003",
+        "title": "Xato holati"
+      },
+      {
+        "id": "LINUX-4-004",
+        "title": "Sana bilan saqlash"
+      },
+      {
+        "id": "LINUX-4-005",
+        "title": "Loyiha — kunlik hisobot"
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-1",
+    "title": "Image va konteyner",
+    "topics": [
+      {
+        "id": "DOCKER-1-001",
+        "title": "Muhitni tekshirish"
+      },
+      {
+        "id": "DOCKER-1-002",
+        "title": "Image va teg"
+      },
+      {
+        "id": "DOCKER-1-003",
+        "title": "Bir martalik jarayon"
+      },
+      {
+        "id": "DOCKER-1-004",
+        "title": "Konteyner hayot sikli"
+      },
+      {
+        "id": "DOCKER-1-005",
+        "title": "Jurnal va chiqish"
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-2",
+    "title": "Dockerfile va yig‘ish",
+    "topics": [
+      {
+        "id": "DOCKER-2-001",
+        "title": "Asosiy qatlam"
+      },
+      {
+        "id": "DOCKER-2-002",
+        "title": "Fayl nusxalash"
+      },
+      {
+        "id": "DOCKER-2-003",
+        "title": "Standart buyruq"
+      },
+      {
+        "id": "DOCKER-2-004",
+        "title": "Kontekstni cheklash"
+      },
+      {
+        "id": "DOCKER-2-005",
+        "title": "Kesh va qayta yig‘ish"
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-3",
+    "title": "Tarmoq va doimiy ma’lumot",
+    "topics": [
+      {
+        "id": "DOCKER-3-001",
+        "title": "Portlarni bog‘lash"
+      },
+      {
+        "id": "DOCKER-3-002",
+        "title": "Ichki tarmoq"
+      },
+      {
+        "id": "DOCKER-3-003",
+        "title": "Servislar orasida aloqa"
+      },
+      {
+        "id": "DOCKER-3-004",
+        "title": "Nomlangan volume"
+      },
+      {
+        "id": "DOCKER-3-005",
+        "title": "Faqat o‘qish"
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-4",
+    "title": "Compose orqali ilova va baza",
+    "topics": [
+      {
+        "id": "DOCKER-4-001",
+        "title": "Compose tuzilishi"
+      },
+      {
+        "id": "DOCKER-4-002",
+        "title": "Baza servisi"
+      },
+      {
+        "id": "DOCKER-4-003",
+        "title": "Saqlash va qayta ishga tushirish"
+      },
+      {
+        "id": "DOCKER-4-004",
+        "title": "Ilovadan so‘rov"
+      },
+      {
+        "id": "DOCKER-4-005",
+        "title": "Loyiha — tashriflar soni"
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-1",
+    "title": "Koddan yig‘ilmagacha",
+    "topics": [
+      {
+        "id": "DEVOPS-1-001",
+        "title": "Yetkazib berish jarayoni"
+      },
+      {
+        "id": "DEVOPS-1-002",
+        "title": "Sinov loyihasi"
+      },
+      {
+        "id": "DEVOPS-1-003",
+        "title": "Takrorlanuvchi build"
+      },
+      {
+        "id": "DEVOPS-1-004",
+        "title": "Versiya belgisi"
+      },
+      {
+        "id": "DEVOPS-1-005",
+        "title": "Artefakt tarkibi"
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-2",
+    "title": "Testlar va sifat nazorati",
+    "topics": [
+      {
+        "id": "DEVOPS-2-001",
+        "title": "Chiqish kodi"
+      },
+      {
+        "id": "DEVOPS-2-002",
+        "title": "Mazmun testi"
+      },
+      {
+        "id": "DEVOPS-2-003",
+        "title": "Salbiy sinov"
+      },
+      {
+        "id": "DEVOPS-2-004",
+        "title": "HTTP tekshiruvi"
+      },
+      {
+        "id": "DEVOPS-2-005",
+        "title": "Xatoni ajratish"
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-3",
+    "title": "GitHub Actions va sinov muhiti",
+    "topics": [
+      {
+        "id": "DEVOPS-3-001",
+        "title": "Workflow hodisasi"
+      },
+      {
+        "id": "DEVOPS-3-002",
+        "title": "Kod olish"
+      },
+      {
+        "id": "DEVOPS-3-003",
+        "title": "Avtomatik tekshiruv"
+      },
+      {
+        "id": "DEVOPS-3-004",
+        "title": "Artefaktni uzatish"
+      },
+      {
+        "id": "DEVOPS-3-005",
+        "title": "Deploy sharti"
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-4",
+    "title": "Monitoring va tiklash",
+    "topics": [
+      {
+        "id": "DEVOPS-4-001",
+        "title": "Ishga tushgandan keyingi sinov"
+      },
+      {
+        "id": "DEVOPS-4-002",
+        "title": "Javob vaqtini o‘lchash"
+      },
+      {
+        "id": "DEVOPS-4-003",
+        "title": "Ogohlantirish mezoni"
+      },
+      {
+        "id": "DEVOPS-4-004",
+        "title": "Avvalgi versiyaga qaytish"
+      },
+      {
+        "id": "DEVOPS-4-005",
+        "title": "Loyiha — avtomatik sinov deployi"
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-1",
+    "title": "Dart va vazifa modeli",
+    "topics": [
+      {
+        "id": "FLUTTER-1-001",
+        "title": "Ish muhitini tayyorlash"
+      },
+      {
+        "id": "FLUTTER-1-002",
+        "title": "O‘zgaruvchi va tur"
+      },
+      {
+        "id": "FLUTTER-1-003",
+        "title": "Bo‘sh matnni tekshirish"
+      },
+      {
+        "id": "FLUTTER-1-004",
+        "title": "Vazifa sinfi"
+      },
+      {
+        "id": "FLUTTER-1-005",
+        "title": "Ro‘yxatni filtrlash"
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-2",
+    "title": "Ekran va vidjetlar",
+    "topics": [
+      {
+        "id": "FLUTTER-2-001",
+        "title": "Ilovaning ildizi"
+      },
+      {
+        "id": "FLUTTER-2-002",
+        "title": "Scaffold tuzilishi"
+      },
+      {
+        "id": "FLUTTER-2-003",
+        "title": "Kiritish maydoni"
+      },
+      {
+        "id": "FLUTTER-2-004",
+        "title": "Vazifa qatori"
+      },
+      {
+        "id": "FLUTTER-2-005",
+        "title": "Dinamik ro‘yxat"
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-3",
+    "title": "Holat va foydalanuvchi amallari",
+    "topics": [
+      {
+        "id": "FLUTTER-3-001",
+        "title": "O‘zgaruvchan sahifa"
+      },
+      {
+        "id": "FLUTTER-3-002",
+        "title": "Matnni boshqarish"
+      },
+      {
+        "id": "FLUTTER-3-003",
+        "title": "Vazifa qo‘shish"
+      },
+      {
+        "id": "FLUTTER-3-004",
+        "title": "Bajarildi belgisi"
+      },
+      {
+        "id": "FLUTTER-3-005",
+        "title": "Filtr va obyekt"
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-4",
+    "title": "Lokal saqlash va oflayn loyiha",
+    "topics": [
+      {
+        "id": "FLUTTER-4-001",
+        "title": "JSON ga o‘tkazish"
+      },
+      {
+        "id": "FLUTTER-4-002",
+        "title": "Lokal yozuv"
+      },
+      {
+        "id": "FLUTTER-4-003",
+        "title": "Qayta yuklash"
+      },
+      {
+        "id": "FLUTTER-4-004",
+        "title": "Xatodan himoya"
+      },
+      {
+        "id": "FLUTTER-4-005",
+        "title": "Loyiha — oflayn reja"
+      }
+    ]
+  }
+]

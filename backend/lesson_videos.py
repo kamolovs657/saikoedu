@@ -7,13 +7,18 @@ EMBED = "https://www.youtube-nocookie.com/embed/"
 
 
 def install(con):
+    install_batch(con, BATCH, "uz_videos.json")
+    install_batch(con, "web_and_launch_guides_v1", "new_guides.json")
+
+
+def install_batch(con, batch, filename):
     # A removed or replaced video must stay that way across cold starts.
-    if con.execute("SELECT 1 FROM service_config WHERE k=?", (BATCH,)).fetchone():
+    if con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
         return
-    sources = Path(__file__).with_name("uz_videos.json").read_text(encoding="utf8")
+    sources = Path(__file__).with_name(filename).read_text(encoding="utf8")
     con.execute("BEGIN IMMEDIATE")
     try:
-        if not con.execute("SELECT 1 FROM service_config WHERE k=?", (BATCH,)).fetchone():
+        if not con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
             con.execute("""
                 UPDATE lessons SET data=json_set(data,
                     '$.video', ? || json_extract(source.value,'$[0]'),
@@ -21,7 +26,7 @@ def install(con):
                 FROM json_each(?) AS source
                 WHERE lessons.topic=CAST(source.key AS TEXT) AND coalesce(json_extract(data,'$.video'),'')=''
             """, (EMBED, sources))
-            con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (BATCH, "1"))
+            con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (batch, "1"))
         con.commit()
     except Exception:
         con.rollback()

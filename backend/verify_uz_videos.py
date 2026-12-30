@@ -8,6 +8,7 @@ base=Path(__file__).parent
 seed=json.loads((base/'lesson_seed.json').read_text())
 seed.update(course_extension.lessons)
 links=json.loads((base/'uz_videos.json').read_text())
+links.update(json.loads((base/'new_guides.json').read_text()))
 assert set(links)<=seed.keys()
 assert all(re.fullmatch(r'[\w-]{11}',v,re.ASCII) and type(s)==int and s>=0 for v,s in links.values())
 assert not any(t.endswith('-FINAL') for t in links)

@@ -1,0 +1,594 @@
+[
+  {
+    "course": "linux",
+    "id": "LINUX-1",
+    "title": "Fayllar va yo‘llar",
+    "lessons": [
+      {
+        "id": "LINUX-1-001",
+        "title": "Joriy katalog",
+        "body": "pwd joriy manzilni chiqaradi. Mutlaq yo‘l / bilan boshlanadi, nisbiy yo‘l esa joriy katalogdan hisoblanadi.",
+        "work": "pwd natijasini yozib oling. cd .. dan so‘ng yo‘lning qaysi qismi yo‘qolganini ko‘rsating."
+      },
+      {
+        "id": "LINUX-1-002",
+        "title": "Katalog yaratish",
+        "body": "mkdir -p mashq/log ichki papkani ham yaratadi. Mavjud katalog ustida shu buyruqni takrorlash xato bermaydi.",
+        "work": "Uy katalogida mashq/log va mashq/report yarating. ls mashq bilan ikkisini tekshiring."
+      },
+      {
+        "id": "LINUX-1-003",
+        "title": "Yashirin fayllar",
+        "body": "Nuqta bilan boshlangan nom odatiy ro‘yxatda ko‘rinmaydi. ls -a yashirin nomlarni ham chiqaradi.",
+        "work": "mashq ichida touch .belgi bajaring. ls va ls -a natijalarini solishtiring."
+      },
+      {
+        "id": "LINUX-1-004",
+        "title": "Namuna jurnal",
+        "body": "printf har bir argumentni berilgan qolipga joylaydi. > faylni qaytadan yozadi, >> esa oxiriga qo‘shadi.",
+        "work": "Bo‘sh log/demo.log fayliga printf '%s\\n' '09:00 OK' '10:00 ERROR' '11:00 OK' > log/demo.log bilan uch satr yozing. cat orqali o‘qing."
+      },
+      {
+        "id": "LINUX-1-005",
+        "title": "Nusxa va nom",
+        "body": "cp asl faylni saqlab qoladi. mv bir katalog ichida fayl nomini almashtira oladi.",
+        "work": "cp log/demo.log log/copy.log bajaring. Nusxani old.log deb nomlang va ikkala fayl mavjudligini tekshiring."
+      }
+    ]
+  },
+  {
+    "course": "linux",
+    "id": "LINUX-2",
+    "title": "Ruxsatlar va fayl tanlash",
+    "lessons": [
+      {
+        "id": "LINUX-2-001",
+        "title": "Fayl egasi",
+        "body": "ls -l natijasida havolalar sonidan keyin egasi va guruh nomi keladi. id -un joriy foydalanuvchini ko‘rsatadi.",
+        "work": "old.log egasini joriy foydalanuvchi bilan taqqoslang."
+      },
+      {
+        "id": "LINUX-2-002",
+        "title": "Ruxsatlarni o‘qish",
+        "body": "Birinchi belgi obyekt turini, keyingi uchliklar egasi, guruh va boshqalarning ruxsatlarini bildiradi. rw- o‘qish va yozishga ruxsat beradi.",
+        "work": "-rw-r----- qatorida kim o‘qishi va kim yozishi mumkinligini jadvalda ko‘rsating."
+      },
+      {
+        "id": "LINUX-2-003",
+        "title": "Shaxsiy nusxa",
+        "body": "chmod 600 faylni faqat egasi o‘qishi va yozishi uchun sozlaydi. 6 qiymati 4 va 2 yig‘indisidir.",
+        "work": "Faqat mashq nusxasida chmod 600 log/old.log bajaring va avvalgi holat bilan solishtiring."
+      },
+      {
+        "id": "LINUX-2-004",
+        "title": "Nom bo‘yicha qidiruv",
+        "body": "find log -type f -name '*.log' ichki papkalarni ham ko‘radi. Qo‘shtirnoq yoki bir tirnoq yulduzchani shell kengaytirishidan saqlaydi.",
+        "work": "log ichiga note.txt qo‘shing. Qidiruv faqat ikkita jurnalni qaytarishini tekshiring."
+      },
+      {
+        "id": "LINUX-2-005",
+        "title": "Fayllarni taqqoslash",
+        "body": "diff -u ikki matn orasidagi farqni kontekst bilan ko‘rsatadi. Chiqish kodi 1 farq topilganini anglatadi.",
+        "work": "Nusxaga bitta satr qo‘shib diff -u log/demo.log log/old.log natijasidagi yangi satrni toping."
+      }
+    ]
+  },
+  {
+    "course": "linux",
+    "id": "LINUX-3",
+    "title": "Oqimlar va tahlil",
+    "lessons": [
+      {
+        "id": "LINUX-3-001",
+        "title": "Jurnal chegaralari",
+        "body": "head -n 1 birinchi, tail -n 1 oxirgi satrni beradi. Vaqt tartibini tekshirish uchun butun jurnalni chiqarish shart emas.",
+        "work": "demo.log dagi birinchi va oxirgi vaqtni toping."
+      },
+      {
+        "id": "LINUX-3-002",
+        "title": "Satrlarni filtrlash",
+        "body": "grep -w ERROR log/demo.log alohida so‘zga mos kelgan satrlarni chiqaradi. ERROR42 bu shartga mos kelmaydi.",
+        "work": "ERROR va OK satrlarini alohida oling. Natijada qaysi vaqtlar borligini yozing."
+      },
+      {
+        "id": "LINUX-3-003",
+        "title": "Quvur orqali sanash",
+        "body": "Quvur chap buyruqning standart chiqishini o‘ng buyruqqa uzatadi. wc -l yangi satr belgilarini sanaydi.",
+        "work": "grep -w OK log/demo.log | wc -l natijasi nega 2 ekanini tushuntiring."
+      },
+      {
+        "id": "LINUX-3-004",
+        "title": "Ustun ajratish",
+        "body": "awk bo‘sh joylar bilan ajratilgan maydonlarni $1 dan boshlab raqamlaydi. Ikkinchi maydon bizda holatdir.",
+        "work": "awk '{print $2}' log/demo.log buyrug‘ini bajaring va uchta holatni ketma-ket yozing."
+      },
+      {
+        "id": "LINUX-3-005",
+        "title": "Takrorlarni jamlash",
+        "body": "uniq -c faqat yonma-yon kelgan bir xil satrlarni sanaydi. Avval sort ishlatilsa barcha bir xil holatlar birlashadi.",
+        "work": "Holatlarni ajratgan buyruqqa | sort | uniq -c qo‘shing. Hisobotni report/count.txt ga yozing."
+      }
+    ]
+  },
+  {
+    "course": "linux",
+    "id": "LINUX-4",
+    "title": "Bash va kunlik hisobot",
+    "lessons": [
+      {
+        "id": "LINUX-4-001",
+        "title": "Birinchi skript",
+        "body": "Bash matn faylidagi buyruqlarni tartib bilan bajaradi. #!/usr/bin/env bash satri bevosita ishga tushirilganda interpretatorni tanlaydi.",
+        "work": "report.sh ichiga shu satr va pwd yozing. bash report.sh bilan katalogni tekshiring."
+      },
+      {
+        "id": "LINUX-4-002",
+        "title": "Argument va o‘zgaruvchi",
+        "body": "Birinchi argument $1 orqali olinadi. file=\"$1\" va cat \"$file\" bo‘sh joyli yo‘lni ham bir argument sifatida saqlaydi.",
+        "work": "Skriptga jurnal yo‘lini uzating. Nusxa nomida bo‘sh joy bo‘lganda ham o‘qilishini tekshiring."
+      },
+      {
+        "id": "LINUX-4-003",
+        "title": "Xato holati",
+        "body": "if [[ ! -r \"$file\" ]]; then echo \"O‘qib bo‘lmaydi\" >&2; exit 1; fi tekshiruvi xabarni xato oqimiga yuboradi.",
+        "work": "O‘qishdan oldin tekshiruv qo‘shing. Yo‘q fayl bilan ishga tushirib echo $? orqali kodni oling."
+      },
+      {
+        "id": "LINUX-4-004",
+        "title": "Sana bilan saqlash",
+        "body": "date +%F yil-oy-kun shaklini beradi. day=$(date +%F) natijani o‘zgaruvchiga oladi.",
+        "work": "Hisob natijasini \"report/$day.txt\" fayliga yozing. Bir kunda ikki marta ishlatganda satrlar takrorlanmasin."
+      },
+      {
+        "id": "LINUX-4-005",
+        "title": "Loyiha — kunlik hisobot",
+        "body": "Har kun uchun alohida jurnal berilsa, holatlar yig‘indisi shu fayldagi to‘g‘ri satrlar soniga teng bo‘lishi kerak. awk da NF==2 sharti ikki maydonli satrlarni tanlaydi.",
+        "work": "bash report.sh log/demo.log orqali sanali hisobot yarating. 2 OK, 1 ERROR, bo‘sh fayl va topilmagan fayl natijalarini topshiring."
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-1",
+    "title": "Image va konteyner",
+    "lessons": [
+      {
+        "id": "DOCKER-1-001",
+        "title": "Muhitni tekshirish",
+        "body": "Docker mijoz buyruqlarni dvigatelga uzatadi. docker version natijasidagi Client va Server qismlari ikkalasining ham ishlashini ko‘rsatadi.",
+        "work": "Lokal Docker muhitida versiyalarni yozing. Server ko‘rinmasa dvigatel ishga tushganini tekshiring."
+      },
+      {
+        "id": "DOCKER-1-002",
+        "title": "Image va teg",
+        "body": "Image konteyner yaratish uchun andoza. alpine:3.22 yozuvida alpine nom, 3.22 teg. Teg keyinchalik boshqa yig‘ilmaga ko‘chishi mumkin.",
+        "work": "docker pull alpine:3.22 bajaring va docker image ls orqali teg hamda hajmni toping."
+      },
+      {
+        "id": "DOCKER-1-003",
+        "title": "Bir martalik jarayon",
+        "body": "docker run --rm alpine:3.22 echo Salom yangi konteynerda bitta buyruq ishlatadi. Jarayon tugaganda vaqtinchalik konteyner o‘chadi.",
+        "work": "Salom o‘rniga guruh nomini chiqaring. Image saqlanib qolganini tekshiring."
+      },
+      {
+        "id": "DOCKER-1-004",
+        "title": "Konteyner hayot sikli",
+        "body": "Asosiy jarayon tugasa konteyner to‘xtaydi. docker ps faqat ishlayotganlarini, docker ps -a esa tugaganlarini ham chiqaradi.",
+        "work": "docker run -d --name vaqt alpine:3.22 sleep 30 bajaring. 30 soniya oldin va keyin holatni solishtiring."
+      },
+      {
+        "id": "DOCKER-1-005",
+        "title": "Jurnal va chiqish",
+        "body": "docker logs standart chiqish va xato oqimlarini ko‘rsatadi. -d terminalni band qilmasdan ishlash imkonini beradi.",
+        "work": "docker run -d --name salom alpine:3.22 echo tayyor bajaring va docker logs salom orqali xabarni toping."
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-2",
+    "title": "Dockerfile va yig‘ish",
+    "lessons": [
+      {
+        "id": "DOCKER-2-001",
+        "title": "Asosiy qatlam",
+        "body": "FROM python:3.12-slim Python mavjud bo‘lgan asosni tanlaydi. WORKDIR /app keyingi buyruqlarning ish katalogini belgilaydi.",
+        "work": "Yangi papkada Dockerfile yaratib ikkala ko‘rsatmani alohida satrlarga yozing."
+      },
+      {
+        "id": "DOCKER-2-002",
+        "title": "Fayl nusxalash",
+        "body": "COPY index.html . faylni yig‘ish kontekstidan ish katalogiga oladi. Kontekst docker build oxiridagi yo‘l bilan beriladi.",
+        "work": "index.html ga sarlavha yozing. Dockerfile ga COPY qatorini qo‘shing va docker build -t demo:v1 . bajaring."
+      },
+      {
+        "id": "DOCKER-2-003",
+        "title": "Standart buyruq",
+        "body": "CMD [\"python\",\"-m\",\"http.server\",\"8000\"] konteyner ishga tushganida HTTP server ochadi. RUN esa image yig‘ilayotganda bajariladi.",
+        "work": "CMD qatorini qo‘shib demo:v2 yig‘ing. docker run --rm demo:v2 bilan ishga tushirib, sinovdan so‘ng Ctrl+C bosing."
+      },
+      {
+        "id": "DOCKER-2-004",
+        "title": "Kontekstni cheklash",
+        "body": ".dockerignore kontekstga kiritilmaydigan fayllarni belgilaydi. .env va .git papkasini yubormaslik ortiqcha ma’lumotni kamaytiradi.",
+        "work": ".dockerignore ga .env, .git va *.log ni alohida kiriting. Sahifa hali ham yig‘ilishini tekshiring."
+      },
+      {
+        "id": "DOCKER-2-005",
+        "title": "Kesh va qayta yig‘ish",
+        "body": "COPY manbasi o‘zgarsa shu bosqich va undan keyingi qatlamlar qayta hisoblanishi mumkin. Oldingi o‘zgarmagan qatlamlar qayta ishlatiladi.",
+        "work": "Bir xil buildni ikki marta bajaring. So‘ng sarlavhani almashtirib qaysi qatlam yangilanganini ko‘rsating."
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-3",
+    "title": "Tarmoq va doimiy ma’lumot",
+    "lessons": [
+      {
+        "id": "DOCKER-3-001",
+        "title": "Portlarni bog‘lash",
+        "body": "127.0.0.1:8080:8000 yozuvida 8080 kompyuterdagi, 8000 konteyner ichidagi port. Lokal manzil sinovni shu qurilmada saqlaydi.",
+        "work": "docker run -d --name sahifa -p 127.0.0.1:8080:8000 demo:v2 bajaring. Brauzerda http://127.0.0.1:8080 ni tekshiring."
+      },
+      {
+        "id": "DOCKER-3-002",
+        "title": "Ichki tarmoq",
+        "body": "Foydalanuvchi yaratgan bridge tarmog‘ida konteyner nomi ichki manzil sifatida ishlaydi. localhost har bir konteynerning o‘zini bildiradi.",
+        "work": "docker network create sinov va docker network connect sinov sahifa buyruqlarini bajaring. docker network inspect sinov ichidan sahifani toping."
+      },
+      {
+        "id": "DOCKER-3-003",
+        "title": "Servislar orasida aloqa",
+        "body": "Bitta tarmoqdagi mijoz ichki portga murojaat qiladi. Hostdagi 8080 bu aloqa uchun kerak emas.",
+        "work": "docker run --rm --network sinov alpine:3.22 wget -qO- http://sahifa:8000 orqali sarlavhani oling."
+      },
+      {
+        "id": "DOCKER-3-004",
+        "title": "Nomlangan volume",
+        "body": "Volume konteyner umridan mustaqil saqlanadi. -v daftar:/data nomlangan joyni /data ga ulaydi.",
+        "work": "docker run --rm -v daftar:/data alpine:3.22 sh -c 'echo bir > /data/test' bajaring. Yangi konteynerda shu volume bilan cat /data/test ni sinang."
+      },
+      {
+        "id": "DOCKER-3-005",
+        "title": "Faqat o‘qish",
+        "body": "Mount oxiridagi :ro yozishni taqiqlaydi. Bu hisobotni o‘quvchi jarayonga asl fayllarni o‘zgartirish imkonini bermaydi.",
+        "work": "daftar:/data:ro bilan konteyner oching. cat /data/test ishlashi va touch /data/yangi rad etilishini ko‘rsating."
+      }
+    ]
+  },
+  {
+    "course": "docker",
+    "id": "DOCKER-4",
+    "title": "Compose orqali ilova va baza",
+    "lessons": [
+      {
+        "id": "DOCKER-4-001",
+        "title": "Compose tuzilishi",
+        "body": "compose.yaml ichida services ostida har bir servis o‘z nomiga ega. build: . joriy katalogdagi Dockerfile dan foydalanadi.",
+        "work": "services ichida web servisiga build: . va ports: [\"127.0.0.1:8081:8000\"] yozing. docker compose config --quiet bilan tekshiring."
+      },
+      {
+        "id": "DOCKER-4-002",
+        "title": "Baza servisi",
+        "body": "Redis kalit va qiymatlarni saqlaydi. Compose ichida db nomli servisga boshqa servislar db:6379 manzili bilan ulanadi. Host portini ochish shart emas.",
+        "work": "db uchun image: redis:7-alpine qo‘shing. docker compose up -d dan keyin docker compose exec db redis-cli ping javobini tekshiring."
+      },
+      {
+        "id": "DOCKER-4-003",
+        "title": "Saqlash va qayta ishga tushirish",
+        "body": "db ichidagi volumes: [\"store:/data\"] uchun yuqori darajada volumes: {store: {}} kerak. Redis SAVE joriy holatni diskka yozadi.",
+        "work": "O‘quv bazasida redis-cli orqali SET salom dunyo va SAVE bajaring. db ni qayta yaratgach GET salom javobini oling."
+      },
+      {
+        "id": "DOCKER-4-004",
+        "title": "Ilovadan so‘rov",
+        "body": "Python redis paketi orqali redis.Redis(host=\"db\", decode_responses=True).get(\"salom\") qiymatni matn qilib oladi. Baza tayyor bo‘lmasa so‘rov xato qaytarishi mumkin.",
+        "work": "Dockerfile ga RUN pip install redis qo‘shing. import redis bilan check.py yarating, uni COPY qiling va docker compose run --rm --build web python check.py orqali qiymatni chiqaring."
+      },
+      {
+        "id": "DOCKER-4-005",
+        "title": "Loyiha — tashriflar soni",
+        "body": "Redis INCR bitta amalda qiymatni oshirib natijani qaytaradi. Ikki mijoz bir vaqtda ishlaganda alohida o‘qish va yozishdagi yo‘qotishning oldini oladi.",
+        "work": "check.py ni counter kalitini oshiradigan ilovaga aylantiring. Compose orqali ikki marta ishga tushiring. Natijalar, saqlash sinovi va ishga tushirish yo‘riqnomasini topshiring."
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-1",
+    "title": "Koddan yig‘ilmagacha",
+    "lessons": [
+      {
+        "id": "DEVOPS-1-001",
+        "title": "Yetkazib berish jarayoni",
+        "body": "Commit kod holatini belgilaydi. Build uni ishga tayyorlaydi, test natijani tekshiradi, deploy esa tanlangan muhitga joylaydi.",
+        "work": "Oddiy sayt uchun har bosqichning kirish va chiqish natijasini jadvalga yozing."
+      },
+      {
+        "id": "DEVOPS-1-002",
+        "title": "Sinov loyihasi",
+        "body": "Statik saytga minimal yig‘ish bosqichi ham yetadi. mkdir -p dist va cp index.html dist/ buyruqlari tarqatiladigan nusxani ajratadi.",
+        "work": "Yangi sinov repozitoriysida SAIKO sarlavhali index.html yarating. dist ichida nusxani oching."
+      },
+      {
+        "id": "DEVOPS-1-003",
+        "title": "Takrorlanuvchi build",
+        "body": "Bitta skript lokal va CI muhitidagi buyruqlar farqini kamaytiradi. set -eu buyruq xatosi yoki aniqlanmagan o‘zgaruvchida skriptni to‘xtatadi.",
+        "work": "build.sh ga set -eu va oldingi ikki buyruqni yozing. sh build.sh ikki marta ishlaganda bir xil fayl chiqishini tekshiring."
+      },
+      {
+        "id": "DEVOPS-1-004",
+        "title": "Versiya belgisi",
+        "body": "git rev-parse --short HEAD joriy commitning qisqa identifikatorini beradi. Uni yig‘ilma bilan saqlash muammoni asl kodgacha kuzatishga yordam beradi.",
+        "work": "Birinchi commitdan so‘ng skriptga git rev-parse --short HEAD > dist/version.txt qo‘shing. Natijani git log -1 --oneline bilan solishtiring."
+      },
+      {
+        "id": "DEVOPS-1-005",
+        "title": "Artefakt tarkibi",
+        "body": "Artefakt keyingi bosqichga uzatiladigan tayyor fayllar to‘plami. Statik saytga manba tarixi va mahalliy sozlamalar kerak emas.",
+        "work": "tar -czf site.tgz -C dist . bilan arxiv tuzing. tar -tzf site.tgz orqali faqat kerakli fayllarni sanang."
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-2",
+    "title": "Testlar va sifat nazorati",
+    "lessons": [
+      {
+        "id": "DEVOPS-2-001",
+        "title": "Chiqish kodi",
+        "body": "Shell uchun 0 muvaffaqiyatni anglatadi. test -s dist/index.html fayl bor va bo‘sh emasligini tekshiradi.",
+        "work": "Buyruqni tayyor sahifa va mavjud bo‘lmagan yo‘l bilan bajaring. Har safar echo $? natijasini yozing."
+      },
+      {
+        "id": "DEVOPS-2-002",
+        "title": "Mazmun testi",
+        "body": "grep -Fq aniq matnni qidirib natijani chiqish kodi bilan bildiradi. Fayl borligi uning to‘g‘ri sahifa ekanini kafolatlamaydi.",
+        "work": "test.sh ga set -eu, fayl tekshiruvi va grep -Fq SAIKO dist/index.html yozing. Sarlavha almashtirilgan sinovda xatoni kuzating."
+      },
+      {
+        "id": "DEVOPS-2-003",
+        "title": "Salbiy sinov",
+        "body": "Sinov ataylab buzilgan namuna bilan xato qaytarsa, u kamida shu nuqsonni ushlay oladi. Namuna asosiy manbadan alohida saqlanadi.",
+        "work": "Alohida vaqtinchalik papkada bo‘sh index.html bilan testni bajaring. Asl yig‘ilmada qayta sinang."
+      },
+      {
+        "id": "DEVOPS-2-004",
+        "title": "HTTP tekshiruvi",
+        "body": "python -m http.server 8080 --bind 127.0.0.1 --directory dist mahalliy serverni ochadi. curl -f HTTP xatolarini muvaffaqiyatsiz kodga aylantiradi.",
+        "work": "Ikkinchi terminalda curl -fsS http://127.0.0.1:8080/version.txt bajaring. Yo‘q sahifa bilan farqini yozing."
+      },
+      {
+        "id": "DEVOPS-2-005",
+        "title": "Xatoni ajratish",
+        "body": "Build va test alohida qadam bo‘lsa, jurnal qaysi bosqich muvaffaqiyatsiz bo‘lganini ko‘rsatadi. && o‘ng buyruqni faqat chap buyruq muvaffaqiyatli bo‘lganda bajaradi.",
+        "work": "sh build.sh && sh test.sh zanjirida bitta noto‘g‘ri shart yarating. Xato joyi va tuzatishni qayd eting."
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-3",
+    "title": "GitHub Actions va sinov muhiti",
+    "lessons": [
+      {
+        "id": "DEVOPS-3-001",
+        "title": "Workflow hodisasi",
+        "body": ".github/workflows/check.yml ichidagi on: [push] yangi commit yuborilganda jarayon boshlaydi. jobs ostida nomlangan vazifalar turadi.",
+        "work": "Sinov reposida name: Check, on: [push] va jobs ostida check vazifasi uchun runs-on: ubuntu-latest yozing. Keyingi darsda steps bilan to‘ldiring."
+      },
+      {
+        "id": "DEVOPS-3-002",
+        "title": "Kod olish",
+        "body": "Runner yangi ish muhitida boshlaydi. steps ro‘yxatidagi - uses: actions/checkout@v4 repozitoriy fayllarini olib keladi.",
+        "work": "check ichida steps ochib checkout va - run: ls qadamlarini qo‘shing. permissions: {contents: read} bilan o‘qish huquqini cheklang."
+      },
+      {
+        "id": "DEVOPS-3-003",
+        "title": "Avtomatik tekshiruv",
+        "body": "Bir job ichidagi qadamlar ish katalogini bo‘lishadi. Build yaratgan dist katalogidan keyingi test bevosita foydalanishi mumkin.",
+        "work": "Checkout dan keyin - run: sh build.sh va - run: sh test.sh qo‘shing. Sinov reposidagi muvaffaqiyatli ish jurnalini tahlil qiling."
+      },
+      {
+        "id": "DEVOPS-3-004",
+        "title": "Artefaktni uzatish",
+        "body": "Alohida job yangi muhitda ishlaydi. actions/upload-artifact@v4 uchun with: {name: site, path: dist} tayyor fayllarni saqlaydi.",
+        "work": "Testdan so‘ng yuklash qadamini qo‘shing. Arxiv ichidagi version.txt ni commit bilan tekshiring."
+      },
+      {
+        "id": "DEVOPS-3-005",
+        "title": "Deploy sharti",
+        "body": "needs: check oldingi vazifa muvaffaqiyatli tugashini kutadi. if: github.ref == 'refs/heads/main' joylashni asosiy tarmoq bilan cheklaydi.",
+        "work": "staging vazifasiga ikkala shartni qo‘shing. actions/download-artifact@v4 va with: {name: site, path: staging} orqali vaqtinchalik muhitga nusxalang."
+      }
+    ]
+  },
+  {
+    "course": "devops",
+    "id": "DEVOPS-4",
+    "title": "Monitoring va tiklash",
+    "lessons": [
+      {
+        "id": "DEVOPS-4-001",
+        "title": "Ishga tushgandan keyingi sinov",
+        "body": "Runner ichidagi vaqtinchalik server ham joylashdan keyingi xatoni aniqlay oladi. curl --retry 5 --retry-connrefused server ochilishini qisqa kutadi.",
+        "work": "Bitta run blokida staging katalogini lokal serverda fonda ishga tushiring va version.txt ni curl bilan oling."
+      },
+      {
+        "id": "DEVOPS-4-002",
+        "title": "Javob vaqtini o‘lchash",
+        "body": "curl -s -o /dev/null -w '%{http_code} %{time_total}' javob kodi va soniyadagi umumiy vaqtni beradi. Bitta o‘lchov barqarorlikni ifodalamaydi.",
+        "work": "Lokal sahifani besh marta o‘lchang. Qiymatlarni tartiblab o‘rtadagi natijani toping."
+      },
+      {
+        "id": "DEVOPS-4-003",
+        "title": "Ogohlantirish mezoni",
+        "body": "Ketma-ket uchta xatodan keyin xabar berish qisqa uzilishlarda ortiqcha signalni kamaytiradi. Muvaffaqiyatli javob hisobni yangidan boshlaydi.",
+        "work": "200, 500, 200, 503, 503, 503 ketma-ketligida birinchi signal qachon chiqishini hisoblang."
+      },
+      {
+        "id": "DEVOPS-4-004",
+        "title": "Avvalgi versiyaga qaytish",
+        "body": "Tiklashda oldin tekshirilgan artefakt qayta joylanadi. Eski kodni qayta yig‘ish bog‘liqliklar o‘zgargan bo‘lsa boshqa natija berishi mumkin.",
+        "work": "Ikki sinov arxivini alohida saqlang. Ikkinchisi testdan o‘tmaganda birinchisini bo‘sh katalogga oching va versiyasini tekshiring."
+      },
+      {
+        "id": "DEVOPS-4-005",
+        "title": "Loyiha — avtomatik sinov deployi",
+        "body": "Vaqtinchalik staging har bir ish tugaganda yo‘qoladi. Natijani keyin tekshirish uchun versiya, HTTP holati va sinov jurnalini artefakt bilan bog‘lash kerak.",
+        "work": "Push orqali build, test, staging va HTTP tekshiruvini ishga tushiring. Xato commit joylanmasligini va avvalgi artefakt tiklanishini ikkita jurnal bilan ko‘rsating."
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-1",
+    "title": "Dart va vazifa modeli",
+    "lessons": [
+      {
+        "id": "FLUTTER-1-001",
+        "title": "Ish muhitini tayyorlash",
+        "body": "flutter doctor muhitdagi mavjud vositalarni ko‘rsatadi. flutter create reja boshlang‘ich loyihani tuzadi. lib/main.dart dasturning kirish faylidir.",
+        "work": "reja loyihasida flutter devices orqali qurilmani tanlang. flutter run bilan boshlang‘ich ekranni oching."
+      },
+      {
+        "id": "FLUTTER-1-002",
+        "title": "O‘zgaruvchi va tur",
+        "body": "Dartda String matnni, bool mantiqiy holatni saqlaydi. final bilan belgilangan o‘zgaruvchiga ikkinchi qiymat biriktirib bo‘lmaydi.",
+        "work": "void main() ichida final String title = 'Kitob'; va bool done = false; yozing. print orqali ikkisini chiqaring."
+      },
+      {
+        "id": "FLUTTER-1-003",
+        "title": "Bo‘sh matnni tekshirish",
+        "body": "bool valid(String s) => s.trim().isNotEmpty; funksiyasi chetdagi bo‘shliqlarni olib, matn qolganini tekshiradi.",
+        "work": "Funksiyani bo‘sh satr, uchta bo‘sh joy va ' Dars ' bilan sinang. Ikki false va bitta true natija oling."
+      },
+      {
+        "id": "FLUTTER-1-004",
+        "title": "Vazifa sinfi",
+        "body": "class Task { final String title; bool done; Task(this.title, {this.done = false}); } yangi obyektga boshlang‘ich holat beradi.",
+        "work": "Task('Yurish') va Task('Kitob', done: true) yarating. Har birining title va done qiymatini chiqaring."
+      },
+      {
+        "id": "FLUTTER-1-005",
+        "title": "Ro‘yxatni filtrlash",
+        "body": "final tasks = <Task>[]; faqat Task obyektlarini saqlaydi. tasks.where((t) => !t.done).length tugallanmaganlar sonini hisoblaydi.",
+        "work": "Ro‘yxatga uchta vazifa qo‘shib bittasini bajaring. Qolgan vazifalar soni 2 bo‘lishini tekshiring."
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-2",
+    "title": "Ekran va vidjetlar",
+    "lessons": [
+      {
+        "id": "FLUTTER-2-001",
+        "title": "Ilovaning ildizi",
+        "body": "import 'package:flutter/material.dart'; Material vidjetlarini ulaydi. runApp(const MaterialApp(home: PlanPage())) bosh sahifani tanlaydi.",
+        "work": "PlanPage nomli StatelessWidget yarating. build metodidan const Text('Rejam') qaytarib main orqali oching."
+      },
+      {
+        "id": "FLUTTER-2-002",
+        "title": "Scaffold tuzilishi",
+        "body": "Scaffold appBar va body qismlarini ajratadi. AppBar(title: const Text('Bugun')) yuqorida sarlavha chiqaradi.",
+        "work": "PlanPage ichiga Scaffold qo‘ying. Markazda Center(child: Text('Vazifa yo‘q')) ko‘rsating."
+      },
+      {
+        "id": "FLUTTER-2-003",
+        "title": "Kiritish maydoni",
+        "body": "TextField foydalanuvchi matnini qabul qiladi. InputDecoration(labelText: 'Yangi vazifa') maydon maqsadini yozish vaqtida ham bildiradi.",
+        "work": "Body ichida Padding va Column yordamida maydon yarating. Chetlarda 16 birlik joy qoldiring."
+      },
+      {
+        "id": "FLUTTER-2-004",
+        "title": "Vazifa qatori",
+        "body": "ListTile ichida title asosiy matnni, trailing oxirgi boshqaruvni ko‘rsatadi. Uzun sarlavha uchun maxLines va overflow ishlatiladi.",
+        "work": "Vazifa nomini ikki satr bilan cheklang. Juda uzun sarlavhada TextOverflow.ellipsis ni tekshiring."
+      },
+      {
+        "id": "FLUTTER-2-005",
+        "title": "Dinamik ro‘yxat",
+        "body": "ListView.builder faqat kerakli qatorlarni yaratadi. Column ichida Expanded ro‘yxatga qolgan balandlikni ajratadi.",
+        "work": "itemCount: tasks.length va itemBuilder: (context, i) => ListTile(title: Text(tasks[i].title)) bilan 30 qatorni aylantirib ko‘ring."
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-3",
+    "title": "Holat va foydalanuvchi amallari",
+    "lessons": [
+      {
+        "id": "FLUTTER-3-001",
+        "title": "O‘zgaruvchan sahifa",
+        "body": "StatefulWidget sozlamani, State esa vaqt davomida o‘zgaradigan qiymatlarni saqlaydi. build ichida yaratilgan ro‘yxat qayta chizilganda yangidan boshlanadi.",
+        "work": "PlanPage ni StatefulWidget ga o‘tkazing. tasks ni _PlanPageState maydoniga ko‘chiring va createState orqali ulang."
+      },
+      {
+        "id": "FLUTTER-3-002",
+        "title": "Matnni boshqarish",
+        "body": "TextEditingController matnni o‘qish va tozalashga xizmat qiladi. State tugaganda controller.dispose() resursni bo‘shatadi.",
+        "work": "State ichida controller yarating. TextField ga ulang va dispose metodida super.dispose() dan oldin bo‘shating."
+      },
+      {
+        "id": "FLUTTER-3-003",
+        "title": "Vazifa qo‘shish",
+        "body": "final name = controller.text.trim(); dan keyin if (name.isEmpty) return; bo‘sh vazifani to‘xtatadi. setState(() => tasks.add(Task(name))) ro‘yxatni yangilaydi.",
+        "work": "ElevatedButton bosilganda vazifa qo‘shing va controller.clear() bajaring. Faqat bo‘sh joy kiritilganda qator qo‘shilmasin."
+      },
+      {
+        "id": "FLUTTER-3-004",
+        "title": "Bajarildi belgisi",
+        "body": "CheckboxListTile qiymati modeldagi done dan olinadi. onChanged: (v) => setState(() => task.done = v ?? false) qiymatni yangilaydi.",
+        "work": "Har qatorga belgi qo‘ying. Bajarilmaganlar hisobini sarlavhada ko‘rsating va belgi qaytarilganda son tiklanishini tekshiring."
+      },
+      {
+        "id": "FLUTTER-3-005",
+        "title": "Filtr va obyekt",
+        "body": "Filtrlangan ro‘yxatdagi indeks asl ro‘yxat indeksidan farq qilishi mumkin. final task = visible[i]; orqali obyektning o‘zini yangilash bu xatoni oldini oladi.",
+        "work": "Faqat bajarilmaganlarni ko‘rsatuvchi Switch qo‘shing. Birinchi vazifa bajarilganda ikkinchisi to‘g‘ri yangilanishini tekshiring."
+      }
+    ]
+  },
+  {
+    "course": "flutter",
+    "id": "FLUTTER-4",
+    "title": "Lokal saqlash va oflayn loyiha",
+    "lessons": [
+      {
+        "id": "FLUTTER-4-001",
+        "title": "JSON ga o‘tkazish",
+        "body": "dart:convert kutubxonasidagi jsonEncode ro‘yxatni matnga aylantiradi. tasks.map((t) => {'title': t.title, 'done': t.done}).toList() oddiy tuzilma hosil qiladi.",
+        "work": "Ikki vazifani JSON ga aylantiring. O‘zbekcha harflar va true qiymati saqlanganini tekshiring."
+      },
+      {
+        "id": "FLUTTER-4-002",
+        "title": "Lokal yozuv",
+        "body": "flutter pub add shared_preferences orqali kichik sozlamalar omborini ulang. SharedPreferencesAsync().setString('tasks', data) asinxron yozadi. Bu ombor maxfiy yoki muhim hujjatlar uchun mos emas.",
+        "work": "Paketni import qiling. Future<void> save() ichida JSON yozilishini await bilan kuting. Har o‘zgarishdan keyin saqlang."
+      },
+      {
+        "id": "FLUTTER-4-003",
+        "title": "Qayta yuklash",
+        "body": "await SharedPreferencesAsync().getString('tasks') birinchi ochilishda null bo‘lishi mumkin. jsonDecode(raw ?? '[]') bo‘sh ro‘yxatga qaytadi.",
+        "work": "initState ichidan load() ni chaqiring. Har elementni Task(m['title'], done: m['done']) bilan tiklang. setState oldidan mounted ni tekshiring."
+      },
+      {
+        "id": "FLUTTER-4-004",
+        "title": "Xatodan himoya",
+        "body": "Noto‘g‘ri JSON FormatException keltirishi mumkin. Tiklash tugaguncha kiritishni bloklash eski yozuvning ustiga bo‘sh holat saqlanishidan himoya qiladi.",
+        "work": "Buzilgan matn bilan alohida sinov yozing. Xabar ko‘rsating, asl yozuvni saqlang va qayta urinish tugmasini chiqaring."
+      },
+      {
+        "id": "FLUTTER-4-005",
+        "title": "Loyiha — oflayn reja",
+        "body": "Haqiqiy qayta ochish State ni yangidan yaratadi. Hot reload xotiradagi qiymatlarni saqlashi sababli doimiy yozuvni isbotlamaydi.",
+        "work": "Internetni uzib uch vazifa kiriting, bittasini belgilang. Ilovani to‘liq yopib oching. Uch nom, bitta belgi va ikkita qolgan vazifani ko‘rsating. Kod va sinov yozuvini topshiring."
+      }
+    ]
+  }
+]

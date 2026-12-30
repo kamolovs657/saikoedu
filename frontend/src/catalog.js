@@ -1,3 +1,4 @@
+import launched from './launched.json' with { type: 'json' }
 import {COURSES} from './courses.js'
 // Use the same active catalog on all screens. Historical records stay in storage.
 const active=COURSES.map(c=>c.id==='web'
@@ -5,7 +6,11 @@ const active=COURSES.map(c=>c.id==='web'
 
 active.push({id:'smm',title:'Instagram SMM mutaxassisi',desc:'Reels uchun hook yozish, montaj, tavsiyalarga chiqish, Stories, kontent reja va Instagram Insights tahlili.',sections:[]})
 
+for (const [id,title] of Object.entries({"linux": "Linux va terminal", "docker": "Docker", "devops": "DevOps asoslari", "flutter": "Flutter"})) {
+  active.push({id,title,desc:launched.filter(g=>g.course===id).map(g=>g.title).join(' · '),sections:[]})
+}
 const additions = [
+ ...launched,
  {
   "course": "smm",
   "id": "SMM-1",
