@@ -92,6 +92,7 @@ export default function Showcase({who='self',name,avatar,children,design=0,previ
  {admin.bio&&<p>{admin.bio}</p>}
  {admin.skills&&<div className="ml-links">{admin.skills.split(/[,;]+/).filter(x=>x.trim()).map((x,i)=><span key={i}>{x.trim()}</span>)}</div>}
  {c.creator&&<div className="ml-links">{[['github','GitHub'],['website','Portfolio']].map(([key,label])=>/^https:\/\//i.test(admin[key]||'')?<a key={key} href={admin[key]} rel="noopener noreferrer" target="_blank">{label} ↗</a>:null)}</div>}
+ {c.birth_date&&<p>Tug‘ilgan sana · <time dateTime={c.birth_date}>{c.birth_date.split('-').reverse().join('.')}</time></p>}
  {c.specialty&&<p><b>Yo‘nalish</b> · {c.specialty}</p>}
  {c.goal&&<p><b>Hozirgi maqsad</b> · {c.goal}</p>}
  {c.creator&&<Crown/>}

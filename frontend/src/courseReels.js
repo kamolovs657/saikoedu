@@ -1,6 +1,7 @@
-import {FiCode,FiLayers,FiMonitor,FiTerminal,FiFeather,FiGrid,FiDatabase,FiBox,FiShield,FiLock,FiGlobe,FiBriefcase,FiSmartphone,FiGitBranch,FiSend} from 'react-icons/fi'
+import {FiInstagram,FiCode,FiLayers,FiMonitor,FiTerminal,FiFeather,FiGrid,FiDatabase,FiBox,FiShield,FiLock,FiGlobe,FiBriefcase,FiSmartphone,FiGitBranch,FiSend} from 'react-icons/fi'
 
 export const reels={
+ smm:[FiInstagram,'#ff80b5','Kim uchun kontent yaratishingizni aniqlab, Instagram profilingizni tayyorlaysiz.','Bitta Reels uchun ikki xil hook yozib, videoni montaj qilasiz.','Qamrov va tomosha vaqtini solishtirib, keyingi haftaga kontent reja tuzasiz.'],
  web:[FiMonitor,'#4edaff','HTML bilan sahifaga sarlavha, rasm va tugma joylaysiz.','CSS bilan dizaynni telefon va kompyuterga moslaysiz.','JavaScript va React yordamida interaktiv portfolio yaratib, internetga joylaysiz.'],
  python:[FiTerminal,'#ffcf56','Python’da o‘zgaruvchi va shartlar yordamida kichik dastur yozasiz.','Sikllar bilan ro‘yxatlarni qayta ishlaysiz. Funksiyalar ishingizni qisqartiradi.','Ma’lumotlar bazasini ulab, so‘rovlarga javob beradigan Telegram bot yaratasiz.'],
  design:[FiFeather,'#ff8bcd','Rang, shrift va kompozitsiya bilan diqqatni kerakli joyga yo‘naltirasiz.','Photoshop’da suratga ishlov berasiz, Illustrator’da logotip chizasiz.','Figma’da interfeys yaratib, eng yaxshi ishlaringizni portfolioga jamlaysiz.'],

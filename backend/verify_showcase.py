@@ -21,6 +21,7 @@ def check():
     CREATE TABLE course_awards(phone);
     INSERT INTO users VALUES ('x','admin',0),('a','user',0),('b','user',0);
     ALTER TABLE users ADD COLUMN name TEXT DEFAULT "Test";
+      ALTER TABLE users ADD COLUMN birth_date TEXT DEFAULT "";
     INSERT INTO portfolios VALUES ('a','alice',1),('b','bob',0);
     INSERT INTO points(phone,delta) VALUES ('a',50),('a',-10);
     CREATE TABLE admin_cards(phone TEXT,details TEXT,avatar BLOB,cover BLOB,revision INTEGER);

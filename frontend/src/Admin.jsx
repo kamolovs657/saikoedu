@@ -354,7 +354,7 @@ function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }
     try {
       const r = await api("admin/students", form);
       showCreds({ title: form.role==="admin"?"Admin qo‘shildi":"O‘quvchi qo‘shildi", ...r });
-      setForm({ ...form, name: "", number: "", password: "",days:"",role:"user" });
+      setForm({ ...form, name: "", number: "", password: "",days:"",role:"user",birth_date:"" });
       setAdding(false);
       bump();
     } catch (err) { say(err.message, true); }
@@ -374,6 +374,7 @@ function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }
           <label className="ax-l">Ism familiya</label>
           <input className="ax-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Masalan: Ali Valiyev" required autoFocus />
+          {form.role==="user"&&<BirthField value={form} change={setForm}/>}
           <label className="ax-l">Telefon raqam (bu uning logini bo'ladi)</label>
           <div className="ax-phone">
             <select className="ax-input" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })}>
@@ -423,6 +424,16 @@ function Students({ owner,tick,students, ov, say, bump, openStudent, showCreds }
 
 /* ----- o'quvchi oynasi ----- */
 
+function BirthField({value,change}) {
+  const today = new Date(Date.now()+5*3600000).toISOString().slice(0,10)
+  return <label className="ax-l" style={{gridColumn:'1 / -1'}}>
+    Tug‘ilgan sana (ixtiyoriy)
+    <input className="ax-input" type="date" max={today} value={value.birth_date||""}
+      onChange={e=>change({...value,birth_date:e.target.value})}/>
+    <small>Kun, oy va yil barcha o‘quvchilarga profilda ko‘rinadi.</small>
+  </label>
+}
+
 function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, onEnterAs }) {
   const [d, setD] = useState(null);
   const [loadError, setLoadError] = useState("");
@@ -435,7 +446,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
   const load = useCallback(() => { const id=++revisionId.current; setLoadError(""); return api(`admin/student-detail?phone=${encodeURIComponent(phone.replace(/^\+/,""))}`).then((r) => {
     if(id!==revisionId.current)return;
     setD(r);
-    setEdit((e) => e || { name: r.student.name, number: r.student.phone.replace(/^\+/, "") });
+    setEdit((e) => e || { name: r.student.name, birth_date:r.student.birth_date||"", number: r.student.phone.replace(/^\+/, "") });
   }).catch((e) => { if(id!==revisionId.current)return; setLoadError(e.message); say(e.message, true); }); }, [phone, say]);
   useEffect(() => { load(); }, [load]);
 
@@ -460,7 +471,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
     e.preventDefault();
     const digits = edit.number.replace(/\D/g, "");
     const code = digits.startsWith("998") || (phone.startsWith("+998") && digits.length===9) ? "998" : "";
-    const r = await act("update", { name: edit.name, code, number: digits }, "Saqlandi ✓");
+    const r = await act("update", { name: edit.name, birth_date:edit.birth_date, code, number: digits }, "Saqlandi ✓");
     if (!r) return;
     if (r.phone !== phone) onClose();
     else load();
@@ -525,6 +536,7 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
         </form>
         <h4 className="ax-h4">Ma'lumotlarni o'zgartirish</h4>
         <form onSubmit={save} className="ax-edit">
+          <BirthField value={edit} change={setEdit}/>
           <input className="ax-input" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} placeholder="Ism" required />
           <input className="ax-input" value={edit.number} inputMode="numeric" onChange={(e) => setEdit({ ...edit, number: e.target.value })} placeholder="Telefon" required />
           <button className="ax-btn">Saqlash</button>

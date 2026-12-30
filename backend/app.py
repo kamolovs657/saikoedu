@@ -199,7 +199,7 @@ def init_db():
         import hashlib
         def schema_stamp():
             objects=[tuple(r) for r in con.execute("SELECT name,sql FROM sqlite_master WHERE type IN ('table','index') ORDER BY name")]
-            digest=hashlib.sha256(('migration-1'+schema+repr(objects)).encode()).hexdigest()
+            digest=hashlib.sha256(('migration-2'+schema+repr(objects)).encode()).hexdigest()
             return digest,any(n=='service_config' for n,_ in objects)
         ready=False
         if DB_REMOTE:
@@ -214,7 +214,7 @@ def init_db():
             for field in ("audio","video"):
                 con.execute(f"CREATE INDEX IF NOT EXISTS lesson_{field} ON lessons(json_extract(data,'$.{field}'))")
             cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
-            for field in ("photo","mentor"):
+            for field in ("photo","mentor","birth_date"):
                 if field not in cols:con.execute(f"ALTER TABLE users ADD COLUMN {field} TEXT DEFAULT ''")
             if "test_skipped" not in {r[1] for r in con.execute("PRAGMA table_info(topic_state)")}:
                 con.execute("ALTER TABLE topic_state ADD COLUMN test_skipped INTEGER NOT NULL DEFAULT 0")
@@ -1320,6 +1320,19 @@ def new_password():
     return secrets.token_urlsafe(6)
 
 
+def birth_date(value):
+    if value == "":
+        return ""
+    if isinstance(value,str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",value):
+        try:
+            day = datetime.strptime(value,"%Y-%m-%d").date()
+            if day <= datetime.now(TZ).date():
+                return value
+        except ValueError:
+            pass
+    abort(400, description="Tug‘ilgan sanani tekshiring.")
+
+
 @app.post("/api/admin/students")
 def add_student():
     require_admin()
@@ -1341,8 +1354,9 @@ def add_student():
         if not re.fullmatch("[0-9]{1,4}",str(d["days"])) or not 1<=int(d["days"])<=3650: abort(400)
         start=now()
         end=start+86400*int(d["days"])
-    run("INSERT INTO users(phone,role,password_hash,name,created,access_start,access_end,mentor) VALUES(?,?,?,?,?,?,?,?)",
-        phone, "admin" if d.get("role") == "admin" else "user", generate_password_hash(pw), name, now(),start,end,require_admin()["name"])
+    run("INSERT INTO users(phone,role,password_hash,name,created,access_start,access_end,mentor,birth_date) VALUES(?,?,?,?,?,?,?,?,?)",
+        phone, "admin" if d.get("role") == "admin" else "user", generate_password_hash(pw), name, now(),start,end,require_admin()["name"],
+        "" if d.get("role")=="admin" else birth_date(d.get("birth_date","")))
     log_event("admin", phone, f"{name} qo'shildi")
     return jsonify(phone=phone, name=name, password=pw)
 
@@ -1361,7 +1375,7 @@ def student_detail(phone=None):
     phone = phone if phone is not None else request.args.get("phone", "")
     # A proxy may decode the leading plus sign in a query parameter as a space.
     if re.fullmatch(r" ?[0-9]{8,15}",phone): phone="+"+phone.strip()
-    s = row(f"""SELECT phone,name,blocked,photo,mentor,created,last_seen,access_start,access_end,{market.BADGE},
+    s = row(f"""SELECT phone,name,blocked,photo,mentor,birth_date,created,last_seen,access_start,access_end,{market.BADGE},
           (SELECT coalesce(sum(delta),0) FROM points WHERE phone=u.phone) balance,
           (SELECT json_group_array(day) FROM days WHERE phone=u.phone) dates,
           (SELECT json_group_array(course) FROM course_access WHERE phone=u.phone) courses
@@ -1372,7 +1386,7 @@ def student_detail(phone=None):
     topics = {t: {**v, "attempts": st.get(t, {}).get("attempts", 0), "unlocked": st.get(t, {}).get("unlocked", 0)}
               for t, v in topic_statuses(phone, courses, st).items()}
     return jsonify(
-        student={"badge":market.badge(s), **{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
+        student={"badge":market.badge(s), **{k: s[k] for k in ("phone", "name", "blocked", "photo","mentor","birth_date","created", "last_seen")}, "access_start":local_input(s["access_start"]), "access_end":local_input(s["access_end"])},
         paid_terms=rows("SELECT course,expires FROM course_terms WHERE phone=?",phone),
         courses=courses, xp=s["balance"], streak=streak_of(phone,set(json.loads(s["dates"]))), topics=topics, max_tries=MAX_TRIES,
         points=rows("SELECT delta,reason,created FROM points WHERE phone=? ORDER BY id DESC LIMIT 15", phone),
@@ -1404,7 +1418,8 @@ def student_update(phone):
         return jsonify(error="Ism yoki raqam noto'g'ri."), 400
     if new != phone and row("SELECT 1 FROM users WHERE phone=?", new):
         return jsonify(error="Bu raqam boshqa o'quvchida bor."), 409
-    run("UPDATE users SET name=?, phone=? WHERE phone=?", name, new, phone)
+    dob = birth_date(d["birth_date"]) if "birth_date" in d else None
+    run("UPDATE users SET name=?, phone=?, birth_date=coalesce(?,birth_date) WHERE phone=?", name, new, dob, phone)
     return jsonify(phone=new)
 
 

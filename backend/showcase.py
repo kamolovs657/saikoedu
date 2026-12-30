@@ -176,6 +176,8 @@ def register(app, current, row, run, owner, rows):
         return response(data,saved['revision'],{},saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium)
 
     def response(data,revision,changes,saved,creator,balance,identity,unlocked,catalog,tier,key,phone,premium):
+        if not creator:
+            data['birth_date']=row('SELECT birth_date FROM users WHERE phone=?',phone)['birth_date']
         if not premium:data['effect']='gold'
         saved['revision']=revision
         for kind,blob in changes.items():

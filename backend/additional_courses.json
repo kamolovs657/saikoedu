@@ -1203,5 +1203,153 @@
         "work": "Brifdan topshirishgacha demo buyurtma tayyorlang."
       }
     ]
+  },
+  {
+    "course": "smm",
+    "id": "SMM-1",
+    "title": "Instagram strategiyasi va profil",
+    "lessons": [
+      {
+        "id": "SMM-1-001",
+        "title": "Mijoz bilan brif",
+        "body": "SMM mutaxassisi ishni biznes maqsadini aniqlashdan boshlaydi. Masalan, o‘quv markaziga sentabr guruhini to‘ldirish uchun 12 ta sinov darsi arizasi kerak. Muddat, budjet va materiallarni kim tasdiqlashini kelishib oling.",
+        "work": "O‘quv markazi uchun beshta savol tuzing va taxminiy javoblar asosida bir sahifalik brif yozing."
+      },
+      {
+        "id": "SMM-1-002",
+        "title": "Auditoriyani aniqlash",
+        "body": "Bir kursga ikki xil odam qiziqishi mumkin. O‘quvchi birinchi saytini ko‘rishni, ota-ona esa dars vaqti va nazorat tartibini bilishni xohlaydi. Savollarni suhbatlarda tekshiring.",
+        "work": "Ikki auditoriya uchun muammo, istak va bittadan post g‘oyasini jadvalga yozing."
+      },
+      {
+        "id": "SMM-1-003",
+        "title": "Raqobatchilar tahlili",
+        "body": "Uch sahifadagi oxirgi beshtadan postni mavzu, format va izohlardagi savollar bo‘yicha taqqoslang. Javobsiz qolgan savol yangi mavzuga asos bo‘ladi. Boshqalarning matnini ko‘chirmang.",
+        "work": "Ochiq postlardan uch misol tanlab, e’tibordan chetda qolgan ikki mavzuni toping."
+      },
+      {
+        "id": "SMM-1-004",
+        "title": "Profil va bio",
+        "body": "Profilga kirgan odam nima taklif qilishingizni va qanday yozilishni anglasin. Masalan, “Toshkentda boshlovchilar uchun Python. Birinchi loyihangiz — Telegram bot. Sinov darsiga yoziling ↓”.",
+        "work": "Tanlagan loyiha uchun ism satri, bio va uchta Highlights nomini yozing. Havola qayerga olib borishini belgilang."
+      },
+      {
+        "id": "SMM-1-005",
+        "title": "Maqsad va KPI",
+        "body": "KPI maqsadga erishishni o‘lchaydi. 100 kishi havolani bosib, 8 kishi ariza qoldirsa, arizaga o‘tish ulushi 8 ÷ 100 × 100 = 8%. Har bir ko‘rsatkich uchun davrni belgilang.",
+        "work": "150 bosishdan 12 ariza tushdi. Ulushni hisoblang va keyingi oy uchun o‘lchanadigan maqsad yozing."
+      }
+    ]
+  },
+  {
+    "course": "smm",
+    "id": "SMM-2",
+    "title": "Reels, hook va montaj",
+    "lessons": [
+      {
+        "id": "SMM-2-001",
+        "title": "Dastlabki soniyalarda hook",
+        "body": "Hook — tomoshabinga videoni davom ettirish uchun sabab beradigan kirish. “Bugun dizayn haqida gaplashamiz” o‘rniga “Afishingiz telefonda nega o‘qilmayapti?” deb, darhol muammoli misolni ko‘rsating.",
+        "work": "Bir mavzuga savol, kutilmagan natija va keng tarqalgan xato bilan boshlanadigan uchta kirish yozing."
+      },
+      {
+        "id": "SMM-2-002",
+        "title": "15 soniyalik ssenariy",
+        "body": "0–2 soniyada tayyor natijani ko‘rsating. 2–11 soniyada unga qanday erishishni ikkita kadrda tushuntiring. 11–15 soniyada natijani qaytaring va bitta keyingi qadamni taklif qiling.",
+        "work": "Telefon bilan mahsulot suratga olish haqida vaqt, kadr va ovoz matni yozilgan ssenariy tuzing."
+      },
+      {
+        "id": "SMM-2-003",
+        "title": "Mobil suratga olish",
+        "body": "Telefonni tik tuting, linzani arting va yuzga yon tomondan deraza nuri tushadigan joyni tanlang. Sinov yozuvini quloqchinda eshiting. Umumiy kadr joyni, yaqin kadr harakatni ochib beradi.",
+        "work": "Bir jarayonni uch xil masofadan suratga oling. Yorug‘lik va ovozni qanday tekshirganingizni yozing."
+      },
+      {
+        "id": "SMM-2-004",
+        "title": "Montaj va subtitr",
+        "body": "Har bir kesish yangi ma’lumot bersin. Gap orasidagi ortiqcha sukutni qisqartiring. Subtitrni qisqa satrlarga ajrating va ekrandagi tugmalardan uzoqroqqa joylang. Videoni ovozsiz qayta ko‘ring.",
+        "work": "15 soniyalik rolikni yig‘ing. Subtitrli ikki kadr va qisqartirgan joyingiz izohini yuboring."
+      },
+      {
+        "id": "SMM-2-005",
+        "title": "Muqova va chaqiriq",
+        "body": "Muqova mavzuni kichik o‘lchamda ham tushuntirsin. “3 ta yorug‘lik xatosi” degan sarlavhani misol kadr bilan birlashtiring. CTA tomoshabinga aniq harakatni taklif qiladi, masalan, “Keyingi suratga olish uchun saqlang”.",
+        "work": "Bir Reels uchun ikki muqova chizing va maqsadga mos bitta CTA tanlang."
+      }
+    ]
+  },
+  {
+    "course": "smm",
+    "id": "SMM-3",
+    "title": "Tavsiyalarga chiqish va kontent reja",
+    "lessons": [
+      {
+        "id": "SMM-3-001",
+        "title": "Tavsiyalarga chiqish tajribasi",
+        "body": "Rekka chiqish kafolati yo‘q. Yangi tomoshabin kontekstsiz ham tushunadigan original video tayyorlang. Masalan, avval xira kadrni, so‘ng yorug‘likni o‘zgartirib olingan natijani ko‘rsating. Obunachi bo‘lmaganlar qamrovini kuzating.",
+        "work": "Yangi auditoriya uchun uchta Reels g‘oyasi va har biri uchun kuzatadigan ko‘rsatkichni yozing."
+      },
+      {
+        "id": "SMM-3-002",
+        "title": "Tomoshabinni ushlab qolish",
+        "body": "20 soniyali videoni o‘rtacha 6 soniya ko‘rishsa, o‘rtacha vaqt uzunlikning 30 foiziga teng. Bu videoni oxirigacha ko‘rgan odamlar ulushini bildirmaydi. Natija 9-soniyada chiqsa, uni boshiga olib ko‘ring.",
+        "work": "24 soniyali videoda o‘rtacha vaqt 8 soniya. Nisbatni hisoblang va birinchi kadrni yangilang."
+      },
+      {
+        "id": "SMM-3-003",
+        "title": "Stories orqali muloqot",
+        "body": "Uchta Stories bilan suhbat boshlang. Birinchisida muammoni so‘rang, ikkinchisida yechimni ko‘rsating, uchinchisida savolga javob berishga taklif qiling. Shaxsiy javobni ruxsatsiz e’lon qilmang.",
+        "work": "Kurs tanlash haqida so‘rovnoma, misol va javobga chaqiriqdan iborat seriya tuzing."
+      },
+      {
+        "id": "SMM-3-004",
+        "title": "Karusel va matn",
+        "body": "Birinchi slayd o‘quvchining savolini bersin. Keyingi slaydlarning har birida bitta yechimni misol bilan ko‘rsating. Yakunda saqlab qo‘yish mumkin bo‘lgan qisqa ro‘yxat bering.",
+        "work": "“Reels oldidan nimalarni tekshirish kerak?” mavzusida besh slayd va post matnini yozing."
+      },
+      {
+        "id": "SMM-3-005",
+        "title": "Haftalik kontent reja",
+        "body": "Mavzu, maqsad, format, muddat va mas’ulni bir jadvalda saqlang. Dushanba yangi auditoriya uchun Reels, chorshanba savollarga Stories, juma sinov darsiga taklif bo‘lishi mumkin.",
+        "work": "Yetti kunlik jadval tuzing. Har bir nashr uchun kerakli material va baholash mezonini belgilang."
+      }
+    ]
+  },
+  {
+    "course": "smm",
+    "id": "SMM-4",
+    "title": "Instagram Insights va mijoz bilan ishlash",
+    "lessons": [
+      {
+        "id": "SMM-4-001",
+        "title": "Qamrov va ko‘rishlar",
+        "body": "Qamrov kontentni ko‘rgan alohida akkauntlarni ifodalaydi. Ko‘rishlar takroriy tomoshalarni ham o‘z ichiga olishi mumkin. Bir xil muddatdagi 1 500 ko‘rish va 1 000 qamrov har akkauntga o‘rtacha 1,5 ko‘rish beradi.",
+        "work": "Uch post uchun qamrov, ko‘rishlar va saqlashlarni jadvalga kiriting. Har ming qamrovga saqlashlarni hisoblang."
+      },
+      {
+        "id": "SMM-4-002",
+        "title": "Ikki hookni taqqoslash",
+        "body": "A variant savoldan, B variant tayyor natijadan boshlanadi. Qolgan kadrlar, davomiylik va kuzatish muddatini bir xil saqlang. Organik tarqatishda auditoriyalar farq qilishi mumkin, shuning uchun xulosani takroriy sinov bilan tekshiring.",
+        "work": "A uchun 7 soniya, B uchun 10 soniya o‘rtacha tomosha vaqti olindi. Keyingi tajriba uchun taxmin va nazorat shartlarini yozing."
+      },
+      {
+        "id": "SMM-4-003",
+        "title": "Direct orqali ariza olish",
+        "body": "“Narxi qancha?” degan savolga avval narx va unga nimalar kirishini ayting. So‘ng qulay vaqtni so‘rang va rozilik bilan yozilish havolasini bering. Izohlarda telefon raqamini so‘ramang.",
+        "work": "Narx, dars jadvali va sinov darsi haqida uchta qisqa javob tayyorlang."
+      },
+      {
+        "id": "SMM-4-004",
+        "title": "Reklama budjeti",
+        "body": "Bir ariza qiymati reklama xarajatining arizalar soniga nisbatidir. 300 000 so‘mdan 15 ta ariza olinsa, bittasi 20 000 so‘mga tushadi. Arizalardan qanchasi xaridga aylanganini alohida tekshiring.",
+        "work": "Ikki kampaniyani solishtiring. A uchun 240 000 so‘m va 12 ariza, B uchun 180 000 so‘m va 6 ariza. Har birining qiymatini hisoblang."
+      },
+      {
+        "id": "SMM-4-005",
+        "title": "Yakuniy SMM portfoliosi",
+        "body": "Mijozga hisobotni maqsad, bajarilgan ish, natija va keyingi qadam tartibida bering. Masalan, saqlashlar oshib, arizalar o‘zgarmasa, profil havolasi va taklif matnini tekshirishni rejalashtiring. O‘quv ma’lumotlarini aniq belgilang.",
+        "work": "Brif, bio, yetti kunlik reja, ikkita Reels ssenariysi, bir karusel va natijalar hisobotini bitta taqdimotga jamlang."
+      }
+    ]
   }
 ]

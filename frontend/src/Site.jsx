@@ -1,3 +1,4 @@
+import CourseIcon from './CourseIcon'
 import {Deadlines} from './Billing'
 import {STUDENT_COURSES as allCourses} from './catalog'
 import StudentRooms,{MemberSummary} from './StudentRooms'
@@ -134,7 +135,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  <span>Do‘stingiz kodingizni kiritib, o‘z kursi uchun to‘laydi. To‘lov tasdiqlangach, sovg‘a sizga beriladi.</span>
  <b>Taklif kodim <FiChevronRight/></b></span></button>}
  {tab==='profile'&&<><div className="dash-grid"><div className="dash-stat"><FiCheckCircle/><strong>{topics.filter(t=>t.status==='done').length}</strong><small>Tugatilgan darslar</small></div><div className="dash-stat"><FiZap/><strong><Counter value={data?.xp??0}/></strong><small>XP</small></div><div className="dash-stat"><FiAward/><strong>{data?.streak??0}</strong><small>Ketma-ket kunlar</small></div></div><LevelCard data={data}/></>}
- {tab==='courses'&&<>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<img src={"/course-icons/"+c.id+".png"} alt=""/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
+ {tab==='courses'&&<>{!courses.length && <p className="muted">Hozircha kurs biriktirilmagan. Administrator kurs qo‘shgach shu yerda ko‘rinadi.</p>}<BigCarousel>{courses.map(c=><BigCard key={c.id} icon={<CourseIcon id={c.id}/>} title={c.title} desc={c.desc} meta={`${c.sections.length} ta bo'lim`} progress={progressOf(c.sections.flatMap(s=>s.topics))} onClick={()=>onOpenCourse(c.id)}/>)}</BigCarousel></>}
  {tab==="profile"&&user.impersonating&&!user.testClip&&<><section className="myProfile"><Portrait person={me} size={94}/><div><small>SHAXSIY PROFIL</small><h1>Salom, {me.name}!</h1><p>Mas’ul ustoz · {me.mentor}</p></div><div><strong>{me.xp} Coin</strong><p>{me.rank}-o‘rin · {data?.board?.length} o‘quvchi</p></div></section>
  <section className="grad tools account-tools"><p>Admin ko‘rish rejimi. Profilni tahrirlash va dizayn tanlash uchun o‘quvchi o‘z hisobidan kiradi.</p>
  {me.member_key&&<MemberSummary person={{key:me.member_key}}/>}</section></>}

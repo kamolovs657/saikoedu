@@ -18,6 +18,7 @@ def check():
       CREATE TABLE points(phone TEXT,delta INTEGER);
       CREATE TABLE medal_entries(phone TEXT,medal INTEGER,status TEXT,id INTEGER);
       ALTER TABLE users ADD COLUMN name TEXT DEFAULT '';
+      ALTER TABLE users ADD COLUMN birth_date TEXT DEFAULT "";
       CREATE TABLE profile_options(phone TEXT PRIMARY KEY,avatar BLOB);
     """+student_rooms.SCHEMA+market.SCHEMA+studio.SCHEMA+showcase.SCHEMA+admin_card.SCHEMA)
     def rows(q,*args):

@@ -130,6 +130,7 @@ def register(app,current,student,admin,row,rows,run,db,now,body,owner,files):
         from medal_lab import CATALOG
         badges=rows("SELECT medal FROM medal_entries WHERE phone=? AND status='approved' ORDER BY id DESC",m['phone'])
         card=person(m)
+        card['birth_date']=row('SELECT birth_date FROM users WHERE phone=?',m['phone'])['birth_date']
         card['name']=(m.get('name') or '').strip() or card['name']
         return jsonify(**card,coins=row('SELECT coalesce(sum(delta),0) xp FROM points WHERE phone=?',m['phone'])['xp'],
                        medals=[CATALOG[i['medal']]['name'] for i in badges])

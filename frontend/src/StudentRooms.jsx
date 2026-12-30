@@ -19,6 +19,7 @@ export function MemberSummary({person}){
  if(!data)return <p>{error||'Profil yuklanmoqda…'}</p>
  return <section className="sr-summary">
  <MemberPortrait person={data} size={94}/><h3>{data.name}</h3>
+ {data.birth_date&&<p>Tug‘ilgan sana · <time dateTime={data.birth_date}>{data.birth_date.split('-').reverse().join('.')}</time></p>}
  <b>{data.coins} Coin · {data.medals.length} medal</b>
  <div>{data.medals.map(n=><small key={n}>✦ {n}</small>)}</div>
  {data.handle?<a href={'/u/'+data.handle} target="_blank" rel="noreferrer">To‘liq profil ↗</a>:<p>Shaxsiy portfolio yopiq.</p>}

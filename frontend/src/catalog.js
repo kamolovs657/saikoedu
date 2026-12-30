@@ -3,7 +3,117 @@ import {COURSES} from './courses.js'
 const active=COURSES.map(c=>c.id==='web'
  ? {...c,sections:c.sections.filter(s=>s.id!=='WEB-INTRO')} : {...c, sections: [...c.sections]})
 
+active.push({id:'smm',title:'Instagram SMM mutaxassisi',desc:'Reels uchun hook yozish, montaj, tavsiyalarga chiqish, Stories, kontent reja va Instagram Insights tahlili.',sections:[]})
+
 const additions = [
+ {
+  "course": "smm",
+  "id": "SMM-1",
+  "title": "Instagram strategiyasi va profil",
+  "topics": [
+   {
+    "id": "SMM-1-001",
+    "title": "Mijoz bilan brif"
+   },
+   {
+    "id": "SMM-1-002",
+    "title": "Auditoriyani aniqlash"
+   },
+   {
+    "id": "SMM-1-003",
+    "title": "Raqobatchilar tahlili"
+   },
+   {
+    "id": "SMM-1-004",
+    "title": "Profil va bio"
+   },
+   {
+    "id": "SMM-1-005",
+    "title": "Maqsad va KPI"
+   }
+  ]
+ },
+ {
+  "course": "smm",
+  "id": "SMM-2",
+  "title": "Reels, hook va montaj",
+  "topics": [
+   {
+    "id": "SMM-2-001",
+    "title": "Dastlabki soniyalarda hook"
+   },
+   {
+    "id": "SMM-2-002",
+    "title": "15 soniyalik ssenariy"
+   },
+   {
+    "id": "SMM-2-003",
+    "title": "Mobil suratga olish"
+   },
+   {
+    "id": "SMM-2-004",
+    "title": "Montaj va subtitr"
+   },
+   {
+    "id": "SMM-2-005",
+    "title": "Muqova va chaqiriq"
+   }
+  ]
+ },
+ {
+  "course": "smm",
+  "id": "SMM-3",
+  "title": "Tavsiyalarga chiqish va kontent reja",
+  "topics": [
+   {
+    "id": "SMM-3-001",
+    "title": "Tavsiyalarga chiqish tajribasi"
+   },
+   {
+    "id": "SMM-3-002",
+    "title": "Tomoshabinni ushlab qolish"
+   },
+   {
+    "id": "SMM-3-003",
+    "title": "Stories orqali muloqot"
+   },
+   {
+    "id": "SMM-3-004",
+    "title": "Karusel va matn"
+   },
+   {
+    "id": "SMM-3-005",
+    "title": "Haftalik kontent reja"
+   }
+  ]
+ },
+ {
+  "course": "smm",
+  "id": "SMM-4",
+  "title": "Instagram Insights va mijoz bilan ishlash",
+  "topics": [
+   {
+    "id": "SMM-4-001",
+    "title": "Qamrov va ko‘rishlar"
+   },
+   {
+    "id": "SMM-4-002",
+    "title": "Ikki hookni taqqoslash"
+   },
+   {
+    "id": "SMM-4-003",
+    "title": "Direct orqali ariza olish"
+   },
+   {
+    "id": "SMM-4-004",
+    "title": "Reklama budjeti"
+   },
+   {
+    "id": "SMM-4-005",
+    "title": "Yakuniy SMM portfoliosi"
+   }
+  ]
+ },
  {
   "course": "web",
   "id": "WEB-TS",

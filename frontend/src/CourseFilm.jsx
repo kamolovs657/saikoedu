@@ -5,6 +5,7 @@ const dark='#080f27',white='#f1f8ff',mint='#69f5cb',yellow='#ffcf6b'
 const {sin,cos,PI}=Math
 const unit=x=>Math.min(1,Math.max(0,x))
 const modes={
+ smm:['Profil','Reels','Tahlil'],
  python:['main.py','ro‘yxat.py','bot.py'],web:['index.html','style.css','Portfolio'],
  design:['Palitra','Logotip','Figma'],literacy:['Fayllar','Excel','Taqdimot'],
  backend:['So‘rov','Express','PostgreSQL'],blender:['Model','Material','Render'],
@@ -137,6 +138,7 @@ function render(canvas,id,c){
     flutter:[[],['☑ Dars','☐ Loyiha','☐ Test'],['✓ Dars','✓ Loyiha','Saqlandi']],
     bot:[['/start','Salom!','Sana tanlang'],['Dushanba','14:00','Tanlash'],['Dushanba · 14:00','Joy band qilindi','✓ Eslatma']],
     cyber:[['Shubhali xabar','Havolani tekshiring','Bloklash'],['Parol ••••••','Tasdiqlash','✓ Himoyalangan'],['Ogohlantirish','Kirishni cheklash','✓ Hisobot']],
+    smm:[['@ustaxona','Yangi boshlovchilar','Bepul dars ↓'],['A · Savol','B · Natija','▶ 15 soniya'],['A · 5 soniya','B · 9 soniya','✓ B ni sinaymiz']],
     freelance:[['Mijoz','Sayt kerak','Talablar'],['Dizayn · 2 kun','Kod · 5 kun','Sinov · 1 kun'],['Loyiha.zip','Yo‘riqnoma','✓ Yuborildi']]
    }[id][k]
    rows.forEach((v,i)=>{

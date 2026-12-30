@@ -1,3 +1,4 @@
+import CourseIcon from './CourseIcon'
 import {MedalArt} from './MedalLab'
 import {useState} from 'react'
 import {FiAward,FiBookOpen,FiCheckCircle,FiLock,FiArrowRight,FiSun,FiStar,FiTrendingUp,FiZap} from 'react-icons/fi'
@@ -24,7 +25,7 @@ export default function Journey({awards,courses,data,open,refresh,preview,profil
  const resume=!profile&&topic&&<button className="resume" onClick={()=>open({page:'lesson',courseId:topic.section.course,sectionId:topic.section.id,topicId:topic.id})}>
    <span><small>{last?'OXIRGI DARS':'NAVBATDAGI DARS'} · {topic.section.id}</small>
    <b>{topic.title}</b><span>{last?'Darsni davom ettirish':'Darsni boshlash'} <FiArrowRight/></span></span>
-   <img src={'/course-icons/'+topic.section.course+'.png'} alt=""/>
+   <CourseIcon id={topic.section.course}/>
  </button>
  if(!stats)return <div className="journey">{resume}</div>
  const {week}=stats

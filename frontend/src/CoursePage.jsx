@@ -1,3 +1,4 @@
+import CourseIcon from './CourseIcon'
 import Graduation from "./Graduation"
 import { Page, BigCarousel, BigCard, progressOf } from "./Layout.jsx";
 
@@ -5,7 +6,7 @@ export default function CoursePage({ data, refresh, user, onLogout, course, onBa
   return (
     <Page user={user} onLogout={onLogout} onBack={onBack}>
       <section className="hero">
-        <div className="hero-icon">{<img src={"/course-icons/"+course.id+".png"} alt=""/>}</div>
+        <div className="hero-icon">{<CourseIcon id={course.id}/>}</div>
         <h1>{course.title}</h1>
         <p>{course.desc}</p>
       </section>
@@ -15,7 +16,7 @@ export default function CoursePage({ data, refresh, user, onLogout, course, onBa
         {course.sections.map((s) => (
           <BigCard
             key={s.id}
-            icon={<img src={"/course-icons/"+course.id+".png"} alt=""/>}
+            icon={<CourseIcon id={course.id}/>}
             title={s.title}
             desc={s.desc}
             meta={`${s.topics.filter(t=>!t.is_final).length} ta mavzu`}

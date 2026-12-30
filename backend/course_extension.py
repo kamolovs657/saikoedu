@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 groups = json.loads(Path(__file__).with_name("additional_courses.json").read_text(encoding="utf8"))
-programs = {"english": "IT English", "freelance": "Freelancing"}
+programs = {"smm": "Instagram SMM mutaxassisi", "english": "IT English", "freelance": "Freelancing"}
 sections, lessons, tasks = {}, {}, {}
 
 def build(group):
@@ -22,7 +22,8 @@ def build(group):
                 "Mijoz va dasturchi o‘rtasida ushbu ibora bilan qisqa dialog yozing.",
                 "Suhbatdagi savol va javobni shu ibora asosida inglizcha yozing."
             ][index // 10]
-        verify = ("Inglizcha matn va o‘zbekcha tarjimasini birga yuboring." if english else
+        verify = ("Ishingizni misol bilan asoslang. Haqiqiy mijoz ma’lumotlarini yashiring." if group["course"] == "smm" else
+                  "Inglizcha matn va o‘zbekcha tarjimasini birga yuboring." if english else
                   "Tanlovingizni mijoz uchun bitta aniq misol bilan asoslang." if group["course"] == "freelance" else
                   "Natijani sinang va bitta tekshiruv natijasini ko‘rsating. Maxfiy kalitlarni yubormang.")
         lessons[key] = dict(title=title, content=[
@@ -38,7 +39,7 @@ for group in groups:
     build(group)
 
 def final_questions(course):
-    items = next(g["lessons"] for g in groups if g["course"] == course)
+    items = [item for g in groups if g["course"] == course for item in g["lessons"]]
     english = course == "english"
     questions = []
     for i, item in enumerate(items):
