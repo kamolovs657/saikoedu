@@ -113,6 +113,7 @@ function painter(canvas){
   }
   g.translate(0,bob)
   for(const side of [-1,1]){
+   if(type>.02)continue
    g.save();g.translate(side*9,-24)
    const lifted=side===1?wave*(2.43+.32*Math.sin(time*6)):0
    g.rotate(-side*(.2+lifted+type*1.08+win*2.76)+cycle*.95)
@@ -167,10 +168,10 @@ function painter(canvas){
  const paint=(time,phase)=>{
   const enter=smooth(phase+1),win=smooth(phase-5),zoom=smooth(phase-3)*(1-win)
   const laptop=smooth(phase-1)*(1-win)
-  const x=180-55*smooth(phase)*(1-win)+Math.sin(time*7)*5*enter*(1-enter)
+  const x=180-55*smooth(phase)*(1-win)-43*laptop+Math.sin(time*7)*5*enter*(1-enter)
   const jump=win*22*Math.max(0,Math.sin(time*5))
   g.save()
-  g.translate(180,96);g.scale(1+zoom*1.42,1+zoom*1.42);g.translate(-180-zoom*32,-96-zoom*14)
+  g.translate(180,96);g.scale(1+zoom*1.10,1+zoom*1.10);g.translate(-180-zoom*32,-96-zoom*14)
   g.drawImage(bg,0,0)
   for(let i=0;i<15;i++)star((i*79+12)%358,(i*31+14)%73,Math.sin(time*3+i)>0?2:1,light)
   for(let i=0;i<8;i++){
@@ -185,12 +186,23 @@ function painter(canvas){
    r(-81,-51,162,105,ink);r(-79,-49,158,101,'#425284')
    screen(time,phase)
    r(-91,51,182,9,ink);r(-89,51,178,5,'#94a4d9');r(-15,51,30,3,'#49517d')
-   if(phase>2&&phase<4)for(const d of [-1,1]){
-    const y=49+Math.round(Math.sin(time*19)*d*2)
-    r(d*45-10,y,20,11,ink);r(d*45-8,y+1,16,7,'#ffbf88')
-    r(d*45-11,y+8,22,9,'#345dd4')
-   }
+   for(let j=0;j<19;j++)r(-83+j*9,52,7,3,'#435281')
    g.restore()
+   // Bend each arm from its shoulder through the elbow to the keyboard.
+   for(const d of [1,-1]){
+    const typing=phase>2&&phase<4?Math.round(Math.sin(time*19)*d*2):0
+    const ax=x+d*9*size,ay=base-jump-23*size
+    const bx=ax+(d===1?10:14)*laptop,by=ay+29
+    const cx=mix(ax+d*7,d===1?171:139,laptop),cy=mix(ay+28,161+typing,laptop)
+    function sleeve(x1,y1,x2,y2,width,color){
+     const n=Math.ceil(Math.hypot(x2-x1,y2-y1)/2)||1
+     for(let i=0;i<=n;i++)r(mix(x1,x2,i/n)-width/2,mix(y1,y2,i/n)-width/2,width,width,color)
+    }
+    for(const [size,color] of [[17,ink],[12,'#315acc']]){
+     sleeve(ax,ay,bx,by,size,color);sleeve(bx,by,cx,cy,size,color)
+    }
+    r(cx-11,cy-6,4,12,sky);r(cx-7,cy-6,15,13,ink);r(cx-5,cy-4,11,9,'#ffbf88')
+   }
   }
   if(win>0)for(let i=0;i<56;i++){
    const u=(i*.37+time*.51)%1
