@@ -52,7 +52,9 @@ assert not db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE to
 print('PASS import, existing video, chapter offsets, unchanged content and later removal')
 
 plan=json.loads((base/"unique_sources.json").read_text())
-ids=[v for old,v in plan.values() if v]
+additions=json.loads((base/'topic_additions.json').read_text())
+assert all(t in plan and not plan[t][1] for t in additions)
+ids=[v for old,v in plan.values() if v]+list(additions.values())
 assert len(ids)==len(set(ids)) and all(re.fullmatch('[a-zA-Z0-9_-]{11}',v) for v in ids)
 assert len([k for k in plan if k.startswith("SMM-") and plan[k][1]])==20
 db.executemany("UPDATE lessons SET data=json_set(data,'$.video',?) WHERE topic=?",
@@ -65,7 +67,8 @@ for t,url in db.execute("SELECT topic,json_extract(data,'$.video') FROM lessons"
     if t==old:
         assert url==seed[t]["video"]
     elif t in plan:
-        assert url==(videos.EMBED+plan[t][1] if plan[t][1] else ""),t
+        expected=additions.get(t,plan[t][1])
+        assert url==(videos.EMBED+expected if expected else ''),t
 db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic='SMM-1-001'")
 db.commit()
 videos.install(db)
@@ -80,3 +83,13 @@ db.commit()
 videos.install(db,set(plan))
 assert db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic=?",(topic,)).fetchone()[0]==url
 print('PASS retired rows do not block active lessons')
+first,second,third=list(additions)[:3]
+db.execute("DELETE FROM service_config WHERE k='youtube_topic_additions_01'")
+db.execute("UPDATE lessons SET data=json_set(data,'$.video','/api/media/local.mp4') WHERE topic=?",(first,))
+db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic=?",(second,))
+db.execute("UPDATE lessons SET data=json_set(data,'$.video',?) WHERE topic=?",(videos.EMBED+additions[second],third))
+db.commit()
+videos.install(db,set(plan))
+for t,expected in [(first,'/api/media/local.mp4'),(second,''),(third,videos.EMBED+additions[second])]:
+    assert db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic=?",(t,)).fetchone()[0]==expected
+print("PASS additional links respect uploads and duplicate ownership")

@@ -15,6 +15,7 @@ export default function VideoCheck({all,topics,choose}){
    if(!byCode.has(code))byCode.set(code,[])
    byCode.get(code).push(t)
  }
+ const missing=topics.filter(t=>all[t.id]&&!t.is_final&&!t.id.endsWith('-FINAL')&&!all[t.id].video)
  const ids=[...byCode.keys()]
  const done=ids.filter(k=>results[k]).length
  const issues=ids.filter(k=>results[k]&&results[k].status!==200)
@@ -40,19 +41,22 @@ export default function VideoCheck({all,topics,choose}){
    setTimeout(()=>URL.revokeObjectURL(url),1500)
  }
  return <details className="ax-card">
-  <summary>Video tekshiruvi · {ids.length} alohida video · {repeats} takror</summary>
+  <summary>Video tekshiruvi · {ids.length} alohida video · {repeats} takror · {missing.length} videosiz dars</summary>
   <p>YouTube sarlavhasi va kanalini tekshiradi. Ijroni tasdiqlash uchun darsni oching.</p>
   <button type="button" className="ax-btn" disabled={!ids.length} onClick={running?()=>{stop.current=true}:run}>{running?'To‘xtatish':'Havolalarni tekshirish'}</button>
   <p role="status">{done} / {ids.length} tekshirildi · {issues.length} ta javobni ko‘rib chiqing</p>
   {error&&<p role="alert">{error}</p>}
   {!!done&&<button className="ax-btn" onClick={download}>Tekshiruvni saqlash</button>}
   <select aria-label="Video filtri" className="ax-input" value={filter} onChange={e=>setFilter(e.target.value)}>
+    <option value="missing">Video kerak ({missing.length})</option>
     <option value="issues">Javob olinmadi yoki cheklangan</option>
     <option value="repeat">Takrorlanganlar</option>
     <option value="all">Barcha havolalar</option>
   </select>
   <div style={{maxHeight:360,overflow:'auto'}}>
-   {ids.filter(k=>filter==='all'||(filter==='repeat'?byCode.get(k).length>1:issues.includes(k))).map(k=>
+   {filter==='missing'?missing.map(t=>
+     <button type="button" key={t.id} className="ax-btn" style={{display:'block',textAlign:'left',marginBottom:6}} onClick={()=>choose(t.id)}>{t.id} · {t.title}</button>
+   ):ids.filter(k=>filter==='all'||(filter==='repeat'?byCode.get(k).length>1:issues.includes(k))).map(k=>
      <details key={k}><summary>{results[k]?.title||k} · {results[k]?.author||results[k]?.status||'—'} · {byCode.get(k).length} dars</summary>
        {byCode.get(k).map(t=><button type="button" className="ax-btn" key={t.id} onClick={()=>choose(t.id)}>{t.id} · {t.title}</button>)}
      </details>)}

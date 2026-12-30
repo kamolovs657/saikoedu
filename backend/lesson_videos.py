@@ -9,11 +9,13 @@ EMBED = "https://www.youtube-nocookie.com/embed/"
 def install(con, active_topics=None):
     if con.execute("SELECT 1 FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone():
         restore_active(con, active_topics)
+        add_topics(con, active_topics)
         return
     fresh = not con.execute("SELECT 1 FROM service_config WHERE k=?", (BATCH,)).fetchone()
     if not fresh:
         install_legacy(con)
     install_unique(con, fresh, active_topics)
+    add_topics(con, active_topics)
 
 
 def install_legacy(con):
@@ -150,6 +152,37 @@ def restore_active(con, active_topics):
                     AND topic IN (SELECT value FROM json_each(?)))
                 """, (EMBED+code, topic, EMBED+code, json.dumps(list(active_topics))))
         con.execute("INSERT OR IGNORE INTO service_config(k,v) VALUES(?,?)", (marker, "1"))
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+
+
+def add_topics(con, active_topics):
+    """One-time import, limited to empty slots and links not used in the live catalog."""
+    key = 'youtube_topic_additions_01'
+    if con.execute("SELECT 1 FROM service_config WHERE k=?", (key,)).fetchone():
+        return
+    plan = json.loads(Path(__file__).with_name('topic_additions.json').read_text(encoding='utf8'))
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        if con.execute("SELECT 1 FROM service_config WHERE k=?", (key,)).fetchone():
+            con.rollback()
+            return
+        current = {t: url for t, url in con.execute("SELECT topic,json_extract(data,'$.video') FROM lessons").fetchall()
+                   if active_topics is None or t in active_topics}
+        taken = set(current.values())
+        edits = {}
+        for t, code in plan.items():
+            if t in current and not current[t] and EMBED+code not in taken:
+                edits[t] = EMBED+code
+                taken.add(EMBED+code)
+        con.execute("""
+            UPDATE lessons SET data=json_remove(json_set(data,'$.video',src.value),'$.guide')
+            FROM json_each(?) AS src WHERE lessons.topic=CAST(src.key AS TEXT)
+              AND coalesce(json_extract(data,'$.video'),'')=''
+        """, (json.dumps(edits),))
+        con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (key, json.dumps(list(edits))))
         con.commit()
     except Exception:
         con.rollback()

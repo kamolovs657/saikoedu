@@ -64,6 +64,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert student.get("/api/state").json["topics"][final]["status"]=="done"
         print(sec,"lesson test, waiver, undo, permissions, 40-question/30-minute final OK")
     links={"BLENDER-3D-001":"https://www.youtube-nocookie.com/embed/abcdefghijk","CYBER-SEC-001":"https://www.youtube-nocookie.com/embed/12345678901"}
+    # Simulate two missing links in this temporary school before recovery.
+    for topic in links:
+        resp=owner.post("/api/admin/lesson/"+topic,data=dict(kind="video",remove="1"),headers={"X-Requested-With":"saiko"})
+        assert resp.status_code==200
     post(student,"admin/youtube-import",{"links":links},403)
     post(outsider,"admin/youtube-import",{"links":links},403)
     assert post(owner,"admin/youtube-import",{"links":links})["added"]==2

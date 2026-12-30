@@ -68,7 +68,7 @@ def child(phase,root):
         r=student.post("/api/submit",data={"topic":TOPIC,"file":(io.BytesIO(WORK),"work.txt")},headers=H)
         assert r.status_code==200,r.json
         post(owner,"admin/submissions/1/review",dict(approve=True,score=90))
-        post(owner,"admin/points",dict(phone=TEST_FULL,delta=15))
+        post(owner,"admin/points",dict(phone=TEST_FULL,delta=1000))
         r=owner.post("/api/admin/lesson/"+TOPIC,data={"kind":"video","link":"https://youtu.be/abcdefghijk"},headers=H)
         assert r.status_code==200 and r.json["lesson"]["video"]==LINK
         reject=owner.post("/api/admin/lesson/"+TOPIC,data={"kind":"video","file":(io.BytesIO(b"x"*(20*1024*1024+1)),"huge.mp4")},headers=H)
@@ -89,15 +89,15 @@ def child(phase,root):
         post(m.app.test_client(),"login",dict(code="998",number=m.OWNER[4:],password="Different-admin-pw2"),401)
         login(student,TEST_PHONE)
     if phase=="create":
-        post(student,"studio",dict(action="buy",sku="mint"))
+        post(student,"studio",dict(action="buy",sku="mint",expected=1000))
         post(student,"studio",dict(action="wear",sku="mint"))
         post(owner,"admin/channel",dict(action="publish",kind="post",title="Sinov",content="Mahalliy"))
     studio=student.get("/api/studio").json
-    assert studio["coins"]==19 and studio["xp"]==24 and len(studio["medals"])==64
+    assert studio["coins"]==9 and studio["xp"]==1009 and len(studio["medals"])==77
     assert any(x["active"] and x["sku"]=="mint" for x in studio["items"])
     assert student.get("/api/channel").json["items"][0]["title"]=="Sinov"
     state=student.get("/api/state").json
-    assert state["topics"][TOPIC]["status"]=="done" and state["xp"]==24
+    assert state["topics"][TOPIC]["status"]=="done" and state["xp"]==1009
     assert state["courses"]==["blender"]
     detail=owner.get("/api/"+base[:-1]).json
     assert detail["student"]["name"]=="Durability test"

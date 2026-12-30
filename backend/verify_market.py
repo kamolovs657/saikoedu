@@ -11,10 +11,10 @@ def wallet(client):
 post(b,'community',action='profile',handle='testone',nickname='Demo',visible=True)
 assert v.get('/api/market').status_code == 401
 catalog=wallet(b)['items']
-assert len(catalog)==len({i['id'] for i in catalog})==108
-assert len({i['name'] for i in catalog})==108
-assert len([i for i in catalog if i['fresh']])==54
-for slot,total,live in [('avatar',32,24),('frame',48,30),('banner',22,14)]:
+assert len(catalog)==len({i['id'] for i in catalog})==168
+assert len({i['name'] for i in catalog})==168
+assert len([i for i in catalog if i['fresh']])==66
+for slot,total,live in [('avatar',32,24),('frame',108,90),('banner',22,14)]:
     items=[i for i in catalog if i['slot']==slot]
     assert len(items)==total and sum(i['motion'] for i in items)==live
 prices={i['id']:i['price'] for i in catalog}

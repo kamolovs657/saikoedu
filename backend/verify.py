@@ -43,9 +43,9 @@ for query in ('%2B998922222222','+998922222222','998922222222'):
  assert owner.get('/api/admin/student-detail?phone='+query).status_code==200
 from homework import brief
 visible=[brief(k,a) for k,a in m.TASKS.items() if not k.startswith('WEB-INTRO-')]
-assert len(visible)==790
+assert len(visible)==1105
 assert all(t['short'] and 2<=len(t['requirements'])<=3 and t['max_score']==100 and 'admin_only' not in t for t in visible)
-print("790 medium assignments, archived introduction and profile routes OK")
+print("1105 medium assignments, archived introduction and profile routes OK")
 r=start()
 post(student,'test/leave',dict(topic=t,token=r['token']))
 assert state()==2
@@ -65,7 +65,7 @@ r=student.post('/api/submit',headers={'X-Requested-With':'saiko'},data={'topic':
 assert r.status_code==200,r.data
 post(owner,'admin/submissions/1/review',dict(approve=True,score=95))
 assert student.get('/api/state').json['topics']['WEB-HTML-002']['status']=='open'
-assert len(m.TOPICS)==953 and len(m.TASKS)==799 and len(m.PROJECTS)==24
+assert len(m.TOPICS)==1268 and len(m.TASKS)==1114 and len(m.PROJECTS)==24
 print('OK',flush=True)
 user=owner.get('/api/admin/students').json['students'][0]
 assert user['access_end']-user['access_start']==30*86400
@@ -111,14 +111,14 @@ assert client.get('/api/admin/lessons').status_code==401
 assert client.get('/api/media/'+'a'*32+'.mp4').status_code==401
 lessons=owner.get('/api/admin/lessons').json['lessons']
 assert 'WEB-INTRO-001' not in lessons
-assert len(set(m.TOPICS)&set(lessons))==953
+assert len(set(m.TOPICS)&set(lessons))==1268
 target='/api/admin/lesson/WEB-HTML-001'
 for link,expected in [('https://example.org/demo',400),('https://youtu.be/abcdefghijk',200)]:
  response=owner.post(target,data={'kind':'video','link':link},headers={'X-Requested-With':'saiko'})
  assert response.status_code==expected
 assert response.json['lesson']['video'].endswith('/embed/abcdefghijk')
 assert student.post(target,data={'kind':'video','remove':'1'},headers={'X-Requested-With':'saiko'}).status_code==403
-print('950 lessons and 3 exams, routes, media permissions and link validation OK')
+print('1265 lessons and 3 exams, routes, media permissions and link validation OK')
 
 # Anonymous HiBrowser injection and opaque errors stay inspectable.
 initial=owner.get('/api/admin/overview').json['errors_24h']
@@ -145,7 +145,7 @@ post(student,'certificate',dict(section='WEB-HTML'),400)
 for topic in m.SECTIONS['WEB-HTML']:post(owner,base+'topic',dict(topic=topic,action='done'))
 post(student,'certificate',dict(course='web'),409)
 web=[t for sec in m.COURSE_SECTIONS['web'] for t in m.SECTIONS[sec]]
-assert len(web)==260 and web[0]=='WEB-HTML-001'
+assert len(web)==340 and web[0]=='WEB-HTML-001'
 with m.app.app_context():
  m.db().executemany("INSERT OR REPLACE INTO topic_state(phone,topic,done) VALUES(?,?,1)",[('+998922222222',topic) for topic in web[:-1]])
  m.db().commit()
