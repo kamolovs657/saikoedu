@@ -2,7 +2,7 @@ import PixelJourney from './PixelJourney'
 import {createPortal} from 'react-dom'
 import {useState,useRef,useEffect} from 'react'
 import {FiPause,FiPlay,FiRotateCcw,FiX} from 'react-icons/fi'
-import {reels} from './courseReels'
+import {reels,rememberIntro} from './courseReels'
 import CourseFilm from './CourseFilm'
 export function Cinema({course,close}){
  const modal=useRef(null),[step,set]=useState(0),[paused,pause]=useState(false),[done,finish]=useState(false)
@@ -19,7 +19,7 @@ export function Cinema({course,close}){
   return ()=>{document.removeEventListener('visibilitychange',hidden);document.body.style.overflow=old;d.close?.()}
  },[course])
  function leave(){
-  if(!course)try{localStorage.setItem('saiko-motion-seen-v3','1')}catch{}
+  if(!course)rememberIntro()
   close()
  }
  return createPortal(<dialog className="sx-cinema" ref={modal} aria-labelledby="sx-title" onCancel={e=>{e.preventDefault();leave()}} style={{'--ice':color}}>
