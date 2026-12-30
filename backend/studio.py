@@ -15,10 +15,10 @@ CREATE TABLE IF NOT EXISTS mission_log(
  mission TEXT, period INTEGER, PRIMARY KEY(phone,mission,period));
 """
 ITEMS = {
- 'aurora':('bg','Shimol yog‘dusi',12), 'sunset':('bg','Shafaq',15),
- 'orbit':('frame','Orbita',20), 'pulse':('frame','Puls',30),
- 'mint':('name','Yalpiz',5), 'peach':('name','Marjon',8),
- 'binary':('pin','Kod ustasi',25), 'nova':('pin','Yangi yulduz',35)}
+ 'aurora':('bg','Shimol yog‘dusi',2500), 'sunset':('bg','Shafaq',2750),
+ 'orbit':('frame','Orbita',2200), 'pulse':('frame','Puls',3000),
+ 'mint':('name','Yalpiz',1000), 'peach':('name','Marjon',1250),
+ 'binary':('pin','Kod ustasi',1800), 'nova':('pin','Yangi yulduz',2200)}
 FEATURES = ['store','missions','medals','video','race','channel']
 from medal_lab import catalog as medals
 TZ=timezone(timedelta(hours=5))
@@ -102,6 +102,9 @@ def register(app,learner,admin,body,run,rows,row,now,db):
                 slot,_,price=ITEMS[sku]
                 owned=row('SELECT 1 FROM wardrobe WHERE phone=? AND sku=?',p,sku)
                 if action=='buy':
+                    if d.get('expected')!=price:
+                        db().rollback()
+                        return jsonify(error='Narx o‘zgardi. Coin yechilmadi. Sahifani yangilang.'),409
                     w=wallet(p)
                     if owned or w['xp']-w['spent']<price:abort(409)
                     run('INSERT INTO wardrobe VALUES(?,?,?,NULL)',p,sku,price)

@@ -2,6 +2,7 @@ import MobileNews from './MobileNews'
 import MedalLab from './MedalLab'
 import {useState,useEffect} from 'react'
 import {api} from './api'
+import {formatCoins} from './Display'
 import Channel from './Channel'
 import './studioPlus.css'
 
@@ -50,7 +51,7 @@ export function Studio({reload,refresh,x}){
  const tabs=[['missions','Maqsadlar',d.flags.missions||d.flags.race],['medals','Medallar',d.flags.medals],['store','Do‘kon',d.flags.store],['bag','Inventar',d.flags.store||d.flags.video]].filter(t=>t[2])
  const active=page||tabs[0]?.[0]
  return <div className="plus">
- <div className="plusHead"><b>{d.xp} XP</b><strong>{d.coins} Coin</strong></div>
+ <div className="plusHead"><b>{d.xp} XP</b><strong>{formatCoins(d.coins)} Coin</strong></div>
  <div className="plusTabs">{tabs.map(([id,name])=><button key={id} aria-pressed={id===active} onClick={()=>go(id)}>{name}</button>)}</div>
  {message&&<p role="status">{message}</p>}
  {active==='missions'&&<>
@@ -71,8 +72,8 @@ export function Studio({reload,refresh,x}){
  <article key={i.sku}><div className="sample" data-skin={i.sku} data-tone={i.sku} data-frame={i.sku}>{i.slot==='name'?'@'+(x.handle||'saiko'):i.sku==='binary'?'⌘':i.sku==='nova'?'✦':'</>'}</div>
  <small>{groups[i.slot]}</small><strong>{i.name}</strong>
  <button disabled={busy||(!i.owned&&i.price>d.coins)} onClick={()=>{
- if(!i.owned&&!confirm(i.name+' · '+i.price+' Coin sarflaysizmi?'))return
- load({action:!i.owned?'buy':i.active?'remove':'wear',sku:i.sku})
- }}>{!i.owned?i.price+' Coin':i.active?'Yechish':'Qo‘llash'}</button></article>)}</div></>}
+ if(!i.owned&&!confirm(i.name+' · '+formatCoins(i.price)+' Coin sarflaysizmi?'))return
+ load({action:!i.owned?'buy':i.active?'remove':'wear',sku:i.sku,expected:i.price})
+ }}>{!i.owned?formatCoins(i.price)+' Coin':i.active?'Yechish':'Qo‘llash'}</button></article>)}</div></>}
  </div>
 }

@@ -4,51 +4,51 @@ from flask import abort, jsonify, request
 
 # Stable IDs. Price and slot are resolved here, never from the submitted form.
 ITEMS = {
-    'wave': ('Moviy to‘lqin', 5, 'ornament', False),
-    'leaf': ('Zumrad bog‘', 12, 'ornament', False),
-    'nova': ('Binafsha tuman', 25, 'ornament', False),
-    'sun': ('Oltin ufq', 40, 'ornament', False),
-    'ice': ('Muz kristali', 65, 'ornament', False),
-    'ruby': ('Yoqut yulduzi', 100, 'ornament', False),
+    'wave': ('Moviy to‘lqin', 1000, 'ornament', False),
+    'leaf': ('Zumrad bog‘', 1300, 'ornament', False),
+    'nova': ('Binafsha tuman', 1700, 'ornament', False),
+    'sun': ('Oltin ufq', 2100, 'ornament', False),
+    'ice': ('Muz kristali', 2700, 'ornament', False),
+    'ruby': ('Yoqut yulduzi', 3500, 'ornament', False),
 }
 def collection(slot, prefix, entries):
     for number, (name, cost, motion) in enumerate(entries, 1):
         ITEMS[prefix+str(number)] = (name, cost, slot, bool(motion))
 
 collection('frame', 'f', [
-    ('Muz bo‘risi', 40, 1), ('Yoqut toj', 75, 1), ('Zumrad ajdar', 65, 1), ('Sakura', 30, 1),
-    ('Olov qanoti', 85, 1), ('Hilol', 45, 1), ('Farishta', 55, 1), ('Tun hukmdori', 60, 1),
-    ('Kiber qalqon', 35, 1), ('Vaqt soati', 22, 0), ('Dengiz gavhari', 32, 1), ('Kapalak', 12, 0),
-    ('Chaqmoq', 42, 1), ('Fir’avn', 24, 0), ('Oltin kuz', 10, 0), ('Neon mushuk', 28, 1),
-    ('Pulsar', 15, 1), ('Kvant', 18, 1), ('Quyosh nuri', 25, 1), ('Sayyora', 20, 1),
-    ('Zangori', 5, 0), ('Atirgul', 8, 0), ('Yashil yoy', 7, 0), ('Kumush', 9, 0),
-    ('Muz tig‘lari', 105, 1), ('Iblis niqobi', 145, 1), ('Tulki tumori', 115, 1), ('Oltin burgut', 65, 0),
-    ('Plazma dvigateli', 110, 1), ('Binafsha katana', 130, 1), ('Oy qo‘rg‘oni', 75, 0), ('Kapitan langari', 55, 0),
-    ('Qor kiyigi', 70, 0), ('Gilos guli', 95, 1), ('O‘rmon kamoni', 60, 0), ('Neon ritmi', 125, 1),
-    ('Feniks olovi', 180, 1), ('Bo‘ri panjasi', 135, 1), ('Samoviy olmos', 80, 0), ('Lava shoxlari', 160, 1),
-    ('Magnit maydon', 80, 1), ('Rasadxona', 95, 1), ('Safir qirrasi', 42, 0), ('Oltin dafna', 48, 0),
-    ('Kometa izi', 90, 1), ('Zangori impuls', 75, 1), ('Yulduzli gul', 38, 0), ('Oniks qalqoni', 50, 0),
+    ('Muz bo‘risi', 3500, 1), ('Yoqut toj', 4400, 1), ('Zumrad ajdar', 4100, 1), ('Sakura', 3000, 1),
+    ('Olov qanoti', 4750, 1), ('Hilol', 3600, 1), ('Farishta', 3900, 1), ('Tun hukmdori', 4000, 1),
+    ('Kiber qalqon', 3250, 1), ('Vaqt soati', 2100, 0), ('Dengiz gavhari', 3100, 1), ('Kapalak', 1800, 0),
+    ('Chaqmoq', 3550, 1), ('Fir’avn', 2200, 0), ('Oltin kuz', 1750, 0), ('Neon mushuk', 2900, 1),
+    ('Pulsar', 2500, 1), ('Kvant', 2650, 1), ('Quyosh nuri', 2800, 1), ('Sayyora', 2700, 1),
+    ('Zangori', 1500, 0), ('Atirgul', 1650, 0), ('Yashil yoy', 1600, 0), ('Kumush', 1700, 0),
+    ('Muz tig‘lari', 5400, 1), ('Iblis niqobi', 6650, 1), ('Tulki tumori', 5800, 1), ('Oltin burgut', 3100, 0),
+    ('Plazma dvigateli', 5600, 1), ('Binafsha katana', 6250, 1), ('Oy qo‘rg‘oni', 3400, 0), ('Kapitan langari', 2750, 0),
+    ('Qor kiyigi', 3250, 0), ('Gilos guli', 5000, 1), ('O‘rmon kamoni', 2950, 0), ('Neon ritmi', 6100, 1),
+    ('Feniks olovi', 7500, 1), ('Bo‘ri panjasi', 6400, 1), ('Samoviy olmos', 3500, 0), ('Lava shoxlari', 7000, 1),
+    ('Magnit maydon', 4300, 1), ('Rasadxona', 4800, 1), ('Safir qirrasi', 2350, 0), ('Oltin dafna', 2550, 0),
+    ('Kometa izi', 4600, 1), ('Zangori impuls', 4200, 1), ('Yulduzli gul', 2250, 0), ('Oniks qalqoni', 2600, 0),
 ])
 collection('avatar', 'a', [
-    ('Qutb tulkisi', 95, 1), ('Uchuvchi', 55, 0), ('Oltin ritsar', 110, 1), ('Ajdar', 150, 1),
-    ('Soya', 115, 1), ('Tungi boyqush', 90, 1), ('Samuray', 140, 1), ('Robi', 40, 0),
-    ('Sehrgar', 105, 1), ('Sher', 145, 1), ('G‘avvos', 85, 1), ('Musiqachi', 75, 1),
-    ('Arvoh', 125, 1), ('Ixtirochi', 45, 0), ('Qor barsi', 100, 1), ('Kamonchi', 60, 0),
-    ('Ayla · Muz tig‘i', 180, 1), ('Ren · Qizil niqob', 210, 1), ('Yuna · Oy tulkisi', 200, 1), ('Sahro shahzodasi', 110, 0),
-    ('Mira · Osmon', 160, 1), ('Rai · Yashin', 220, 1), ('Luna · Hilol', 170, 1), ('Kaito · Qaroqchi', 90, 0),
-    ('Sora · Qirov', 165, 1), ('Hana · Sakura', 185, 1), ('Taro · O‘rmon', 100, 0), ('Nika · Neon', 175, 1),
-    ('Rina · Feniks', 235, 1), ('Akio · Bo‘ri', 190, 1), ('Astra · Yulduz', 115, 0), ('Kuro · Vulqon', 240, 1),
+    ('Qutb tulkisi', 4500, 1), ('Uchuvchi', 2450, 0), ('Oltin ritsar', 5000, 1), ('Ajdar', 6500, 1),
+    ('Soya', 5200, 1), ('Tungi boyqush', 4250, 1), ('Samuray', 6100, 1), ('Robi', 2000, 0),
+    ('Sehrgar', 4850, 1), ('Sher', 6300, 1), ('G‘avvos', 4000, 1), ('Musiqachi', 3650, 1),
+    ('Arvoh', 5550, 1), ('Ixtirochi', 2200, 0), ('Qor barsi', 4650, 1), ('Kamonchi', 2650, 0),
+    ('Ayla · Muz tig‘i', 7800, 1), ('Ren · Qizil niqob', 8900, 1), ('Yuna · Oy tulkisi', 8500, 1), ('Sahro shahzodasi', 3450, 0),
+    ('Mira · Osmon', 6900, 1), ('Rai · Yashin', 9300, 1), ('Luna · Hilol', 7300, 1), ('Kaito · Qaroqchi', 3050, 0),
+    ('Sora · Qirov', 7100, 1), ('Hana · Sakura', 8000, 1), ('Taro · O‘rmon', 3250, 0), ('Nika · Neon', 7500, 1),
+    ('Rina · Feniks', 9800, 1), ('Akio · Bo‘ri', 8250, 1), ('Astra · Yulduz', 3550, 0), ('Kuro · Vulqon', 10000, 1),
 ])
 collection('banner', 'b', [
-    ('Qutb yog‘dusi', 45, 1), ('Neon shahar', 55, 1), ('Ipak yo‘li', 50, 1), ('Sakura oqshomi', 40, 1),
-    ('Koinot', 15, 1), ('Sirli o‘rmon', 12, 1), ('Qizil oy', 20, 1), ('Moviy orollar', 10, 1),
-    ('Ayla · Muz bo‘roni', 210, 1), ('Ren · Qora qarg‘alar', 220, 1),
-    ('Nika · Neon tun', 195, 1), ('Taro · Sehrli vodiy', 185, 1),
-    ('Ayla · To‘lqin tig‘i', 80, 0), ('Ren · Qizil quyosh', 90, 0),
-    ('Yuna · To‘qqiz dum', 95, 0), ('Sahro lochini', 70, 0),
-    ('Mira · Havo floti', 85, 0), ('Olov ajdari', 100, 0),
-    ('Luna · Yulduzli okean', 90, 0), ('Hana · Bahor zarbasi', 85, 0),
-    ('Muz va olov', 270, 1), ('Neon va tabiat', 260, 1),
+    ('Qutb yog‘dusi', 5400, 1), ('Neon shahar', 5900, 1), ('Ipak yo‘li', 5650, 1), ('Sakura oqshomi', 5200, 1),
+    ('Koinot', 4350, 1), ('Sirli o‘rmon', 4100, 1), ('Qizil oy', 4650, 1), ('Moviy orollar', 3900, 1),
+    ('Ayla · Muz bo‘roni', 9600, 1), ('Ren · Qora qarg‘alar', 10200, 1),
+    ('Nika · Neon tun', 9100, 1), ('Taro · Sehrli vodiy', 8750, 1),
+    ('Ayla · To‘lqin tig‘i', 2950, 0), ('Ren · Qizil quyosh', 3300, 0),
+    ('Yuna · To‘qqiz dum', 3450, 0), ('Sahro lochini', 2500, 0),
+    ('Mira · Havo floti', 3100, 0), ('Olov ajdari', 3650, 0),
+    ('Luna · Yulduzli okean', 3350, 0), ('Hana · Bahor zarbasi', 3150, 0),
+    ('Muz va olov', 12000, 1), ('Neon va tabiat', 11500, 1),
 ])
 
 # Stable IDs keep existing purchases and the original paid amount intact.
@@ -150,8 +150,8 @@ def register(app, account, body, row, rows, run, now):
             if creator:
                 set_creator(run,p,action,key,slot)
             elif action == 'buy':
-                if data.get('expected',cost) != cost:
-                    return jsonify(error='Narx o‘zgardi. Do‘konni yangilang.'),409
+                if data.get('expected') != cost:
+                    return jsonify(error='Narx o‘zgardi. Coin yechilmadi. Sahifani yangilang.'),409
                 # One conditional insert also serializes concurrent purchases.
                 result = run(f"""INSERT OR IGNORE INTO market_items(phone,item,cost,created)
                     SELECT ?,?,?,? WHERE {BALANCE} >= ?""", p,key,cost,now(),p,p,p,cost)

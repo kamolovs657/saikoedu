@@ -6,9 +6,9 @@ pw=secrets.token_hex(12)
 os.environ.update(DATA_DIR=tmp.name,SAIKO_DB_MODE='local',ADMIN_PASSWORD=pw,OWNER_PROFILE_HASH='')
 import app as m
 a,b,c,v=[m.app.test_client() for _ in range(4)]
-def post(client,path,expected=200,**body):
+def post(client,path,expected_status=200,**body):
     r=client.post('/api/'+path,json=body,headers={'X-Requested-With':'saiko'})
-    assert r.status_code==expected,(path,r.status_code,r.data[:200])
+    assert r.status_code==expected_status,(path,r.status_code,r.data[:200])
     return r.json
 post(a,'login',number=m.OWNER[4:],password=pw,code='998')
 for client,n,name in [(b,'901234567','testone'),(c,'901234568','testtwo')]:

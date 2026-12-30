@@ -3,7 +3,7 @@ from verify_campus import a, b, c, v, m, post
 
 phone='+998901234567'
 with m.app.app_context():
-    m.run('INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)',phone,500,'Dars: sinov',m.now())
+    m.run('INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)',phone,20000,'Dars: sinov',m.now())
 
 def get(client,path):
     r=client.get('/api/'+path)
@@ -13,7 +13,7 @@ def get(client,path):
 items=get(b,'market')['items']
 assert sum(i['slot']=='banner' and i['motion'] for i in items)==14
 for item in ['f1','a1','b6']:
-    post(b,'market',action='buy',item=item)
+    post(b,'market',action='buy',item=item,expected=next(i['price'] for i in items if i['id']==item))
     post(b,'market',action='wear',item=item)
 for item in ['f5','a7','b7']:
     post(a,'market',action='wear',item=item)

@@ -1,5 +1,8 @@
 import {useEffect,useState} from 'react'
 import './display.css'
+
+export const formatCoins = value => String(value).replace(/\B(?=(?:\d{3})+(?!\d))/g, '\u00a0')
+
 export function Display(){
  const [light,toggle]=useState(()=>document.documentElement.dataset.mode==='light')
  return <button className="switch-mode" onClick={()=>{

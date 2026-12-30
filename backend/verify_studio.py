@@ -8,7 +8,7 @@ post(b,'community',action='profile',handle='testone',nickname='Ali',visible=True
 assert v.get('/api/portfolio/TESTONE').status_code==200
 assert v.get('/api/studio').status_code==401
 assert b.get('/api/admin/studio').status_code==403
-post(c,'studio',409,action='buy',sku='mint')
+post(c,'studio',409,action='buy',sku='mint',expected=1000)
 post(c,'studio',403,action='wear',sku='mint')
 post(c,'studio',400,action='cover',clip=123)
 with m.app.app_context():
@@ -25,16 +25,23 @@ for task in d['missions']:
     post(b,'studio',200 if task['id'] in ('day','race') else 409,**claim)
     post(b,'studio',409,**claim)
 assert studio()['coins']==63
-post(b,'studio',action='buy',sku='mint')
-post(b,'studio',409,action='buy',sku='mint')
-assert studio()['coins']==58 and studio()['xp']==63
+prices={i['sku']:i['price'] for i in d['items']}
+assert len(prices)==8 and min(prices.values())==1000 and max(prices.values())==3000
+with m.app.app_context():
+    m.run('INSERT INTO points(phone,delta,reason,created) VALUES(?,?,?,?)','+998901234567',3000,'Bonus',m.now())
+for old_quote in [{},dict(expected=5)]:
+    post(b,'studio',409,action='buy',sku='mint',**old_quote)
+assert studio()['coins']==3063
+post(b,'studio',action='buy',sku='mint',expected=prices['mint'])
+post(b,'studio',409,action='buy',sku='mint',expected=prices['mint'])
+assert studio()['coins']==2063 and studio()['xp']==3063
 post(b,'studio',action='wear',sku='mint')
 assert v.get('/api/portfolio/testone').json['profile']['outfit']['name']=='mint'
 post(a,'admin/studio',feature='store',on=False)
-post(b,'studio',400,action='buy',sku='peach')
+post(b,'studio',400,action='buy',sku='peach',expected=prices['peach'])
 assert not studio()['items']
 post(a,'admin/studio',feature='store',on=True)
-post(b,'studio',action='buy',sku='peach')
+post(b,'studio',action='buy',sku='peach',expected=prices['peach'])
 post(b,'studio',action='wear',sku='peach')
 assert sum(i['active'] for i in studio()['items'])==1
 post(b,'studio',action='remove',sku='peach')

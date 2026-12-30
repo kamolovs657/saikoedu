@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {FiCheck,FiChevronDown,FiClock,FiFilm,FiImage,FiMaximize2,FiPlay,FiRefreshCw,FiRotateCcw,FiShoppingBag,FiStar,FiUser,FiX} from 'react-icons/fi'
 import {api} from './api'
+import {formatCoins} from './Display'
 import {Banner,Frame,Portrait} from './AtelierArt'
 import Ornament from './Ornament'
 import './market.css'
@@ -12,7 +13,7 @@ const slots = [
 ]
 const filters=['Barchasi','Animatsiyali','Oddiy','Menda bor']
 function Coin({amount}) {
-  return <span className="am-price"><i aria-hidden="true">S</i>{amount} Coin</span>
+  return <span className="am-price"><i aria-hidden="true">S</i>{formatCoins(amount)} Coin</span>
 }
 function Sample({item}){
   if(item.slot==='banner')return <Banner id={item.id} thumbnail/>
@@ -97,11 +98,11 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
       <button type="button" onClick={()=>showHistory(false)}>← Do‘konga qaytish</button>
       <button type="button" disabled={busy} onClick={()=>load()}><FiRefreshCw/> Yangilash</button>
       <h3>SAIKO Coin</h3><Coin amount={wallet.balance}/>
-      <p>Jami ball {wallet.earned} · Sarflangan {wallet.spent} Coin</p>
+      <p>Jami ball {formatCoins(wallet.earned)} · Sarflangan {formatCoins(wallet.spent)} Coin</p>
       <p>Dars, test va amaliy ishlar uchun coin olasiz. Do‘kon va Market umumiy hamyondan foydalanadi. Xarid reytingdagi ballni kamaytirmaydi.</p>
       <h3>Oxirgi operatsiyalar</h3>
       {!wallet.history.length&&<p>Hozircha operatsiyalar yo‘q.</p>}
-      {wallet.history.map((h,i)=><div className="am-line" key={i}><span>{h.reason}<br/><small>{new Date(h.created*1000).toLocaleString('uz-UZ')}</small></span><b>{h.delta>0?'+':''}{h.delta} Coin</b></div>)}
+      {wallet.history.map((h,i)=><div className="am-line" key={i}><span>{h.reason}<br/><small>{new Date(h.created*1000).toLocaleString('uz-UZ')}</small></span><b>{h.delta>0?'+':''}{formatCoins(h.delta)} Coin</b></div>)}
       <p role="status">{message}</p>
     </section>:
     <div className="am-body">
@@ -125,12 +126,12 @@ function Shelf({onClose,onChange,name,photo,cover,originalFrame,still}){
         </div>
         {selected&&<div className="am-details">
           <div><strong>{selected.name}</strong>
-            <small>{selected.active?'Profilga o‘rnatilgan':selected.owned?'Inventarda':missing>0?missing+' Coin yetmaydi':selected.motion?selected.slot==='banner'?'Video-banner':'Animatsiyali':'Oddiy'}</small>
+            <small>{selected.active?'Profilga o‘rnatilgan':selected.owned?'Inventarda':missing>0?formatCoins(missing)+'\u00a0Coin yetmaydi':selected.motion?selected.slot==='banner'?'Video-banner':'Animatsiyali':'Oddiy'}</small>
           </div>
           {selected.owned?<button type="button" className={'am-buy '+(selected.active?'am-takeoff':'')} disabled={busy}
             onClick={()=>load(selected.active?'remove':'wear',selected)}>{selected.active?'Yechish':'Profilga o‘rnatish'}</button>:
             <button type="button" className="am-buy" disabled={busy||missing>0} onClick={()=>confirm(selected)}>
-              {missing>0?selected.price+' Coin':'Sotib olish · '+selected.price+' Coin'}
+              {missing<=0&&'Sotib\u00a0olish '}{formatCoins(selected.price)}&nbsp;Coin
             </button>}
         </div>}
         {!selected&&<div className="am-rest">{list.length?'Sinash uchun buyumni tanlang.':'Boshqa bo‘lim yoki filtr tanlang.'}</div>}
@@ -180,8 +181,8 @@ function Purchase({item,balance,busy,cancel,buy}){
   return <dialog className="am-confirm" ref={ref} aria-label="Xaridni tasdiqlash" onCancel={e=>{e.preventDefault();if(!busy)cancel()}}>
     <div className="am-sample"><Sample item={item}/></div>
     <h3>{item.name}</h3>
-    <p>{item.price} Coin evaziga sotib olasizmi?</p>
-    <p>Qoldiq <b>{balance} → {balance-item.price} Coin</b></p>
+    <p>{formatCoins(item.price)} Coin evaziga sotib olasizmi?</p>
+    <p>Qoldiq <b>{formatCoins(balance)} → {formatCoins(balance-item.price)} Coin</b></p>
     <div><button type="button" disabled={busy} onClick={cancel}>Bekor qilish</button>
       <button className="am-buy" type="button" disabled={busy} onClick={buy}>{busy?'Kuting…':'Tasdiqlash'}</button></div>
   </dialog>
