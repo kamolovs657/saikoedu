@@ -1,5 +1,6 @@
 import market
 import lesson_videos
+import video_check
 import daily
 import billing
 import milestones
@@ -1750,6 +1751,7 @@ def lesson_get(topic):
 
 from lesson_media import register as register_media, MAX_MB
 register_media(app, require_admin, db, TOPICS, DB_REMOTE)
+video_check.register(app, require_admin, body)
 
 @app.get("/api/admin/lessons")
 def lesson_list():

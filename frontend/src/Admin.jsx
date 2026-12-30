@@ -1,3 +1,4 @@
+import VideoCheck from "./VideoCheck"
 import MemberPortrait from './MemberPortrait'
 import DailyOverview from './DailyOverview'
 import InviteDesk from './InviteDesk'
@@ -921,6 +922,7 @@ function LessonManager({say,active,owner}){
   }catch(e){say(e.message,true)}finally{setBusy(false)}
  }
  return <><Title sub={count+" / "+TOPICS.length+" darsga video qo‘shilgan"}>Darslar</Title>
+ {owner&&active&&<VideoCheck all={all} topics={TOPICS} choose={choose}/>}
  {owner&&<section className="ax-card media-recovery"><h3>Video manzillarini zaxiralash</h3><p>Faqat havolalar. Katta fayllar uchun Turso bazasini to‘liq eksport qiling.</p><button className="ax-btn" disabled={busy||!Object.keys(all).length} onClick={exportLinks}>Havolalarni saqlash (JSON)</button><label>Avvalgi JSON faylidan tiklash (mavjud videolar saqlanadi)<input type="file" accept=".json,application/json" disabled={busy} onChange={e=>{importLinks(e.target.files[0]);e.target.value=""}}/></label></section>}
  <div className="mediaGrid">
  <section className="ax-card">
