@@ -9,6 +9,7 @@ EMBED = "https://www.youtube-nocookie.com/embed/"
 def install(con):
     install_batch(con, BATCH, "uz_videos.json")
     install_batch(con, "web_and_launch_guides_v1", "new_guides.json")
+    replace_guides(con)
 
 
 def install_batch(con, batch, filename):
@@ -40,3 +41,26 @@ def annotate(lesson):
     if guide and lesson.get("video") == EMBED + guide[0]:
         lesson["video_start"] = guide[1]
     return lesson
+
+def replace_guides(con):
+    # Compare against the exact previous link. Preserve subsequent admin edits and uploads.
+    batch = "topic_videos_v1"
+    if con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
+        return
+    changes = json.loads(Path(__file__).with_name("topic_videos.json").read_text(encoding="utf8"))
+    rows = {k: [EMBED + old, EMBED + new] for k, (old, new) in changes.items()}
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        if not con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
+            con.execute("""
+                UPDATE lessons SET data=json_remove(json_set(data,
+                    '$.video',json_extract(source.value,'$[1]')), '$.guide')
+                FROM json_each(?) AS source
+                WHERE lessons.topic=CAST(source.key AS TEXT)
+                  AND json_extract(data,'$.video')=json_extract(source.value,'$[0]')
+            """, (json.dumps(rows),))
+            con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (batch, "1"))
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise

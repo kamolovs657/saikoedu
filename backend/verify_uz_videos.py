@@ -9,6 +9,9 @@ seed=json.loads((base/'lesson_seed.json').read_text())
 seed.update(course_extension.lessons)
 links=json.loads((base/'uz_videos.json').read_text())
 links.update(json.loads((base/'new_guides.json').read_text()))
+updates=json.loads((base/'topic_videos.json').read_text())
+assert len({new for old,new in updates.values()})==len(updates)
+assert all(t in links and re.fullmatch(r'[a-zA-Z0-9_-]{11}',new) for t,(_,new) in updates.items())
 assert set(links)<=seed.keys()
 assert all(re.fullmatch(r'[\w-]{11}',v,re.ASCII) and type(s)==int and s>=0 for v,s in links.values())
 assert not any(t.endswith('-FINAL') for t in links)
@@ -28,7 +31,10 @@ for t,d in db.execute("SELECT topic,data FROM lessons"):
     cur=videos.annotate(json.loads(d))
     if t in links and t!=old:
         code,start=links[t]
-        assert cur.pop('video_start')==start and cur['video']==videos.EMBED+code
+        if t in updates and updates[t][0]==code:
+            assert 'video_start' not in cur and cur['video']==videos.EMBED+updates[t][1]
+        else:
+            assert cur.pop('video_start')==start and cur['video']==videos.EMBED+code
         cur['video']=seed[t]['video']
     assert cur==seed[t],t
 db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic='WEB-TS-002'")
