@@ -7,6 +7,15 @@ EMBED = "https://www.youtube-nocookie.com/embed/"
 
 
 def install(con):
+    if con.execute("SELECT 1 FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone():
+        return
+    fresh = not con.execute("SELECT 1 FROM service_config WHERE k=?", (BATCH,)).fetchone()
+    if not fresh:
+        install_legacy(con)
+    install_unique(con, fresh)
+
+
+def install_legacy(con):
     install_batch(con, 'ai_lessons_v1', 'ai_videos.json', dedicated=True)
     install_batch(con, BATCH, "uz_videos.json")
     install_batch(con, "web_and_launch_guides_v1", "new_guides.json")
@@ -69,6 +78,51 @@ def replace_guides(con, batch, filename):
                   AND json_extract(data,'$.video')=json_extract(source.value,'$[0]')
             """, (json.dumps(rows),))
             con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (batch, "1"))
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+
+UNIQUE_BATCH = "unique_lesson_sources_v1"
+
+
+def install_unique(con, fresh=False):
+    """Keep a reversible snapshot, respecting edits made after the catalog export."""
+    if con.execute("SELECT 1 FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone():
+        return
+    plan = json.loads(Path(__file__).with_name("unique_sources.json").read_text(encoding="utf8"))
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        if con.execute("SELECT 1 FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone():
+            con.rollback()
+            return
+        rows = con.execute("""
+            SELECT topic,json_extract(data,'$.video'),json_extract(data,'$.guide')
+            FROM lessons
+        """).fetchall()
+        reserved, pending = set(), {}
+        for topic, url, guide in rows:
+            if topic in plan and (url == EMBED + plan[topic][0] or (fresh and not url)):
+                pending[topic] = [url, guide]
+            elif url:
+                reserved.add(url)
+        edits = {}
+        for topic, (url, guide) in pending.items():
+            code = plan[topic][1]
+            target = EMBED + code if code else ""
+            if target in reserved:
+                target = ""
+            if target:
+                reserved.add(target)
+            if (url or "") != target:
+                edits[topic] = target
+        if edits:
+            con.execute("""
+                UPDATE lessons SET data=json_remove(json_set(data,'$.video',src.value),'$.guide')
+                FROM json_each(?) AS src WHERE lessons.topic=CAST(src.key AS TEXT)
+            """, (json.dumps(edits),))
+        backup = {topic: pending[topic] for topic in edits}
+        con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (UNIQUE_BATCH, json.dumps(backup)))
         con.commit()
     except Exception:
         con.rollback()

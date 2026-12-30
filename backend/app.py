@@ -1769,14 +1769,17 @@ def youtube_import():
         return jsonify(error="Faqat SAIKO formatidagi YouTube havolalari fayli qabul qilinadi."),400
     con=db()
     con.execute("BEGIN IMMEDIATE")
+    taken={r[0] for r in con.execute("SELECT json_extract(data,'$.video') FROM lessons").fetchall()}
     added=existing=unknown=0
     for topic,link in links.items():
         r=con.execute("SELECT data FROM lessons WHERE topic=?",(topic,)).fetchone()
         if not r or topic not in TOPICS:
             unknown+=1;continue
         d=json.loads(r["data"])
-        if d.get("video"):
+        if d.get("video") or link in taken:
             existing+=1;continue
+        taken.add(link)
+        d.pop("guide",None)
         d["video"]=link
         con.execute("UPDATE lessons SET data=? WHERE topic=?",(json.dumps(d),topic))
         added+=1
@@ -1820,6 +1823,11 @@ def lesson_save(topic):
     db().execute("BEGIN IMMEDIATE")
     d=json.loads(row("SELECT data FROM lessons WHERE topic=?",topic)["data"])
     previous=d.get(kind) or ""
+    if kind=="video" and new.startswith(lesson_videos.EMBED):
+        assigned=db().execute("SELECT topic FROM lessons WHERE json_extract(data,'$.video')=? AND topic<>? LIMIT 1",(new,topic)).fetchone()
+        if assigned:
+            db().rollback()
+            return jsonify(error=f"Bu video {assigned[0]} darsiga biriktirilgan. Boshqa video tanlang."),409
     d[kind]=new
     if kind=="video": d.pop("guide",None)
     run("UPDATE lessons SET data=? WHERE topic=?", json.dumps(d), topic)

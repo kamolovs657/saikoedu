@@ -26,3 +26,19 @@ assert b.get("/api/lesson/"+topics[0]).json["lesson"]["practice"]
 for t in topics:
     assert a.get("/api/lesson/"+t).json["lesson"]["content"]
 print("PASS birth dates, access, SMM lessons and final exam")
+
+lessons=a.get('/api/admin/lessons').json['lessons']
+links=[d["video"] for d in lessons.values() if d.get("video")]
+print("Catalog:",len(lessons),len(links),len(set(links)))
+assert len(links)==len(set(links))
+# Unlock subsequent topics only in the disposable test database.
+with m.app.app_context():
+    for t in topics:
+        m.run("INSERT INTO topic_state(phone,topic,unlocked) VALUES(?,?,1) ON CONFLICT(phone,topic) DO UPDATE SET unlocked=1", "+998901234567",t)
+assert all(b.get("/api/lesson/"+t).json["lesson"]["video"]==lessons[t]["video"] for t in topics)
+link=lessons[topics[0]]["video"]
+result=a.post('/api/admin/lesson/'+topics[1],data={'kind':'video','link':'https://youtu.be/'+link[-11:]},headers={'X-Requested-With':'saiko'})
+assert result.status_code==409,result.status_code
+empty=next(k for k,d in lessons.items() if not d.get('video') and not k.endswith('-FINAL'))
+assert post(a,'admin/youtube-import',links={empty:link})['added']==0
+print("PASS student videos, duplicate guard and restore")

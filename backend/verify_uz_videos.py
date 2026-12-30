@@ -27,7 +27,7 @@ old='WEB-TS-001'
 seed[old]['video']='/api/media/old.mp4'
 db.executemany('INSERT INTO lessons VALUES(?,?)',[(t,json.dumps(d)) for t,d in seed.items()])
 db.commit()
-videos.install(db)
+videos.install_legacy(db)
 for t,d in db.execute("SELECT topic,data FROM lessons"):
     cur=videos.annotate(json.loads(d))
     if t.startswith('AI-'):
@@ -47,6 +47,27 @@ for t,d in db.execute("SELECT topic,data FROM lessons"):
     assert cur==seed[t],t
 db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic='WEB-TS-002'")
 db.commit()
-videos.install(db)
+videos.install_legacy(db)
 assert not db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic='WEB-TS-002'").fetchone()[0]
 print('PASS import, existing video, chapter offsets, unchanged content and later removal')
+
+plan=json.loads((base/"unique_sources.json").read_text())
+ids=[v for old,v in plan.values() if v]
+assert len(ids)==len(set(ids)) and all(re.fullmatch('[a-zA-Z0-9_-]{11}',v) for v in ids)
+assert len([k for k in plan if k.startswith("SMM-") and plan[k][1]])==20
+db.executemany("UPDATE lessons SET data=json_set(data,'$.video',?) WHERE topic=?",
+               [(videos.EMBED+before,t) for t,(before,after) in plan.items() if t!=old])
+db.commit()
+videos.install(db)
+original=db.execute("SELECT v FROM service_config WHERE k=?",(videos.UNIQUE_BATCH,)).fetchone()
+assert original and json.loads(original[0])
+for t,url in db.execute("SELECT topic,json_extract(data,'$.video') FROM lessons"):
+    if t==old:
+        assert url==seed[t]["video"]
+    elif t in plan:
+        assert url==(videos.EMBED+plan[t][1] if plan[t][1] else ""),t
+db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic='SMM-1-001'")
+db.commit()
+videos.install(db)
+assert not db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic='SMM-1-001'").fetchone()[0]
+print("PASS unique links, backup, uploads and later removals")
