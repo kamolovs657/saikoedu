@@ -54,7 +54,7 @@ try {
   let home=html.slice(0,from)+'<div id="root" data-public="1">'+content+'</div>'+html.slice(to)
   home=home.replace('<head>',`<head><script>
     try {
-      if(!location.hash&&!localStorage.getItem('saiko-cinema-seen-v2')){
+      if(!location.hash&&!localStorage.getItem('saiko-motion-seen-v3')){
         document.documentElement.classList.add('sx-boot')
         setTimeout(()=>document.documentElement.classList.remove('sx-boot'),2200)
       }
