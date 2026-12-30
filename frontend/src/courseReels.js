@@ -20,5 +20,5 @@ export const reels={
  flutter:[FiSmartphone,'#5ce9ed','Dart tilida ilk funksiyangizni yozib, Flutter’da ekran yaratasiz.','Vidjetlar bilan vazifalar ro‘yxatini tuzib, bajarilganlarini belgilaysiz.','Rejalarni telefonda saqlaydigan, internetsiz ham ishlaydigan ilova tuzasiz.']
 }
 export function firstVisit(){
- try{return !location.hash&&!localStorage.getItem('saiko-welcome-seen')}catch{return false}
+ try{return !location.hash&&(new URLSearchParams(location.search).get('intro')==='1'||!localStorage.getItem('saiko-cinema-seen-v2'))}catch{return false}
 }
