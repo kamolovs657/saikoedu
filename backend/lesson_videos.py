@@ -9,7 +9,8 @@ EMBED = "https://www.youtube-nocookie.com/embed/"
 def install(con):
     install_batch(con, BATCH, "uz_videos.json")
     install_batch(con, "web_and_launch_guides_v1", "new_guides.json")
-    replace_guides(con)
+    replace_guides(con, "topic_videos_v1", "topic_videos.json")
+    replace_guides(con, "video_repairs_v1", "video_repairs.json")
 
 
 def install_batch(con, batch, filename):
@@ -42,12 +43,11 @@ def annotate(lesson):
         lesson["video_start"] = guide[1]
     return lesson
 
-def replace_guides(con):
+def replace_guides(con, batch, filename):
     # Compare against the exact previous link. Preserve subsequent admin edits and uploads.
-    batch = "topic_videos_v1"
     if con.execute("SELECT 1 FROM service_config WHERE k=?", (batch,)).fetchone():
         return
-    changes = json.loads(Path(__file__).with_name("topic_videos.json").read_text(encoding="utf8"))
+    changes = json.loads(Path(__file__).with_name(filename).read_text(encoding="utf8"))
     rows = {k: [EMBED + old, EMBED + new] for k, (old, new) in changes.items()}
     con.execute("BEGIN IMMEDIATE")
     try:

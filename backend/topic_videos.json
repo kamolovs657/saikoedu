@@ -85,7 +85,7 @@
  ],
  "CL-WORD-008": [
   "uSHUa2tljRs",
-  "XL_hQeROoFM"
+  "Z9KrYaTM5wA"
  ],
  "CL-WORD-020": [
   "uSHUa2tljRs",
@@ -106,6 +106,10 @@
  "CYBER-SEC-023": [
   "KluTFZc-1Zs",
   "O_zt_q5xnDk"
+ ],
+ "DEVOPS-4-002": [
+  "3ONotomQE9M",
+  "bS4xnvXj6cI"
  ],
  "DOCKER-1-001": [
   "QCez1zKsSRg",
@@ -171,6 +175,10 @@
   "zch5Cr5i9tI",
   "72O_if-2ngU"
  ],
+ "GD-FIGMA-025": [
+  "y0G_auT9Ghg",
+  "usQkikXyXMs"
+ ],
  "GD-PORT-009": [
   "xiR04aSEx0U",
   "Q1-w-bfq530"
@@ -193,7 +201,19 @@
  ],
  "GD-UIUX-021": [
   "y0G_auT9Ghg",
-  "ue6gjdSuIJA"
+  "tW6G3Po6zgY"
+ ],
+ "IT-ENGLISH-031": [
+  "IQl45gsHlKE",
+  "RgfYf3tE7E8"
+ ],
+ "IT-ENGLISH-041": [
+  "IQl45gsHlKE",
+  "gALea2TIAzs"
+ ],
+ "IT-ENGLISH-049": [
+  "8xHSfGEmj5M",
+  "ul34EYgoFgk"
  ],
  "IT-FREELANCE-004": [
   "WZ5Brsr7sKY",
@@ -327,6 +347,10 @@
   "-aLWlwP2bXA",
   "Zc-_l48cmdw"
  ],
+ "SMM-4-001": [
+  "9BgF0Gk52NM",
+  "RanOAlISBVA"
+ ],
  "WEB-BACKEND-002": [
   "g6JY_UW8WQI",
   "KcJESju6KDs"
@@ -355,10 +379,6 @@
   "noYyHiEtptM",
   "IdDsUe0gFVU"
  ],
- "WEB-CSS-018": [
-  "WKUqpFVQnj8",
-  "l3YlGKkEu2g"
- ],
  "WEB-HTML-009": [
   "o2ghjG7a5ik",
   "j1ayX5i3A_8"
@@ -383,10 +403,6 @@
   "f7q4DO3z0Eg",
   "On-WyM_EA5w"
  ],
- "WEB-JS-026": [
-  "pDDDtLSAoI0",
-  "cn8UBAnCLhc"
- ],
  "WEB-JS-030": [
   "pDDDtLSAoI0",
   "7jGQ6oQWL2I"
@@ -394,6 +410,10 @@
  "WEB-JS-068": [
   "L-m7XLdEmhk",
   "mEPk1aTTE5U"
+ ],
+ "WEB-NEXT-045": [
+  "KNNTg3zw3c4",
+  "yyjoO_BTBxM"
  ],
  "WEB-REACT-026": [
   "PV8AzNbeR_0",
@@ -407,10 +427,6 @@
   "mf_xHwFQfZQ",
   "YPR8s8xZYVA"
  ],
- "WEB-TS-011": [
-  "jHnz5IZZpDg",
-  "kVgx17xq_nI"
- ],
  "WEB-TS-021": [
   "mf_xHwFQfZQ",
   "oKksffGJDMQ"
@@ -418,5 +434,9 @@
  "WEB-TS-023": [
   "mf_xHwFQfZQ",
   "SKOps1VRpVY"
+ ],
+ "WEB-TS-025": [
+  "mf_xHwFQfZQ",
+  "zro9uB4e5ps"
  ]
 }
