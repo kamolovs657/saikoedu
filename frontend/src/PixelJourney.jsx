@@ -145,12 +145,36 @@ function painter(canvas){
    g.restore()
   }
  }
+ // In portrait keep the actor, laptop and trophy in the shot. Extend
+ // the night sky and pavement instead of stretching the artwork.
  const paint=(time,phase)=>{
   const enter=smooth(phase+1),win=smooth(phase-5),zoom=smooth(phase-3)*(1-win)
   const laptop=smooth(phase-1)*(1-win)
   const x=180-14*win-55*smooth(phase)*(1-win)-43*laptop+Math.sin(time*7)*5*enter*(1-enter)
   const jump=win*16*Math.max(0,Math.sin(time*4))
   g.save()
+  const width=canvas.width/2,height=canvas.height/2
+  const wide=smooth((phase-1)*2)*(1-smooth((phase-5.7)/.3))
+  const field=216+wide*(100+44*zoom)
+  const scale=Math.max(width/360,Math.min(width/field,height/192))
+  const pad=Math.max(0,height-192*scale)
+  const top=Math.round(pad*.67)
+  const center=180-8*smooth(phase)*(1-wide)*(1-win)
+  if(pad>0){
+   const night=g.createLinearGradient(0,0,0,Math.max(1,top))
+   night.addColorStop(0,'#050a24');night.addColorStop(1,'#101739')
+   r(0,0,width,height,night)
+   for(let i=1;i<=60;i++){
+    const sx=(i*113)%width,sy=(i*59)%Math.max(top,1)
+    if(i%12===0)star(sx,sy,2,sky)
+    else r(sx,sy,1,1,i%3?'#fff9':'#91aaff')
+   }
+   const floor=Math.floor(top+192*scale)-1
+   r(0,floor,width,height-floor,'#282555')
+   for(let j=0;j<4;j++)r(0,floor+6+j*14,width,1,'#9187ff4a')
+  }
+  g.translate(Math.min(0,Math.max(width-360*scale,width/2-center*scale)),top)
+  g.scale(scale,scale)
   g.translate(180,96);g.scale(1+zoom*1.10,1+zoom*1.10);g.translate(-180-zoom*32,-96-zoom*14)
   g.drawImage(bg,0,0)
   // Moving lamp halos and a comet behind the actor.
@@ -177,7 +201,7 @@ function painter(canvas){
   r(x-13*size,base-1,26*size,5,'#080f26')
   hero(x,base-jump,size,time,1-smooth((enter-.86)/.14),smooth(phase)*(1-laptop)*(1-win),laptop,win)
   if(laptop>0){
-   g.save();g.translate(212+27*(1-laptop),110+85*(1-laptop));g.scale(laptop,laptop)
+   g.save();g.translate(212+27*(1-laptop),110+12*(1-laptop));g.scale(laptop,laptop)
    const hinge=smooth((laptop-.28)/.72)
    g.save();g.translate(0,51);g.scale(1,.04+.96*hinge);g.translate(0,-51)
    r(-81,-51,162,105,ink);r(-79,-49,158,101,'#425284')
@@ -232,8 +256,23 @@ export default function PixelJourney({leave}){
    }
    if(!reduced)frame=requestAnimationFrame(animate)
   }
+  const node=canvas.current
+  function fit(){
+   const ratio=matchMedia('(max-width:620px), (max-height:660px)').matches?node.clientHeight/Math.max(1,node.clientWidth):8/15
+   const height=Math.max(384,Math.round(720*ratio))
+   if(height!==node.height){
+    node.height=height
+    const ctx=node.getContext('2d')
+    ctx.setTransform(2,0,0,2,0,0)
+    ctx.imageSmoothingEnabled=false
+    draw(reduced?1:performance.now()/1000,position.current)
+   }
+  }
+  const observer=window.ResizeObserver?new ResizeObserver(fit):null
+  observer?.observe(node)
+  fit()
   animate(start)
-  return ()=>cancelAnimationFrame(frame)
+  return ()=>{observer?.disconnect();cancelAnimationFrame(frame)}
  },[step])
  function go(to){
   if(moving)return
@@ -241,7 +280,7 @@ export default function PixelJourney({leave}){
   setMoving(true);setStep(to)
  }
  return <div className="px-story">
-  <div className="px-window" data-wide={step>=2&&step<=5} data-wave={step===1}>
+  <div className="px-window">
    <canvas ref={canvas} width="720" height="384" role="img" aria-label={['Pikselli dasturchi yugurib kelmoqda','SAIKO EDU kiyimidagi bola qo‘l silkitmoqda','Noutbuk ochilmoqda','Bola HTML kod yozmoqda','Ekranda CSS kodi','Tungi shahar ustida oltin yulduz','Dasturchi kubok bilan sakramoqda'][caption]}/>
   </div>
   <div className="px-caption" aria-live="polite">
