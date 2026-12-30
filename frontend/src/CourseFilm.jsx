@@ -86,9 +86,10 @@ function render(canvas,id,c){
     left-=s.length
    })
   }else if(id==='blender'){
+   g.save();g.beginPath();g.rect(0,23,300,127);g.clip()
    for(let x=-120;x<440;x+=24)line(150,53,x,149,1,'#202c4b')
    for(let i=0;i<6;i++)box(0,64+i*i*3,300,1,'#273656')
-   model(t,p,k);tx=150+68*cos(t*1.33);ty=84+32*sin(t)
+   g.restore();model(t,p,k);tx=150+68*cos(t*1.33);ty=84+32*sin(t)
   }else if(id==='design'){
    const palette=[c,'#836bff',mint,yellow]
    if(!k){
@@ -167,7 +168,7 @@ function render(canvas,id,c){
    box(d*15,6,1,9,white);box(d*15,14,2,3,c)
    line(d*27,5,d*32,22,3,c)
   }
-  box(-21,18,42,12,dark);text('SAIKO EDU',0,27,7.3,white,'center')
+  box(-21,11,42,11,dark);text('SAIKO EDU',0,19,7.1,white,'center')
   face(g,time,c,(tall?.12:.8)+sin(time*3)*.22,k===2&&p>.45)
   g.restore()
   g.save();g.translate(bx+150,by+75)
@@ -176,8 +177,8 @@ function render(canvas,id,c){
   const [tx,ty]=board(time,k,p)
   g.restore()
   const typing=mode==='type'
-  const strip=tall?by-13:by+167
-  const center=tall?0:-80
+  const strip=tall?by-13:by+189
+  const center=tall?0:-64
   if(typing){
    box(center-86,strip-5,172,22,'#192348')
    for(let i=0;i<16;i++)for(let j=0;j<2;j++)box(center-80+i*10,strip+j*8,8,5,(i+j*2)===Math.floor(time*14)%16?c:'#748dc6')
@@ -195,7 +196,7 @@ function render(canvas,id,c){
     if(mode==='drag'||mode==='connect'||mode==='pipeline'){hx+=p*25;hy-=sin(p*PI)*19}
     if(mode==='sign'||mode==='pen'){hx+=12*sin(time*6);hy+=6*cos(time*5)}
    }else if(tall){hx=-114;hy=by-4}
-   const elbowX=ax+(hx-ax)*.25+d*(tall?37:12),elbowY=ay+(hy-ay)*.75+(tall?4:16)
+   const elbowX=ax+(hx-ax)*.25+d*(tall?37:12),elbowY=ay+(hy-ay)*.75+(tall?4:typing?24:16)
    g.lineCap='round'
    for(const [width,col] of [[35,dark],[29,'#254093'],[18,'#395bc0']]){
     line(ax,ay,elbowX,elbowY,width,col);line(elbowX,elbowY,hx,hy,width,col)

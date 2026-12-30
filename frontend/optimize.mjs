@@ -71,3 +71,6 @@ try {
 } finally {
   await server.close()
 }
+
+// Temporary portrait rendering check
+await writeFile('dist/portrait-preview.html','<!doctype html><title>SAIKO EDU</title><style>body{background:#090e25}iframe{border:0;margin-right:8px;vertical-align:top}</style>'+[390,320,430].map((w,i)=>'<iframe title="SAIKO '+w+'" width="'+w+'" height="'+[844,568,900][i]+'" src="/#courses"></iframe>').join(''))
