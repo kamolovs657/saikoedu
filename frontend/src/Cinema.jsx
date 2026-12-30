@@ -1,6 +1,7 @@
+import PixelJourney from './PixelJourney'
 import {createPortal} from 'react-dom'
 import {useState,useRef,useEffect} from 'react'
-import {FiArrowRight,FiArrowLeft,FiPause,FiPlay,FiRotateCcw,FiX,FiCode,FiLayers,FiAward,FiMonitor,FiTerminal,FiFeather,FiGrid,FiDatabase,FiBox,FiShield,FiLock,FiGlobe,FiBriefcase,FiSmartphone,FiGitBranch,FiSend} from 'react-icons/fi'
+import {FiPause,FiPlay,FiRotateCcw,FiX,FiCode,FiLayers,FiMonitor,FiTerminal,FiFeather,FiGrid,FiDatabase,FiBox,FiShield,FiLock,FiGlobe,FiBriefcase,FiSmartphone,FiGitBranch,FiSend} from 'react-icons/fi'
 
 export const reels={
  web:[FiMonitor,'#4edaff','HTML bilan sahifaga sarlavha, rasm va tugma joylaysiz.','CSS bilan dizaynni telefon va kompyuterga moslaysiz.','JavaScript va React yordamida interaktiv portfolio yaratib, internetga joylaysiz.'],
@@ -21,11 +22,6 @@ export const reels={
  devops:[FiGitBranch,'#bb98ff','Kod o‘zgarganda loyiha avtomatik yig‘ilishini sozlaysiz.','Testlardan o‘tgan versiyani sinov serveriga avtomatik joylaysiz.','Ilova holatini kuzatib, xatolik bo‘lsa oldingi versiyani tiklashni mashq qilasiz.'],
  flutter:[FiSmartphone,'#5ce9ed','Dart tilida ilk funksiyangizni yozib, Flutter’da ekran yaratasiz.','Vidjetlar bilan vazifalar ro‘yxatini tuzib, bajarilganlarini belgilaysiz.','Rejalarni telefonda saqlaydigan, internetsiz ham ishlaydigan ilova tuzasiz.']
 }
-const intro=[
- [FiCode,'#66e5ff','SAIKO EDU’ga xush kelibsiz','Birinchi satr koddan o‘z loyihangizgacha.'],
- [FiLayers,'#c4a2ff','G‘oyangizni sinab ko‘ring','Sayt yarating, 3D model chizing yoki Telegram bot yozing. Har bir yo‘nalishda amaliy mashqlar bor.'],
- [FiAward,'#ffc773','Natijangizni ko‘ring','Ishingizni ustozga yuboring, izoh oling va yutuqlaringizni profilingizda medallar bilan namoyish eting.']
-]
 export function firstVisit(){
  try{return !location.hash&&!localStorage.getItem('saiko-welcome-seen')}catch{return false}
 }
@@ -40,7 +36,7 @@ function Prism({Icon,step}){
 }
 export function Cinema({course,close}){
  const modal=useRef(null),[step,set]=useState(0),[paused,pause]=useState(false),[done,finish]=useState(false)
- const [Icon,color,title,description]=course?[...reels[course.id].slice(0,2),course.title,reels[course.id][step+2]]:intro[step]
+ const [Icon,color,title,description]=course?[...reels[course.id].slice(0,2),course.title,reels[course.id][step+2]]:[null,'#66e5ff']
  useEffect(()=>{
   const d=modal.current,old=document.body.style.overflow
   document.body.style.overflow='hidden'
@@ -68,25 +64,19 @@ export function Cinema({course,close}){
   if(!course)try{localStorage.setItem('saiko-welcome-seen','1')}catch{}
   close()
  }
- function advance(){
-  if(step<2)set(step+1)
-  else leave()
- }
  return createPortal(<dialog className="sx-cinema" ref={modal} aria-labelledby="sx-title" onCancel={e=>{e.preventDefault();leave()}} style={{'--ice':color}}>
   <div className="sx-sky"/>
   <div className="sx-top"><span>SAIKO <b>EDU</b></span><button onClick={leave}>{course?'Yopish':'O‘tkazib yuborish'} <FiX/></button></div>
-  <div className="sx-stage">
+  {!course?<PixelJourney leave={leave}/>:<div className="sx-stage">
    <Prism step={step} Icon={Icon}/>
    <div className="sx-scene" key={step} aria-live="polite">
-    <small>{course?['BOSHLANISH','AMALIYOT','NATIJA'][step]:'SAIKO EDU'}　/　0{step+1}</small>
+    <small>{['BOSHLANISH','AMALIYOT','NATIJA'][step]}　/　0{step+1}</small>
     <h2 id="sx-title">{title}</h2><p>{description}</p>
    </div>
-   <div className="sx-track">{[0,1,2].map(i=><span key={i}>{(i<step||done||(!course&&i===step))?<i/>:course&&i===step?<i className="sx-time" style={{animationPlayState:paused?'paused':'running'}}/>:null}</span>)}</div>
+   <div className="sx-track">{[0,1,2].map(i=><span key={i}>{(i<step||done)?<i/>:i===step?<i className="sx-time" style={{animationPlayState:paused?'paused':'running'}}/>:null}</span>)}</div>
    <div className="sx-controls">
-    {step>0&&!course&&<button aria-label="Oldingi" onClick={()=>set(step-1)}><FiArrowLeft/></button>}
-    {course?done?<button className="sx-go" onClick={()=>{finish(false);pause(false);set(0)}}><FiRotateCcw/> Qayta ko‘rish</button>:<button className="sx-go" onClick={()=>pause(!paused)}>{paused?<><FiPlay/> Davom etish</>:<><FiPause/> Pauza</>}</button>
-    :<button className="sx-go" onClick={advance}>{step===2?'Boshlash':'Keyingi'} <FiArrowRight/></button>}
+    {done?<button className="sx-go" onClick={()=>{finish(false);pause(false);set(0)}}><FiRotateCcw/> Qayta ko‘rish</button>:<button className="sx-go" onClick={()=>pause(!paused)}>{paused?<><FiPlay/> Davom etish</>:<><FiPause/> Pauza</>}</button>}
    </div>
-  </div>
+  </div>}
  </dialog>,document.body)
 }
