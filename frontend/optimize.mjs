@@ -52,6 +52,14 @@ try {
   const to=html.indexOf('</body>',from)
   if(from<0||to<0||!html.slice(0,from).includes('type="module"'))throw Error('Unexpected Vite entry')
   let home=html.slice(0,from)+'<div id="root" data-public="1">'+content+'</div>'+html.slice(to)
+  home=home.replace('<head>',`<head><script>
+    try {
+      if(!location.hash&&!localStorage.getItem('saiko-welcome-seen')){
+        document.documentElement.classList.add('sx-boot')
+        setTimeout(()=>document.documentElement.classList.remove('sx-boot'),2200)
+      }
+    }catch{}
+  </script>`)
   // Inline just the first screen. Fetch the rest without blocking paint.
   const [base, ...landing]=await Promise.all(['styles','discovery','final','v10','festival']
     .map(name=>readFile('src/'+name+'.css','utf8')))

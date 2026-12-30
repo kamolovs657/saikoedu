@@ -1,4 +1,6 @@
-import {useMemo,useState} from "react"
+import {Cinema,firstVisit,reels} from './Cinema'
+import {drafts} from './plans'
+import {useState} from "react"
 import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotateCcw,FiAward,FiTarget,FiShoppingBag,FiTrendingUp,FiFlag,FiUsers,FiBell,FiBriefcase} from "react-icons/fi"
 import {lazy,Suspense,useEffect,useRef} from 'react'
 const COURSES=__COURSE_SUMMARY__
@@ -18,6 +20,11 @@ const details={
  cyber:["Kiberxavfsizlik","Raqamli himoya, tarmoq xavfsizligi va hodisalarga javob."],
  kali:["Kali Linux","Terminal, Linux boshqaruvi va ruxsatli himoyaviy laboratoriya."]
 }
+const ids=['ts','next','bot','freelance','english','linux','docker','devops','flutter']
+const parents={ts:'web',next:'web',bot:'python'}
+const plans=drafts.map(([title,outline,project],i)=>({id:ids[i],title,outline:outline.split(' → '),desc:project}))
+const catalog=COURSES.map(c=>({...c,title:details[c.id]?.[0]||c.title,desc:details[c.id]?.[1]||plans.find(p=>p.id===c.id)?.desc||c.desc}))
+const extra=plans.filter(p=>!catalog.some(c=>c.id===p.id)).map(p=>({...p,parent:catalog.find(c=>c.id===parents[p.id])?.title}))
 const promos=[
  {id:"advantages",title:"SAIKO EDU afzalliklari",desc:"Nega aynan SAIKO EDU? O‘zbek tilida ta’lim, amaliy mashqlar va ustoz nazorati.",cta:"Afzalliklarni ko‘rish"},
  {id:"platform",title:"Platforma qanday ishlaydi?",desc:"Shaxsiy kabinet, video va yozma darslar, test, kod muharriri va amaliy topshiriqlar.",cta:"O‘quv jarayoni"},
@@ -106,17 +113,21 @@ const questions=[
 
 export default function Landing({warmAccount}){
  const [query,Q]=useState(""),[active,A]=useState(null)
- const [group,selectGroup]=useState('Barchasi')
- const groups={'Barchasi':null,'Dasturlash':['web','python','backend'],'Dizayn':['design','blender'],'Xavfsizlik':['cyber','kali'],'Ko‘nikmalar':['english','literacy','freelance']}
- function resetCourses(){Q('');selectGroup('Barchasi')}
+ const [film,show]=useState(null)
+ useEffect(()=>{if(firstVisit())show('intro');else document.documentElement.classList.remove('sx-boot')},[])
+ function resetCourses(){Q('')}
+ const replay=<button className="sx-replay" onClick={()=>{A(null);show('intro')}}><FiRotateCcw/> Qayta ko‘rish</button>
  const norm=s=>s.toLowerCase().replace(/[‘’ʻʼ`']/g,'').trim()
- const courses=useMemo(()=>COURSES.filter(c=>(!groups[group]||groups[group].includes(c.id))&&norm([c.title,c.desc,c.id,...c.outline,details[c.id]?.join(' ')].join(' ')).includes(norm(query))),[query,group])
+ const match=c=>norm([c.title,c.desc,c.id,...c.outline,c.parent].join(' ')).includes(norm(query))
+ const courses=catalog.filter(match)
+ const preview=c=><button className="sx-preview" aria-label={c.title+' haqida 15 soniya'} onClick={()=>{A(null);show(c)}}><FiPlay/> Kurs haqida <span>0:15</span></button>
  const lessons=COURSES.reduce((n,c)=>n+c.lessons,0)
  const sections=COURSES.reduce((n,c)=>n+c.sections,0)
  return <div className="welcome v10-welcome discovery">
-  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav><div className="welcome-tools"><a className="loginLink" onPointerEnter={warmAccount} onFocus={warmAccount} onPointerDown={warmAccount} href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
+  {film&&<Cinema course={film==='intro'?null:film} close={()=>show(null)}/>}
+  <header><div className="frame"><a className="wordmark" href="/"><img src="/saiko.png" alt=""/>SAIKO EDU</a><nav><a href="#campus-demo">Imkoniyatlar</a><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#how">O‘quv jarayoni</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a>{replay}</nav><div className="welcome-tools"><a className="loginLink" onPointerEnter={warmAccount} onFocus={warmAccount} onPointerDown={warmAccount} href="/login">Kirish <FiArrowUpRight/></a></div></div><Garland/></header>
   <main className="frame">
-    <nav className="quick-nav" aria-label="Bo‘limlar"><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#campus-demo">Kabinet</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a></nav>
+    <nav className="quick-nav" aria-label="Bo‘limlar"><a href="#courses" onClick={resetCourses}>Kurslar</a><a href="#campus-demo">Kabinet</a><a href="#videos">Videolar</a><a href="#faq">Savollar</a>{replay}</nav>
     <section className="intro v10-intro">
      <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>IT’ni amalda<br/><span>o‘rganing.</span></h1>
       <p>Ilk satr kodingizni yozing, dizayn chizing yoki 3D model yarating. Har bir yo‘nalishda mashq qiling va ustozdan fikr oling.</p>
@@ -130,19 +141,27 @@ export default function Landing({warmAccount}){
 
     <section id="courses" className="v10-section">
       <div className="section-head"><div><h2>O‘zingizga mos kursni tanlang</h2><p>Noldan boshlab mustaqil loyiha yaratishgacha.</p></div><label className="course-search"><FiSearch/><input placeholder="Kurs qidirish..." aria-label="Kurs qidirish" value={query} onChange={e=>{Q(e.target.value)}}/></label></div>
-      <div className="goal-tabs" role="group" aria-label="Kurs yo‘nalishi">
-       {Object.keys(groups).map(g=><button key={g} aria-pressed={group===g} onClick={()=>selectGroup(g)}>{g}</button>)}
-       <span role="status">{courses.length} ta yo‘nalish</span>
-      </div>
       <div className="v10-course-grid">{courses.map(c=>{
-       const count=c.lessons
-       return <article className={"v10-course course-"+c.id} key={c.id}><div className="course-card-top"><img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/><span>{count} dars</span></div>
+       const count=c.lessons, Glyph=reels[c.id][0]
+       return <article className={"v10-course course-"+c.id} key={c.id} style={{"--ice":reels[c.id][1]}}><div className="course-card-top">{prices[c.id]?<img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/>:<Glyph className="sx-glyph"/>}<span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
         <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><details className="outline-course"><summary>Kurs dasturi</summary><ol>{c.outline.map((s,j)=><li key={j}>{s}</li>)}</ol></details>
-        <strong className="grad-price">{prices[c.id]?prices[c.id]+' 000 so‘m / oy':'Narxni ustozdan so‘rang'}</strong>
+        {preview(c)}<strong className="grad-price">{prices[c.id]?prices[c.id]+' 000 so‘m / oy':'Narxni ustozdan so‘rang'}</strong>
         <a href={contact+'?text='+encodeURIComponent('Assalomu alaykum! '+(details[c.id]?.[0]||c.title)+' kursi haqida ma’lumot olmoqchiman.')} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
        </article>})}</div>
-      {!courses.length&&<p>Mos kurs topilmadi. <button className="show-courses" onClick={resetCourses}>Barcha kurslarni ko‘rish</button></p>}
+      {[true,false].map(active=>{
+       const list=extra.filter(c=>!!c.parent===active&&match(c))
+       return list.length?<div key={String(active)} className="sx-list"><h2>{active?'Kurslar ichidagi modullar':'Rejalashtirilgan kurslar'}</h2>
+        <div className="v10-course-grid">{list.map(c=>{
+          const [Glyph,color]=reels[c.id]
+          return <article className="v10-course" key={c.id} style={{'--ice':color}}>
+           <div className="course-card-top"><Glyph className="sx-glyph"/><span>{c.parent||'Rejada'}</span></div>
+           <h3>{c.title}</h3><p>{c.outline.join(' → ')}</p>
+           <div className="course-meta">Loyiha · {c.desc}</div>{preview(c)}
+          </article>
+        })}</div></div>:null
+      })}
+      {!courses.length&&!extra.some(match)&&<p>Mos kurs topilmadi. <button className="show-courses" onClick={resetCourses}>Barcha kurslarni ko‘rish</button></p>}
     </section>
     <Demo/>
     <section id="videos" className="v10-section">

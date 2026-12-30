@@ -1,3 +1,4 @@
+import {drafts} from './plans'
 import {useEffect,useState} from 'react'
 import {api} from './api'
 import './control.css'
@@ -41,7 +42,7 @@ export function Control(){
  <button disabled={busy}>Sanalarni saqlash</button></form></details>
  <details><summary>Yangi kurslar · qoralamalar</summary>
  {drafts.map(([name,plan,result])=><details key={name}><summary>{name}</summary><p>{plan}</p><p>Yakuniy loyiha — {result}</p></details>)}
- <small>Material va imtihonlar tayyor bo‘lguncha o‘quvchilarga ko‘rinmaydi.</small></details>
+ <small>Rejadagi kurslar bosh sahifada tanishtiriladi. Darslar faqat faol katalogdan ochiladi.</small></details>
  <h3>Faollik va to‘lovlar</h3>
  <div className="segments">{[7,30].map(v=><button key={v} disabled={busy} aria-pressed={days===v} onClick={()=>period(v)}>{v} kun</button>)}<button aria-pressed={slow} onClick={()=>filter(!slow)}>Faollik yo‘q</button></div>
  <input placeholder="Ism yoki telefon" value={q} onChange={e=>search(e.target.value)}/>
@@ -62,16 +63,6 @@ export function Control(){
  <form onSubmit={form('message',()=>({phone:x.phone}))}><textarea required maxLength={240} name="message" placeholder="O‘quvchiga bildirishnoma"/><button disabled={busy}>Yuborish</button></form>
  </section>}</div>
 }
-const drafts=[
- ['TypeScript','Turlar → union → generics → API javobini tekshirish','Turlangan buyurtma moduli'],
- ['Next.js','Routing → server komponentlari → formalar → kesh','Mahsulotlar katalogi'],
- ['Telegram bot','Buyruqlar → tugmalar → holatlar → xabarnomalar','Navbatga yozilish boti'],
- ['Freelancing','Brif → ish hajmi → muddat → topshirish','Mijoz taklifi va topshirish paketi'],
- ['IT English','Hujjat → issue → commit → taqdimot','Inglizcha README va loyiha taqdimoti'],
- ['Linux va terminal','Fayllar → ruxsatlar → oqimlar → skriptlar','Loglardan kunlik hisobot'],
- ['Docker','Image → Dockerfile → tarmoq → volume','Compose orqali ilova va baza'],
- ['DevOps asoslari','Build → test → CI → monitoring → tiklash','Sinov muhitiga avtomatik deploy'],
- ['Flutter','Dart → widget → state → lokal saqlash','Oflayn reja ilovasi']]
 export function Retry({mistakes}){
  const [test,set]=useState(),[results,score]=useState({}),[msg,say]=useState(''),[busy,wait]=useState(false)
  async function run(topic,n,choice){
