@@ -117,7 +117,10 @@ export default function Lesson({ preview,readToday,onVisit,guard,topic, info, re
         {step === 1 && (
           <div className="panel fade-in">
             {data.audio && <audio controls preload="none" src={data.audio} onError={e=>{e.currentTarget.hidden=true;}} />}
-            <Video src={data.video} title={data.title||topic.title}/>
+            <Video src={data.video} start={data.video_start} title={data.title||topic.title}/>
+            {Number.isInteger(data.video_start)&&<p className="lesson-p">{topic.id.startsWith('IT-ENGLISH-')
+              ? <>Videodagi vaziyatga mos inglizcha gap tuzing. Unda <b>{topic.title}</b> iborasini ishlating.</>
+              : <>Bu video bo‘limdagi bir nechta mavzuga yordam berishi mumkin. <b>{topic.title}</b> bo‘yicha izoh va topshiriqlar quyida.</>}</p>}
             {data.content.map((b, i) =>
               b.type === "code" ? (
                 <pre key={i} className="code"><code>{b.text}</code></pre>

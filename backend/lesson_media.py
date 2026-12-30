@@ -109,5 +109,6 @@ def register(app, require_admin, get_db, topics, remote):
                     return jsonify(error="Yuklash tugamadi. Avvalgi dars saqlandi."),409
                 con.execute("UPDATE stored_files SET complete=1,sha256=? WHERE name=?", (digest,name))
                 data[kind] = url
+                if kind == "video": data.pop("guide", None)
                 con.execute("UPDATE lessons SET data=? WHERE topic=?", (json.dumps(data),topic))
         return jsonify(lesson={k:data.get(k) for k in ("title","draft","audio","video")})

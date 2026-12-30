@@ -1,0 +1,37 @@
+"""Rehearse importing into an existing school database without external requests."""
+import json, re, sqlite3
+from pathlib import Path
+import lesson_videos as videos
+import course_extension
+
+base=Path(__file__).parent
+seed=json.loads((base/'lesson_seed.json').read_text())
+seed.update(course_extension.lessons)
+links=json.loads((base/'uz_videos.json').read_text())
+assert set(links)<=seed.keys()
+assert all(re.fullmatch(r'[\w-]{11}',v,re.ASCII) and type(s)==int and s>=0 for v,s in links.values())
+assert not any(t.endswith('-FINAL') for t in links)
+db=sqlite3.connect(':memory:')
+db.executescript("""
+CREATE TABLE lessons(topic TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE service_config(k TEXT PRIMARY KEY,v TEXT);
+CREATE INDEX lesson_video ON lessons(json_extract(data,'$.video'));
+CREATE INDEX lesson_audio ON lessons(json_extract(data,'$.audio'));
+""")
+old='WEB-TS-001'
+seed[old]['video']='/api/media/old.mp4'
+db.executemany('INSERT INTO lessons VALUES(?,?)',[(t,json.dumps(d)) for t,d in seed.items()])
+db.commit()
+videos.install(db)
+for t,d in db.execute("SELECT topic,data FROM lessons"):
+    cur=videos.annotate(json.loads(d))
+    if t in links and t!=old:
+        code,start=links[t]
+        assert cur.pop('video_start')==start and cur['video']==videos.EMBED+code
+        cur['video']=seed[t]['video']
+    assert cur==seed[t],t
+db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic='WEB-TS-002'")
+db.commit()
+videos.install(db)
+assert not db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic='WEB-TS-002'").fetchone()[0]
+print('PASS import, existing video, chapter offsets, unchanged content and later removal')

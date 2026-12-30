@@ -933,7 +933,7 @@ function LessonManager({say,active,owner}){
  <section className="ax-card">
  {d&&<>
  {busy&&progress!==null&&<div className="transfer"><progress max="100" value={progress} aria-label="Yuklanmoqda"/><b>{progress}%</b></div>}
- {d.video?<Video key={d.video} title={d.title} src={d.video}/>:<h3>Video qo‘shish</h3>}
+ {d.video?<Video key={d.video} start={d.video_start} title={d.title} src={d.video}/>:<h3>Video qo‘shish</h3>}
  <label>Telefon yoki kompyuterdan · MP4, WebM · {uploadLimit} MB gacha<input type="file" accept="video/mp4,video/webm" disabled={busy} onChange={e=>{const f=e.target.files[0];if(f)save("video",f);e.target.value=""}}/></label>
  <form onSubmit={e=>{e.preventDefault();save("video")}}>
  <label>Yoki YouTube manzili (faqat admin uchun)<input className="ax-input" type="url" placeholder="https://youtu.be/…" value={link} onChange={e=>setLink(e.target.value)} required disabled={busy}/></label>

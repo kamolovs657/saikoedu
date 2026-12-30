@@ -1,4 +1,5 @@
 import market
+import lesson_videos
 import daily
 import billing
 import milestones
@@ -250,6 +251,7 @@ def init_db():
                 flush();size=0
             batch.append(item);size+=n
         flush()
+        lesson_videos.install(con)
         # Legacy files are only imported in local mode; never upload implicit local personal data.
         if not DB_REMOTE and not con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
             users_file=BASE/"users.json"
@@ -1744,7 +1746,7 @@ def lesson_get(topic):
             d["practice"]=[brief(topic,TASKS[topic])]
             if topic in PROJECTS:
                 d["practice"].append({k:v for k,v in PROJECTS[topic].items() if k!="admin_only"})
-    return jsonify(lesson=d)
+    return jsonify(lesson=lesson_videos.annotate(d))
 
 from lesson_media import register as register_media, MAX_MB
 register_media(app, require_admin, db, TOPICS, DB_REMOTE)
@@ -1752,7 +1754,7 @@ register_media(app, require_admin, db, TOPICS, DB_REMOTE)
 @app.get("/api/admin/lessons")
 def lesson_list():
     require_admin()
-    return jsonify(upload_limit_mb=MAX_MB, chunked=DB_REMOTE, lessons={r.pop("topic"):r for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
+    return jsonify(upload_limit_mb=MAX_MB, chunked=DB_REMOTE, lessons={r.pop("topic"):lesson_videos.annotate(r) for r in rows("""SELECT topic,json_extract(data,'$.title') title,json_extract(data,'$.audio') audio,json_extract(data,'$.video') video,json_extract(data,'$.guide') guide,json_extract(data,'$.draft') draft FROM lessons WHERE topic IN (SELECT value FROM json_each(?))""", ACTIVE_TOPICS_JSON)})
 
 @app.post("/api/admin/youtube-import")
 def youtube_import():
@@ -1817,8 +1819,9 @@ def lesson_save(topic):
     d=json.loads(row("SELECT data FROM lessons WHERE topic=?",topic)["data"])
     previous=d.get(kind) or ""
     d[kind]=new
+    if kind=="video": d.pop("guide",None)
     run("UPDATE lessons SET data=? WHERE topic=?", json.dumps(d), topic)
-    return jsonify(lesson={k:d.get(k) for k in ("title","draft","audio","video")})
+    return jsonify(lesson=lesson_videos.annotate({k:d.get(k) for k in ("title","draft","audio","video","guide")}))
 
 @app.get("/api/media/<name>")
 @app.get("/api/audio/<name>")
