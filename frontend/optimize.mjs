@@ -54,11 +54,33 @@ try {
   let home=html.slice(0,from)+'<div id="root" data-public="1">'+content+'</div>'+html.slice(to)
   home=home.replace('<head>',`<head><script>
     try {
-      if(!location.hash&&!localStorage.getItem('saiko-motion-seen-v3')){
+      const seen=['localStorage','sessionStorage'].some(key=>{
+        try{return window[key].getItem('saiko-pixel-seen-v4')==='1'}catch{return false}
+      })
+      if(!location.hash&&!seen){
         document.documentElement.classList.add('sx-boot')
-        setTimeout(()=>document.documentElement.classList.remove('sx-boot'),2200)
+        setTimeout(()=>document.documentElement.classList.remove('sx-boot'),5000)
       }
     }catch{}
+    // Queue a replay click even if hydration is still in progress.
+    function queueReplay(e){
+      if(e.target.closest?.('.sx-replay'))window.saikoReplayRequested=true
+    }
+    document.addEventListener('click',queueReplay,true)
+    const bootTimer=setTimeout(()=>{
+      document.documentElement.classList.remove('sx-boot')
+      const retry=document.createElement('button')
+      retry.id='saiko-boot-retry'
+      retry.textContent='Qayta yuklash'
+      retry.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2559db;color:white;padding:14px 24px;z-index:2147483646;border-radius:16px'
+      retry.onclick=()=>location.reload()
+      document.body.appendChild(retry)
+    },15000)
+    addEventListener('saiko-ready',()=>{
+      clearTimeout(bootTimer)
+      document.getElementById('saiko-boot-retry')?.remove()
+      document.removeEventListener('click',queueReplay,true)
+    },{once:true})
   </script>`)
   // Inline just the first screen. Fetch the rest without blocking paint.
   const [base, ...landing]=await Promise.all(['styles','discovery','final','v10','festival']
