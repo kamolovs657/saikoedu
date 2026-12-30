@@ -19,6 +19,16 @@ export const reels={
  devops:[FiGitBranch,'#bb98ff','Kod o‘zgarganda loyiha avtomatik yig‘ilishini sozlaysiz.','Testlardan o‘tgan versiyani sinov serveriga avtomatik joylaysiz.','Ilova holatini kuzatib, xatolik bo‘lsa oldingi versiyani tiklashni mashq qilasiz.'],
  flutter:[FiSmartphone,'#5ce9ed','Dart tilida ilk funksiyangizni yozib, Flutter’da ekran yaratasiz.','Vidjetlar bilan vazifalar ro‘yxatini tuzib, bajarilganlarini belgilaysiz.','Rejalarni telefonda saqlaydigan, internetsiz ham ishlaydigan ilova tuzasiz.']
 }
+const seen='saiko-pixel-seen-v4'
+export function rememberIntro(){
+ for(const key of ['localStorage','sessionStorage']){
+  try{window[key].setItem(seen,'1');return}catch{}
+ }
+}
 export function firstVisit(){
- try{return !location.hash&&(new URLSearchParams(location.search).get('intro')==='1'||!localStorage.getItem('saiko-motion-seen-v3'))}catch{return false}
+ if(location.hash)return false
+ for(const key of ['localStorage','sessionStorage']){
+  try{if(window[key].getItem(seen)==='1')return false}catch{}
+ }
+ return true
 }
