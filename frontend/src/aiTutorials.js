@@ -14,7 +14,7 @@ export const tutorials = {
   motion: ['jX2L-NYHMrY', 'Runway’da matndan video yaratish'],
   camera: ['qnQMYjpMRR8', 'Kling AI’da prompt va video'],
   scene: ['cMDlC2wiDOo', 'Firefly’da logotipni fotoga aylantirish'],
-  voice: ['vd9HV9N5VHQ', 'ElevenLabs ovozlari bilan tanishuv (00:08–00:25)', 8],
+  voice: ['augLRl9aT58', 'ElevenLabs asoslari va o‘z ovozingiz bilan ishlash'],
   captions: ['w_0j4TUs9MI', 'CapCut’da avtomatik subtitr qo‘yish'],
   'AI-4-001': ['BXd5Y0sqxyo', 'Kod muharririda GitHub Copilot, Cursor va Windsurf'],
   'AI-4-003': ['5v3g0y0t8-g', 'n8n qanday ishlaydi? Avtomatlashtirish misollari']
