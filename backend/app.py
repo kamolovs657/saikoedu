@@ -252,7 +252,7 @@ def init_db():
                 flush();size=0
             batch.append(item);size+=n
         flush()
-        lesson_videos.install(con)
+        lesson_videos.install(con, set(TOPICS))
         # Legacy files are only imported in local mode; never upload implicit local personal data.
         if not DB_REMOTE and not con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
             users_file=BASE/"users.json"
@@ -1769,7 +1769,7 @@ def youtube_import():
         return jsonify(error="Faqat SAIKO formatidagi YouTube havolalari fayli qabul qilinadi."),400
     con=db()
     con.execute("BEGIN IMMEDIATE")
-    taken={r[0] for r in con.execute("SELECT json_extract(data,'$.video') FROM lessons").fetchall()}
+    taken={r[0] for r in con.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic IN (SELECT value FROM json_each(?))",(ACTIVE_TOPICS_JSON,)).fetchall()}
     added=existing=unknown=0
     for topic,link in links.items():
         r=con.execute("SELECT data FROM lessons WHERE topic=?",(topic,)).fetchone()
@@ -1824,7 +1824,7 @@ def lesson_save(topic):
     d=json.loads(row("SELECT data FROM lessons WHERE topic=?",topic)["data"])
     previous=d.get(kind) or ""
     if kind=="video" and new.startswith(lesson_videos.EMBED):
-        assigned=db().execute("SELECT topic FROM lessons WHERE json_extract(data,'$.video')=? AND topic<>? LIMIT 1",(new,topic)).fetchone()
+        assigned=db().execute("SELECT topic FROM lessons WHERE json_extract(data,'$.video')=? AND topic<>? AND topic IN (SELECT value FROM json_each(?)) LIMIT 1",(new,topic,ACTIVE_TOPICS_JSON)).fetchone()
         if assigned:
             db().rollback()
             return jsonify(error=f"Bu video {assigned[0]} darsiga biriktirilgan. Boshqa video tanlang."),409

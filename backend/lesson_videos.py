@@ -6,13 +6,14 @@ BATCH = "uz_lesson_videos_20261230"
 EMBED = "https://www.youtube-nocookie.com/embed/"
 
 
-def install(con):
+def install(con, active_topics=None):
     if con.execute("SELECT 1 FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone():
+        restore_active(con, active_topics)
         return
     fresh = not con.execute("SELECT 1 FROM service_config WHERE k=?", (BATCH,)).fetchone()
     if not fresh:
         install_legacy(con)
-    install_unique(con, fresh)
+    install_unique(con, fresh, active_topics)
 
 
 def install_legacy(con):
@@ -86,7 +87,7 @@ def replace_guides(con, batch, filename):
 UNIQUE_BATCH = "unique_lesson_sources_v1"
 
 
-def install_unique(con, fresh=False):
+def install_unique(con, fresh=False, active_topics=None):
     """Keep a reversible snapshot, respecting edits made after the catalog export."""
     if con.execute("SELECT 1 FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone():
         return
@@ -102,6 +103,8 @@ def install_unique(con, fresh=False):
         """).fetchall()
         reserved, pending = set(), {}
         for topic, url, guide in rows:
+            if active_topics is not None and topic not in active_topics:
+                continue
             if topic in plan and (url == EMBED + plan[topic][0] or (fresh and not url)):
                 pending[topic] = [url, guide]
             elif url:
@@ -123,6 +126,30 @@ def install_unique(con, fresh=False):
             """, (json.dumps(edits),))
         backup = {topic: pending[topic] for topic in edits}
         con.execute("INSERT INTO service_config(k,v) VALUES(?,?)", (UNIQUE_BATCH, json.dumps(backup)))
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+
+
+def restore_active(con, active_topics):
+    # The first deployment counted retired rows as owners of three active videos.
+    marker = 'restore_retired_collisions_v1'
+    if active_topics is None or con.execute("SELECT 1 FROM service_config WHERE k=?", (marker,)).fetchone():
+        return
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        backup = json.loads(con.execute("SELECT v FROM service_config WHERE k=?", (UNIQUE_BATCH,)).fetchone()[0])
+        targets = {"WEB-BACKEND-032": "1ztYVUetfr0", "WEB-CSS-002": "0nz5wXX_ppw", "WEB-JS-003": "Z4E2xjTCyjM"}
+        for topic, code in targets.items():
+            if topic in active_topics and backup.get(topic, [None])[0] == EMBED + code:
+                con.execute("""
+                    UPDATE lessons SET data=json_set(data,'$.video',?)
+                    WHERE topic=? AND json_extract(data,'$.video')=''
+                    AND NOT EXISTS (SELECT 1 FROM lessons WHERE json_extract(data,'$.video')=?
+                    AND topic IN (SELECT value FROM json_each(?)))
+                """, (EMBED+code, topic, EMBED+code, json.dumps(list(active_topics))))
+        con.execute("INSERT OR IGNORE INTO service_config(k,v) VALUES(?,?)", (marker, "1"))
         con.commit()
     except Exception:
         con.rollback()

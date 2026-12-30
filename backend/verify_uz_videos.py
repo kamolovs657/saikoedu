@@ -71,3 +71,12 @@ db.commit()
 videos.install(db)
 assert not db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic='SMM-1-001'").fetchone()[0]
 print("PASS unique links, backup, uploads and later removals")
+topic="WEB-CSS-002"
+url=videos.EMBED+plan[topic][1]
+db.execute("INSERT INTO lessons VALUES('retired',?)",(json.dumps(dict(video=url)),))
+db.execute("UPDATE lessons SET data=json_set(data,'$.video','') WHERE topic=?",(topic,))
+db.execute("UPDATE service_config SET v=? WHERE k=?",(json.dumps({topic:[url,None]}),videos.UNIQUE_BATCH))
+db.commit()
+videos.install(db,set(plan))
+assert db.execute("SELECT json_extract(data,'$.video') FROM lessons WHERE topic=?",(topic,)).fetchone()[0]==url
+print('PASS retired rows do not block active lessons')
