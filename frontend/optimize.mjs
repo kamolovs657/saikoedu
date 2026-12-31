@@ -34,7 +34,7 @@ try {
     const as=f.endsWith('.css')?' as="style"':''
     return `if(${f.startsWith('Admin-')?"route==='/admin'":"true"})document.head.insertAdjacentHTML('beforeend','<link rel="${rel}"${as} crossorigin href="/assets/${f}">')`
   }).join('\n')
-  await writeFile('dist/app.html',html.replace('<title>',()=>`<script>
+  await writeFile('dist/app.html',html.replace('<title>',()=>`<meta name="robots" content="noindex, nofollow"><script>
   (function(){
     const route=location.pathname.replace(/\\/$/,'')
     if(!['/student','/login','/admin'].includes(route))return
@@ -89,6 +89,28 @@ try {
   home=home.replace('<title>',()=>'<style>'+critical+'</style><title>')
   home=home.replace(/<link\b[^>]*href="\/assets\/[\w-]+\.css"[^>]*>/g,tag=>
     tag.includes('rel="stylesheet"')?tag.replace('<link ','<link media="print" onload="this.media=\'all\'" '):tag)
+  // Only the public landing page is a search result. Never reuse these tags in app.html.
+  const url='https://saikoedu.vercel.app/'
+  const title='SAIKO EDU — O‘zbek tilida onlayn IT va dasturlash kurslari'
+  const description='Web dasturlash, Python, sun’iy intellekt va grafik dizaynni o‘zbek tilida o‘rganing. Kurs dasturlari va narxlarini ko‘ring, amaliy mashqlarni sinab ko‘ring.'
+  const logo=url+'icons/app-512.png'
+  const schema={
+    '@context':'https://schema.org',
+    '@graph':[
+      {'@type':'EducationalOrganization','@id':url+'#organization',name:'SAIKO EDU',url,logo},
+      {'@type':'WebSite',name:'SAIKO EDU',url,inLanguage:'uz',publisher:{'@id':url+'#organization'}}
+    ]
+  }
+  home=home.replace('<title>SAIKO EDU</title>',()=>`<title>${title}</title>
+    <meta name="description" content="${description}">
+    <link rel="canonical" href="${url}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SAIKO EDU">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
+    <meta property="og:url" content="${url}">
+    <meta property="og:image" content="${logo}">
+    <script type="application/ld+json">${JSON.stringify(schema)}</script>`)
   await writeFile('dist/index.html',home)
 } finally {
   await server.close()
@@ -98,7 +120,7 @@ try {
 const portrait=[[390,844],[320,568],[430,900]]
 const landscape=[[568,320],[844,390],[667,375]]
 const frames=sizes=>sizes.map(([w,h])=>`<iframe title="SAIKO ${w}" width="${w}" height="${h}" src="/#courses"></iframe>`).join('')
-await writeFile('dist/portrait-preview.html',`<!doctype html><title>SAIKO EDU</title>
+await writeFile('dist/portrait-preview.html',`<!doctype html><meta name="robots" content="noindex"><title>SAIKO EDU</title>
 <style>body{background:#090e25}iframe{border:0;margin:0 8px 8px 0;vertical-align:top}
 #horizontal{display:none}#horizontal:target{display:block}#horizontal:target~#vertical{display:none}</style>
 <div id="horizontal"><template>${frames(landscape)}</template></div>
