@@ -92,7 +92,7 @@ app.config.update(
     SESSION_REFRESH_EACH_REQUEST=False,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1",
+    SESSION_COOKIE_SECURE=os.getenv("VERCEL") == "1" or os.getenv("HTTPS") == "1",
     PERMANENT_SESSION_LIFETIME=timedelta(days=30),
     MAX_CONTENT_LENGTH=(CLOUD_MAX+1024*1024 if DB_REMOTE else 200*1024*1024),
 )
@@ -100,6 +100,12 @@ app.config.update(
 # ---------------------------------------------------------------- baza
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS login_window(subject TEXT NOT NULL, attempted INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS login_by_subject ON login_window(subject, attempted);
+CREATE INDEX IF NOT EXISTS login_by_time ON login_window(attempted);
+CREATE TABLE IF NOT EXISTS admin_sessions(
+    token_hash TEXT PRIMARY KEY, phone TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS admin_session_expiry ON admin_sessions(expires);
 CREATE TABLE IF NOT EXISTS used_keys(digest TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS sessions_test(phone TEXT REFERENCES users(phone) ON UPDATE CASCADE ON DELETE CASCADE,topic TEXT,token TEXT,PRIMARY KEY(phone,topic));
 
@@ -368,14 +374,46 @@ def log_error(source, message, detail="", url="", phone=None, agent=""):
 DUMMY_HASH = generate_password_hash(secrets.token_hex(16))
 MAX_TRIES_LOGIN = 5
 BLOCK_SECONDS = 15 * 60
-failed = {}
+ADMIN_SESSION_SECONDS = 12 * 60 * 60
 report_times = []
 
+def security_id(scope, value):
+    secret = app.secret_key
+    if isinstance(secret, str):
+        secret = secret.encode()
+    return hmac.digest(secret, (scope + ":" + value).encode(), "sha256").hex()
 
-def recent_fails(key):
-    t = time.time()
-    failed[key] = [x for x in failed.get(key, []) if t - x < BLOCK_SECONDS]
-    return failed[key]
+
+def reserve_login(phone):
+    # Reserve the account atomically across workers. Count only actual failures
+    # against the network so concurrent classroom logins do not consume its quota.
+    cutoff = now() - BLOCK_SECONDS
+    address = security_id("ip", request.remote_addr or "unknown")
+    account = security_id("account", phone)
+    con = db()
+    con.execute("DELETE FROM login_window WHERE attempted <= ?", (cutoff,))
+    cur = con.execute("""INSERT INTO login_window(subject,attempted)
+        SELECT ?,? WHERE NOT EXISTS (
+            SELECT subject FROM login_window
+            WHERE subject IN (?,?) AND attempted>?
+            GROUP BY subject HAVING count(*)>=?
+        )""", (account,now(),account,address,cutoff,MAX_TRIES_LOGIN))
+    con.commit()
+    return (account,address) if cur.rowcount == 1 else None
+
+
+def revoke_admin_session():
+    token = session.get("admin_token")
+    if token:
+        run("DELETE FROM admin_sessions WHERE token_hash=?", security_id("session", token))
+
+
+def start_admin_session(phone):
+    token = secrets.token_urlsafe(32)
+    db().execute("DELETE FROM admin_sessions WHERE expires<=?", (now(),))
+    run("INSERT INTO admin_sessions(token_hash,phone,expires) VALUES(?,?,?)",
+        security_id("session", token), phone, now()+ADMIN_SESSION_SECONDS)
+    session["admin_token"] = token
 
 
 @app.url_value_preprocessor
@@ -390,8 +428,11 @@ def student_phone(endpoint, values):
 @app.before_request
 def check_csrf():
     g.started_at=time.monotonic()
-    if request.endpoint != "click_callback" and request.method == "POST" and request.headers.get("X-Requested-With") != "saiko":
-        abort(400)
+    if request.endpoint != "click_callback" and request.method not in {"GET","HEAD","OPTIONS"}:
+        if request.headers.get("Sec-Fetch-Site") == "cross-site":
+            abort(403)
+        if request.headers.get("X-Requested-With") != "saiko":
+            abort(400)
 
 
 @app.after_request
@@ -401,7 +442,14 @@ def security_headers(resp):
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["Referrer-Policy"] = "no-referrer"
-    resp.headers.setdefault("Cache-Control", "no-store")
+    if request.path.startswith("/api/") and (resp.is_json or resp.status_code >= 400):
+        resp.headers["Cache-Control"] = "private, no-store"
+    else:
+        resp.headers.setdefault("Cache-Control", "no-store")
+    if request.path.startswith("/api/") and resp.is_json:
+        resp.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+    elif resp.mimetype == "text/html":
+        resp.headers.setdefault("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
     return resp
 
 
@@ -590,6 +638,12 @@ def validate_session(lookup=None):
     if not actor or actor["blocked"] or session.get("stamp")!=stamp(actor) or (session.get("admin") and actor["role"]!="admin"):
         session.clear()
         abort(401)
+    if actor["role"] == "admin":
+        token = session.get("admin_token")
+        if not token or not row("SELECT 1 AS active FROM admin_sessions WHERE token_hash=? AND phone=? AND expires>?",
+                                security_id("session", token), phone, now()):
+            session.clear()
+            abort(401)
     return actor
 
 def current():
@@ -651,9 +705,9 @@ def login():
     number = re.sub(r"\D", "", str(data.get("number", "")))[:15]
     password = str(data.get("password", ""))[:128]
     phone = make_phone(code,number) or ""
-    keys = [f"ip:{request.remote_addr}", f"phone:{phone}"]
-    if any(len(recent_fails(k)) >= MAX_TRIES_LOGIN for k in keys):
-        return jsonify(error="Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring."), 429
+    keys = reserve_login(phone)
+    if keys is None:
+        return jsonify(error="Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring."), 429, {"Retry-After": str(BLOCK_SECONDS)}
 
     quick = request.args.get("entry")=="1"
     user = entry_account(phone) if quick else row("SELECT * FROM users WHERE phone=?", phone)
@@ -661,9 +715,11 @@ def login():
     if ok:
         if user["blocked"]:
             return jsonify(error="Hisobingiz bloklangan. Admin bilan bog'laning."), 403
-        for k in keys:
-            failed.pop(k, None)
+        run("DELETE FROM login_window WHERE subject IN (?,?)", *keys)
+        revoke_admin_session()
         session.clear()
+        if user["role"] == "admin":
+            start_admin_session(phone)
         session.permanent = True
         session["stamp"]=stamp(user)
         session["phone"] = phone
@@ -678,13 +734,13 @@ def login():
                 raise
         log_event("login", phone, "tizimga kirdi")
         return jsonify(public_user(user))
-    for k in keys:
-        failed.setdefault(k, []).append(time.time())
+    run("INSERT INTO login_window(subject,attempted) VALUES(?,?)", keys[1], now())
     return jsonify(error="Telefon raqam yoki parol noto'g'ri."), 401
 
 
 @app.post("/api/logout")
 def logout():
+    revoke_admin_session()
     if session.get('phone') and not session.get('admin'):
         run("DELETE FROM student_presence WHERE phone=?",session['phone'])
     session.clear()
@@ -1606,7 +1662,8 @@ def reset_owner():
         return jsonify(error="Kalit ishlatilgan. Serverda yangi kalit belgilang."),409
     run("""INSERT INTO users(phone,name,role,password_hash,created) VALUES(?,'Saidbek','admin',?,?)
         ON CONFLICT(phone) DO UPDATE SET role='admin',blocked=0,name='Saidbek',password_hash=excluded.password_hash""",OWNER,generate_password_hash(pw),now())
-    failed.pop("phone:"+OWNER,None)
+    run("DELETE FROM login_window WHERE subject=?", security_id("account", OWNER))
+    run("DELETE FROM admin_sessions WHERE phone=?", OWNER)
     session.clear()
     return jsonify(ok=True)
 
