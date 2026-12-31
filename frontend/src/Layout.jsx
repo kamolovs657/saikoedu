@@ -1,6 +1,6 @@
 import MemberPortrait from './MemberPortrait'
 import {Display} from "./Display"
-import {Garland} from "./Festival"
+import {Garland,Greeting} from "./Festival"
 import { FiInstagram, FiHelpCircle, FiUser, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { FaTelegramPlane } from "react-icons/fa";
 import { useRef, useState } from "react";
@@ -98,7 +98,7 @@ export function Page({ user, onLogout, onBack, openProfile, children }) {
   return (
     <div className="site">
       <Navbar openProfile={openProfile} user={user} onLogout={onLogout} onBack={onBack} />
-      <main className="site-main">{children}</main>
+      <main className="site-main">{!onBack&&<Greeting/>}{children}</main>
       <Footer />
     </div>
   );

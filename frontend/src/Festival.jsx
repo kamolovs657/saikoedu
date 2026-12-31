@@ -1,6 +1,6 @@
 import {preferences} from './preferences'
 import {useState,useEffect,createContext,useContext} from 'react'
-import {occasion,override} from './calendar'
+import {festivalDay,override} from './calendar'
 const Events=createContext(null)
 export function Festival({children,initialPublic=false}){
  const [look,setLook]=useState(()=>initialPublic?{}:preferences())
@@ -9,30 +9,50 @@ export function Festival({children,initialPublic=false}){
   window.addEventListener('saiko-look',update)
   return ()=>window.removeEventListener('saiko-look',update)
  },[])
- const [event,setEvent]=useState(()=>initialPublic?['normal','','','#91baff']:occasion())
- useEffect(()=>{if(initialPublic){setLook(preferences());setEvent(occasion())}},[initialPublic])
+ const [day,setDay]=useState(()=>initialPublic?null:festivalDay())
+ useEffect(()=>{if(initialPublic){setLook(preferences());setDay(festivalDay())}},[initialPublic])
  useEffect(()=>{
-   const refresh=()=>setEvent(current=>{
-     const next=occasion()
-     return next[1]===current[1]?current:next
-   })
+   let id
+   const refresh=()=>{
+     clearTimeout(id)
+     const next=festivalDay()
+     setDay(next)
+     const midnight=Date.parse(next.today+'T00:00:00+05:00')+86400000
+     id=setTimeout(refresh,Math.max(50,midnight-Date.now()+20))
+   }
+   refresh()
    const sync=()=>fetch('/api/calendar').then(r=>r.json()).then(r=>{if(r.dates){override(r.dates);refresh()}}).catch(()=>{})
    sync();window.addEventListener('datesChanged',sync);const renew=setInterval(sync,3600000)
-   const id=setInterval(refresh,60000)
    document.addEventListener('visibilitychange',refresh)
-   return ()=>{clearInterval(id);clearInterval(renew);window.removeEventListener('datesChanged',sync);document.removeEventListener('visibilitychange',refresh)}
+   return ()=>{clearTimeout(id);clearInterval(renew);window.removeEventListener('datesChanged',sync);document.removeEventListener('visibilitychange',refresh)}
  },[])
- const [name,title,mark,color]=event
+ const [name,title,mark,color]=day?.theme||['normal','','','#91baff']
  const on=name!=='normal'
- return <Events.Provider value={{name,title,mark,on,look}}>
+ return <Events.Provider value={{name,title,mark,on,look,day}}>
   <div className="campus" data-theme={on?name:'normal'} data-custom={!!look.color} style={{'--fest':look.color||(on?color:'#91baff')}}>
    {children}
+   {day?.newYear&&<Celebration key={day.newYear} year={day.newYear}/>}
   </div>
  </Events.Provider>
 }
 export function Greeting(){
- const {on,title,mark}=useContext(Events)
- return on?<span className="greeting"><span aria-hidden="true">{mark}</span> {title}</span>:null
+ const {day}=useContext(Events)
+ if(!day)return null
+ return <span className="holiday-chip" style={{'--accent':day.color}}>
+  <span aria-hidden="true">{day.mark}</span>
+  {day.days===0?day.greeting:<>{day.label}<Countdown day={day}/></>}
+ </span>
+}
+function Countdown({day}){
+ const [now,setNow]=useState(Date.now)
+ useEffect(()=>{
+  if(day.days!==1)return
+  const timer=setInterval(()=>setNow(Date.now()),1000)
+  return ()=>clearInterval(timer)
+ },[day])
+ const remaining=Math.max(0,Math.ceil((Date.parse(day.target+'T00:00:00+05:00')-now)/1000))
+ const clock=[remaining/3600,remaining/60%60,remaining%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':')
+ return <time dateTime={day.target}>{day.days===1?clock:day.days+' kun qoldi'}</time>
 }
 const colors=['#ffbb69','#69dfff','#fe7899','#6cfdbe','#fbe496','#ae9eff']
 const flurries=Array.from({length:32},(_,i)=>({
@@ -63,10 +83,11 @@ function Trim({name,mark}){
  </div>
 }
 export function Garland(){
- const {name,on,mark,look}=useContext(Events)
- const lights=look.lights==='on'||(look.lights!=='off'&&name==='winter')
- const snow=look.snow==='on'||(look.snow!=='off'&&['winter','bloom','spring','joy','freedom','youth','eid'].includes(name))
- if(!on&&!lights&&!snow)return null
+ const {name,on,mark,look,day}=useContext(Events)
+ if(!on)return null
+ const winter=day.season==='winter',spring=day.season==='spring'
+ const lights=winter&&look.lights!=='off'
+ const snow=look.snow!=='off'&&(winter||spring||['joy','freedom','youth','eid','autumn'].includes(name))
  return <div aria-hidden="true" className="festival-trim">
  {lights&&<div className="lights">{Array.from({length:typeof window!=='undefined'?Math.min(10,Math.ceil(window.innerWidth/216)+1):10},(_,i)=>
  <svg key={i} viewBox="0 0 216 32" width="216" height="32">
@@ -79,8 +100,8 @@ export function Garland(){
     </g>
    })}
  </svg>)}</div>}
- {on&&name!=='winter'&&!lights&&<Trim name={name} mark={mark}/> }
- {snow&&<div className="flakes">{flurries.map((style,i)=><span key={i} style={style}>{i%3===0?(look.snow==='on'?'❄':mark):'•'}</span>)}</div>}
+ {day.days===0&&name!=='winter'&&<Trim name={name} mark={mark}/> }
+ {snow&&<div className={'flakes '+day.season}>{flurries.map((style,i)=><span key={i} style={style}>{spring?(i%2?'✿':'❀'):i%3===0?(winter?'❄':name==='autumn'?'🍂':mark):'•'}</span>)}</div>}
  </div>
 }
 
@@ -88,5 +109,49 @@ export function Garland(){
 export function Satellites(){
  return <div aria-hidden="true" className="edu-sky">
    {['web','python','blender'].map(id=><span key={id}><img src={'/course-icons/'+id+'.png'} alt=""/></span>)}
+ </div>
+}
+
+function Celebration({year}){
+ const [visible,show]=useState(false)
+ useEffect(()=>{
+  let timer,retry,started=false
+  function start(){
+   if(document.hidden||started)return
+   clearTimeout(retry)
+   if(document.querySelector("dialog[open], .sx-boot")){
+    retry=setTimeout(start,350)
+    return
+   }
+   const key='saiko:new-year:'+year
+   try{
+    const count=Number(localStorage.getItem(key)||0)
+    if(!(count>=0&&count<3))return
+    localStorage.setItem(key,String(count+1))
+   }catch{return}
+   started=true
+   show(true)
+   timer=setTimeout(()=>show(false),5000)
+  }
+  retry=setTimeout(start,300)
+  document.addEventListener('visibilitychange',start)
+  return ()=>{
+   clearTimeout(retry)
+   clearTimeout(timer)
+   document.removeEventListener('visibilitychange',start)
+  }
+ },[year])
+ if(!visible)return null
+ return <div className="new-year-show" role="status" onClick={()=>show(false)}>
+  {['#6adfff','#ff93cd','#ffd986'].map((color,i)=>
+   <div className="skyburst" aria-hidden="true" key={color} style={{color,'--delay':(.15+i*.95)+'s'}}>
+    {Array.from({length:36},(_,j)=><i key={j} style={{'--angle':j*10+'deg','--reach':(j%2?10:16)+j%3+'vmin'}}/>)}
+   </div>)}
+  <div className="year-wish">
+   <span>SAIKO EDU</span>
+   <strong>{year}</strong>
+   <div>Yangi yil muborak!</div>
+   <button type="button" onClick={()=>show(false)}>Yopish</button>
+  </div>
  </div>
 }

@@ -17,19 +17,31 @@ const fixed = {
  '11-18':['flag','Davlat bayrog‘i kuni','🇺🇿','#5bdadb'],
  '12-08':['law','Konstitutsiya kuni','⚖','#aac8ff']
 }
-function parts(date,calendar){
- const fields=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tashkent',calendar,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date)
- return Object.fromEntries(fields.map(({type,value})=>[type,value]))
+const tashkent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'})
+export function festivalDay(date=new Date()){
+ const {year,month,day}=Object.fromEntries(tashkent.formatToParts(date).map(({type,value})=>[type,value]))
+ const md=month+'-'+day, today=year+'-'+md
+ const season=month==='12'||month<='02'?'winter':month<='05'?'spring':month<='08'?'summer':'autumn'
+ const themes={
+  winter:['winter','Qish mavsumi','❄','#83e4ff'],
+  spring:['spring','Bahor mavsumi','✿','#66ebc5'],
+  summer:['summer','Yozgi ta’lim mavsumi','☀','#ffcf73'],
+  autumn:['autumn','Kuzgi ta’lim mavsumi','✦','#ffad72']
+ }
+ const dates={...fixed,'01-01':['winter','Yangi yil','✦','#83e4ff']}
+ const calendar={}
+ for(const [key,event] of Object.entries(dates))calendar[year+'-'+key]=event
+ calendar[(Number(year)+1)+'-01-01']=dates['01-01']
+ for(const [key,label] of Object.entries(officialEids)){
+  if(label && /^\d{4}-\d{2}-\d{2}$/.test(key))calendar[key]=['eid',label+' hayiti','☾','#ffd27e']
+ }
+ const target=Object.keys(calendar).filter(key=>key>=today).sort()[0]
+ const [kind,title,mark,color]=calendar[target]
+ const theme=calendar[today]||themes[season]
+ const days=(Date.parse(target)-Date.parse(today))/86400000
+ const label=title.replace(' muborak!','')
+ return {today,season,theme,days,mark,color,label,target,
+  greeting:kind==='eid'||target.endsWith('01-01')||target.endsWith('03-21')?label+' muborak!':'Bugun — '+label,
+  newYear:md<='01-07'?year:null}
 }
-export function occasion(date=new Date()){
- const {year,month,day}=parts(date,'gregory')
- const md=month+'-'+day
- 
- const eid=officialEids[year+"-"+md]
- if(eid)return ['eid',eid+' hayiti muborak!','☾','#ffd27e']
- if(fixed[md])return fixed[md]
- if(md>='12-15'||md<='01-07')return ['winter','Yangi yil muborak!','❄','#83e4ff']
- if(month>="06"&&month<="08")return ["summer","Yozgi ta’lim mavsumi","☀","#ffcf73"]
- if(month>="09"&&month<="11")return ["autumn","Kuzgi ta’lim mavsumi","✦","#ffad72"]
- return ['normal','','','#91baff']
-}
+export function occasion(date){return festivalDay(date).theme}

@@ -199,3 +199,47 @@ body:has(.campus .ax,.campus .site,.campus .gateway)::before{animation:none}
 }
 .campus .ax :is(.ax-rise,.ax-pop,.ax-feed>div,.ax-bar,.ax-st,.ax-stat){animation:none!important}
 .campus .ax-line{animation:none;stroke-dashoffset:0}
+
+.campus .holiday-chip{
+ display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:5px 9px;
+ width:fit-content;max-width:100%;margin:0 0 16px;padding:6px 10px;
+ border:1px solid #bce3ff42;border-radius:17px;background:linear-gradient(115deg,#152747,#102039);
+ color:#f2f8ff;font:600 13px/1.45 system-ui;text-align:center;box-shadow:0 4px 18px #06153020
+}
+.holiday-chip>span{color:var(--accent);font-size:17px}
+.campus .holiday-chip time{border-radius:9px;background:#ffffff0f;padding:3px 8px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.campus .site-main>.holiday-chip{align-self:center;margin-inline:auto}
+.flakes.spring span{color:#ffacd1;font-size:14px!important}
+.flakes.spring span:nth-child(3n){color:#fff0cf;font-size:11px!important}
+.flakes.spring span:nth-child(4n){color:#e4bbff}
+.flakes.winter{color:#effbff}
+.lights+.occasion-row{margin-top:2px}
+.new-year-show{
+ position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(ellipse at center,#163b72fa,#070e24ed 70%);color:white;
+ animation:wish-fade 5s both;cursor:pointer
+}
+.year-wish{position:relative;text-align:center;font:700 clamp(19px,5vmin,36px)/1.2 system-ui;animation:wish-in .85s both}
+.year-wish>span{font-size:13px;letter-spacing:.32em;color:#abe4ff}
+.new-year-show .year-wish strong{
+ display:block;font:900 min(31vmin,210px)/1.12 system-ui;letter-spacing:-.06em;padding-right:.06em;
+ background:linear-gradient(#fff 23%,#a6ecff 55%,#5996ff 90%);background-clip:text;
+ -webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 25px #50a8ff55)
+}
+.new-year-show .year-wish button{background:#ffffff12;color:white;border:1px solid #ffffff50;border-radius:22px;padding:10px 24px;margin-top:5vmin;font:600 14px system-ui}
+.skyburst{position:absolute;left:21%;top:24%}
+.skyburst:nth-child(2){left:80%;top:69%}
+.skyburst:nth-child(3){left:74%;top:19%}
+.skyburst i{position:absolute;width:3px;height:11px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:spark-flight 1.65s var(--delay) cubic-bezier(.1,.55,.26,1) both}
+@keyframes spark-flight{
+ 0%{opacity:0;transform:rotate(var(--angle)) translateY(0)}
+ 12%,50%{opacity:1}
+ 100%{opacity:0;transform:translateY(7vmin) rotate(var(--angle)) translateY(var(--reach)) scale(.35)}
+}
+@keyframes wish-in{from{opacity:0;transform:scale(.62)}to{opacity:1;transform:scale(1)}}
+@keyframes wish-fade{0%,100%{opacity:0}8%,88%{opacity:1}}
+@media(max-width:720px){.intro-copy .holiday-chip{margin-inline:auto;font-size:12px}}
+@media(prefers-reduced-motion:reduce){
+ .skyburst{display:none}
+ .new-year-show,.year-wish,.lights ellipse{animation:none}
+}

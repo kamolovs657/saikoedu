@@ -13,7 +13,7 @@ import {Chat,Reports} from "./Campus"
 import {FiAward,FiMessageSquare,FiFlag,FiArrowRight,FiArrowLeft} from "react-icons/fi"
 import "./adminNav.css"
 import {uploadLesson} from "./upload.js"
-import {Garland} from "./Festival"
+import {Garland,Greeting} from "./Festival"
 import Video from "./Video"
 import {Value} from "./Practice";
 import { Footer } from "./Layout.jsx";
@@ -278,7 +278,7 @@ import {AwardDesk} from "./Graduation"
 function Home({ ov, go, card, setCard, user, tick, students, openStudent, showBills, bump }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
-  if (!ov) return <><Title>{hello}, {user.name||'Admin'}!</Title>
+  if (!ov) return <><Greeting/><Title>{hello}, {user.name||'Admin'}!</Title>
     <div className="ax-stats">
       <button className="ax-stat" onClick={()=>go(1)}><b>{user.quickStats?.students??'→'}</b><small>O‘quvchilar</small></button>
       <button className="ax-stat" onClick={()=>go(1)}><b>{user.quickStats?.active??'→'}</b><small>Bugun faol</small></button>
@@ -287,6 +287,7 @@ function Home({ ov, go, card, setCard, user, tick, students, openStudent, showBi
     </div><Connect staff/></>;
   return (
     <>
+      <Greeting/>
       {user.owner&&card&&<OwnerShop card={card} setCard={setCard}/>}
       <DailyOverview ov={ov} students={students} go={go} openStudent={openStudent} showBills={showBills} owner={user.owner} tick={tick} bump={bump}/>
       {user.owner&&<InviteDesk tick={tick}/>}
