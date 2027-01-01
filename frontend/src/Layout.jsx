@@ -8,7 +8,7 @@ import { useRef, useState } from "react";
 // Footer havolalarini o'zingiznikiga almashtiring
 export const ADMIN_URL = "https://t.me/kamolovsaiko";
 const TELEGRAM_URL = "https://t.me/saikoeduuz";
-const INSTAGRAM_URL = "https://www.instagram.com/saikoedu/";
+const INSTAGRAM_URL = "https://www.instagram.com/saidbek.ai/";
 
 export const getName = (user) =>
   user?.name || user?.full_name || user?.fullname || user?.phone || "O'quvchi";

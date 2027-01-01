@@ -6,7 +6,7 @@ import {FiArrowUpRight,FiArrowRight,FiPlay,FiSearch,FiCheckCircle,FiCode,FiRotat
 import {lazy,Suspense,useEffect,useRef} from 'react'
 const COURSES=__COURSE_SUMMARY__
 import {Garland,Greeting} from "./Festival"
-const IG="https://www.instagram.com/saikoedu/"
+const IG="https://www.instagram.com/saidbek.ai/"
 const contact="https://t.me/kamolovsaiko"
 import './certificate.css'
 import './discovery.css'
@@ -146,7 +146,7 @@ export default function Landing({warmAccount}){
      <div className="intro-copy"><Greeting/><small><i/> O‘ZBEK TILIDA ONLAYN TA’LIM</small><h1>IT’ni amalda<br/><span>o‘rganing.</span></h1>
       <p>Ilk satr kodingizni yozing, dizayn chizing yoki 3D model yarating. Har bir yo‘nalishda mashq qiling va ustozdan fikr oling.</p>
       <div className="actions"><a href="#courses" onClick={resetCourses}>Kurs tanlash <FiArrowRight/></a><a href={contact} target="_blank" rel="noopener noreferrer">Ustozga yozish <FiArrowUpRight/></a></div>
-      <a className="tour-link" href="#campus-demo"><FiAward/> Profil, medallar va reyting <FiArrowRight/></a>
+      <a className="tour-link" href="/kurs/web#sinov">3 kunlik bepul sinov darslari <FiArrowRight/></a><a className="tour-link" href="#campus-demo"><FiAward/> Profil, medallar va reyting <FiArrowRight/></a>
       <div className="hero-checks"><span><FiCheckCircle/> Amaliy darslar</span><span><FiCheckCircle/> Ustoz nazorati</span><span><FiCheckCircle/> Telefon orqali</span></div>
      </div>
      <MiniStudio/>
@@ -160,7 +160,7 @@ export default function Landing({warmAccount}){
        return <article className={"v10-course course-"+c.id} key={c.id} style={{"--ice":reels[c.id][1]}}><div className="course-card-top">{details[c.id]?<img loading="lazy" src={"/course-icons/"+c.id+".png"} alt=""/>:<Glyph className="sx-glyph"/>}<span>{count} dars</span></div>
         <h3>{details[c.id]?.[0]||c.title}</h3><p>{details[c.id]?.[1]||c.desc}</p>
         <div className="course-meta">{c.sections} bo‘lim · Bosqichma-bosqich</div><details className="outline-course"><summary>Kurs dasturi</summary><ol>{c.outline.map((s,j)=><li key={j}>{s}</li>)}</ol></details>
-        {preview(c)}<strong className="grad-price">{prices[c.id]?priceLabel(prices[c.id]):'Narxni ustozdan so‘rang'}</strong>
+        <a href={"/kurs/"+c.id}>Kurs va 3 ta sinov darsi →</a>{preview(c)}<strong className="grad-price">{prices[c.id]?priceLabel(prices[c.id]):'Narxni ustozdan so‘rang'}</strong>
         <a href={contact+'?text='+encodeURIComponent('Assalomu alaykum! '+(details[c.id]?.[0]||c.title)+' kursi haqida ma’lumot olmoqchiman.')} target="_blank" rel="noopener noreferrer">Kursga yozilish <FiArrowUpRight/></a>
        </article>})}</div>
       {[true,false].map(active=>{
@@ -179,7 +179,7 @@ export default function Landing({warmAccount}){
     </section>
     <Demo/>
     <section id="videos" className="v10-section">
-      <div className="section-head"><div><h2>SAIKO EDU bilan tanishing</h2><p>Uchta qisqa video — imkoniyatlar, o‘quv jarayoni va kurslar narxi.</p></div><a className="all-courses" href={IG} target="_blank" rel="noopener noreferrer">@saikoedu <FiArrowUpRight/></a></div>
+      <div className="section-head"><div><h2>SAIKO EDU bilan tanishing</h2><p>Uchta qisqa video — imkoniyatlar, o‘quv jarayoni va kurslar narxi.</p></div><a className="all-courses" href={IG} target="_blank" rel="noopener noreferrer">@saidbek.ai <FiArrowUpRight/></a></div>
       <div className="v10-reels">{promos.map(r=><Promo key={r.id} r={r} active={active===r.id} onOpen={()=>A(active===r.id?null:r.id)}/>)}</div>
     </section>
     <section id="how" className="v10-section"><h2>Darsdan loyihagacha</h2><div className="how-grid">

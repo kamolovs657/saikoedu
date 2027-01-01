@@ -137,3 +137,5 @@ function mount(){
 mount()
 addEventListener('hashchange',mount)
 </script>`)
+
+await import('./trials.mjs')
