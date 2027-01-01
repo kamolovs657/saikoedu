@@ -1,3 +1,4 @@
+import {reels} from './src/courseReels.js'
 import {STUDENT_COURSES as courses} from './src/catalog.js'
 import {writeFile,mkdir} from 'node:fs/promises'
 const lessons={
@@ -69,17 +70,18 @@ freelance:[
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const root='https://saikoedu.vercel.app'
 await mkdir('dist/kurs',{recursive:true})
-for(const {id,title,desc,sections} of courses){
+for(const {id,title,sections} of courses){
+ const desc=reels[id].slice(2,5).join(' ')
  const days=lessons[id]
  if(days?.length!==3)throw Error(id)
  const url=root+'/kurs/'+id
  await writeFile('dist/kurs/'+id+'.html',`<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} kursi · SAIKO EDU</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><link rel="stylesheet" href="/trials.css"><body>
  <header><a href="/">◈ SAIKO EDU</a><a href="/#courses">Barcha kurslar ↗</a></header>
- <main><aside><small>ONLAYN KURS · O‘ZBEK TILIDA</small><h1>${esc(title)}</h1><p>${esc(desc)}</p><details><summary>Kurs dasturi · ${sections.length} bo‘lim</summary><ol>${sections.map(s=>'<li>'+esc(s.title)+'</li>').join('')}</ol></details>
+ <main><aside><small>ONLAYN KURS · O‘ZBEK TILIDA</small><h1>${esc(title)}</h1><p>${esc(desc)}</p><p class="rate" data-course="${id}"></p><details><summary>Kurs dasturi · ${sections.length} bo‘lim</summary><ol>${sections.map(s=>'<li>'+esc(s.title)+'</li>').join('')}</ol></details>
  <a class="cta" href="https://t.me/kamolovsaiko?text=${encodeURIComponent('Assalomu alaykum! '+title+' kursiga yozilmoqchiman.')}">Kursga yozilish ↗</a></aside>
- <section id="sinov"><small>BEPUL · 3 KUN</small><h2>Sinov darslari</h2><nav>${days.map((d,i)=>`<button aria-pressed="${i===0}">${i+1}-kun</button>`).join('')}</nav>
- ${days.map(([name,ex,task,ans,q,a,b],i)=>`<article ${i?'hidden':''}><h3>${esc(name)}</h3><p>${esc(ex)}</p><pre>${esc(task)}</pre><form><label>Bo‘sh joyni to‘ldiring<input required autocomplete="off" maxlength="60" data-answer="${esc(ans)}"></label><button>Tekshirish</button></form><div hidden><h4>${esc(q)}</h4>${((i+id.length)%2?[a,b]:[b,a]).map(x=>`<button data-ok="${x===a}">${esc(x)}</button>`).join('')}</div><p role="status"></p><button hidden class="next">${i===2?'Natijam':'Keyingi dars →'}</button></article>`).join('')}
- <footer>Ushbu brauzerda bajarildi · <b>0/3</b></footer></section></main>
+ <section id="sinov"><small>BEPUL · 3 KUN</small><h2>Sinov darslari</h2><p>Har kuni bitta mashq va bitta savol. Istasangiz, uchalasini hozir bajaring.</p><nav>${days.map((d,i)=>`<button aria-pressed="${i===0}">${i+1}-kun</button>`).join('')}</nav>
+ ${days.map(([name,ex,task,ans,q,a,b],i)=>`<article ${i?'hidden':''}><h3>${esc(name)}</h3><p>${esc(ex)}</p><pre>${esc(task)}</pre><form><label>Bo‘sh joyni to‘ldiring<input required autocomplete="off" maxlength="60" data-answer="${esc(ans)}"></label><button>Tekshirish</button></form><div hidden><h4>${esc(q)}</h4>${((i+id.length)%2?[a,b]:[b,a]).map(x=>`<button data-ok="${x===a}">${esc(x)}</button>`).join('')}</div><p role="status"></p><div class="demo"></div><button hidden class="next">${i===2?'Natijam':'Keyingi dars →'}</button></article>`).join('')}
+ <footer>Ushbu brauzerda bajarildi · <b>0/3</b></footer></section></main><div class="more"><h3>Boshqa sinov darslari</h3>${courses.filter(c=>c.id!==id).map(c=>'<a href="/kurs/'+c.id+'">'+esc(c.title)+'</a>').join('')}<a href="https://www.instagram.com/saidbek.ai/">@saidbek.ai ↗</a></div>
  <script src="/trials.js"></script></body></html>`)
 }
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...courses.map(c=>'/kurs/'+c.id)].map(p=>'<url><loc>'+root+p+'</loc></url>').join('\n')+'</urlset>')

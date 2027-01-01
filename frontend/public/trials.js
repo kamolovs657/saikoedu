@@ -13,8 +13,9 @@ function show(day){
 tabs.forEach((tab,i)=>{
  tab.onclick=()=>show(i)
  const c=cards[i],field=c.querySelector('input'),result=c.querySelector('p[role]'),quiz=c.querySelector('div'),next=c.querySelector('.next')
+ const output=c.querySelector('.demo')
  const task=c.querySelector('pre'),original=task.textContent
- field.oninput=()=>{quiz.hidden=next.hidden=true;result.textContent='';task.textContent=original.replace('___',()=>field.value||'___')}
+ field.oninput=()=>{output.replaceChildren();quiz.hidden=next.hidden=true;result.textContent='';task.textContent=original.replace('___',()=>field.value||'___')}
  c.querySelector('form').onsubmit=e=>{
   e.preventDefault()
   const val=field.value.trim(), answer=field.dataset.answer
@@ -26,7 +27,7 @@ tabs.forEach((tab,i)=>{
    demo.textContent=['Mening portfoliom','Ko‘k tugma','♡ 0'][i]
    if(i===1)demo.style.background='blue'
    if(i===2){let n=0;demo.onclick=()=>demo.textContent='♥ '+ ++n}
-   result.append(document.createElement('br'),demo)
+   output.replaceChildren(demo)
   }
  }
  c.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{
@@ -41,3 +42,9 @@ tabs.forEach((tab,i)=>{
  next.onclick=()=>done.size===3?location.assign(document.querySelector('.cta').href):show(tabs.findIndex((_,j)=>!done.has(j)))
 })
 show(done.size===3?0:tabs.findIndex((_,i)=>!done.has(i)))
+
+const price=document.querySelector('.rate')
+if(price)fetch('/api/course-prices',{credentials:'omit'}).then(r=>r.ok?r.json():null).then(d=>{
+ const plan=d?.prices?.[price.dataset.course]
+ if(plan?.amount)price.textContent=Number(plan.amount).toLocaleString('en-US').replaceAll(',',' ')+' so‘m / '+(plan.days===30?'oy':plan.days+' kun')
+}).catch(()=>{})
