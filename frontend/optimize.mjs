@@ -103,6 +103,7 @@ try {
   }
   home=home.replace('<title>SAIKO EDU</title>',()=>`<title>${title}</title>
     <meta name="google-site-verification" content="lSICGiC4id8t0MdRSXTQroHPsuMe0gUdvmbvURtLM_w" />
+    <meta name="google-site-verification" content="D8wS21RW2aMEvpxnb2C6dm55XfeFMMOlBWLPAvTg0_A" />
     <meta name="description" content="${description}">
     <link rel="canonical" href="${url}">
     <meta property="og:type" content="website">
