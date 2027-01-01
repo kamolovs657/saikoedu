@@ -1,0 +1,21 @@
+name: SAIKO EDU availability
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check website and database
+        run: |
+          for attempt in 1 2 3; do
+            if curl -fsS --max-time 20 https://saikoedu.vercel.app/ -o home && grep -q 'SAIKO EDU' home &&
+              curl -fsS --max-time 20 https://saikoedu-backend.vercel.app/healthz -o health &&
+              jq -e '.status == "ok"' health >/dev/null; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::SAIKO EDU is unavailable"
+          exit 1
