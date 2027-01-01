@@ -25,6 +25,7 @@
     {"source":"/sw.js","headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}]}
   ],
   "rewrites": [
+    {"source":"/sinov","destination":"/sinov.html"},
     {"source":"/kurs/:id","destination":"/kurs/:id.html"},
     {"source":"/api/:path*","destination":"https://saikoedu-backend.vercel.app/api/:path*"},
     {"source":"/","destination":"/index.html"},

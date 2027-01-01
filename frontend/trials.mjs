@@ -84,4 +84,21 @@ for(const {id,title,sections} of courses){
  <footer>Ushbu brauzerda bajarildi · <b>0/3</b></footer></section></main><div class="more"><h3>Boshqa sinov darslari</h3>${courses.filter(c=>c.id!==id).map(c=>'<a href="/kurs/'+c.id+'">'+esc(c.title)+'</a>').join('')}<a href="https://www.instagram.com/saidbek.ai/">@saidbek.ai ↗</a></div>
  <script src="/trials.js"></script></body></html>`)
 }
-await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...courses.map(c=>'/kurs/'+c.id)].map(p=>'<url><loc>'+root+p+'</loc></url>').join('\n')+'</urlset>')
+await writeFile('dist/sinov.html',`<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 kunlik bepul sinov darslari | SAIKO EDU</title>
+<link rel="canonical" href="${root}/sinov"><meta name="description" content="Web dasturlash, Python va boshqa yo‘nalishlarni bepul sinang. Har kuni bitta amaliy mashq va qisqa savol.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 clamp(16px,4vw,54px) 60px;max-width:1180px;font:16px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse 800px 600px at 75% 0,#153a75,transparent),#07142b;color:#f5f9ff}
+header,header a,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:24px 0;font-weight:700}header{border-bottom:1px solid #25456f;margin-bottom:44px}a{color:inherit;text-decoration:none}small,b{color:#73e4ed;letter-spacing:.04em;font-weight:700}h1{font-size:clamp(36px,6vw,68px);line-height:1.1;letter-spacing:-.045em;margin:12px 0}
+p,ol{color:#bed1eb}p{margin:0 0 30px;max-width:58ch}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,288px),1fr));gap:16px}
+main a{display:flex;flex-direction:column;border:1px solid #284673;background:linear-gradient(145deg,#132e56,#0b1d39);border-radius:24px;padding:24px}
+a:focus-visible{outline:3px solid #73e4ed;outline-offset:4px}main a:hover{border-color:#69dbea}main a:first-child{background:linear-gradient(140deg,#124abc,#0d2b61)}
+h2{line-height:1.2;margin:14px 0 0;overflow-wrap:anywhere}ol{padding-left:22px;margin-bottom:24px}li{margin:5px 0}b{margin-top:auto}
+</style></head><body>
+<header><a href="/"><img src="/saiko.png" width="36" height="36" alt="">SAIKO EDU</a><a href="/#courses">Kurslar va narxlar ↗</a></header>
+<small>3 KUN · BEPUL · HISOBSIZ</small><h1>Sinov darslari</h1>
+<p>Yo‘nalishni tanlang. Har kuni bitta amaliy mashq bajaring va savolga javob bering. Natijangiz shu brauzerda saqlanadi.</p>
+<main>${courses.map(({id,title},i)=>`<a href="/kurs/${id}#sinov"><small>${String(i+1).padStart(2,'0')} / 3 TA MASHQ</small><h2>${esc(title)}</h2><ol>${lessons[id].map(d=>'<li>'+esc(d[0])+'</li>').join('')}</ol><b>Sinab ko‘rish →</b></a>`).join('')}</main>
+<footer><a href="https://t.me/kamolovsaiko">Ustozga yozish ↗</a><a href="https://www.instagram.com/saidbek.ai/">@saidbek.ai ↗</a></footer></body></html>`)
+await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/sinov',...courses.map(c=>'/kurs/'+c.id)].map(p=>'<url><loc>'+root+p+'</loc></url>').join('\n')+'</urlset>')
