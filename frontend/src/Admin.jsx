@@ -1,3 +1,4 @@
+import Safety from "./Safety"
 import VideoCheck from "./VideoCheck"
 import MemberPortrait from './MemberPortrait'
 import DailyOverview from './DailyOverview'
@@ -196,7 +197,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
         <Slide active={idx===2}><Works {...shared} active={idx === 2} /><MedalLab admin active={idx===2}/></Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
-        <Slide active={idx===4}><LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
+        <Slide active={idx===4}>{idx===4&&<Safety admin bump={bump}/>}<LoginAs {...shared} onEnterAs={onEnterAs} /></Slide>
         <Slide active={idx===5}><Errors {...shared} active={idx === 5} /></Slide>
         <Slide active={idx===6}><LessonManager say={say} active={idx===6} owner={user.owner}/></Slide>
         <Slide active={idx===7}>{idx===7&&<AwardDesk/>}</Slide>
@@ -603,9 +604,9 @@ function StudentSheet({ selected,choose,phone, onClose, say, bump, showCreds, on
         <div className="ax-danger">
           {!del ? <button className="ax-btn ghost red" onClick={() => setDel(true)}>O'quvchini o'chirish</button> : (
             <>
-              <p>Hamma ma'lumoti va yuborgan ishlari o'chadi. Qaytarib bo'lmaydi.</p>
+              <p>Profil va ishlar arxivga o‘tadi. Kirish bo‘limidan 30 kun ichida tiklay olasiz.</p>
               <button className="ax-btn ghost" onClick={() => setDel(false)}>Bekor qilish</button>
-              <button className="ax-btn red" onClick={async () => { if(await act("delete", {}, "O'chirildi")) onClose(); }}>Ha, o'chirish</button>
+              <button className="ax-btn red" onClick={async () => { if(await act("delete", {}, "Arxivga olindi")) onClose(); }}>Arxivga o‘tkazish</button>
             </>
           )}
         </div>
@@ -832,6 +833,12 @@ function errorTitle(e){
 }
 
 function Errors({ active, tick, say, bump }) {
+  const [filter,search]=useState(''),[source,select]=useState('')
+  useEffect(()=>{
+   if(!active)return
+   const timer=setInterval(()=>{if(!document.hidden)api('admin/errors').then(d=>setList(d.errors)).catch(()=>{})},60000)
+   return ()=>clearInterval(timer)
+  },[active])
   const [list, setList] = useState(null);
   const [h, setH] = useState(null);
   const [open, setOpen] = useState(null);
@@ -853,7 +860,12 @@ function Errors({ active, tick, say, bump }) {
           <div><b>{h.python}</b><small>Python</small></div>
         </div>
       )}
-      {!list ? <Skeleton /> : [...list].sort((a,b)=>Number(!!a.diagnostic)-Number(!!b.diagnostic)).map((e) => (
+      <div className="edu-filter">
+        <input type="search" aria-label="Xato qidirish" placeholder="Xato yoki sahifa…" value={filter} onChange={e=>search(e.target.value)}/>
+        {['','backend','frontend'].map((s,i)=><button key={s} aria-pressed={source===s} onClick={()=>select(s)}>{source===s?'✓ ':''}{['Barchasi','Server','Sayt'][i]} · {list?.filter(e=>!s||e.source===s).length||0}</button>)}
+        <p>Oxirgi 80 yozuv · har daqiqada yangilanadi</p>
+      </div>
+      {!list ? <Skeleton /> : list.filter(e=>(!source||e.source===source)&&[e.message,e.url,e.detail].join(' ').toLowerCase().includes(filter.toLowerCase())).sort((a,b)=>Number(!!a.diagnostic)-Number(!!b.diagnostic)).map((e) => (
         <button key={e.id} className="ax-err ax-gl" onClick={() => setOpen(open === e.id ? null : e.id)}>
           <div className="ax-err-top">
             <em className={"ax-chip " + (e.source === "backend" ? "bad" : "wait")}>{e.diagnostic || (e.source === "backend" ? "server" : "sayt")}</em>

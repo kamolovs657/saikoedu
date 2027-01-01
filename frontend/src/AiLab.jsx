@@ -58,7 +58,7 @@ function Activity({item,watch=false}) {
     <h3>{item.title}</h3>
     <Tutorial key={"video-"+item.id} item={item} initial={watch}/>
     <p>{item.step}</p>
-    <Sample key={item.id} text={item.sample} label={item.label} editable/>
+    <Sample draft={"ai-"+item.id} key={item.id} text={item.sample} label={item.label} editable/>
     <div className="eduAnswer"><b>Tekshiring</b><p>{item.check}</p></div>
     <a target="_blank" rel="noopener noreferrer" href={item.url||tools[item.tool]}>{item.url?'Microsoft Copilot':item.tool} ochish <FiArrowUpRight/></a>
     <small>Namuna tahrirlanadi. Matn avtomatik yuborilmaydi. Vosita yosh, hudud yoki tarif bo‘yicha cheklangan bo‘lsa, mashqni yozma bajaring.</small>

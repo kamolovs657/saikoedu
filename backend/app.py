@@ -2,6 +2,7 @@ import market
 import lesson_videos
 import video_check
 import daily
+import account_safety
 import billing
 import milestones
 import benefits
@@ -201,7 +202,7 @@ def init_db():
         if not DB_REMOTE:
             con.execute("PRAGMA journal_mode=WAL")
         import campus,control
-        schema=SCHEMA+market.SCHEMA+daily.SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
+        schema=SCHEMA+account_safety.SCHEMA+market.SCHEMA+daily.SCHEMA+milestones.SCHEMA+billing.SCHEMA+benefits.SCHEMA+student_rooms.SCHEMA+medal_lab.SCHEMA+showcase.SCHEMA+services.SCHEMA+campus.SCHEMA+control.SCHEMA+(FILE_SCHEMA if DB_REMOTE else "")
         # Avoid replaying dozens of remote DDL statements on every serverless cold start.
         # Re-apply if either the application schema or actual database schema changes.
         import hashlib
@@ -403,6 +404,8 @@ def reserve_login(phone):
 
 
 def revoke_admin_session():
+    if session.get("device"):
+        run("DELETE FROM login_devices WHERE id=?",security_id("device",session["device"]))
     token = session.get("admin_token")
     if token:
         run("DELETE FROM admin_sessions WHERE token_hash=?", security_id("session", token))
@@ -635,7 +638,7 @@ def validate_session(lookup=None):
     if not session.get("phone"):abort(401)
     phone=session.get("admin") or session.get("phone")
     actor=lookup(phone) if lookup else row(billing.ACCOUNT,phone)
-    if not actor or actor["blocked"] or session.get("stamp")!=stamp(actor) or (session.get("admin") and actor["role"]!="admin"):
+    if not actor or actor['role']=='archived' or actor["blocked"] or session.get("stamp")!=stamp(actor) or (session.get("admin") and actor["role"]!="admin"):
         session.clear()
         abort(401)
     if actor["role"] == "admin":
@@ -644,12 +647,16 @@ def validate_session(lookup=None):
                                 security_id("session", token), phone, now()):
             session.clear()
             abort(401)
+    if not session.get("device") or not row("SELECT 1 AS active FROM login_devices WHERE id=? AND phone=? AND expires>?",
+        security_id("device",session["device"]),phone,now()):
+        session.clear()
+        abort(401)
     return actor
 
 def current():
     actor=validate_session()
     u = actor if not session.get("admin") else row(billing.ACCOUNT, session.get("phone"))
-    if not u or (u["blocked"] and not session.get("admin")):
+    if not u or u["role"]=="archived" or (u["blocked"] and not session.get("admin")):
         session.clear()
         abort(401)
     if expired(u) and request.endpoint not in ("state", "me", "logout", "unimpersonate", "payments", "transfer_quote", "submit_transfer"):
@@ -713,13 +720,21 @@ def login():
     user = entry_account(phone) if quick else row("SELECT * FROM users WHERE phone=?", phone)
     ok = check_password_hash(user["password_hash"] if user else DUMMY_HASH, password) and user
     if ok:
-        if user["blocked"]:
+        if user["blocked"] or user["role"]=='archived':
             return jsonify(error="Hisobingiz bloklangan. Admin bilan bog'laning."), 403
+        if user["role"]=="admin" and not verify_factor(phone,str(data.get("otp","")).strip()):
+            run("INSERT INTO login_window VALUES(?,?)",keys[1],now())
+            return jsonify(error="Autentifikator kodi kerak. Yangi kodni kiriting."),403
         run("DELETE FROM login_window WHERE subject IN (?,?)", *keys)
         revoke_admin_session()
         session.clear()
         if user["role"] == "admin":
             start_admin_session(phone)
+        device=secrets.token_urlsafe(32)
+        db().execute("DELETE FROM login_devices WHERE expires<=?",(now(),))
+        run("INSERT INTO login_devices VALUES(?,?,?,?,?)",security_id("device",device),phone,
+            request.user_agent.string[:240],now(),now()+(ADMIN_SESSION_SECONDS if user["role"]=="admin" else account_safety.WINDOW))
+        session["device"]=device
         session.permanent = True
         session["stamp"]=stamp(user)
         session["phone"] = phone
@@ -1505,11 +1520,11 @@ def student_block(phone):
 def student_delete(phone):
     require_admin()
     student=student_or_404(phone)
-    files = [r["stored"] for r in rows("SELECT stored FROM submissions WHERE phone=?", phone)]
-    if student["photo"]:files.append(student["photo"])
-    run("DELETE FROM users WHERE phone=?", phone)
-    for f in files:
-        FILES.remove(f)
+    con=db()
+    con.execute("INSERT INTO student_archive SELECT phone,?,blocked FROM users WHERE phone=? AND role='user'",(now(),phone))
+    if not con.execute("UPDATE users SET role='archived',blocked=1 WHERE phone=? AND role='user'",(phone,)).rowcount:abort(404)
+    con.execute("DELETE FROM login_devices WHERE phone=?",(phone,))
+    con.commit()
     return jsonify(ok=True)
 
 
@@ -2020,6 +2035,7 @@ control.register(app,db,row,rows,run,now,today,TZ,learner,require_admin,body,not
 campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_XP,PROGRAMS,OWNER)
 
 services.register(app,db,row,rows,run,now,learner,require_admin,body,notify)
+verify_factor=account_safety.register(app,db,row,rows,run,now,security_id,validate_session,require_admin,body,reserve_login)
 daily.register(app,connect,db,require_admin,OWNER,now,TZ,row,rows,run)
 
 if __name__ == "__main__":

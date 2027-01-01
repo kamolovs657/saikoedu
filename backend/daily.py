@@ -40,20 +40,26 @@ def build(connect,con,secret,day,t,now):
                     con.execute("INSERT OR IGNORE INTO daily_blocks VALUES(?,?)",(name,block))
                     con.commit()
                     existing.add(name)
-    con.execute('BEGIN IMMEDIATE')
-    try:
-        if not con.execute("""UPDATE daily_runs SET finished=?,state='ready',manifest=?,size=?,digest=?
-            WHERE day=? AND started=? AND state='running'""",
-            (now(),json.dumps(parts),size,digest.hexdigest(),day,t)).rowcount:
-            raise RuntimeError('Backup lease expired')
-        con.execute("""DELETE FROM daily_runs WHERE day NOT IN
-            (SELECT day FROM daily_runs WHERE state='ready' ORDER BY day DESC LIMIT 7) AND day<=?""",(day,))
-        con.execute("""DELETE FROM daily_blocks WHERE id NOT IN
-            (SELECT j.value FROM daily_runs r,json_each(r.manifest) j WHERE r.state='ready')""")
-        con.commit()
-    except Exception:
-        con.rollback()
-        raise
+        con.execute('BEGIN IMMEDIATE')
+        try:
+            if not con.execute("""UPDATE daily_runs SET finished=?,state='ready',manifest=?,size=?,digest=?
+                WHERE day=? AND started=? AND state='running'""",
+                (now(),json.dumps(parts),size,digest.hexdigest(),day,t)).rowcount:
+                raise RuntimeError('Backup lease expired')
+            con.execute("""DELETE FROM daily_runs WHERE day NOT IN
+                (SELECT day FROM daily_runs WHERE state='ready' ORDER BY day DESC LIMIT 7) AND day<=?""",(day,))
+            con.execute("""DELETE FROM daily_blocks WHERE id NOT IN
+                (SELECT j.value FROM daily_runs r,json_each(r.manifest) j WHERE r.state='ready')""")
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
+
+        try:
+            from offsite import upload
+            return upload(path,day)
+        except Exception:
+            return "failed"
 
 def register(app,connect,db,require_admin,owner,now,tz,row,rows,run):
     def guard():
@@ -98,7 +104,16 @@ def register(app,connect,db,require_admin,owner,now,tz,row,rows,run):
             WHERE ? AND state!='ready' AND (state='failed' OR started<?)""",day,t,int(manual),t-900).rowcount
         if claimed:
             try:
-                build(connect,db(),app.secret_key,day,t,now)
+                result=build(connect,db(),app.secret_key,day,t,now)
+                if result=="failed":
+                    app.logger.error("External backup failed. Internal copy retained.")
+                    try:
+                        run("INSERT INTO errors(source,message,detail,url,created) VALUES(?,?,?,?,?)",
+                            "backend","Tashqi zaxira yuklanmadi","Ichki nusxa saqlandi. S3/R2 sozlamalarini tekshiring.",request.path,now())
+                    except Exception:
+                        db().rollback()
+                    return jsonify(error="Ichki nusxa saqlandi. Tashqi zaxira yuklanmadi."),503
+                return jsonify(ok=True,external=result)
             except Exception:
                 db().rollback()
                 run("UPDATE daily_runs SET state='failed' WHERE day=? AND started=? AND state='running'",day,t)

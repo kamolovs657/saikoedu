@@ -1,3 +1,4 @@
+import {DraftOwner} from './LessonSample'
 import {Locked} from "./Billing"
 import { Footer } from "./Layout.jsx";
 import { useRef,useEffect, useState } from "react";
@@ -185,7 +186,7 @@ export default function Account({sessionCheck}){
       <button onClick={leaveStudent}>Admin panelga qaytish</button>
     </div>
   );
-  const wrap = (el) => <>{banner}{el}</>;
+  const wrap = (el) => <DraftOwner.Provider value={user.impersonating?'':user.phone}>{banner}{el}</DraftOwner.Provider>;
 
   if (view.page === "lesson" && topic && topic.status !== "locked") {
     return wrap(

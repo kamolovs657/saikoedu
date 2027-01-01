@@ -1,3 +1,4 @@
+import Safety from './Safety'
 import CourseIcon from './CourseIcon'
 import {Deadlines} from './Billing'
 import {STUDENT_COURSES as allCourses} from './catalog'
@@ -120,6 +121,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  <StudentRooms count={data.room_invites} onChange={onNewsRead} label="Guruhlar va qo‘ng‘iroqlar"/>
  </section>)}
  {tab==='courses'&&<Deadlines test={user.testClip} data={data} catalog={allCourses} preview={user.impersonating&&!user.testClip} refresh={onNewsRead}/>}
+ {tab==='profile'&&!user.impersonating&&<Safety/>}
  {tab==='profile'&&<Connect preview={user.impersonating&&!user.testClip} qa={user.testClip}/>}
  {tab==='medals'&&!preview&&<MedalLab/>}
  {tab==="channel" &&(!user.impersonating||user.testClip)&&<Channel/>}
@@ -143,7 +145,7 @@ export default function Site({user,courses,data,initialTab,onNewsRead,onLogout,o
  {ranking.length>0&&<div className="sc-top">{ranking.slice(0,3).map(i=><div key={i.rank}><Portrait person={i} size={60}/><b>#{i.rank}</b><strong>{i.name}</strong>{i.xp} Coin</div>)}</div>}
  {ranking.filter(i=>i.me).map(i=><strong key={i.rank}>Siz · {i.rank}-o‘rin · {i.xp} Coin</strong>)}
   <p className="liveInfo">{offline?<button className="study-action" onClick={()=>{setOffline(false);reload(n=>n+1)}}>Aloqa uzildi · Qayta urinish</button>:!board&&!ranking.length?'Reyting yuklanmoqda…':'Har 20 soniyada yangilanadi'}</p>{!board&&!ranking.length?null:<Leaderboard board={ranking} preview={user.impersonating&&!user.testClip} edit={()=>{configure(i=>i+1);setTab('profile');window.scrollTo(0,0)}}/>}<h2 className="block-title">Admin profili</h2><Showcase who="creator"/></>}
- {tab==='editor'&&<><Editor storageKey={`editor:${me.name}`}/></>}
+ {tab==='editor'&&<><Editor storageKey={`editor:${user.phone}`} legacyKey={`editor:${me.name}`}/></>}
  {tab==='cert'&&<Graduation courses={courses} data={data} refresh={onNewsRead} preview={user.impersonating&&!user.testClip}/>}
  </Suspense>
 

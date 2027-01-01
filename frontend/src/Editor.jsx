@@ -7,10 +7,12 @@ export function highlight(code){
  const chunks=code.split(/(<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*|#[^\n]*|"[^"\n]*"|'[^'\n]*'|<\/?[a-zA-Z][\w:-]*|<!DOCTYPE|\b(?:const|let|var|function|return|if|else|for|while|class|def|import|from|print|console)\b|\b\d+(?:\.\d+)?\b|[<>])/g);
  return chunks.map((x,i)=>{let c=/^(<!--|\/\*|\/\/|#)/.test(x)?'comment':/^["']/.test(x)?'string':/^</.test(x)||x==='>'?'tag':/^\d/.test(x)?'number':/^(const|let|var|function|return|if|else|for|while|class|def|import|from|print|console)$/.test(x)?'keyword':'';return <span key={i} className={c?"studio-token-"+c:undefined}>{x}</span>})
 }
-export default function Editor({storageKey='studio'}){
- const [files,S]=useState(()=>{try{return {...initial,...JSON.parse(localStorage.getItem(storageKey+':studio'))}}catch{return initial}}),[file,F]=useState('index.html'),[out,O]=useState(['SAIKO shell — help buyrug‘ini yozing.']),[cmd,C]=useState(''),[preview,P]=useState(''),[busy,B]=useState(false),[mobileView,M]=useState('code');
+export default function Editor({storageKey='studio',legacyKey}){
+ const [saved,note]=useState(''),[online,network]=useState(navigator.onLine)
+ useEffect(()=>{const check=()=>network(navigator.onLine);addEventListener('online',check);addEventListener('offline',check);return()=>{removeEventListener('online',check);removeEventListener('offline',check)}},[])
+ const [files,S]=useState(()=>{try{return {...initial,...JSON.parse(localStorage.getItem(storageKey+':studio')??localStorage.getItem(legacyKey+':studio'))}}catch{return initial}}),[file,F]=useState('index.html'),[out,O]=useState(['SAIKO shell — help buyrug‘ini yozing.']),[cmd,C]=useState(''),[preview,P]=useState(''),[busy,B]=useState(false),[mobileView,M]=useState('code');
  const area=useRef(),worker=useRef(),frame=useRef(),color=useRef(),lines=useRef();
- useEffect(()=>{try{localStorage.setItem(storageKey+':studio',JSON.stringify(files))}catch{}},[files,storageKey]);
+ useEffect(()=>{try{localStorage.setItem(storageKey+':studio',JSON.stringify(files));note('Saqlandi')}catch{note('Saqlanmadi • faylni yuklab oling')}},[files,storageKey]);
  useEffect(()=>{const receive=e=>{if(e.source===frame.current?.contentWindow&&e.data?.studio===true)O(o=>[...o,String(e.data.text)].slice(-200))};window.addEventListener('message',receive);return()=>{window.removeEventListener('message',receive);worker.current?.terminate()}},[]);
  function cursor(pos){requestAnimationFrame(()=>{const a=area.current;if(a){a.focus();a.setSelectionRange(pos,pos);sync()}})}
  function insert(t){const a=area.current;if(!a)return;const start=a.selectionStart,end=a.selectionEnd;S(f=>({...f,[file]:f[file].slice(0,start)+t+f[file].slice(end)}));cursor(start+t.length)}
@@ -61,7 +63,7 @@ export default function Editor({storageKey='studio'}){
   <div className="studio-mobile-tabs">{[['code','Kod'],['preview','Natija'],['terminal','Terminal']].map(([id,label])=><button key={id} aria-pressed={mobileView===id} onClick={()=>M(id)}>{label}</button>)}</div>
   <div className="studio-grid"><div className="studio-edit"><div className="studio-tools"><button className="studio-template" onClick={()=>boilerplate()} title="HTML5 boshlang‘ich shablon">! HTML5</button><span>! + Enter / Tab</span></div><div className="studio-keys">{['  ','<','>','/','=','(',')','{','}','[',']',"'",':',';','"',...(snippets[file]||[])].map((k,i)=><button key={i} onClick={()=>insert(k)}>{k==='  '?'Tab':k}</button>)}</div>
    <div className="studio-code"><pre ref={lines} aria-hidden="true" className="studio-lines">{files[file].split('\n').map((_,i)=>i+1).join('\n')}</pre><div className="editor-layer"><pre ref={color} aria-hidden="true" className="studio-highlight">{highlight(files[file])}{'\n'}</pre><textarea ref={area} aria-label={file+" kod muharriri"} spellCheck={false} autoCapitalize="off" autoCorrect="off" value={files[file]} onScroll={sync} onChange={e=>S(f=>({...f,[file]:e.target.value}))} onKeyDown={key}/></div></div>
-  <div className="studio-status"><span>{file} · UTF-8</span><span>{files[file].split('\n').length} qator · Saqlanadi</span></div></div>
+  <div className="studio-status"><span>{file} · UTF-8</span><span>{files[file].split('\n').length} qator · {online?'':'Oflayn · '}{saved}</span></div></div>
    <div className="studio-preview"><div className="studio-preview-head">Web natija {!preview&&<small>Run bosing</small>}</div><iframe ref={frame} title="Web natija" sandbox="allow-scripts" srcDoc={preview}/></div></div>
   <div className="studio-terminal"><strong>TERMINAL {busy?'— Python yuklanmoqda':''}</strong><pre>{out.join('\n')}</pre><form onSubmit={execute}><label>~/saiko $ </label><input aria-label="Terminal buyrug‘i" value={cmd} onChange={e=>C(e.target.value)} autoCapitalize="off"/><button>Enter</button></form></div>
  </section>

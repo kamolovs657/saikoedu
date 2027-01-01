@@ -1,3 +1,4 @@
+import './safety.css'
 import Milestones from './Milestones'
 import { FiCode, FiLock, FiPlay, FiFileText, FiClock, FiCheck } from "react-icons/fi";
 import { useState,useEffect } from "react";
@@ -40,6 +41,10 @@ export default function SectionPage({ user, onLogout, openProfile, course, secti
       </section>
 
       <Milestones courses={[course]} section={section} preview={user.impersonating}/>
+      <details className="edu-path"><summary>O‘quv xaritasi · {section.topics.filter(t=>t.status==='done').length}/{section.topics.length}</summary>
+       <ol>{section.topics.map((t,i)=><li key={t.id}><button className={t.status} aria-current={next===t?'step':undefined} aria-disabled={t.status==='locked'} onClick={()=>pick(t)}>
+       <b>{i+1} · {t.status==='done'?'✓ ':''}{STATUS[t.status].label}</b>{t.title}</button></li>)}</ol>
+      </details>
       <h2 className="block-title">Mavzular</h2>
       <div className="topics">
         {section.topics.map((t, i) => {

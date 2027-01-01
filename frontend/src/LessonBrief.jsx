@@ -18,7 +18,7 @@ export default function LessonBrief({id,blocks=[]}) {
     <h2>Qisqacha</h2>
     <p>{intro}</p>
     {ai ? <LessonTool id={id}/> : <>
-      {code && <Sample key={code} text={code} label={id.startsWith('CL-EXCEL')?'Formula':'Namuna'}/>}
+      {code && <Sample editable draft={id} key={code} text={code} label={id.startsWith('CL-EXCEL')?'Formula':'Namuna'}/>}
       {explain && <p>{explain}</p>}
       {(result||example) && <div className="eduAnswer"><b>{result?'Natija':label}</b><p>{result||example}</p></div>}
     </>}

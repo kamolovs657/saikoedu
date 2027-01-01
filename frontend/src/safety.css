@@ -1,0 +1,15 @@
+.edu-safe,.edu-path{width:min(100%,720px);margin:18px auto;padding:16px;border:1px solid #8392ce55;border-radius:20px;background:#778ee510;overflow-wrap:anywhere;text-align:left}
+.edu-safe summary,.edu-path summary{font-size:16px;font-weight:700;cursor:pointer}
+.edu-safe h3,.edu-safe p{margin:14px 0 8px}
+.edu-safe small{white-space:normal;display:block;line-height:1.55}
+.edu-safe code{display:block;margin-block:10px;padding:12px;color:#acf5fc;background:#132447;border-radius:12px;user-select:all}
+.edu-safe input,.edu-safe button,.edu-filter button,.edu-filter input{padding:11px 14px;margin:4px;max-width:95%;background:#19284e;color:#fafcff;border:1px solid #809dec70;border-radius:12px;font:inherit}
+.edu-safe button,.edu-filter button{background:#3055ce;cursor:pointer}
+.edu-path ol{padding:14px 0;margin:0;list-style:none}
+.edu-path li{position:relative;display:flex;justify-content:center;padding:10px 0}
+.edu-path li:nth-child(4n+2){left:9%}.edu-path li:nth-child(4n){left:-9%}
+.edu-path li:before{content:"";position:absolute;height:100%;border-left:4px dotted #80a8ed;top:-50%;left:50%;transform:skewX(var(--bend,28deg))}
+.edu-path li:first-child:before{display:none}.edu-path li:nth-child(4n+3),.edu-path li:nth-child(4n){--bend:-28deg}
+.edu-path button{width:78%;border:none;text-align:left;padding:14px;border-radius:24px;background:#2455cd;color:white;box-shadow:0 5px #123080;z-index:1;cursor:pointer;line-height:1.5}
+.edu-path button.done{background:#047960;box-shadow:0 5px #075040}.edu-path button.locked{background:#41506b;box-shadow:0 5px #263249}
+.edu-path button b{display:block;font-size:13px}.edu-path button[aria-current=step]{outline:3px solid #77e5ff}

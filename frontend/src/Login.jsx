@@ -11,6 +11,7 @@ export default function Login({ onLogin }) {
   const [code, setCode] = useState("998");
   const [number, setNumber] = useState("");
   const [password, setPassword] = useState("");
+  const [otp,setOtp]=useState("")
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -21,7 +22,7 @@ export default function Login({ onLogin }) {
     setError("");
     setBusy(true);
     try {
-      const account=await api("login?entry=1", { code, number, password });
+      const account=await api("login?entry=1", { code, number, password, otp });
       onLogin(account);
     } catch (err) {
       setError(err.message);
@@ -74,6 +75,9 @@ export default function Login({ onLogin }) {
           </button>
         </div>
 
+        <details open={error.includes("Autentifikator")||!!otp||undefined}><summary>Admin tasdiqlash kodi</summary>
+          <input type="text" autoComplete="one-time-code" aria-label="Autentifikator kodi" placeholder="Ilova yoki tiklash kodi" value={otp} onChange={e=>setOtp(e.target.value.trim())} maxLength={32}/>
+        </details>
         <button type="submit" className="gold" disabled={busy}>
           {busy ? "Tekshirilmoqda..." : "Kirish"}
         </button>
