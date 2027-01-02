@@ -2,6 +2,7 @@ import market
 import lesson_videos
 import video_check
 import daily
+import admin_activity
 import account_safety
 import billing
 import milestones
@@ -2036,6 +2037,7 @@ campus.register(app,current,require_admin,body,run,rows,row,now,db,notify,LEVEL_
 
 services.register(app,db,row,rows,run,now,learner,require_admin,body,notify)
 verify_factor=account_safety.register(app,db,row,rows,run,now,security_id,validate_session,require_admin,body,reserve_login)
+admin_activity.register(app,require_admin,rows,now,TZ,ACTIVE_TOPICS_JSON)
 daily.register(app,connect,db,require_admin,OWNER,now,TZ,row,rows,run)
 
 if __name__ == "__main__":

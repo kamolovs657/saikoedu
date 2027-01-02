@@ -1,0 +1,35 @@
+.ax .edu-report{min-width:0;max-width:100%;margin:16px 0;padding:clamp(12px,2vw,26px);color:inherit}
+.edu-report :is(h2,h3,p){margin:0}
+.edu-report h2{font-size:23px}
+.edu-report h3{font-size:16px}
+.edu-report p{font-size:13px;line-height:1.55;opacity:.8;margin:10px 0}
+.ax .edu-report button,.edu-report input{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:0;border-radius:12px;border:1px solid #84aaf53d;background:#739bff12;color:inherit;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.ax .edu-report button:disabled{opacity:.38;cursor:default}
+.ax .edu-report button:is(:hover,:focus-visible,[aria-pressed=true]){background:#388bff25;border-color:#579eff}
+.edu-report .er-head,.edu-report .er-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.edu-report .er-head{justify-content:space-between;margin-top:0}
+.er-nav b,.er-head b{font-size:14px}
+.er-tabs,.er-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.edu-report .er-grid{margin:12px 0 18px}
+.ax .edu-report .er-tabs button{padding:6px 0;font-weight:650}
+.ax .edu-report .er-tabs [aria-pressed=true]{background:#235dd5;color:white}
+.ax .er-grid button{align-items:flex-start;flex-direction:column;justify-content:space-between;text-align:left;padding:14px;overflow-wrap:anywhere}
+.er-grid strong{font-size:clamp(22px,2.2vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.er-review{grid-template-columns:repeat(3,minmax(0,1fr))}
+.er-strip{display:flex;background:#8c9fbe25;border-radius:8px;overflow:hidden;margin-top:12px;height:8px}
+.er-strip i:first-child{background:#19bd8c}.er-strip i:nth-child(2){background:#f6b740}.er-strip i:last-child{background:#fb7086}
+.er-review button span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#19bd8c}
+.er-review button:nth-child(2) span:before{background:#f6b740}.er-review button:last-child span:before{background:#fb7086}
+.er-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+.er-bars{display:flex;gap:3px}
+.ax .edu-report .er-bars button{flex:1;flex-direction:column;justify-content:flex-end;height:192px;padding:8px 0;font-size:12px}
+.er-bars i{display:block;width:min(62%,42px);border-radius:7px 7px 2px 2px;background:linear-gradient(#61d7fc,#316aed)}
+@media(max-width:660px){
+.er-grid:not(.er-review){grid-template-columns:1fr 1fr}
+.er-tabs,.er-grid{gap:5px}
+.ax .edu-report .er-grid button{font-size:12px;padding:10px 7px}
+.ax .edu-report .er-tabs button{font-size:12px}
+.ax .edu-report .er-nav button{padding:7px}
+.er-nav b{font-size:12px}
+.er-nav input{max-width:100%}
+}

@@ -1,3 +1,4 @@
+import AdminActivity from './AdminActivity'
 import Safety from "./Safety"
 import VideoCheck from "./VideoCheck"
 import MemberPortrait from './MemberPortrait'
@@ -193,7 +194,7 @@ export default function Admin({ user, onLogout, onEnterAs }) {
       </header>
 
       <div className="ax-rail" ref={rail} onScroll={onScroll}>
-        <Slide active={idx===0}><Home {...shared} card={card} setCard={setCard} user={card?{...user,name:card.name}:user} /></Slide>
+        <Slide active={idx===0}><Home visible={idx===0} {...shared} card={card} setCard={setCard} user={card?{...user,name:card.name}:user} /></Slide>
         <Slide active={idx===1}><Students owner={user.owner} {...shared} showCreds={setCreds} /></Slide>
         <Slide active={idx===2}><Works {...shared} active={idx === 2} /><MedalLab admin active={idx===2}/></Slide>
         <Slide active={idx===3}><Points active={idx===3} {...shared} /></Slide>
@@ -237,33 +238,6 @@ function Slide({children,active}){
 
 /* ======================= Bosh ======================= */
 
-function Chart({ series }) {
-  const W = 320, H = 140, pad = 14;
-  const max = Math.max(3, ...series.map((s) => Math.max(s.active, s.works)));
-  const bw = (W - pad * 2) / series.length;
-  const y = (v) => H - 26 - (v / max) * (H - 50);
-  const pts = series.map((s, i) => `${pad + i * bw + bw / 2},${y(s.works)}`).join(" ");
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="ax-chart" role="img" aria-label="Haftalik faollik">
-      <defs>
-        <linearGradient id="axg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f3dc8b" /><stop offset="1" stopColor="#d4af37" stopOpacity=".15" />
-        </linearGradient>
-      </defs>
-      {series.map((s, i) => (
-        <g key={s.day}>
-          <rect className="ax-bar" style={{ animationDelay: `${i * 70}ms` }} x={pad + i * bw + bw * 0.2} y={y(s.active)}
-            width={bw * 0.6} height={H - 26 - y(s.active)} rx="6" fill="url(#axg)" />
-          <text x={pad + i * bw + bw / 2} y={H - 8} textAnchor="middle" fontSize="9.5" fill="#928f86">{s.day}</text>
-          {s.active > 0 && <text x={pad + i * bw + bw / 2} y={y(s.active) - 5} textAnchor="middle" fontSize="10" fill="#f3dc8b">{s.active}</text>}
-        </g>
-      ))}
-      <polyline points={pts} fill="none" stroke="#8be0a8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ax-line" pathLength="1" />
-      {series.map((s, i) => <circle key={i} cx={pad + i * bw + bw / 2} cy={y(s.works)} r="3" fill="#8be0a8" />)}
-    </svg>
-  );
-}
-
 function Stat({ icon, label, value, hot, onClick, i }) {
   const v = value;
   return (
@@ -276,7 +250,7 @@ function Stat({ icon, label, value, hot, onClick, i }) {
 }
 
 import {AwardDesk} from "./Graduation"
-function Home({ ov, go, card, setCard, user, tick, students, openStudent, showBills, bump }) {
+function Home({ visible, ov, go, card, setCard, user, tick, students, openStudent, showBills, bump }) {
   const h = new Date().getHours();
   const hello = h < 6 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
   if (!ov) return <><Greeting/><Title>{hello}, {user.name||'Admin'}!</Title>
@@ -299,11 +273,7 @@ function Home({ ov, go, card, setCard, user, tick, students, openStudent, showBi
         <Stat i={4} icon="bug" label="Xato · 24 soat" value={ov.errors_24h} hot={ov.errors_24h > 0} onClick={() => go(5)} />
       </div>
 
-      <div className="ax-card ax-gl ax-rise" style={{ "--i": 5 }}>
-        <div className="ax-card-h"><b>Haftalik faollik</b>
-          <span className="ax-legend"><i className="g" />faol o'quvchi <i className="b" />yuborilgan ish</span></div>
-        <Chart series={ov.series} />
-      </div>
+      <AdminActivity visible={visible}/>
 
       <div className="ax-two">
         <div className="ax-card ax-gl ax-rise" style={{ "--i": 6 }}>
