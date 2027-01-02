@@ -1,40 +1,29 @@
+import {drawAward,drawDiploma} from './awardArt.js'
 import QRCode from 'qrcode'
 import {signatures} from './signatures'
 
 export const address=id=>'https://saikoedu.vercel.app/verify/'+id
-async function paintSection(paper,a){
- paper.width=1680;paper.height=1188
- paper.dataset.mini="1";paper.dataset.title='Tashakkurnoma — '+a.title
- const x=paper.getContext('2d')
- const rect=(color,l,t,w,h)=>{x.fillStyle=color;x.fillRect(l,t,w,h)}
- const ink='#0e2142',blue='#154cd3'
- const text=(s,left,top,size,max,color=ink,weight=600)=>{
-  while(size>18){x.font=weight+' '+size+'px Arial, sans-serif';if(x.measureText(s).width<=max)break;size--}
-  x.fillStyle=color;x.fillText(s,left,top,max)
- }
- rect(ink,0,0,1680,1188);rect('#f6faff',28,28,1624,1132)
- rect(blue,28,28,1624,18)
- const logo=new Image();logo.src='/saiko.png';await logo.decode()
- x.drawImage(logo,108,108,94,94)
- text('SAIKO EDU',228,174,55,470,ink,800)
- text('TASHAKKURNOMA',1000,170,45,580,blue)
- rect('#d3e2f7',108,250,1460,3)
- text(a.name,108,405,100,1460,ink,700)
- text('quyidagi bo‘limni muvaffaqiyatli yakunlaganingiz uchun sizga tashakkur!',108,478,40,1450,'#415978',400)
- text(a.title,108,610,68,1450,blue,700)
- rect('#e1edff',108,694,1080,222)
- text(a.program,145,768,46,980)
- rect('#b9cef3',145,808,990,16);rect(blue,145,808,990,16)
- text('Bo‘lim to‘liq yakunlandi  ·  100%',145,879,35,995,ink,600)
- const qr=await QRCode.toCanvas(address(a.serial),{width:306,margin:4})
- x.drawImage(qr,1262,693)
- text('QR orqali tekshiring',1283,1035,28,300)
- text(a.date+'    /    '+a.serial,108,1026,35,1090)
- text('saikoedu.vercel.app/verify',108,1090,29,900,blue)
+async function picture(url){
+ const image=new Image()
+ image.src=url
+ try{await image.decode();return image}catch{return null}
 }
-
 export async function paint(paper,a){
- if(a.section)return paintSection(paper,a)
+ if(a.section||(!a.founder&&!a.allPrograms)){
+  const [qr,art]=await Promise.all([
+   QRCode.toCanvas(address(a.serial),{width:660,margin:4,errorCorrectionLevel:'M',color:{dark:'#0c203a',light:'#ffffff'}}),
+   picture(a.section?'/saiko.png':'/saiko-medal.webp')
+  ])
+  if(a.section){
+   paper.dataset.mini='1'
+   paper.dataset.title='Tashakkurnoma — '+a.title
+   return drawAward(paper,a,qr,art)
+  }
+  delete paper.dataset.mini
+  const title=({'Web Development':'Web dasturlash','Python Programming':'Python dasturlash','Graphic Design':'Grafik dizayn','Computer Literacy':'Kompyuter savodxonligi','Backend Development':'Backend dasturlash','Cybersecurity':'Kiberxavfsizlik'})[a.title]||a.title
+  paper.dataset.title='Diplom — '+title
+  return drawDiploma(paper,{...a,title},qr,art)
+ }
  if(a.founder)paper.dataset.title='Founder Recognition'
  if(a.sample)paper.dataset.title='Sample Certificate'
  paper.width=3508;paper.height=2480

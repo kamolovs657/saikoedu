@@ -1,6 +1,10 @@
 import {reels} from './src/courseReels.js'
 import {STUDENT_COURSES as courses} from './src/catalog.js'
-import {writeFile,mkdir} from 'node:fs/promises'
+import {writeFile,mkdir,copyFile} from 'node:fs/promises'
+await mkdir('dist/awards',{recursive:true})
+for(const file of ['awardArt.js','awardIcons.js','signatures.js']){
+ await copyFile('src/'+file,'dist/awards/'+file)
+}
 const lessons={
 web:[
 ['Birinchi sahifam','HTML sahifa tuzilishini belgilaydi. Katta sarlavha uchun h1 tegi ishlatiladi.','<___>Mening portfoliom</h1>','h1','Sarlavhani qaysi teg yopadi?','</h1>','<h1>'],

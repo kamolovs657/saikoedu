@@ -70,29 +70,12 @@ function localAward(candidate){
   }
  })
 }
-function renderDemo(canvas,record){
- const ctx=canvas.getContext('2d')
- const navy='#0b1e45',blue='#1956da'
- function rect(color,x,y,w,h){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
- function line(str,y,size,color=navy){
-  ctx.fillStyle=color
-  ctx.font='bold '+size+'px Arial, sans-serif'
-  ctx.textAlign='center'
-  ctx.fillText(str,800,y,1380)
- }
- rect(navy,0,0,1600,1100)
- rect('#f6faff',26,26,1548,1048)
- rect(blue,26,26,1548,22)
- rect('#a3f3df',650,107,300,60)
- line('SAIKO EDU',150,36)
- line('DEMO SERTIFIKAT',302,98,blue)
- line(record.name,481,86)
- rect('#b4c6e7',180,524,1240,3)
- line(record.title,635,62,blue)
- line('3 kunlik bepul sinov darslarini muvaffaqiyatli yakunladi.',720,40)
- line('3 ta testdan o‘tdi   •   '+record.date,815,36)
- rect('#e2edff',26,912,1548,162)
- line('Bu namuna to‘liq kursni bitirganlikni tasdiqlamaydi.',1007,34)
+async function renderDemo(canvas,record){
+ const {drawAward}=await import('/awards/awardArt.js')
+ const logo=new Image()
+ logo.src='/saiko.png'
+ await logo.decode().catch(()=>{})
+ drawAward(canvas,record,null,logo.naturalWidth?logo:null)
  canvas.hidden=false
 }
 async function openAward(){
@@ -101,7 +84,7 @@ async function openAward(){
  const form=get('form'),notice=get('.notice'),status=get('[role=status]'),paper=get('canvas')
  awardPanel.hidden=false
  const problem=()=>{status.textContent='Sertifikatni saqlash uchun brauzerda sayt xotirasiga ruxsat bering va sahifani yangilang.'}
- function display(record){
+ async function display(record){
   form.hidden=true
   if(record.course!==courseId){
    notice.textContent='Bu brauzerda demo sertifikat allaqachon berilgan. '
@@ -112,7 +95,7 @@ async function openAward(){
    return
   }
   notice.textContent='Sertifikatingiz shu brauzerda saqlandi. Nusxasini hozir yuklab oling.'
-  renderDemo(paper,record)
+  await renderDemo(paper,record)
   get('.download').hidden=get('.print').hidden=false
   get('.download').onclick=()=>{
    const a=document.createElement('a')
@@ -124,7 +107,7 @@ async function openAward(){
  }
  try{
   const saved=await localAward()
-  if(saved)return display(saved)
+  if(saved)return await display(saved)
  }catch{return problem()}
  notice.textContent='Bir brauzerda faqat bitta yo‘nalish uchun bir marta beriladi. Ismingiz shu qurilmada saqlanadi. Bu kurs diplomi emas.'
  form.hidden=false
@@ -140,7 +123,7 @@ async function openAward(){
   status.textContent=''
   get('form button').disabled=true
   try{
-   display(await localAward({name,title,course:courseId,date:new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Tashkent'})}))
+   await display(await localAward({name,title,course:courseId,date:new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Tashkent'})}))
   }catch{problem()}finally{get('form button').disabled=false}
  }
 }
