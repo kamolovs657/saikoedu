@@ -37,7 +37,7 @@ tabs.forEach((tab,i)=>{
   show(i)
   result.textContent=done.size===3?'3 ta testdan o‘tdingiz! Demo sertifikatni quyida oling.':'Barakalla! Dars bajarildi.'
   try{localStorage.setItem(key,JSON.stringify([...done]))}catch{result.textContent+=' Saqlashga ruxsat yo‘q.'}
-  if(done.size===3)openAward()
+  if(done.size===3)openAward().then(revealAward)
   next.hidden=false
   next.textContent=done.size===3?'Demo sertifikat ↓':'Keyingi dars →'
  })
@@ -78,6 +78,11 @@ async function renderDemo(canvas,record){
  drawAward(canvas,record,null,logo.naturalWidth?logo:null)
  canvas.hidden=false
 }
+function revealAward(){
+ if(!awardPanel||awardPanel.hidden)return
+ awardPanel.querySelector('h3').focus({preventScroll:true})
+ awardPanel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
 async function openAward(){
  if(!awardPanel||!courseId||done.size!==3)return
  const get=s=>awardPanel.querySelector(s)
@@ -94,8 +99,10 @@ async function openAward(){
    notice.append(a)
    return
   }
-  notice.textContent='Sertifikatingiz shu brauzerda saqlandi. Nusxasini hozir yuklab oling.'
+  notice.textContent='Sertifikat tayyorlanmoqda…'
   await renderDemo(paper,record)
+  get('h3').textContent='Demo sertifikatingiz tayyor!'
+  notice.textContent='Sertifikat shu brauzerda saqlandi. Nusxasini yuklab oling.'
   get('.download').hidden=get('.print').hidden=false
   get('.download').onclick=()=>{
    const a=document.createElement('a')
@@ -109,7 +116,7 @@ async function openAward(){
   const saved=await localAward()
   if(saved)return await display(saved)
  }catch{return problem()}
- notice.textContent='Bir brauzerda faqat bitta yo‘nalish uchun bir marta beriladi. Ismingiz shu qurilmada saqlanadi. Bu kurs diplomi emas.'
+ notice.textContent='Demo sertifikatga kiritgan ismingiz yoziladi. Uni shu brauzerda faqat bir marta olasiz.'
  form.hidden=false
  form.onsubmit=async e=>{
   e.preventDefault()
@@ -124,6 +131,7 @@ async function openAward(){
   get('form button').disabled=true
   try{
    await display(await localAward({name,title,course:courseId,date:new Date().toLocaleDateString('en-GB',{timeZone:'Asia/Tashkent'})}))
+   revealAward()
   }catch{problem()}finally{get('form button').disabled=false}
  }
 }

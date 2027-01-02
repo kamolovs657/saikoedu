@@ -86,10 +86,11 @@ for(const {id,title,sections} of courses){
  <section id="sinov"><small>BEPUL · 3 KUN</small><h2>Sinov darslari</h2><p>Har kuni bitta mashq va bitta savol. Uchala testdan o‘ting va bepul demo sertifikat oling.</p><nav>${days.map((d,i)=>`<button aria-pressed="${i===0}">${i+1}-kun</button>`).join('')}</nav>
  ${days.map(([name,ex,task,ans,q,a,b],i)=>`<article ${i?'hidden':''}><h3>${esc(name)}</h3><p>${esc(ex)}</p><pre>${esc(task)}</pre><form><label>Bo‘sh joyni to‘ldiring<input required autocomplete="off" maxlength="60" data-answer="${esc(ans)}"></label><button>Tekshirish</button></form><div hidden><h4>${esc(q)}</h4>${((i+id.length)%2?[a,b]:[b,a]).map(x=>`<button data-ok="${x===a}">${esc(x)}</button>`).join('')}</div><p role="status"></p><div class="demo"></div><button hidden class="next">${i===2?'Natijam':'Keyingi dars →'}</button></article>`).join('')}
  <div id="trial-award" hidden>
- <h3>Bepul demo sertifikat</h3>
+ <small>✓ &nbsp; 3 / 3 TEST</small>
+ <h3 tabindex="-1">Tabriklaymiz, siz sinovdan o‘tdingiz!</h3>
  <p class="notice"></p>
- <form hidden><label>Ism va familiya<input name="recipient" required minlength="3" maxlength="65" autocomplete="name" placeholder="Ism Familiya"></label>
- <button>Demo sertifikat olish</button></form>
+ <form hidden><label>Ismingiz va familiyangizni kiriting<input name="recipient" required minlength="3" maxlength="65" autocomplete="name" placeholder="Masalan, Aziz Karimov"></label>
+ <button>Bepul demo sertifikatni olish</button></form>
  <canvas hidden width="1600" height="1100" aria-label="Demo sertifikat"></canvas>
  <button hidden type="button" class="download">PNG yuklash</button>
  <button hidden type="button" class="print">Chop etish / PDF</button>

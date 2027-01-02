@@ -11,3 +11,12 @@
  body:has(#trial-award canvas:not([hidden])),body:has(#trial-award canvas:not([hidden])) :is(main,section,#trial-award){display:block;background:white;box-shadow:none;border:0;padding:0;margin:0;min-height:0;max-width:none}
  #trial-award canvas{width:267mm;max-width:100%;border-radius:0}
 }
+
+@media screen{
+ #trial-award{padding:clamp(14px,3vw,24px);border-radius:20px;background:linear-gradient(145deg,#134340,#102345);border:1px solid #62e6bc70}
+ #trial-award h3{font-size:clamp(21px,2.2vw,29px);line-height:1.22;margin:10px 0}
+ #trial-award small{color:#91ffdf;font-weight:700;letter-spacing:1px}
+ #trial-award .notice{font-size:15px;color:#dbedff}
+ #trial-award form button{background:#8df6d3;color:#092a32;width:100%;font-weight:700}
+ #trial-award [role=status]:empty{margin:0}
+}
