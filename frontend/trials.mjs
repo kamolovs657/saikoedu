@@ -92,7 +92,8 @@ for(const {id,title,sections} of courses){
  <form hidden><label>Ismingiz va familiyangizni kiriting<input name="recipient" required minlength="3" maxlength="65" autocomplete="name" placeholder="Masalan, Aziz Karimov"></label>
  <button>Bepul demo sertifikatni olish</button></form>
  <canvas hidden width="1600" height="1100" aria-label="Demo sertifikat"></canvas>
- <button hidden type="button" class="download">PNG yuklash</button>
+ <a hidden class="download" download>PNG yuklash</a>
+ <a hidden class="open-image" target="_blank" rel="noopener">Rasmni ochish</a>
  <button hidden type="button" class="print">Chop etish / PDF</button>
  <p role="status"></p></div>
  <footer>Ushbu brauzerda bajarildi · <b>0/3</b></footer></section></main><div class="more"><h3>Boshqa sinov darslari</h3>${courses.filter(c=>c.id!==id).map(c=>'<a href="/kurs/'+c.id+'">'+esc(c.title)+'</a>').join('')}<a href="https://www.instagram.com/saidbek.ai/">@saidbek.ai ↗</a></div>

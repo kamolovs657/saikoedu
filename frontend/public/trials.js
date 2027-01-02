@@ -83,6 +83,7 @@ function revealAward(){
  awardPanel.querySelector('h3').focus({preventScroll:true})
  awardPanel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
+let pngSource
 async function openAward(){
  if(!awardPanel||!courseId||done.size!==3)return
  const get=s=>awardPanel.querySelector(s)
@@ -103,14 +104,20 @@ async function openAward(){
   await renderDemo(paper,record)
   get('h3').textContent='Demo sertifikatingiz tayyor!'
   notice.textContent='Sertifikat shu brauzerda saqlandi. Nusxasini yuklab oling.'
-  get('.download').hidden=get('.print').hidden=false
-  get('.download').onclick=()=>{
-   const a=document.createElement('a')
-   a.download='SAIKO-DEMO-'+courseId+'.png'
-   a.href=paper.toDataURL('image/png')
-   a.click()
-  }
+  get('.print').hidden=false
   get('.print').onclick=()=>window.print()
+  const blob=await new Promise(resolve=>paper.toBlob(resolve,'image/png'))
+  if(!blob){
+   status.textContent='PNG tayyorlanmadi. PDF orqali saqlang yoki sahifani yangilang.'
+   return
+  }
+  if(pngSource)URL.revokeObjectURL(pngSource)
+  pngSource=URL.createObjectURL(blob)
+  const download=get('.download')
+  download.download='SAIKO-DEMO-'+courseId+'.png'
+  download.href=get('.open-image').href=pngSource
+  download.hidden=get('.open-image').hidden=false
+  download.onclick=()=>{status.textContent='Yuklash boshlanmasa, «Rasmni ochish» orqali saqlang.'}
  }
  try{
   const saved=await localAward()

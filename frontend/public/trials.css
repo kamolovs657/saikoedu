@@ -20,3 +20,9 @@
  #trial-award form button{background:#8df6d3;color:#092a32;width:100%;font-weight:700}
  #trial-award [role=status]:empty{margin:0}
 }
+
+@media screen{
+ #trial-award a.download,#trial-award a.open-image{display:inline-block;border-radius:13px;padding:12px 16px;margin:8px 4px 0 0;vertical-align:middle}
+ #trial-award a.download{background:#8df6d3;color:#092a32;text-decoration:none}
+ #trial-award a[hidden]{display:none}
+}
