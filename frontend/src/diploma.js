@@ -4,7 +4,7 @@ import {signatures} from './signatures'
 export const address=id=>'https://saikoedu.vercel.app/verify/'+id
 async function paintSection(paper,a){
  paper.width=1680;paper.height=1188
- paper.dataset.mini="1";paper.dataset.title=a.title
+ paper.dataset.mini="1";paper.dataset.title='Tashakkurnoma — '+a.title
  const x=paper.getContext('2d')
  const rect=(color,l,t,w,h)=>{x.fillStyle=color;x.fillRect(l,t,w,h)}
  const ink='#0e2142',blue='#154cd3'
@@ -17,15 +17,15 @@ async function paintSection(paper,a){
  const logo=new Image();logo.src='/saiko.png';await logo.decode()
  x.drawImage(logo,108,108,94,94)
  text('SAIKO EDU',228,174,55,470,ink,800)
- text('BO‘LIM SERTIFIKATI',1000,170,45,580,blue)
+ text('TASHAKKURNOMA',1000,170,45,580,blue)
  rect('#d3e2f7',108,250,1460,3)
  text(a.name,108,405,100,1460,ink,700)
- text('quyidagi bo‘limni muvaffaqiyatli yakunladi',108,478,40,1450,'#415978',400)
+ text('quyidagi bo‘limni muvaffaqiyatli yakunlaganingiz uchun sizga tashakkur!',108,478,40,1450,'#415978',400)
  text(a.title,108,610,68,1450,blue,700)
  rect('#e1edff',108,694,1080,222)
- text(a.program+' · '+String(a.percent).replace('.',',')+'%',145,768,46,980)
- rect('#b9cef3',145,808,990,16);rect(blue,145,808,990*a.completed/a.total,16)
- text('Berilgan sanada '+a.total+' darsdan '+a.completed+' tasi tugallangan',145,879,32,995,ink,400)
+ text(a.program,145,768,46,980)
+ rect('#b9cef3',145,808,990,16);rect(blue,145,808,990,16)
+ text('Bo‘lim to‘liq yakunlandi  ·  100%',145,879,35,995,ink,600)
  const qr=await QRCode.toCanvas(address(a.serial),{width:306,margin:4})
  x.drawImage(qr,1262,693)
  text('QR orqali tekshiring',1283,1035,28,300)

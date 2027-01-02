@@ -40,7 +40,6 @@ export default function SectionPage({ user, onLogout, openProfile, course, secti
         <p>{section.desc}</p>
       </section>
 
-      <Milestones courses={[course]} section={section} preview={user.impersonating}/>
       <details className="edu-path"><summary>O‘quv xaritasi · {section.topics.filter(t=>t.status==='done').length}/{section.topics.length}</summary>
        <ol>{section.topics.map((t,i)=><li key={t.id}><button className={t.status} aria-current={next===t?'step':undefined} aria-disabled={t.status==='locked'} onClick={()=>pick(t)}>
        <b>{i+1} · {t.status==='done'?'✓ ':''}{STATUS[t.status].label}</b>{t.title}</button></li>)}</ol>
@@ -62,6 +61,7 @@ export default function SectionPage({ user, onLogout, openProfile, course, secti
         })}
       </div>
 
+      <Milestones key={section.id} courses={[course]} section={section} preview={user.impersonating}/>
       {toast && <div className="toast">{toast}</div>}
     </Page>
   );

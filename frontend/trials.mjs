@@ -79,8 +79,17 @@ for(const {id,title,sections} of courses){
  <header><a href="/">◈ SAIKO EDU</a><a href="/#courses">Barcha kurslar ↗</a></header>
  <main><aside><small>ONLAYN KURS · O‘ZBEK TILIDA</small><h1>${esc(title)}</h1><p>${esc(desc)}</p><p class="rate" data-course="${id}"></p><details><summary>Kurs dasturi · ${sections.length} bo‘lim</summary><ol>${sections.map(s=>'<li>'+esc(s.title)+'</li>').join('')}</ol></details>
  <a class="cta" href="https://t.me/kamolovsaiko?text=${encodeURIComponent('Assalomu alaykum! '+title+' kursiga yozilmoqchiman.')}">Kursga yozilish ↗</a></aside>
- <section id="sinov"><small>BEPUL · 3 KUN</small><h2>Sinov darslari</h2><p>Har kuni bitta mashq va bitta savol. Istasangiz, uchalasini hozir bajaring.</p><nav>${days.map((d,i)=>`<button aria-pressed="${i===0}">${i+1}-kun</button>`).join('')}</nav>
+ <section id="sinov"><small>BEPUL · 3 KUN</small><h2>Sinov darslari</h2><p>Har kuni bitta mashq va bitta savol. Uchala testdan o‘ting va bepul demo sertifikat oling.</p><nav>${days.map((d,i)=>`<button aria-pressed="${i===0}">${i+1}-kun</button>`).join('')}</nav>
  ${days.map(([name,ex,task,ans,q,a,b],i)=>`<article ${i?'hidden':''}><h3>${esc(name)}</h3><p>${esc(ex)}</p><pre>${esc(task)}</pre><form><label>Bo‘sh joyni to‘ldiring<input required autocomplete="off" maxlength="60" data-answer="${esc(ans)}"></label><button>Tekshirish</button></form><div hidden><h4>${esc(q)}</h4>${((i+id.length)%2?[a,b]:[b,a]).map(x=>`<button data-ok="${x===a}">${esc(x)}</button>`).join('')}</div><p role="status"></p><div class="demo"></div><button hidden class="next">${i===2?'Natijam':'Keyingi dars →'}</button></article>`).join('')}
+ <div id="trial-award" hidden>
+ <h3>Bepul demo sertifikat</h3>
+ <p class="notice"></p>
+ <form hidden><label>Ism va familiya<input name="recipient" required minlength="3" maxlength="65" autocomplete="name" placeholder="Ism Familiya"></label>
+ <button>Demo sertifikat olish</button></form>
+ <canvas hidden width="1600" height="1100" aria-label="Demo sertifikat"></canvas>
+ <button hidden type="button" class="download">PNG yuklash</button>
+ <button hidden type="button" class="print">Chop etish / PDF</button>
+ <p role="status"></p></div>
  <footer>Ushbu brauzerda bajarildi · <b>0/3</b></footer></section></main><div class="more"><h3>Boshqa sinov darslari</h3>${courses.filter(c=>c.id!==id).map(c=>'<a href="/kurs/'+c.id+'">'+esc(c.title)+'</a>').join('')}<a href="https://www.instagram.com/saidbek.ai/">@saidbek.ai ↗</a></div>
  <script src="/trials.js"></script></body></html>`)
 }
@@ -98,7 +107,7 @@ h2{line-height:1.2;margin:14px 0 0;overflow-wrap:anywhere}ol{padding-left:22px;m
 </style></head><body>
 <header><a href="/"><img src="/saiko.png" width="36" height="36" alt="">SAIKO EDU</a><a href="/#courses">Kurslar va narxlar ↗</a></header>
 <small>3 KUN · BEPUL · HISOBSIZ</small><h1>Sinov darslari</h1>
-<p>Yo‘nalishni tanlang. Har kuni bitta amaliy mashq bajaring va savolga javob bering. Natijangiz shu brauzerda saqlanadi.</p>
+<p>Yo‘nalishni tanlang. Har kuni bitta amaliy mashq bajaring va savolga javob bering. Uchta testdan so‘ng bir yo‘nalish uchun bepul demo sertifikat olishingiz mumkin. Natija va sertifikat shu brauzerda saqlanadi.</p>
 <main>${courses.map(({id,title},i)=>`<a href="/kurs/${id}#sinov"><small>${String(i+1).padStart(2,'0')} / 3 TA MASHQ</small><h2>${esc(title)}</h2><ol>${lessons[id].map(d=>'<li>'+esc(d[0])+'</li>').join('')}</ol><b>Sinab ko‘rish →</b></a>`).join('')}</main>
 <footer><a href="https://t.me/kamolovsaiko">Ustozga yozish ↗</a><a href="https://www.instagram.com/saidbek.ai/">@saidbek.ai ↗</a></footer></body></html>`)
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/sinov',...courses.map(c=>'/kurs/'+c.id)].map(p=>'<url><loc>'+root+p+'</loc></url>').join('\n')+'</urlset>')
